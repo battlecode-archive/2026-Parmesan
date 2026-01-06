@@ -7,7 +7,8 @@ import testbot.Utils.*;
 import java.util.Random;
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {
-        Helper.rng = new Random(rc.getID());
+        Helper.init(rc);
+        Vision.init(rc);
         while (true) {
             switch (rc.getType()) {
                 case UnitType.BABY_RAT: Baby.run(rc);

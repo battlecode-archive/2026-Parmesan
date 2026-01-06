@@ -11,14 +11,6 @@ public class Pathfind {
 
 
 
-
-    void lookAround (RobotController rc) throws GameActionException {
-        int[] score = {0, 0, 0, 0, 0, 0, 0, 0};
-
-    }
-
-
-
     static int ccw(MapLocation A, MapLocation B, MapLocation O) {
         return (A.x - O.x) * (B.y - O.y) - (B.x - O.x) * (A.y - O.y);
     }
@@ -27,27 +19,22 @@ public class Pathfind {
         return (char) (loc.x << 6 | loc.y);
     }
 
-    public MapLocation char_to_location(char c) {
+    public MapLocation char_to_MapLocation(char c) {
         return new MapLocation(c >> 6, c & 63);
     }
-    
-    public void bug(RobotController rc, MapLocation to) throws GameActionException {
+
+    public void bug (RobotController rc, MapLocation to) throws GameActionException {
         if (!rc.isMovementReady()) return;
 
         if (rc.getLocation().equals(to)) return;
 
-        rc.setIndicatorLine(rc.getLocation(), to, 255, 255, 0);
-
-        /*
         if (!to.equals(end)) {
-            rc.println("Resetting target " + end + " —> " + to);
             start = rc.getLocation();
             end = to;
             on_wall = null;
             moves = 0;
             path = "" + MapLocation_to_char(rc.getLocation());
         }
-        */
 
         if (start.equals(end)) {
             rc.setIndicatorDot(end, 0, 255, 0);
@@ -74,7 +61,6 @@ public class Pathfind {
                 path += (char) (rc.getLocation().x << 6 | rc.getLocation().y);
                 if (path.length() > 3) {
                     if (path.charAt(0) == path.charAt(3)) {
-                        //System.out.println("Reset due to repetition");
                         on_wall = null;
                     }
                     path = path.substring(1);
@@ -92,7 +78,6 @@ public class Pathfind {
             }
         }
 
-        //("Turn: " + turn);
         if (turn) {
             last = directions[(last.ordinal() + 5) % 8];
             for (int i = 7; --i >= 0; ) {
