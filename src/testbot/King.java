@@ -9,13 +9,14 @@ public class King {
     }
     public static void run (RobotController rc) throws GameActionException {
         // Tries to spawn robots
-        MapLocation[] poss = new MapLocation[8];
+        MapLocation[] poss = new MapLocation[17];
+        MapLocation[] canSee = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
         int ptr = 0;
-        System.out.println(rc.getCurrentRatCost());
-        System.out.println(rc.getGlobalCheese());
-        for (int i = 0; i < 8; i ++) {
-            if (rc.canBuildRat(tryDirection(rc, Helper.directions[i]))) {
-                poss[ptr++] = tryDirection(rc, Helper.directions[i]);
+        for (MapLocation maploc:canSee) {
+            if (rc.getLocation().distanceSquaredTo(maploc) > 4) {
+                if (rc.canBuildRat(maploc)) {
+                    poss[ptr++] = maploc;
+                }
             }
         }
         if (ptr > 0) {

@@ -2,15 +2,15 @@ package testbot.Utils;
 import battlecode.common.*;
 
 public class Pathfind {
-    MapLocation start, end, on_wall;
-    int moves, on_wall_time;
-    double line_length;
-    Direction last;
-    boolean turn;
-    String path;
-    Direction[] directions = {Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH, Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST};
+    static MapLocation start, end, on_wall;
+    static int moves, on_wall_time;
+    static double line_length;
+    static Direction last;
+    static boolean turn;
+    static String path;
+    static Direction[] directions = {Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH, Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST};
 
-    public double dist_line(MapLocation loc) {
+    public static double dist_line(MapLocation loc) {
         return Math.abs(ccw(loc, end, start)) / line_length;
     }
 
@@ -18,7 +18,7 @@ public class Pathfind {
         return (A.x - O.x) * (B.y - O.y) - (B.x - O.x) * (A.y - O.y);
     }
 
-    public char MapLocation_to_char(MapLocation loc) {
+    public static char MapLocation_to_char(MapLocation loc) {
         return (char) (loc.x << 6 | loc.y);
     }
 
@@ -26,7 +26,7 @@ public class Pathfind {
         return new MapLocation(c >> 6, c & 63);
     }
 
-    public void bug(RobotController rc, MapLocation to) throws GameActionException {
+    public static void bug(RobotController rc, MapLocation to) throws GameActionException {
         if (!rc.isMovementReady()) return;
 
         if (rc.getLocation().equals(to)) return;
