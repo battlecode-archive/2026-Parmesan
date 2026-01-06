@@ -28,7 +28,6 @@ public class RobotPlayer {
             } catch (Exception e) {
                 System.out.println("Exception");
                 e.printStackTrace();
-
             }
         }
     }

@@ -1,6 +1,7 @@
 package testbot;
 
 import battlecode.common.*;
+import scala.Unit;
 import testbot.Utils.*;
 
 public class King {
@@ -11,8 +12,8 @@ public class King {
         // Tries to spawn robots
         MapLocation[] poss = new MapLocation[8];
         int ptr = 0;
-        for (int i = 0; i < 8; i ++) if (rc.canBuildRat(tryDirection(rc, Constants.directions[i]))) {
-            poss[ptr++] = tryDirection(rc, Constants.directions[i]);
+        for (int i = 0; i < 8; i ++) if (rc.canBuildRat(tryDirection(rc, Helper.directions[i]))) {
+            poss[ptr++] = tryDirection(rc, Helper.directions[i]);
         }
         if (ptr > 0) {
             // Can build something
@@ -21,7 +22,33 @@ public class King {
                 rc.buildRat(poss[choice]);
             }
         }
-        // Move away from cats
-        MapInfo[] surroundings = rc.senseNearbyMapInfos();
+        // Find the place with the minimum penalty
+        Direction best = null;
+        int score = 10000000;
+        for (Direction dir:Helper.directions) if (rc.canMove(dir)) {
+            // get the score
+            MapLocation curr = rc.getLocation().add(dir);
+            int currScore = 0;
+            for (RobotInfo robot:Helper.nearbyRobots) {
+                int penalty = 5 - (curr.distanceSquaredTo(robot.getLocation()) / 5);
+                if (robot.getType() == UnitType.CAT) {
+                    currScore += 100*penalty;
+                }
+                if (robot.getType() == UnitType.BABY_RAT) {
+                    if (robot.getTeam() != rc.getTeam()) {
+                        currScore += 15*penalty;
+                    } else {
+                        currScore -= 10*penalty;
+                    }
+                }
+            }
+            if (currScore < score) {
+                score = currScore;
+                best = dir;
+            }
+        }
+        if (best != null && rc.canMove(best)) {
+            rc.move(best);
+        }
     }
 }
