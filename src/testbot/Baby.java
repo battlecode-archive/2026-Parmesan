@@ -10,6 +10,6 @@ public class Baby {
             original = rc.getRoundNum() < 2;
             spawn = rc.getLocation();
         }
-
+        
     }
 }
