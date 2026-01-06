@@ -14,9 +14,21 @@ public class RobotPlayer {
             Vision.startTurn(rc);
             Helper.startTurn();
             Comms.startTurn(rc);
-            switch (rc.getType()) {
-                case UnitType.BABY_RAT: Baby.run(rc);
-                case UnitType.RAT_KING: King.run(rc);
+            try {
+                switch (rc.getType()){
+                    case UnitType.BABY_RAT: Baby.run(rc); break;
+                    case UnitType.RAT_KING: King.run(rc); break;
+                }
+                Clock.yield();
+            }
+            catch (GameActionException e) {
+                System.out.println("GameActionException");
+                e.printStackTrace();
+
+            } catch (Exception e) {
+                System.out.println("Exception");
+                e.printStackTrace();
+
             }
         }
     }
