@@ -7,9 +7,6 @@ import battlecode.common.UnitType;
 public class Comms {
 
     public static void init (RobotController rc) throws GameActionException {
-        if (rc.getType().equals(UnitType.RAT_KING)) {
-            rc.writeSharedArray(0, rc.readSharedArray(0) + 73); // 1+8+64
-        }
     }
     public static void startTurn (RobotController rc) throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
