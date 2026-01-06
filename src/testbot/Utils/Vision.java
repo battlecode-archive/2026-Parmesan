@@ -26,10 +26,9 @@ class MapKnown {
 public class Vision {
 	static int[][] lastSeen;
 	static MapKnown[][] map;
-	static Direction[] directions = {Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH, Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST};
 
 	public static void lookAround (RobotController rc) throws GameActionException {
-		MapInfo[] mis = rc.senseNearbyMapInfos();
+		MapInfo[] mis = Helper.surroundings;
 		for (MapInfo mi : mis) {
 			lastSeen[mi.getMapLocation().x][mi.getMapLocation().y] = Helper.roundNum;
 			map[mi.getMapLocation().x][mi.getMapLocation().y] = new MapKnown(mi);
@@ -187,7 +186,7 @@ public class Vision {
 		}
 		int best = 0;
 		for (int i = 1; i < 8; i++) if (score[i] > score[best]) best = i;
-		return directions[best];
+		return Helper.directions[best];
 	}
 
 	public static void placeTrap (MapLocation loc, TrapType trap) throws  GameActionException {
@@ -210,6 +209,9 @@ public class Vision {
 			for (int j = 0; j < Helper.height; j++)
 				lastSeen[i][j] = -3000;
 		map = new MapKnown[Helper.width][Helper.height];
+        for (int i = 0; i < Helper.width; i++)
+            for (int j = 0; j < Helper.height; j++)
+                map[i][j] = new MapKnown();
 	}
 
 	public static void startTurn (RobotController rc) throws GameActionException {
