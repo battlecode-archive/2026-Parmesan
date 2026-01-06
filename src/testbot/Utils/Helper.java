@@ -30,10 +30,10 @@ public class Helper {
         rng = new Random(rc.getID());
         width = rc.getMapWidth();
         height = rc.getMapHeight();
+    }
+    public static void startTurn (RobotController rc) {
+        roundNum++;
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
-    }
-    public static void startTurn () {
-        roundNum++;
     }
 }

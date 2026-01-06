@@ -11,8 +11,8 @@ public class RobotPlayer {
         Vision.init(rc);
         Comms.init(rc);
         while (true) {
+            Helper.startTurn(rc);
             Vision.startTurn(rc);
-            Helper.startTurn();
             Comms.startTurn(rc);
             try {
                 switch (rc.getType()){

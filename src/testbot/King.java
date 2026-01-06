@@ -1,7 +1,6 @@
 package testbot;
 
 import battlecode.common.*;
-import scala.Unit;
 import testbot.Utils.*;
 
 public class King {
@@ -12,8 +11,12 @@ public class King {
         // Tries to spawn robots
         MapLocation[] poss = new MapLocation[8];
         int ptr = 0;
-        for (int i = 0; i < 8; i ++) if (rc.canBuildRat(tryDirection(rc, Helper.directions[i]))) {
-            poss[ptr++] = tryDirection(rc, Helper.directions[i]);
+        System.out.println(rc.getCurrentRatCost());
+        System.out.println(rc.getGlobalCheese());
+        for (int i = 0; i < 8; i ++) {
+            if (rc.canBuildRat(tryDirection(rc, Helper.directions[i]))) {
+                poss[ptr++] = tryDirection(rc, Helper.directions[i]);
+            }
         }
         if (ptr > 0) {
             // Can build something
@@ -29,10 +32,12 @@ public class King {
             // get the score
             MapLocation curr = rc.getLocation().add(dir);
             int currScore = 0;
+            boolean debug = false;
             for (RobotInfo robot:Helper.nearbyRobots) {
-                int penalty = 5 - (curr.distanceSquaredTo(robot.getLocation()) / 5);
+                int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
                 if (robot.getType() == UnitType.CAT) {
                     currScore += 100*penalty;
+                    debug = true;
                 }
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
@@ -42,12 +47,16 @@ public class King {
                     }
                 }
             }
-            if (currScore < score) {
+            if (debug) {
+                rc.setIndicatorString("current score is " + currScore + " want to get to " + score);
+                System.out.println("current score is " + currScore + " want to get to " + score);
+            }
+            if (currScore <= score) {
                 score = currScore;
                 best = dir;
             }
         }
-        if (best != null && rc.canMove(best)) {
+        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
             rc.move(best);
         }
     }
