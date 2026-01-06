@@ -10,7 +10,8 @@ public class RobotPlayer {
         Helper.init(rc);
         Vision.init(rc);
         while (true) {
-            Vision.lookAround(rc);
+            Vision.startTurn(rc);
+            Helper.startTurn();
             switch (rc.getType()) {
                 case UnitType.BABY_RAT: Baby.run(rc);
                 case UnitType.RAT_KING: King.run(rc);

@@ -153,4 +153,8 @@ public class Vision {
             for (int j = 0; j < Helper.height; j++)
                 lastSeen[i][j] = -3000;
     }
+
+    public static void startTurn (RobotController rc) throws GameActionException {
+        lookAround(rc);
+    }
 }
