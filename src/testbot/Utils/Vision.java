@@ -26,13 +26,111 @@ public class Vision {
     public static void lookAround (RobotController rc) throws GameActionException {
         MapInfo[] mis = rc.senseNearbyMapInfos();
         for (MapInfo mi : mis) {
-            lastSeen[mi.getMapLocation().x][mi.getMapLocation().y] = rc.getRoundNum();
+            lastSeen[mi.getMapLocation().x][mi.getMapLocation().y] = Helper.roundNum;
             map[mi.getMapLocation().x][mi.getMapLocation().y] = new MapKnown(mi);
         }
     }
 
     public static Direction bestTurn (RobotController rc) throws GameActionException {
-        return directions[0];
+        int[] score = {0, 0, 0, 0, 0, 0, 0, 0};
+        // to save bytecode checking only 4 directions might be better
+        
+        int x = rc.getLocation().x, y = rc.getLocation().y;
+        if (0 <= x-1) {
+            if (0 <= x - 2) {
+                if (0 <= y - 1) {
+                    score[5] += Helper.roundNum - lastSeen[x - 2][y - 1];
+                    score[6] += Helper.roundNum - lastSeen[x - 2][y - 1];
+                }
+                score[5] += Helper.roundNum - lastSeen[x - 2][y];
+                score[6] += Helper.roundNum - lastSeen[x - 2][y];
+                score[7] += Helper.roundNum - lastSeen[x - 2][y];
+                if (y + 1 < Helper.height) {
+                    score[6] += Helper.roundNum - lastSeen[x - 2][y + 1];
+                    score[7] += Helper.roundNum - lastSeen[x - 2][y + 1];
+                }
+            }
+            if (0 <= y - 1) {
+                if (0 <= y - 2) {
+                    score[4] += Helper.roundNum - lastSeen[x - 1][y - 2];
+                    score[5] += Helper.roundNum - lastSeen[x - 1][y - 2];
+                }
+                score[4] += Helper.roundNum - lastSeen[x - 1][y - 1];
+                score[5] += Helper.roundNum - lastSeen[x - 1][y - 1];
+                score[6] += Helper.roundNum - lastSeen[x - 1][y - 1];
+            }
+            score[5] += Helper.roundNum - lastSeen[x - 1][y];
+            score[6] += Helper.roundNum - lastSeen[x - 1][y];
+            score[7] += Helper.roundNum - lastSeen[x - 1][y];
+            if (y + 1 < Helper.height) {
+                score[6] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                score[7] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                score[0] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                if (y + 2 < Helper.height) {
+                    score[7] += Helper.roundNum - lastSeen[x - 1][y + 2];
+                    score[0] += Helper.roundNum - lastSeen[x - 1][y + 2];
+                }
+            }
+        }
+        if (0 <= y - 1) {
+            if (0 <= y - 2) {
+                score[3] += Helper.roundNum - lastSeen[x][y - 2];
+                score[4] += Helper.roundNum - lastSeen[x][y - 2];
+                score[5] += Helper.roundNum - lastSeen[x][y - 2];
+            }
+            score[3] += Helper.roundNum - lastSeen[x][y - 1];
+            score[4] += Helper.roundNum - lastSeen[x][y - 1];
+            score[5] += Helper.roundNum - lastSeen[x][y - 1];
+        }
+        if (y + 1 < Helper.height) {
+            score[7] += Helper.roundNum - lastSeen[x][y + 1];
+            score[0] += Helper.roundNum - lastSeen[x][y + 1];
+            score[1] += Helper.roundNum - lastSeen[x][y + 1];
+            if (y + 2 < Helper.height) {
+                score[7] += Helper.roundNum - lastSeen[x][y + 2];
+                score[0] += Helper.roundNum - lastSeen[x][y + 2];
+                score[1] += Helper.roundNum - lastSeen[x][y + 2];
+            }
+        }
+        if (x + 1 < Helper.width) {
+            if (0 <= y - 1) {
+                if (0 <= y - 2) {
+                    score[3] += Helper.roundNum - lastSeen[x - 1][y - 2];
+                    score[4] += Helper.roundNum - lastSeen[x - 1][y - 2];
+                }
+                score[2] += Helper.roundNum - lastSeen[x - 1][y - 1];
+                score[3] += Helper.roundNum - lastSeen[x - 1][y - 1];
+                score[4] += Helper.roundNum - lastSeen[x - 1][y - 1];
+            }
+            score[1] += Helper.roundNum - lastSeen[x - 1][y];
+            score[2] += Helper.roundNum - lastSeen[x - 1][y];
+            score[3] += Helper.roundNum - lastSeen[x - 1][y];
+            if (y + 1 < Helper.height) {
+                score[0] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                score[1] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                score[2] += Helper.roundNum - lastSeen[x - 1][y + 1];
+                if (y + 2 < Helper.height) {
+                    score[0] += Helper.roundNum - lastSeen[x - 1][y + 2];
+                    score[1] += Helper.roundNum - lastSeen[x - 1][y + 2];
+                }
+            }
+            if (x+2 < Helper.width) {
+                if (0 <= y - 1) {
+                    score[2] += Helper.roundNum - lastSeen[x + 2][y - 1];
+                    score[3] += Helper.roundNum - lastSeen[x + 2][y - 1];
+                }
+                score[1] += Helper.roundNum - lastSeen[x + 2][y];
+                score[2] += Helper.roundNum - lastSeen[x + 2][y];
+                score[3] += Helper.roundNum - lastSeen[x + 2][y];
+                if (y + 1 < Helper.height) {
+                    score[1] += Helper.roundNum - lastSeen[x + 2][y + 1];
+                    score[2] += Helper.roundNum - lastSeen[x + 2][y + 1];
+                }
+            }
+        }
+        int best = 0;
+        for (int i = 1; i < 8; i++) if (score[i] > score[best]) best = i;
+        return directions[best];
     }
 
     public static void placeTrap (MapLocation loc, TrapType trap) throws  GameActionException {
@@ -50,9 +148,9 @@ public class Vision {
     }
 
     public static void init (RobotController rc) throws GameActionException {
-        lastSeen = new int[rc.getMapWidth()][rc.getMapHeight()];
-        for (int i = 0; i < rc.getMapWidth(); i++)
-            for (int j = 0; j < rc.getMapHeight(); j++)
+        lastSeen = new int[Helper.width][Helper.height];
+        for (int i = 0; i < Helper.width; i++)
+            for (int j = 0; j < Helper.height; j++)
                 lastSeen[i][j] = -3000;
     }
 }
