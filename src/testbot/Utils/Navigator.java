@@ -40,7 +40,9 @@ public class Navigator extends Globals {
         }
 
         if (roundsSinceMovingCloserToTarget < 3) {
+            rc.setIndicatorString("MOVING");
             Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
+            rc.setIndicatorString("aoe");
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {

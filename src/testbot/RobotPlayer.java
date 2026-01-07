@@ -12,10 +12,15 @@ public class RobotPlayer {
         Vision.init();
         Comms.init(rc);
         while (true) {
-            Helper.startTurn(rc);
-            Vision.startTurn();
-            Comms.startTurn(rc);
             try {
+                System.out.println('a');
+                System.out.println(Clock.getBytecodeNum());
+                Helper.startTurn(rc);
+                System.out.println(Clock.getBytecodeNum());
+                Vision.startTurn();
+                System.out.println(Clock.getBytecodeNum());
+                Comms.startTurn(rc);
+                System.out.println(Clock.getBytecodeNum());
                 switch (rc.getType()){
                     case UnitType.BABY_RAT: Baby.run(rc); break;
                     case UnitType.RAT_KING: King.run(rc); break;

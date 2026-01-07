@@ -22,6 +22,7 @@ public class Baby {
         if (rc.isTurningReady() && wantToTurn(rc)) {
             Direction dir = Vision.bestTurn();
             rc.turn(dir);
+            Vision.lookAround();
         }
 
         if (true) {
