@@ -24,6 +24,7 @@ public class Bodyguard extends Globals {
         }
         if (rc.canTurn()) {
             rc.turn(directions[rng.nextInt(8)]);
+            Vision.lookAround();
         }
         for (RobotInfo robot : nearbyRobots) {
             if (robot.getTeam() == rc.getTeam() && robot.getType() == UnitType.RAT_KING) {

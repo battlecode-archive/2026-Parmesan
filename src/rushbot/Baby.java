@@ -22,22 +22,6 @@ public class Baby extends Globals {
         }
 
 
-        if (rc.isTurningReady()) {
-            for (RobotInfo ri: nearbyRobots) {
-                if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
-                    kingFound = true;
-                    Direction dir = rc.getLocation().directionTo(ri.location);
-                    rc.turn(dir);
-                    Vision.lookAround();
-                    break;
-                }
-            }
-            if (wantToTurn()) {
-                Direction dir = Vision.bestTurn();
-                rc.turn(dir);
-                Vision.lookAround();
-            }
-        }
 
 
         if (true) {
