@@ -42,7 +42,7 @@ public class King extends Globals {
                 RobotInfo robot = rc.senseRobotAtLocation(poss[choice]);
                 setBodyguard(robot.getID());
             } else if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
-//                rc.buildRat(poss[choice]);
+                rc.buildRat(poss[choice]);
             }
         }
         // Find the place with the minimum penalty
