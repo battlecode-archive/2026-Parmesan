@@ -9,6 +9,7 @@ public class Globals {
 
     public static final int trapGlobalCheeseThreshold = 250;
     public static final int safeCheeseReserve = 400;
+    public static final int trapThreshold = 2;
 
     public static Random rng;
     public static int roundNum;
