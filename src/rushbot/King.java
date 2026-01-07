@@ -13,6 +13,14 @@ public class King extends Globals {
         rc.writeSharedArray(1, b);
     }
 
+    public static void setLocation() throws GameActionException {
+        rc.writeSharedArray(2, rc.getLocation().x);
+        rc.writeSharedArray(3, rc.getLocation().y);
+    }
+
+    static int lastCatTrap = -5;
+    static int lastRatTrap = -5;
+
     public static void run () throws GameActionException {
         // Find the id of it's bodyguard
         int bodyguard = getBodyguard();
@@ -21,6 +29,40 @@ public class King extends Globals {
             foundBodyguard = true;
         }
         builtRat = false;
+        // Place traps now
+        // Cats
+        MapLocation catLoc = null, catAttack = null;
+        int distCat = 1000000;
+        for (RobotInfo robot:nearbyRobots) if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
+        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (catLoc != null && rc.canPlaceCatTrap(cand)) {
+            int dist = cand.distanceSquaredTo(catLoc);
+            if (dist < distCat) {
+                distCat = dist;
+                catAttack = cand;
+            }
+        }
+        if (rc.getRoundNum() - lastCatTrap >= catSpacing && catAttack != null && rc.canPlaceCatTrap(catAttack)) {
+            rc.placeCatTrap(catAttack);
+            lastCatTrap = rc.getRoundNum();
+        }
+        // Rats
+        MapLocation bestTrap = null;
+        int sumDistance = 100000000, enemies = 0;
+        for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && robot.getType() == UnitType.BABY_RAT) enemies ++;
+        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
+            int currDistance = 0;
+            for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
+                currDistance += cand.distanceSquaredTo(robot.getLocation());
+            }
+            if (currDistance < sumDistance) {
+                sumDistance = currDistance;
+                bestTrap = cand;
+            }
+        }
+        if (enemies >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
+            rc.placeRatTrap(bestTrap);
+            lastRatTrap = rc.getRoundNum();
+        }
         // Tries to spawn robots
         MapLocation[] poss = new MapLocation[17];
         MapLocation[] canSee = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
@@ -70,8 +112,9 @@ public class King extends Globals {
                 best = dir;
             }
         }
-        if (best != null && rc.canMove(best) && (rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, myTeam).length != nearbyRobots.length+(builtRat ? 1 : 0) || rc.getRoundNum() > 80) && best != Direction.CENTER) {
+        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
             rc.move(best);
         }
+        setLocation();
     }
 }

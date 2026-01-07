@@ -9,7 +9,8 @@ public class Globals {
 
     public static final int trapGlobalCheeseThreshold = 250;
     public static final int safeCheeseReserve = 400;
-    public static final int trapThreshold = 2;
+    public static final int catSpacing = 4;
+    public static final int ratSpacing = 2;
 
     public static Random rng;
     public static int roundNum;
@@ -98,5 +99,9 @@ public class Globals {
 
     public static int getBodyguard() throws GameActionException {
         return (rc.readSharedArray(0) << 10) + rc.readSharedArray(1);
+    }
+
+    public static MapLocation kingLocation() throws GameActionException {
+        return new MapLocation(rc.readSharedArray(2), rc.readSharedArray(3));
     }
 }
