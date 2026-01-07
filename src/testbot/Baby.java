@@ -52,6 +52,18 @@ public class Baby {
              Attack.attackKing(rc);
 //            Attack.trapBaby(rc);
 //            Attack.attackBaby(rc);
+
+
+
+
+
+
+
+
+            if (rc.getGlobalCheese()< rc.getRawCheese()*10){
+                //go back to king
+
+            }
         }
     }
 }
