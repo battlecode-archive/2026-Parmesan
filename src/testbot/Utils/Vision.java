@@ -232,6 +232,8 @@ public class Vision extends Globals {
     }
 
     public static void placeDirt (MapLocation loc) throws GameActionException {
+        if (map[loc.x][loc.y] == null)
+            map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = true;
         map[loc.x][loc.y].isPassable = false;
     }
