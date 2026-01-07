@@ -20,7 +20,7 @@ public class Baby {
         }
 
         if (rc.isTurningReady() && wantToTurn(rc)) {
-            Direction dir = Vision.bestTurn(rc);
+            Direction dir = Vision.bestTurn();
             rc.turn(dir);
         }
 
@@ -44,7 +44,7 @@ public class Baby {
                 }
             }
             // no need to return, should be suicidal
-            Pathfind.bug(rc, rush);
+            Navigator.moveTo(rush);
 
             // first attack king
 

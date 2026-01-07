@@ -1,7 +1,6 @@
 package testbot.Utils;
 
 import battlecode.common.*;
-import battlecode.world.Trap;
 
 import java.awt.*;
 
@@ -24,11 +23,11 @@ class MapKnown {
     }
 }
 
-public class Vision {
+public class Vision extends Globals {
     static int[][] lastSeen;
     static MapKnown[][] map;
 
-    public static void lookAround (RobotController rc) throws GameActionException {
+    public static void lookAround () throws GameActionException {
         MapInfo[] mis = Helper.surroundings;
         for (MapInfo mi : mis) {
             lastSeen[mi.getMapLocation().x][mi.getMapLocation().y] = Helper.roundNum;
@@ -36,7 +35,7 @@ public class Vision {
         }
     }
 
-    public static Direction bestTurn (RobotController rc) throws GameActionException {
+    public static Direction bestTurn () throws GameActionException {
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0};
         // to save bytecode checking only 4 directions might be better
 
@@ -226,6 +225,8 @@ public class Vision {
     }
 
     public static void digDirt (MapLocation loc) throws GameActionException {
+        if (map[loc.x][loc.y] == null)
+            map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = false;
         map[loc.x][loc.y].isPassable = !map[loc.x][loc.y].isWall;
     }
@@ -235,12 +236,26 @@ public class Vision {
         map[loc.x][loc.y].isPassable = false;
     }
 
-    public static void init (RobotController rc) throws GameActionException {
+    public static boolean canSenseLocation (MapLocation loc) {
+        return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
+    }
+
+    public static boolean sensePassability (MapLocation loc) {
+        return map[loc.x][loc.y].isPassable;
+    }
+
+    public static boolean isDirt (MapLocation loc) {
+        return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
+    }
+
+
+    public static void init () {
         lastSeen = new int[Helper.width][Helper.height];
         map = new MapKnown[Helper.width][Helper.height];
     }
 
-    public static void startTurn (RobotController rc) throws GameActionException {
-        lookAround(rc);
+    public static void startTurn () throws GameActionException {
+        lookAround();
+        // TODO: optimise by detecting canDig nearby or canMove nearby
     }
 }
