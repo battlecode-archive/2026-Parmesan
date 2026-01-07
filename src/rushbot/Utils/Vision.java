@@ -1,13 +1,14 @@
 package rushbot.Utils;
 
 import battlecode.common.*;
-
 import java.awt.*;
+import java.util.*;
 
 class MapKnown {
     boolean isPassable, isWall, isDirt, hasCheeseMine;
     int cheeseAmount;
     TrapType trap;
+
     MapKnown (MapInfo mi) {
         isPassable = mi.isPassable();
         isWall = mi.isWall();
@@ -26,14 +27,19 @@ class MapKnown {
 public class Vision extends Globals {
     static int[][] lastSeen;
     static MapKnown[][] map;
+    static ArrayList<MapLocation> cheeseMines = new ArrayList<>();
+    static FastSet cheeseMineSeen = new FastSet();
 
-    public static void lookAround () throws GameActionException {
+    public static void lookAround() throws GameActionException {
         MapInfo[] mis = surroundings;
         for (MapInfo mi : mis) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
             lastSeen[x][y] = roundNum;
-            if (map[x][y] == null)
+
+            if (map[x][y] == null) {
                 map[x][y] = new MapKnown(mi);
+            }
+
             else {
                 map[x][y].isDirt = mi.isDirt();
                 map[x][y].isWall = mi.isWall();
@@ -42,10 +48,19 @@ public class Vision extends Globals {
                 map[x][y].cheeseAmount = mi.getCheeseAmount();
                 map[x][y].hasCheeseMine = mi.hasCheeseMine();
             }
+
+            // add cheese mines to a list
+            if (map[x][y].hasCheeseMine) {
+                if (cheeseMineSeen.contains(mi.getMapLocation())) continue;
+                cheeseMineSeen.add(mi.getMapLocation());
+                cheeseMines.add(mi.getMapLocation());
+
+                System.out.println("Found a cheese mine at " + x + ", " + y);
+            }
         }
     }
 
-    public static Direction bestTurn () throws GameActionException {
+    public static Direction bestTurn() throws GameActionException {
         if (true) return rc.getDirection().rotateRight().rotateRight();
         //System.out.println(Clock.getBytecodeNum());
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0};
@@ -142,48 +157,47 @@ public class Vision extends Globals {
         return directions[best];
     }
 
-    public static void placeTrap (MapLocation loc, TrapType trap) throws  GameActionException {
+    public static void placeTrap(MapLocation loc, TrapType trap) throws  GameActionException {
         map[loc.x][loc.y].trap = trap;
     }
 
-    public static void digDirt (MapLocation loc) throws GameActionException {
+    public static void digDirt(MapLocation loc) throws GameActionException {
         if (map[loc.x][loc.y] == null)
             map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = false;
         map[loc.x][loc.y].isPassable = !map[loc.x][loc.y].isWall;
     }
 
-    public static void placeDirt (MapLocation loc) throws GameActionException {
+    public static void placeDirt(MapLocation loc) throws GameActionException {
         if (map[loc.x][loc.y] == null)
             map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = true;
         map[loc.x][loc.y].isPassable = false;
     }
 
-    public static boolean canSenseLocation (MapLocation loc) {
+    public static boolean canSenseLocation(MapLocation loc) {
         return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
     }
 
-    public static boolean sensePassability (MapLocation loc) {
+    public static boolean sensePassability(MapLocation loc) {
         return map[loc.x][loc.y].isPassable;
     }
 
-    public static boolean isDirt (MapLocation loc) {
+    public static boolean isDirt(MapLocation loc) {
         return false; // TODO: IGNORE DIRT FOR NOW
         //return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
     }
 
-    public static boolean isWall (MapLocation loc) {
+    public static boolean isWall(MapLocation loc) {
         return map[loc.x][loc.y].isWall;
     }
 
-
-    public static void init () {
+    public static void init() {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
     }
 
-    public static void startTurn () throws GameActionException {
+    public static void startTurn() throws GameActionException {
         lookAround();
         // TODO: optimise by detecting canDig nearby or canMove nearby
     }
