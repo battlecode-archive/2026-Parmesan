@@ -10,13 +10,12 @@ public class RobotPlayer {
         Globals.init(rc);
         Vision.init();
         Comms.init();
+        Movement.init();
         while (true) {
             try {
 
                 Globals.startTurn();
-
                 Vision.startTurn();
-
                 Comms.startTurn();
 
                 switch (rc.getType()){
@@ -24,7 +23,10 @@ public class RobotPlayer {
                         if (rc.getID() == Globals.getBodyguard()) Bodyguard.run();
                         else Baby.run();
                         break;
-                    case UnitType.RAT_KING: King.run(); break;
+
+                    case UnitType.RAT_KING:
+                        King.run();
+                        break;
                 }
                 Clock.yield();
             }
