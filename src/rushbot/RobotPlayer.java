@@ -20,7 +20,10 @@ public class RobotPlayer {
                 Comms.startTurn();
 
                 switch (rc.getType()){
-                    case UnitType.BABY_RAT: Baby.run(); break;
+                    case UnitType.BABY_RAT:
+                        if (rc.getID() == Globals.getBodyguard()) Bodyguard.run();
+                        else Baby.run();
+                        break;
                     case UnitType.RAT_KING: King.run(); break;
                 }
                 Clock.yield();
