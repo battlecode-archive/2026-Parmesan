@@ -16,20 +16,20 @@ public class Movement extends Globals {
 
     public static void explore(RobotController rc) throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation() == targetLoc || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
         }
 
         Navigator.moveTo(targetLoc);
     }
 
-    public static void init(RobotController rc) {
-        for (int i = 1; i + exploreEdgeWidth < mapWidth / 2; i += i) {
-            for (int j = 1; j + exploreEdgeWidth < mapHeight / 2; j += j) {
-                MapLocation locBL = new MapLocation(i + exploreEdgeWidth, j + exploreEdgeWidth);
-                MapLocation locBR = new MapLocation(mapWidth - i - exploreEdgeWidth, j + exploreEdgeWidth);
-                MapLocation locTL = new MapLocation(i + exploreEdgeWidth, mapHeight - j - exploreEdgeWidth);
-                MapLocation locTR = new MapLocation(mapWidth - i - exploreEdgeWidth, mapHeight - j - exploreEdgeWidth);
+    public static void init() {
+        for (int i = mapWidth / 15; i < mapWidth / 2; i += (i + 6) / 2) {
+            for (int j = mapHeight / 15; j < mapHeight / 2; j += (j + 6) / 2) {
+                MapLocation locBL = new MapLocation(i, j);
+                MapLocation locBR = new MapLocation(mapWidth - i - 1, j);
+                MapLocation locTL = new MapLocation(i, mapHeight - j - 1);
+                MapLocation locTR = new MapLocation(mapWidth - i - 1, mapHeight - j - 1);
 
                 explorePoints.add(locBL);
                 explorePoints.add(locBR);
