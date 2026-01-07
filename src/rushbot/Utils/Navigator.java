@@ -45,15 +45,24 @@ public class Navigator extends Globals {
             rc.setIndicatorString("aoe");
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
-                /*
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
                     rc.removeDirt(bellmanFordLocation);
                     Vision.digDirt(bellmanFordLocation);
                 }
-                TODO: NO DIRT
-                */
-
                 if (rc.canMove(bellmanFordDirection)) {
+                    if (rc.canTurn()) {
+                        if (Vision.lastTurn == bellmanFordDirection) {
+                            if (rng.nextBoolean()) Vision.turn(bellmanFordDirection.rotateLeft());
+                            else Vision.turn(bellmanFordDirection.rotateRight());
+                        } else if (Vision.lastTurn == bellmanFordDirection.rotateLeft()) {
+                            Vision.turn(bellmanFordDirection.rotateRight());
+                        } else if (Vision.lastTurn == bellmanFordDirection.rotateRight()) {
+                            Vision.turn(bellmanFordDirection.rotateLeft());
+                        } else {
+                            Vision.turn(bellmanFordDirection);
+                        }
+                        Vision.lookAround();
+                    }
                     rc.move(bellmanFordDirection);
                 }
 

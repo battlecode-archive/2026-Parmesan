@@ -26,6 +26,7 @@ class MapKnown {
 public class Vision extends Globals {
     static int[][] lastSeen;
     static MapKnown[][] map;
+    static Direction lastTurn = null;
 
     public static void lookAround () throws GameActionException {
         MapInfo[] mis = surroundings;
@@ -176,6 +177,10 @@ public class Vision extends Globals {
         return map[loc.x][loc.y].isWall;
     }
 
+    public static void turn (Direction dir) throws GameActionException {
+        rc.turn(dir);
+        lastTurn = dir;
+    }
 
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
