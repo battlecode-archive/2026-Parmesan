@@ -11,6 +11,9 @@ public class Globals {
     public static final int safeCheeseReserve = 400;
     public static final int trapThreshold = 2;
 
+    // miners
+    public static final int exploreEdgeWidth = 3;
+
     public static Random rng;
     public static int roundNum;
     public static final Direction[] directions = {
