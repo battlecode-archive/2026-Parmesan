@@ -13,14 +13,14 @@ public class BugNavigator extends Globals {
     private static MapLocation currentObstacle;
     private static FastSet visitedStates;
 
-    public static void moveTo(MapLocation target) throws GameActionException {
+    public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         if (currentTarget == null || !currentTarget.equals(target)) {
             reset();
         }
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {
-            if (canMoveWithFill(adjacentDirections[i])) {
+            if (canMoveWithDig(adjacentDirections[i])) {
                 hasOptions = true;
                 break;
             }
@@ -50,15 +50,15 @@ public class BugNavigator extends Globals {
 
         if (currentObstacle == null) {
             Direction forward = myLocation.directionTo(target);
-            if (canMoveWithFill(forward)) {
-                moveWithFill(forward);
+            if (canMoveWithDig(forward)) {
+                moveWithDig(forward, canTurn);
                 return;
             }
 
             setInitialDirection();
         }
 
-        followWall(true);
+        followWall(true, canTurn);
     }
 
     public static void reset() {
@@ -114,20 +114,20 @@ public class BugNavigator extends Globals {
         }
     }
 
-    private static void followWall(boolean canRotate) throws GameActionException {
+    private static void followWall(boolean canRotate, boolean canTurn) throws GameActionException {
         Direction direction = rc.getLocation().directionTo(currentObstacle);
 
         for (int i = 8; --i >= 0; ) {
             direction = obstacleOnRight ? direction.rotateLeft() : direction.rotateRight();
-            if (canMoveWithFill(direction)) {
-                moveWithFill(direction);
+            if (canMoveWithDig(direction)) {
+                moveWithDig(direction, canTurn);
                 return;
             }
 
             MapLocation location = rc.adjacentLocation(direction);
             if (canRotate && !rc.onTheMap(location)) {
                 obstacleOnRight = !obstacleOnRight;
-                followWall(false);
+                followWall(false, canTurn);
                 return;
             }
 
@@ -149,19 +149,19 @@ public class BugNavigator extends Globals {
         return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
     }
 
-    private static boolean canMoveWithFill(Direction direction) {
+    private static boolean canMoveWithDig(Direction direction) {
         return rc.canMove(direction) || rc.canRemoveDirt(rc.adjacentLocation(direction));
     }
 
-    private static void moveWithFill(Direction direction) throws GameActionException {
-        MapLocation fillLocation = rc.adjacentLocation(direction);
-        if (rc.canRemoveDirt(fillLocation)) {
-            rc.removeDirt(fillLocation);
-            Vision.digDirt(fillLocation);
+    private static void moveWithDig(Direction direction, boolean canTurn) throws GameActionException {
+        MapLocation DigLocation = rc.adjacentLocation(direction);
+        if (rc.canRemoveDirt(DigLocation)) {
+            rc.removeDirt(DigLocation);
+            Vision.digDirt(DigLocation);
         }
 
         if (rc.canMove(direction)) {
-            if (rc.canTurn()) {
+            if (canTurn && rc.canTurn()) {
                 rc.turn(direction);
                 Vision.lookAround();
             }
