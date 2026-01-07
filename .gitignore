@@ -4,11 +4,6 @@
 
 **/matches
 **/client
-**/gradle
-**/maps
-gradle.properties
-client_version.txt
-engine_version.txt
 
 ###### JAVA ######
 
@@ -32,6 +27,8 @@ engine_version.txt
 *.zip
 *.tar.gz
 *.rar
+*.properties
+*.txt
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
@@ -203,3 +200,5 @@ gradle-app.setting
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+

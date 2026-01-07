@@ -25,6 +25,7 @@ public class Globals {
 
     public static MapInfo[] surroundings = null;
     public static RobotInfo[] nearbyRobots = null;
+    public static MapLocation[] kingPos = null;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -54,6 +55,8 @@ public class Globals {
         myId = rc.getID();
         myTeam = rc.getTeam();
         opponentTeam = myTeam.opponent();
+
+        kingPos = new MapLocation[5];
 
         rng = new Random(rc.getID());
 
