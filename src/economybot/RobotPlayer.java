@@ -4,10 +4,10 @@ import battlecode.common.*;
 
 import economybot.Utils.*;
 
-import java.util.Random;
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {
         Globals.init(rc);
+
         Vision.init();
         Comms.init();
         Movement.init();

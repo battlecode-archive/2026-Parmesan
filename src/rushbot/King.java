@@ -89,7 +89,7 @@ public class King extends Globals {
         }
         // Find the place with the minimum penalty
         Direction best = null;
-        int score = 10000000;
+        int score = 100000000;
         for (Direction dir:directions) if (rc.canMove(dir)) {
             // get the score
             MapLocation curr = rc.getLocation().add(dir);
@@ -114,6 +114,10 @@ public class King extends Globals {
         }
         if (best != null && rc.canMove(best) && best != Direction.CENTER) {
             rc.move(best);
+        }
+        // try to attack any robot
+        for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && rc.canAttack(robot.getLocation())) {
+            rc.attack(robot.getLocation());
         }
         setLocation();
     }

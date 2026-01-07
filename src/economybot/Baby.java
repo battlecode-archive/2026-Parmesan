@@ -9,6 +9,7 @@ import java.awt.*;
 public class Baby extends Globals {
     static MapLocation spawn = null;
     static MapLocation rush = null;
+    static MapLocation approx = null;
     static int pray = 0;
     static boolean kingFound = false;
 
@@ -54,6 +55,9 @@ public class Baby extends Globals {
                     rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
                 }
             }
+            if (!kingFound && approx != null && rc.getLocation().isWithinDistanceSquared(approx, 2)) {
+                approx = new MapLocation(approx.x + rng.nextInt()%3, approx.y + rng.nextInt()%3);
+            }
             if (!kingFound && rc.getLocation().isWithinDistanceSquared(rush, 2)) {
                 pray = (pray+1)%3;
                 if (pray == 0) {
@@ -72,9 +76,24 @@ public class Baby extends Globals {
                     break;
                 }
             }
+            // read the sqeauks
+            for (Message message:rc.readSqueaks(-1)) {
+                int m = message.getBytes();
+                approx = new MapLocation(m/1000, m%1000);
+            }
+            if (kingFound) {
+                int msg = 1000*rush.x + rush.y;
+                rc.squeak(msg);
+            } else if (approx != null) {
+                int msg = 1000*approx.x + approx.y;
+                rc.squeak(msg);
+            }
             // no need to return, should be suicidal
-            System.out.println(rush);
-            if (rush != null) Navigator.moveTo(rush, !kingFound);
+            if (rush != null) {
+                if (kingFound) Navigator.moveTo(rush, false);
+                else if (approx != null) Navigator.moveTo(approx, true);
+                else Navigator.moveTo(rush, true);
+            }
 
             // first attack king
 
