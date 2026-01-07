@@ -41,205 +41,173 @@ public class Vision {
         // to save bytecode checking only 4 directions might be better
 
         int x = rc.getLocation().x, y = rc.getLocation().y;
-        if (0 <= x-1) {
-            if (0 <= x - 2) {
-                if (0 <= y - 1) {
-                    if (map[x - 2][y - 1] == null) {
+        for (int i = -1; i*i <= rc.getType().visionConeRadiusSquared; i--) {
+            for (int j = -1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j--) {
+                if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
+                if (j > i) {
+                    if (map[x+i][y+j] == null) {
                         score[5] += 3000;
                         score[6] += 3000;
-                    } else if (!map[x - 2][y - 1].isWall) {
-                        score[5] += Helper.roundNum - lastSeen[x - 2][y - 1];
-                        score[6] += Helper.roundNum - lastSeen[x - 2][y - 1];
+                    } else {
+                        score[5] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[6] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
-                }
-                if (map[x - 2][y] == null) {
-                    score[5] += 3000;
-                    score[6] += 3000;
-                    score[7] += 3000;
-                } else if (!map[x - 2][y].isWall) {
-                    score[5] += Helper.roundNum - lastSeen[x - 2][y];
-                    score[6] += Helper.roundNum - lastSeen[x - 2][y];
-                    score[7] += Helper.roundNum - lastSeen[x - 2][y];
-                }
-                if (y + 1 < Helper.height) {
-                    if (map[x - 2][y + 1] == null) {
-                        score[6] += 3000;
-                        score[7] += 3000;
-                    } else if (!map[x - 2][y + 1].isWall) {
-                        score[6] += Helper.roundNum - lastSeen[x - 2][y + 1];
-                        score[7] += Helper.roundNum - lastSeen[x - 2][y + 1];
-                    }
-                }
-            }        if (0 <= y - 1) {
-                if (0 <= y - 2) {
-                    if (map[x - 1][y - 2] == null) {
+                } else if (j < i) {
+                    if (map[x+i][y+j] == null) {
                         score[4] += 3000;
                         score[5] += 3000;
-                    } else if (!map[x - 1][y - 2].isWall) {
-                        score[4] += Helper.roundNum - lastSeen[x - 1][y - 2];
-                        score[5] += Helper.roundNum - lastSeen[x - 1][y - 2];
+                    } else {
+                        score[4] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[5] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else {
+                    if (map[x+i][y+j] == null) {
+                        score[4] += 3000;
+                        score[5] += 3000;
+                        score[6] += 3000;
+                    } else {
+                        score[4] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[5] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[6] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
                 }
-                if (map[x - 1][y - 1] == null) {
-                    score[4] += 3000;
-                    score[5] += 3000;
-                    score[6] += 3000;
-                } else if (!map[x - 1][y - 1].isWall) {
-                    score[4] += Helper.roundNum - lastSeen[x - 1][y - 1];
-                    score[5] += Helper.roundNum - lastSeen[x - 1][y - 1];
-                    score[6] += Helper.roundNum - lastSeen[x - 1][y - 1];
-                }
             }
-            if (map[x - 1][y] == null) {
+            if (map[x+i][y] == null) {
                 score[5] += 3000;
                 score[6] += 3000;
                 score[7] += 3000;
-            } else if (!map[x - 1][y].isWall) {
-                score[5] += Helper.roundNum - lastSeen[x - 1][y];
-                score[6] += Helper.roundNum - lastSeen[x - 1][y];
-                score[7] += Helper.roundNum - lastSeen[x - 1][y];
+            } else {
+                score[5] += Helper.roundNum-lastSeen[x+i][y];
+                score[6] += Helper.roundNum-lastSeen[x+i][y];
+                score[7] += Helper.roundNum-lastSeen[x+i][y];
             }
-            if (y + 1 < Helper.height) {
-                if (map[x - 1][y + 1] == null) {
-                    score[6] += 3000;
-                    score[7] += 3000;
-                    score[0] += 3000;
-                } else if (!map[x - 1][y + 1].isWall) {
-                    score[6] += Helper.roundNum - lastSeen[x - 1][y + 1];
-                    score[7] += Helper.roundNum - lastSeen[x - 1][y + 1];
-                    score[0] += Helper.roundNum - lastSeen[x - 1][y + 1];
-                }
-                if (y + 2 < Helper.height) {
-                    if (map[x - 1][y + 2] == null) {
+            for (int j = 1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j++) {
+                if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
+                if (j > -i) {
+                    if (map[x+i][y+j] == null) {
                         score[7] += 3000;
                         score[0] += 3000;
-                    } else if (!map[x - 1][y + 2].isWall) {
-                        score[7] += Helper.roundNum - lastSeen[x - 1][y + 2];
-                        score[0] += Helper.roundNum - lastSeen[x - 1][y + 2];
+                    } else {
+                        score[7] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[0] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else if (j < -i) {
+                    if (map[x+i][y+j] == null) {
+                        score[6] += 3000;
+                        score[7] += 3000;
+                    } else {
+                        score[6] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[7] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else {
+                    if (map[x+i][y+j] == null) {
+                        score[6] += 3000;
+                        score[7] += 3000;
+                        score[0] += 3000;
+                    } else {
+                        score[6] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[7] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[0] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
                 }
             }
         }
-        if (0 <= y - 1) {
-            if (0 <= y - 2) {
-                if (map[x][y - 2] == null) {
-                    score[3] += 3000;
-                    score[4] += 3000;
-                    score[5] += 3000;
-                } else if (!map[x][y - 2].isWall) {
-                    score[3] += Helper.roundNum - lastSeen[x][y - 2];
-                    score[4] += Helper.roundNum - lastSeen[x][y - 2];
-                    score[5] += Helper.roundNum - lastSeen[x][y - 2];
-                }
-            }
-            if (map[x][y - 1] == null) {
-                score[3] += 3000;
-                score[4] += 3000;
-                score[5] += 3000;
-            } else if (!map[x][y - 1].isWall) {
-                score[3] += Helper.roundNum - lastSeen[x][y - 1];
-                score[4] += Helper.roundNum - lastSeen[x][y - 1];
-                score[5] += Helper.roundNum - lastSeen[x][y - 1];
-            }
-        }
-        if (y + 1 < Helper.height) {
-            if (map[x][y + 1] == null) {
+
+        for (int j = 1; j*j <= rc.getType().visionConeRadiusSquared; j++) {
+            if (!rc.onTheMap(new MapLocation(x, y+j))) break;
+            if (map[x][y+j] == null) {
                 score[7] += 3000;
                 score[0] += 3000;
                 score[1] += 3000;
-            } else if (!map[x][y + 1].isWall) {
-                score[7] += Helper.roundNum - lastSeen[x][y + 1];
-                score[0] += Helper.roundNum - lastSeen[x][y + 1];
-                score[1] += Helper.roundNum - lastSeen[x][y + 1];
-            }
-            if (y + 2 < Helper.height) {
-                if (map[x][y + 2] == null) {
-                    score[7] += 3000;
-                    score[0] += 3000;
-                    score[1] += 3000;
-                } else if (!map[x][y + 2].isWall) {
-                    score[7] += Helper.roundNum - lastSeen[x][y + 2];
-                    score[0] += Helper.roundNum - lastSeen[x][y + 2];
-                    score[1] += Helper.roundNum - lastSeen[x][y + 2];
-                }
+            } else {
+                score[7] += Helper.roundNum-lastSeen[x][y+j];
+                score[0] += Helper.roundNum-lastSeen[x][y+j];
+                score[1] += Helper.roundNum-lastSeen[x][y+j];
             }
         }
-        if (x + 1 < Helper.width) {
-            if (0 <= y - 1) {
-                if (0 <= y - 2) {
-                    if (map[x + 1][y - 2] == null) {
+        for (int j = -1; j*j <= rc.getType().visionConeRadiusSquared; j--) {
+            if (!rc.onTheMap(new MapLocation(x, y+j))) break;
+            if (map[x][y+j] == null) {
+                score[3] += 3000;
+                score[4] += 3000;
+                score[5] += 3000;
+            } else {
+                score[3] += Helper.roundNum-lastSeen[x][y+j];
+                score[4] += Helper.roundNum-lastSeen[x][y+j];
+                score[5] += Helper.roundNum-lastSeen[x][y+j];
+            }
+        }
+
+
+
+
+        for (int i = 1; i*i <= rc.getType().visionConeRadiusSquared; i++) {
+            for (int j = -1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j--) {
+                if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
+                if (-j > i) {
+                    if (map[x+i][y+j] == null) {
                         score[3] += 3000;
                         score[4] += 3000;
-                    } else if (!map[x + 1][y - 2].isWall) {
-                        score[3] += Helper.roundNum - lastSeen[x + 1][y - 2];
-                        score[4] += Helper.roundNum - lastSeen[x + 1][y - 2];
+                    } else {
+                        score[3] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[4] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
-                }
-                if (map[x + 1][y - 1] == null) {
-                    score[2] += 3000;
-                    score[3] += 3000;
-                    score[4] += 3000;
-                } else if (!map[x + 1][y - 1].isWall) {
-                    score[2] += Helper.roundNum - lastSeen[x + 1][y - 1];
-                    score[3] += Helper.roundNum - lastSeen[x + 1][y - 1];
-                    score[4] += Helper.roundNum - lastSeen[x + 1][y - 1];
-                }
-            }
-            if (map[x + 1][y] == null) {
-                score[1] += 3000;
-                score[2] += 3000;
-                score[3] += 3000;
-            } else if (!map[x + 1][y].isWall) {
-                score[1] += Helper.roundNum - lastSeen[x + 1][y];
-                score[2] += Helper.roundNum - lastSeen[x + 1][y];
-                score[3] += Helper.roundNum - lastSeen[x + 1][y];
-            }
-            if (y + 1 < Helper.height) {
-                if (map[x + 1][y + 1] == null) {
-                    score[0] += 3000;
-                    score[1] += 3000;
-                    score[2] += 3000;
-                } else if (!map[x + 1][y + 1].isWall) {
-                    score[0] += Helper.roundNum - lastSeen[x + 1][y + 1];
-                    score[1] += Helper.roundNum - lastSeen[x + 1][y + 1];
-                    score[2] += Helper.roundNum - lastSeen[x + 1][y + 1];
-                }
-                if (y + 2 < Helper.height) {
-                    if (map[x + 1][y + 2] == null) {
-                        score[0] += 3000;
-                        score[1] += 3000;
-                    } else if (!map[x + 1][y + 2].isWall) {
-                        score[0] += Helper.roundNum - lastSeen[x + 1][y + 2];
-                        score[1] += Helper.roundNum - lastSeen[x + 1][y + 2];
-                    }
-                }
-            }
-            if (x + 2 < Helper.width) {
-                if (0 <= y - 1) {
-                    if (map[x + 2][y - 1] == null) {
+                } else if (-j < i) {
+                    if (map[x+i][y+j] == null) {
                         score[2] += 3000;
                         score[3] += 3000;
-                    } else if (!map[x + 2][y - 1].isWall) {
-                        score[2] += Helper.roundNum - lastSeen[x + 2][y - 1];
-                        score[3] += Helper.roundNum - lastSeen[x + 2][y - 1];
+                    } else {
+                        score[2] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[3] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else {
+                    if (map[x+i][y+j] == null) {
+                        score[2] += 3000;
+                        score[3] += 3000;
+                        score[4] += 3000;
+                    } else {
+                        score[2] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[3] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[4] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
                 }
-                if (map[x + 2][y] == null) {
-                    score[1] += 3000;
-                    score[2] += 3000;
-                    score[3] += 3000;
-                } else if (!map[x + 2][y].isWall) {
-                    score[1] += Helper.roundNum - lastSeen[x + 2][y];
-                    score[2] += Helper.roundNum - lastSeen[x + 2][y];
-                    score[3] += Helper.roundNum - lastSeen[x + 2][y];
-                }
-                if (y + 1 < Helper.height) {
-                    if (map[x + 2][y + 1] == null) {
+            }
+            if (map[x+i][y] == null) {
+                score[5] += 3000;
+                score[6] += 3000;
+                score[7] += 3000;
+            } else {
+                score[5] += Helper.roundNum-lastSeen[x+i][y];
+                score[6] += Helper.roundNum-lastSeen[x+i][y];
+                score[7] += Helper.roundNum-lastSeen[x+i][y];
+            }
+            for (int j = 1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j++) {
+                if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
+                if (j > i) {
+                    if (map[x+i][y+j] == null) {
+                        score[0] += 3000;
+                        score[1] += 3000;
+                    } else {
+                        score[0] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[1] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else if (j < -i) {
+                    if (map[x+i][y+j] == null) {
                         score[1] += 3000;
                         score[2] += 3000;
-                    } else if (!map[x + 2][y + 1].isWall) {
-                        score[1] += Helper.roundNum - lastSeen[x + 2][y + 1];
-                        score[2] += Helper.roundNum - lastSeen[x + 2][y + 1];
+                    } else {
+                        score[1] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[2] += Helper.roundNum-lastSeen[x+i][y+j];
+                    }
+                } else {
+                    if (map[x+i][y+j] == null) {
+                        score[0] += 3000;
+                        score[1] += 3000;
+                        score[2] += 3000;
+                    } else {
+                        score[0] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[1] += Helper.roundNum-lastSeen[x+i][y+j];
+                        score[2] += Helper.roundNum-lastSeen[x+i][y+j];
                     }
                 }
             }
