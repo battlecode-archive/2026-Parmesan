@@ -2,6 +2,7 @@ package rushbot;
 
 import battlecode.common.*;
 import rushbot.Utils.*;
+import java.util.HashSet;
 
 public class Bodyguard extends Globals {
     static MapLocation king = null;
@@ -11,12 +12,14 @@ public class Bodyguard extends Globals {
     public static void run () throws GameActionException {
         // Search for king location
         king = null;
+        HashSet<MapLocation> enemyLocs = new HashSet<MapLocation>();
         for (RobotInfo robot : nearbyRobots) {
             if (robot.getTeam() == rc.getTeam() && robot.getType() == UnitType.RAT_KING) {
                 king = robot.getLocation();
                 rc.setIndicatorDot(rc.getLocation(), 255, 0, 0);
                 rc.setIndicatorDot(king, 0, 255, 0);
             }
+            if (robot.getTeam() != rc.getTeam()) enemyLocs.add(robot.getLocation());
             if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
         }
         if (rc.canTurn()) {
@@ -28,13 +31,11 @@ public class Bodyguard extends Globals {
                 rc.setIndicatorDot(rc.getLocation(), 255, 0, 0);
                 rc.setIndicatorDot(king, 0, 255, 0);
             }
+            if (robot.getTeam() != rc.getTeam()) enemyLocs.add(robot.getLocation());
             if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
         }
         if (king == null) king = lastFound;
-        if (king != null) {
-            Navigator.moveTo(king);
-            rc.setIndicatorString("" + king);
-        }
+        if (king != null) Navigator.moveTo(king);
         lastFound = king;
 
         // Do something if it sees a cat
@@ -62,8 +63,8 @@ public class Bodyguard extends Globals {
             MapLocation candidate = rc.getLocation().add(dir);
             if (rc.canPlaceRatTrap(candidate)) {
                 int distance = 0;
-                for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
-                    distance += candidate.distanceSquaredTo(robot.getLocation());
+                for (MapLocation maploc:enemyLocs) {
+                    distance += candidate.distanceSquaredTo(maploc);
                 }
                 if (distance < sumDistance) {
                     sumDistance = distance;
