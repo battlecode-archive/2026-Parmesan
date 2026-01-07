@@ -8,6 +8,7 @@ public class Globals {
     public static RobotController rc;
 
     public static final int trapGlobalCheeseThreshold = 250;
+    public static final int safeCheeseReserve = 400;
 
     public static Random rng;
     public static int roundNum;
@@ -93,5 +94,9 @@ public class Globals {
             };
         }
         return new MapLocation[] {loc};
+    }
+
+    public static int getBodyguard() throws GameActionException {
+        return (rc.readSharedArray(0) << 10) + rc.readSharedArray(1);
     }
 }

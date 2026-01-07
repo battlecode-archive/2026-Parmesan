@@ -6,13 +6,21 @@ import rushbot.Utils.*;
 public class King extends Globals {
     static boolean builtRat;
 
-    public static MapLocation tryDirection (Direction dir) {
-        return rc.getLocation().add(dir);
+    public static void setBodyguard(int id) throws GameActionException {
+        int a = (id >> 10);
+        int b = id - (a << 10);
+        rc.writeSharedArray(0, a);
+        rc.writeSharedArray(1, b);
     }
 
     public static void run () throws GameActionException {
+        // Find the id of it's bodyguard
+        int bodyguard = getBodyguard();
+        boolean foundBodyguard = false;
+        for (RobotInfo bot:nearbyRobots) if (bot.getID() == bodyguard) {
+            foundBodyguard = true;
+        }
         builtRat = false;
-        System.out.println(rc.getGlobalCheese());
         // Tries to spawn robots
         MapLocation[] poss = new MapLocation[17];
         MapLocation[] canSee = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
@@ -25,11 +33,16 @@ public class King extends Globals {
                 }
             }
         }
+        if (!foundBodyguard) rc.setIndicatorString("Need a bodyguard");
         if (ptr > 0) {
             // Can build something
             int choice = rng.nextInt(ptr);
-            if (rc.getGlobalCheese() > 500 && rc.canBuildRat(poss[choice])) {
+            if (!foundBodyguard && rc.canBuildRat(poss[choice])) {
                 rc.buildRat(poss[choice]);
+                RobotInfo robot = rc.senseRobotAtLocation(poss[choice]);
+                setBodyguard(robot.getID());
+            } else if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
+//                rc.buildRat(poss[choice]);
             }
         }
         // Find the place with the minimum penalty
@@ -39,33 +52,24 @@ public class King extends Globals {
             // get the score
             MapLocation curr = rc.getLocation().add(dir);
             int currScore = 0;
-            boolean debug = false;
-            for (RobotInfo robot:nearbyRobots) {
+            for (RobotInfo robot:nearbyRobots) if (robot.getID() != bodyguard) {
                 int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
                 if (robot.getType() == UnitType.CAT) {
                     currScore += 100*penalty;
-                    debug = true;
                 }
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 15*penalty;
                     } else {
-                        currScore -= 10*penalty;
+                        currScore += 2*penalty;
                     }
                 }
-            }
-            if (debug) {
-                rc.setIndicatorString("current score is " + currScore + " want to get to " + score);
-                System.out.println("current score is " + currScore + " want to get to " + score);
             }
             if (currScore <= score) {
                 score = currScore;
                 best = dir;
             }
         }
-        System.out.println('a');
-        System.out.println(nearbyRobots.length);
-        System.out.println(rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, myTeam).length);
         if (best != null && rc.canMove(best) && (rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, myTeam).length != nearbyRobots.length+(builtRat ? 1 : 0) || rc.getRoundNum() > 80) && best != Direction.CENTER) {
             rc.move(best);
         }
