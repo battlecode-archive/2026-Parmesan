@@ -1,6 +1,7 @@
 package testbot;
 
 import battlecode.common.*;
+import scala.Console;
 import testbot.Utils.*;
 
 import java.awt.*;
@@ -44,20 +45,13 @@ public class Baby {
             }
             // no need to return, should be suicidal
             Pathfind.bug(rc, rush);
+
             // first attack king
-            for (RobotInfo robot:Helper.nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
-                if (robot.getType() == UnitType.RAT_KING) {
-                    rc.setIndicatorString("want to attack rat king");
-                    if (rc.canAttack(robot.getLocation())) rc.attack(robot.getLocation());
-                }
-            }
-            // now attack baby rats
-            for (RobotInfo robot:Helper.nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
-                if (robot.getType() == UnitType.BABY_RAT) {
-                    if (rc.canAttack(robot.getLocation())) rc.attack(robot.getLocation());
-                }
-            }
-            rc.setIndicatorString("Want to rush to " + rush);
+
+            // Attack.trapKing(rc);
+             Attack.attackKing(rc);
+//            Attack.trapBaby(rc);
+//            Attack.attackBaby(rc);
         }
     }
 }
