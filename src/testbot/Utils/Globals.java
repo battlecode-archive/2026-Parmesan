@@ -1,11 +1,30 @@
 package testbot.Utils;
 
-import battlecode.common.Direction;
-import battlecode.common.RobotController;
-import battlecode.common.Team;
+import battlecode.common.*;
+
+import java.util.Random;
 
 public class Globals {
     public static RobotController rc;
+
+    public static final int trapGlobalCheeseThreshold = 250;
+
+    public static Random rng;
+    public static int roundNum;
+    public static final Direction[] directions = {
+            Direction.NORTH,
+            Direction.NORTHEAST,
+            Direction.EAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTH,
+            Direction.SOUTHWEST,
+            Direction.WEST,
+            Direction.NORTHWEST,
+            Direction.CENTER
+    };
+
+    public static MapInfo[] surroundings = null;
+    public static RobotInfo[] nearbyRobots = null;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -35,5 +54,41 @@ public class Globals {
         myId = rc.getID();
         myTeam = rc.getTeam();
         opponentTeam = myTeam.opponent();
+
+        rng = new Random(rc.getID());
+
+        roundNum = rc.getRoundNum();
+    }
+
+    public static void startTurn () throws GameActionException {
+        roundNum++;
+        surroundings = rc.senseNearbyMapInfos();
+        nearbyRobots = rc.senseNearbyRobots();
+    }
+
+    public static MapLocation[] getRobotLocations(MapLocation loc, UnitType type) {
+        if (type == UnitType.RAT_KING) {
+            return new MapLocation[] {
+                    loc.add(directions[0]),
+                    loc.add(directions[1]),
+                    loc.add(directions[2]),
+                    loc.add(directions[3]),
+                    loc.add(directions[4]),
+                    loc.add(directions[5]),
+                    loc.add(directions[6]),
+                    loc.add(directions[7]),
+                    loc.add(directions[8])
+            };
+        }
+        if (type == UnitType.CAT) {
+            return new MapLocation[] {
+                    loc.add(Direction.NORTH),
+                    loc.add(Direction.NORTHEAST),
+                    loc.add(Direction.EAST),
+                    loc.add(Direction.NORTH),
+                    loc.add(Direction.CENTER)
+            };
+        }
+        return new MapLocation[] {loc};
     }
 }

@@ -6,20 +6,22 @@ import testbot.Utils.*;
 
 import java.awt.*;
 
-public class Baby {
+public class Baby extends Globals {
     static MapLocation spawn = null;
     static MapLocation rush = null;
+    static int pray = 0;
+    static boolean kingFound = false;
     static boolean original;
 
-    public static boolean wantToTurn (RobotController rc) { return true;}
+    public static boolean wantToTurn () { return true;}
 
-    public static void run (RobotController rc) throws GameActionException {
+    public static void run () throws GameActionException {
         if (spawn == null) {
             original = rc.getRoundNum() < 14;
             spawn = rc.getLocation();
         }
 
-        if (rc.isTurningReady() && wantToTurn(rc)) {
+        if (rc.isTurningReady() && wantToTurn()) {
             Direction dir = Vision.bestTurn();
             rc.turn(dir);
             Vision.lookAround();
@@ -28,19 +30,40 @@ public class Baby {
         if (true) {
             // guess symmetry
             if (rush == null) {
-                int pray = Helper.rng.nextInt(3);
+                pray = rng.nextInt(3);
                 if (pray == 0) {
-                    rush = new MapLocation(Helper.width - spawn.x, spawn.y);
+                    rush = new MapLocation(mapWidth - spawn.x, spawn.y);
                 } else if (pray == 1) {
-                    rush = new MapLocation(spawn.x, Helper.height - spawn.y);
+                    rush = new MapLocation(spawn.x, mapHeight - spawn.y);
                 } else {
-                    rush = new MapLocation(Helper.width - spawn.x, Helper.height - spawn.y);
+                    rush = new MapLocation(mapWidth - spawn.x, mapHeight - spawn.y);
+                }
+            }
+            if (!kingFound && rc.getLocation().isWithinDistanceSquared(rush, 2)) {
+                pray = (pray+1)%3;
+                if (pray == 0) {
+                    rush = new MapLocation(mapWidth - spawn.x, spawn.y);
+                } else if (pray == 1) {
+                    rush = new MapLocation(spawn.x, mapHeight - spawn.y);
+                } else {
+                    rush = new MapLocation(mapWidth - spawn.x, mapHeight - spawn.y);
+                }
+            }
+            if (!kingFound && rc.getLocation().isWithinDistanceSquared(rush, 2)) {
+                pray = (pray+1)%3;
+                if (pray == 0) {
+                    rush = new MapLocation(mapWidth - spawn.x, spawn.y);
+                } else if (pray == 1) {
+                    rush = new MapLocation(spawn.x, mapHeight - spawn.y);
+                } else {
+                    rush = new MapLocation(mapWidth - spawn.x, mapHeight - spawn.y);
                 }
             }
             // if it can see the enemy king, direct it towards it
-            for (RobotInfo robot:Helper.nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
+            for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
                 if (robot.getType() == UnitType.RAT_KING) {
                     rush = robot.getLocation();
+                    kingFound = true;
                     break;
                 }
             }
@@ -50,7 +73,7 @@ public class Baby {
             // first attack king
 
             // Attack.trapKing(rc);
-             Attack.attackKing(rc);
+             Attack.attackKing();
 //            Attack.trapBaby(rc);
 //            Attack.attackBaby(rc);
 

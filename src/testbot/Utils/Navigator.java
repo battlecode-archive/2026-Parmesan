@@ -45,10 +45,13 @@ public class Navigator extends Globals {
             rc.setIndicatorString("aoe");
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
+                /*
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
                     rc.removeDirt(bellmanFordLocation);
                     Vision.digDirt(bellmanFordLocation);
                 }
+                TODO: NO DIRT
+                */
 
                 if (rc.canMove(bellmanFordDirection)) {
                     rc.move(bellmanFordDirection);
