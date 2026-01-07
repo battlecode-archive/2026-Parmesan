@@ -169,8 +169,7 @@ public class Vision extends Globals {
     }
 
     public static boolean isDirt (MapLocation loc) {
-        return false; // TODO: IGNORE DIRT FOR NOW
-        //return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
+        return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
     }
 
     public static boolean isWall (MapLocation loc) {
