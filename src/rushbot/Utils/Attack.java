@@ -54,9 +54,11 @@ public class Attack extends Globals {
         for (RobotInfo nearbyRobot : nearbyRobots) {
             if (nearbyRobot.getTeam() != rc.getTeam() && nearbyRobot.getType() == type) {
                 // attack if can
-                if (rc.canAttack(rc.getLocation().add(rc.getLocation().directionTo(nearbyRobot.location)))) {
-                    rc.attack(rc.getLocation().add(rc.getLocation().directionTo(nearbyRobot.location)));
-                    return true;
+                for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
+                    if (rc.canAttack(loc)) {
+                        rc.attack(loc);
+                        return true;
+                    }
                 }
             }
         }

@@ -93,7 +93,6 @@ public class Globals {
                     loc.add(Direction.NORTH),
                     loc.add(Direction.NORTHEAST),
                     loc.add(Direction.EAST),
-                    loc.add(Direction.NORTH),
                     loc.add(Direction.CENTER)
             };
         }
