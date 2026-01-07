@@ -10,7 +10,7 @@ public class Navigator extends Globals {
     private static int minDistanceToTarget;
     private static int roundsSinceMovingCloserToTarget;
 
-    public static void moveTo(MapLocation target) throws GameActionException {
+    public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 
@@ -50,7 +50,7 @@ public class Navigator extends Globals {
                     Vision.digDirt(bellmanFordLocation);
                 }
                 if (rc.canMove(bellmanFordDirection)) {
-                    if (rc.canTurn()) {
+                    if (canTurn && rc.canTurn()) {
                         rc.turn(bellmanFordDirection);
                         Vision.lookAround();
                     }
@@ -70,7 +70,7 @@ public class Navigator extends Globals {
             return;
         }
 
-        BugNavigator.moveTo(target);
+        BugNavigator.moveTo(target, canTurn);
     }
 
     public static void reset() {

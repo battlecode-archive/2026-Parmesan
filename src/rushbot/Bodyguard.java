@@ -36,7 +36,7 @@ public class Bodyguard extends Globals {
             if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
         }
         if (king == null) king = lastFound;
-        if (king != null) Navigator.moveTo(king);
+        if (king != null) Navigator.moveTo(king, true);
         lastFound = king;
 
         // Do something if it sees a cat

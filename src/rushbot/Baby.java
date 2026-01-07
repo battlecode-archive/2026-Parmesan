@@ -65,7 +65,7 @@ public class Baby extends Globals {
                 }
             }
             // no need to return, should be suicidal
-            Navigator.moveTo(rush);
+            Navigator.moveTo(rush, true);
 
             // first attack king
 

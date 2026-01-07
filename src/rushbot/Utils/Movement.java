@@ -20,7 +20,7 @@ public class Movement extends Globals {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
         }
 
-        Navigator.moveTo(targetLoc);
+        Navigator.moveTo(targetLoc, true);
     }
 
     public static void init() {
