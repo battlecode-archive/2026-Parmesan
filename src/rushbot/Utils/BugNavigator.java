@@ -150,14 +150,14 @@ public class BugNavigator extends Globals {
     }
 
     private static boolean canMoveWithFill(Direction direction) {
-        return rc.canMove(direction) || rc.canPlaceDirt(rc.adjacentLocation(direction));
+        return rc.canMove(direction) || rc.canRemoveDirt(rc.adjacentLocation(direction));
     }
 
     private static void moveWithFill(Direction direction) throws GameActionException {
         MapLocation fillLocation = rc.adjacentLocation(direction);
-        if (rc.canPlaceDirt(fillLocation)) {
-            rc.placeDirt(fillLocation);
-            Vision.placeDirt(fillLocation);
+        if (rc.canRemoveDirt(fillLocation)) {
+            rc.removeDirt(fillLocation);
+            Vision.digDirt(fillLocation);
         }
 
         if (rc.canMove(direction)) {
