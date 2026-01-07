@@ -72,14 +72,16 @@ public class Vision {
                     }
                 }
             }
-            if (map[x+i][y] == null) {
-                score[5] += 3000;
-                score[6] += 3000;
-                score[7] += 3000;
-            } else {
-                score[5] += Helper.roundNum-lastSeen[x+i][y];
-                score[6] += Helper.roundNum-lastSeen[x+i][y];
-                score[7] += Helper.roundNum-lastSeen[x+i][y];
+            if (0 <= x+i) {
+                if (map[x + i][y] == null) {
+                    score[5] += 3000;
+                    score[6] += 3000;
+                    score[7] += 3000;
+                } else {
+                    score[5] += Helper.roundNum - lastSeen[x + i][y];
+                    score[6] += Helper.roundNum - lastSeen[x + i][y];
+                    score[7] += Helper.roundNum - lastSeen[x + i][y];
+                }
             }
             for (int j = 1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j++) {
                 if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
@@ -172,14 +174,16 @@ public class Vision {
                     }
                 }
             }
-            if (map[x+i][y] == null) {
-                score[5] += 3000;
-                score[6] += 3000;
-                score[7] += 3000;
-            } else {
-                score[5] += Helper.roundNum-lastSeen[x+i][y];
-                score[6] += Helper.roundNum-lastSeen[x+i][y];
-                score[7] += Helper.roundNum-lastSeen[x+i][y];
+            if (x+i < Helper.width) {
+                if (map[x + i][y] == null) {
+                    score[5] += 3000;
+                    score[6] += 3000;
+                    score[7] += 3000;
+                } else {
+                    score[5] += Helper.roundNum - lastSeen[x + i][y];
+                    score[6] += Helper.roundNum - lastSeen[x + i][y];
+                    score[7] += Helper.roundNum - lastSeen[x + i][y];
+                }
             }
             for (int j = 1; j*j+i*i <= rc.getType().visionConeRadiusSquared; j++) {
                 if (!rc.onTheMap(new MapLocation(x+i, y+j))) break;
