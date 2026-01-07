@@ -3,15 +3,26 @@ package testbot;
 import battlecode.common.*;
 import testbot.Utils.*;
 
+import java.awt.*;
+
 public class Baby {
     static MapLocation spawn = null;
     static MapLocation rush = null;
     static boolean original;
+
+    public static boolean wantToTurn (RobotController rc) { return true;}
+
     public static void run (RobotController rc) throws GameActionException {
         if (spawn == null) {
             original = rc.getRoundNum() < 14;
             spawn = rc.getLocation();
         }
+
+        if (rc.isTurningReady() && wantToTurn(rc)) {
+            Direction dir = Vision.bestTurn(rc);
+            rc.turn(dir);
+        }
+
         if (true) {
             // guess symmetry
             if (rush == null) {
