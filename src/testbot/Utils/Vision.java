@@ -16,11 +16,6 @@ class MapKnown {
 		cheeseAmount = mi.getCheeseAmount();
 		trap = mi.getTrap();
 	}
-	MapKnown () {
-		isPassable = isWall = isDirt = hasCheeseMine = false;
-		cheeseAmount = 0;
-		trap = TrapType.NONE;
-	}
 }
 
 public class Vision {
@@ -205,13 +200,7 @@ public class Vision {
 
 	public static void init (RobotController rc) throws GameActionException {
 		lastSeen = new int[Helper.width][Helper.height];
-		for (int i = 0; i < Helper.width; i++)
-			for (int j = 0; j < Helper.height; j++)
-				lastSeen[i][j] = -3000;
 		map = new MapKnown[Helper.width][Helper.height];
-        for (int i = 0; i < Helper.width; i++)
-            for (int j = 0; j < Helper.height; j++)
-                map[i][j] = new MapKnown();
 	}
 
 	public static void startTurn (RobotController rc) throws GameActionException {
