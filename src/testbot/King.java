@@ -4,10 +4,14 @@ import battlecode.common.*;
 import testbot.Utils.*;
 
 public class King extends Globals {
+    static boolean builtRat;
+
     public static MapLocation tryDirection (Direction dir) {
         return rc.getLocation().add(dir);
     }
+
     public static void run () throws GameActionException {
+        builtRat = false;
         System.out.println(rc.getGlobalCheese());
         // Tries to spawn robots
         MapLocation[] poss = new MapLocation[17];
@@ -16,6 +20,7 @@ public class King extends Globals {
         for (MapLocation maploc:canSee) {
             if (rc.getLocation().distanceSquaredTo(maploc) > 4) {
                 if (rc.canBuildRat(maploc)) {
+                    builtRat = true;
                     poss[ptr++] = maploc;
                 }
             }
@@ -58,7 +63,10 @@ public class King extends Globals {
                 best = dir;
             }
         }
-        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
+        System.out.println('a');
+        System.out.println(nearbyRobots.length);
+        System.out.println(rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, myTeam).length);
+        if (best != null && rc.canMove(best) && (rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, myTeam).length != nearbyRobots.length+(builtRat ? 1 : 0) || rc.getRoundNum() > 80) && best != Direction.CENTER) {
             rc.move(best);
         }
     }

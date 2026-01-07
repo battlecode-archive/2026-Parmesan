@@ -13,7 +13,7 @@ public class Baby extends Globals {
     static boolean kingFound = false;
     static boolean original;
 
-    public static boolean wantToTurn () { return true;}
+    public static boolean wantToTurn () { return !kingFound;}
 
     public static void run () throws GameActionException {
         if (spawn == null) {
@@ -21,11 +21,24 @@ public class Baby extends Globals {
             spawn = rc.getLocation();
         }
 
-        if (rc.isTurningReady() && wantToTurn()) {
-            Direction dir = Vision.bestTurn();
-            rc.turn(dir);
-            Vision.lookAround();
+
+        if (rc.isTurningReady()) {
+            for (RobotInfo ri: nearbyRobots) {
+                if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
+                    kingFound = true;
+                    Direction dir = rc.getLocation().directionTo(ri.location);
+                    rc.turn(dir);
+                    Vision.lookAround();
+                    break;
+                }
+            }
+            if (wantToTurn()) {
+                Direction dir = Vision.bestTurn();
+                rc.turn(dir);
+                Vision.lookAround();
+            }
         }
+
 
         if (true) {
             // guess symmetry
