@@ -51,16 +51,7 @@ public class Navigator extends Globals {
                 }
                 if (rc.canMove(bellmanFordDirection)) {
                     if (rc.canTurn()) {
-                        if (Vision.lastTurn == bellmanFordDirection) {
-                            if (rng.nextBoolean()) Vision.turn(bellmanFordDirection.rotateLeft());
-                            else Vision.turn(bellmanFordDirection.rotateRight());
-                        } else if (Vision.lastTurn == bellmanFordDirection.rotateLeft()) {
-                            Vision.turn(bellmanFordDirection.rotateRight());
-                        } else if (Vision.lastTurn == bellmanFordDirection.rotateRight()) {
-                            Vision.turn(bellmanFordDirection.rotateLeft());
-                        } else {
-                            Vision.turn(bellmanFordDirection);
-                        }
+                        rc.turn(bellmanFordDirection);
                         Vision.lookAround();
                     }
                     rc.move(bellmanFordDirection);
