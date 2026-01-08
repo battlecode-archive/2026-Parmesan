@@ -10,28 +10,35 @@ public class Miner extends Globals {
 
     public static void run () throws GameActionException {
         if (cheese != null) {
-            Navigator.moveTo(cheese, true);
-            if (rc.canPickUpCheese(cheese)) {
-                rc.pickUpCheese(cheese);
-                Vision.pickUpCheese(cheese);
+            boolean nocheese = false;
+            if (Vision.getCheese(cheese) <= 0) {
                 cheese = null;
-                if (rc.canTurn()) {
-                    if (mine == null) {
-                        Vision.turn(Vision.bestTurn());
-                        for (MapInfo mi: rc.senseNearbyMapInfos()) {
-                            if (Vision.isMine(mi.getMapLocation())) {
-                                mine = mi.getMapLocation();
+                nocheese = true;
+            }
+            if (!nocheese) {
+                Navigator.moveTo(cheese, true);
+                if (rc.canPickUpCheese(cheese)) {
+                    rc.pickUpCheese(cheese);
+                    Vision.pickUpCheese(cheese);
+                    cheese = null;
+                    if (rc.canTurn()) {
+                        if (mine == null) {
+                            Vision.turn(Vision.bestTurn());
+                            for (MapInfo mi : rc.senseNearbyMapInfos()) {
+                                if (Vision.isMine(mi.getMapLocation())) {
+                                    mine = mi.getMapLocation();
+                                }
                             }
-                        }
-                    } else if (rc.getLocation().equals(mine)) {
-                        Vision.turn(Vision.bestTurn());
-                    } else
-                        Vision.turn(rc.getLocation().directionTo(mine));
+                        } else if (rc.getLocation().equals(mine)) {
+                            Vision.turn(Vision.bestTurn());
+                        } else
+                            Vision.turn(rc.getLocation().directionTo(mine));
+                    }
                 }
             }
         }
         if (mine != null) {
-            // try to place a mine at (+1, +1) and (-1, -1)
+            // try to place a trap at (+1, +1) and (-1, -1)
             if (rc.canPlaceRatTrap(mine.add(Direction.NORTHEAST))) rc.placeRatTrap(mine.add(Direction.NORTHEAST));
             if (rc.canPlaceRatTrap(mine.add(Direction.SOUTHWEST))) rc.placeRatTrap(mine.add(Direction.SOUTHWEST));
         }
@@ -60,10 +67,12 @@ public class Miner extends Globals {
         Vision.lookAround();
 
         for (MapInfo mi: rc.senseNearbyMapInfos()) {
+            /*
             if (Vision.isMine(mi.getMapLocation())) {
                 mine = mi.getMapLocation();
                 break;
             }
+            */
             if (cheese == null && Vision.getCheese(mi.getMapLocation()) > 0) {
                 cheese = mi.getMapLocation();
             }
