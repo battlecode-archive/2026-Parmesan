@@ -47,6 +47,79 @@ public class Attack extends Globals {
         return trapType(UnitType.CAT);
     }
 
+    public void attack(RobotController rc, RobotInfo enemy) throws GameActionException {
+        MapLocation myLoc = rc.getLocation();
+        MapLocation eLoc = enemy.location;
+        int d = myLoc.distanceSquaredTo(eLoc);
+
+        if (d <= 2) {
+
+            // If can pick up
+            if (rc.canCarryRat(enemy.location)) {
+                rc.carryRat(enemy.location);
+                if (rc.canThrowRat()) {
+                    rc.throwRat();
+                }
+                return;
+            }
+
+            // Can't pick up
+            // Move diagonally so enemy can't see → rotate → pick up → throw
+            for (Direction d1 : Direction.allDirections()) {
+                if(d1.dx ==0 ||d1.dy == 0) continue;
+
+                MapLocation next = myLoc.add(d1);
+                if (!rc.canMove(d1)) continue;
+
+                // enemy cannot see next tile
+                if (enemy.direction != enemy.location.directionTo(rc.getLocation())) {
+                    rc.move(d1);
+
+                    Direction face = rc.getLocation().directionTo(eLoc);
+                    if (rc.canTurn(face)) rc.turn(face);
+
+                    if (rc.canCarryRat(enemy.location)) {
+                        rc.carryRat(enemy.location);
+                        if (rc.canThrowRat()) {
+                            rc.throwRat();
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+
+        // 3. If can pickup after moving in → move in then throw
+        if (d > 2) {
+            Direction in = myLoc.directionTo(eLoc);
+            if (rc.canMove(in)) {
+                rc.move(in);
+                if (rc.canCarryRat(enemy.location)) {
+                    rc.carryRat(enemy.location);
+                    if (rc.canThrowRat()) {
+                        rc.throwRat();
+                    }
+                    return;
+                }
+            }
+        }
+
+        // 4. Else attack
+        if (rc.canAttack(enemy.location)) {
+            rc.attack(enemy.location);
+            return;
+        }
+
+        // 5. Fallback: HP comparison
+        if (rc.getHealth() > enemy.health) {
+            Direction in = myLoc.directionTo(eLoc);
+            if (rc.canMove(in)) rc.move(in);
+        } else {
+            Direction away = eLoc.directionTo(myLoc);
+            if (rc.canMove(away)) rc.move(away);
+        }
+    }
+
     public static Boolean attackType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
 
