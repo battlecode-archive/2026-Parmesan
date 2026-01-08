@@ -42,7 +42,7 @@ public class Miner extends Globals {
             if (rc.canPlaceRatTrap(mine.add(Direction.NORTHEAST))) rc.placeRatTrap(mine.add(Direction.NORTHEAST));
             if (rc.canPlaceRatTrap(mine.add(Direction.SOUTHWEST))) rc.placeRatTrap(mine.add(Direction.SOUTHWEST));
         }
-        if (cheeseThreshold <= rc.getRawCheese()){
+        if (cheeseThreshold <= rc.getRawCheese() || rc.getRawCheese() > rc.getGlobalCheese()){
             Navigator.moveTo(closestKing(), true);
             if (rc.canTransferCheese(closestKing(), rc.getRawCheese()))
                 rc.transferCheese(closestKing(), rc.getRawCheese());
