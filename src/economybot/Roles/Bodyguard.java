@@ -1,4 +1,4 @@
-package economybot;
+package economybot.Roles;
 
 import battlecode.common.*;
 import economybot.Utils.*;
