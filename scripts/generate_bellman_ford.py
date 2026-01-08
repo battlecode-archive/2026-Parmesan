@@ -1,6 +1,8 @@
 from pathlib import Path
 from queue import Queue
 
+checkRadius = 13
+
 def distance(dx: int, dy: int) -> int:
     return dx ** 2 + dy ** 2
 
@@ -44,7 +46,7 @@ def main() -> None:
             if new_distance < distance(dx, dy):
                 if new_dx != 0 or new_dy != 0:
                     neighbors_before.append(offsets[(new_dx, new_dy)]["id"])
-            elif new_distance <= 20:
+            elif new_distance <= 17:
                 queue.put((new_dx, new_dy, id, direction(direction_dx, direction_dy)))
             else:
                 outer_ring = True
@@ -65,7 +67,7 @@ def main() -> None:
             new_dx, new_dy = dx + direction_dx, dy + direction_dy
             new_distance = distance(new_dx, new_dy)
 
-            if new_distance >= distance(dx, dy) and new_distance <= 20:
+            if new_distance >= distance(dx, dy) and new_distance <= 17:
                 neighbors_after.append(offsets[(new_dx, new_dy)]["id"])
 
     offsets_by_distance = list(sorted(offsets.keys(), key=lambda item: distance(item[0], item[1])))

@@ -317,149 +317,77 @@ public class BellmanFordNavigator extends Globals {
         Direction direction44 = null;
         int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : 1) : 10_000;
 
-        MapLocation location49 = location25.add(Direction.WEST);
-        boolean canVisit49 = Vision.canSenseLocation(location49) && (Vision.isPassableWithDig(location49));
-        int distance49 = 10_000;
-        Direction direction49 = null;
-        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1) : 10_000;
+        MapLocation location45 = location25.add(Direction.WEST);
+        boolean canVisit45 = Vision.canSenseLocation(location45) && (Vision.isPassableWithDig(location45));
+        int distance45 = 10_000;
+        Direction direction45 = null;
+        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 6 : 1) : 10_000;
 
-        MapLocation location54 = location30.add(Direction.EAST);
-        boolean canVisit54 = Vision.canSenseLocation(location54) && (Vision.isPassableWithDig(location54));
-        int distance54 = 10_000;
-        Direction direction54 = null;
-        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1) : 10_000;
+        MapLocation location48 = location30.add(Direction.EAST);
+        boolean canVisit48 = Vision.canSenseLocation(location48) && (Vision.isPassableWithDig(location48));
+        int distance48 = 10_000;
+        Direction direction48 = null;
+        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 6 : 1) : 10_000;
 
-        MapLocation location59 = location35.add(Direction.SOUTH);
-        boolean canVisit59 = Vision.canSenseLocation(location59) && (Vision.isPassableWithDig(location59));
-        int distance59 = 10_000;
-        Direction direction59 = null;
-        int weight59 = canVisit59 ? (Vision.isDirt(location59) ? 6 : 1) : 10_000;
-
-        MapLocation location64 = location40.add(Direction.NORTH);
-        boolean canVisit64 = Vision.canSenseLocation(location64) && (Vision.isPassableWithDig(location64));
-        int distance64 = 10_000;
-        Direction direction64 = null;
-        int weight64 = canVisit64 ? (Vision.isDirt(location64) ? 6 : 1) : 10_000;
-
-        MapLocation location50 = location25.add(Direction.SOUTHWEST);
-        boolean canVisit50 = Vision.canSenseLocation(location50) && (Vision.isPassableWithDig(location50));
-        int distance50 = 10_000;
-        Direction direction50 = null;
-        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1) : 10_000;
-
-        MapLocation location51 = location25.add(Direction.NORTHWEST);
+        MapLocation location51 = location35.add(Direction.SOUTH);
         boolean canVisit51 = Vision.canSenseLocation(location51) && (Vision.isPassableWithDig(location51));
         int distance51 = 10_000;
         Direction direction51 = null;
         int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : 1) : 10_000;
 
-        MapLocation location55 = location30.add(Direction.SOUTHEAST);
-        boolean canVisit55 = Vision.canSenseLocation(location55) && (Vision.isPassableWithDig(location55));
-        int distance55 = 10_000;
-        Direction direction55 = null;
-        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1) : 10_000;
+        MapLocation location54 = location40.add(Direction.NORTH);
+        boolean canVisit54 = Vision.canSenseLocation(location54) && (Vision.isPassableWithDig(location54));
+        int distance54 = 10_000;
+        Direction direction54 = null;
+        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1) : 10_000;
 
-        MapLocation location56 = location30.add(Direction.NORTHEAST);
-        boolean canVisit56 = Vision.canSenseLocation(location56) && (Vision.isPassableWithDig(location56));
-        int distance56 = 10_000;
-        Direction direction56 = null;
-        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1) : 10_000;
-
-        MapLocation location60 = location35.add(Direction.SOUTHWEST);
-        boolean canVisit60 = Vision.canSenseLocation(location60) && (Vision.isPassableWithDig(location60));
-        int distance60 = 10_000;
-        Direction direction60 = null;
-        int weight60 = canVisit60 ? (Vision.isDirt(location60) ? 6 : 1) : 10_000;
-
-        MapLocation location61 = location35.add(Direction.SOUTHEAST);
-        boolean canVisit61 = Vision.canSenseLocation(location61) && (Vision.isPassableWithDig(location61));
-        int distance61 = 10_000;
-        Direction direction61 = null;
-        int weight61 = canVisit61 ? (Vision.isDirt(location61) ? 6 : 1) : 10_000;
-
-        MapLocation location65 = location40.add(Direction.NORTHWEST);
-        boolean canVisit65 = Vision.canSenseLocation(location65) && (Vision.isPassableWithDig(location65));
-        int distance65 = 10_000;
-        Direction direction65 = null;
-        int weight65 = canVisit65 ? (Vision.isDirt(location65) ? 6 : 1) : 10_000;
-
-        MapLocation location66 = location40.add(Direction.NORTHEAST);
-        boolean canVisit66 = Vision.canSenseLocation(location66) && (Vision.isPassableWithDig(location66));
-        int distance66 = 10_000;
-        Direction direction66 = null;
-        int weight66 = canVisit66 ? (Vision.isDirt(location66) ? 6 : 1) : 10_000;
-
-        MapLocation location45 = location21.add(Direction.SOUTHWEST);
-        boolean canVisit45 = Vision.canSenseLocation(location45) && (Vision.isPassableWithDig(location45));
-        int distance45 = 10_000;
-        Direction direction45 = null;
-        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 5 : 1) : 10_000;
-
-        MapLocation location46 = location22.add(Direction.NORTHWEST);
+        MapLocation location46 = location25.add(Direction.SOUTHWEST);
         boolean canVisit46 = Vision.canSenseLocation(location46) && (Vision.isPassableWithDig(location46));
         int distance46 = 10_000;
         Direction direction46 = null;
-        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 5 : 1) : 10_000;
+        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 6 : 1) : 10_000;
 
-        MapLocation location47 = location23.add(Direction.SOUTHEAST);
+        MapLocation location47 = location25.add(Direction.NORTHWEST);
         boolean canVisit47 = Vision.canSenseLocation(location47) && (Vision.isPassableWithDig(location47));
         int distance47 = 10_000;
         Direction direction47 = null;
-        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 5 : 1) : 10_000;
+        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 6 : 1) : 10_000;
 
-        MapLocation location48 = location24.add(Direction.NORTHEAST);
-        boolean canVisit48 = Vision.canSenseLocation(location48) && (Vision.isPassableWithDig(location48));
-        int distance48 = 10_000;
-        Direction direction48 = null;
-        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 5 : 1) : 10_000;
+        MapLocation location49 = location30.add(Direction.SOUTHEAST);
+        boolean canVisit49 = Vision.canSenseLocation(location49) && (Vision.isPassableWithDig(location49));
+        int distance49 = 10_000;
+        Direction direction49 = null;
+        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1) : 10_000;
 
-        MapLocation location52 = location26.add(Direction.SOUTHWEST);
+        MapLocation location50 = location30.add(Direction.NORTHEAST);
+        boolean canVisit50 = Vision.canSenseLocation(location50) && (Vision.isPassableWithDig(location50));
+        int distance50 = 10_000;
+        Direction direction50 = null;
+        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1) : 10_000;
+
+        MapLocation location52 = location35.add(Direction.SOUTHWEST);
         boolean canVisit52 = Vision.canSenseLocation(location52) && (Vision.isPassableWithDig(location52));
         int distance52 = 10_000;
         Direction direction52 = null;
         int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : 1) : 10_000;
 
-        MapLocation location53 = location27.add(Direction.NORTHWEST);
+        MapLocation location53 = location35.add(Direction.SOUTHEAST);
         boolean canVisit53 = Vision.canSenseLocation(location53) && (Vision.isPassableWithDig(location53));
         int distance53 = 10_000;
         Direction direction53 = null;
         int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : 1) : 10_000;
 
-        MapLocation location57 = location31.add(Direction.SOUTHEAST);
-        boolean canVisit57 = Vision.canSenseLocation(location57) && (Vision.isPassableWithDig(location57));
-        int distance57 = 10_000;
-        Direction direction57 = null;
-        int weight57 = canVisit57 ? (Vision.isDirt(location57) ? 6 : 1) : 10_000;
+        MapLocation location55 = location40.add(Direction.NORTHWEST);
+        boolean canVisit55 = Vision.canSenseLocation(location55) && (Vision.isPassableWithDig(location55));
+        int distance55 = 10_000;
+        Direction direction55 = null;
+        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1) : 10_000;
 
-        MapLocation location58 = location32.add(Direction.NORTHEAST);
-        boolean canVisit58 = Vision.canSenseLocation(location58) && (Vision.isPassableWithDig(location58));
-        int distance58 = 10_000;
-        Direction direction58 = null;
-        int weight58 = canVisit58 ? (Vision.isDirt(location58) ? 6 : 1) : 10_000;
-
-        MapLocation location62 = location36.add(Direction.SOUTHWEST);
-        boolean canVisit62 = Vision.canSenseLocation(location62) && (Vision.isPassableWithDig(location62));
-        int distance62 = 10_000;
-        Direction direction62 = null;
-        int weight62 = canVisit62 ? (Vision.isDirt(location62) ? 6 : 1) : 10_000;
-
-        MapLocation location63 = location37.add(Direction.SOUTHEAST);
-        boolean canVisit63 = Vision.canSenseLocation(location63) && (Vision.isPassableWithDig(location63));
-        int distance63 = 10_000;
-        Direction direction63 = null;
-        int weight63 = canVisit63 ? (Vision.isDirt(location63) ? 6 : 1) : 10_000;
-
-        MapLocation location67 = location41.add(Direction.NORTHWEST);
-        boolean canVisit67 = Vision.canSenseLocation(location67) && (Vision.isPassableWithDig(location67));
-        int distance67 = 10_000;
-        Direction direction67 = null;
-        int weight67 = canVisit67 ? (Vision.isDirt(location67) ? 6 : 1) : 10_000;
-
-        MapLocation location68 = location42.add(Direction.NORTHEAST);
-        boolean canVisit68 = Vision.canSenseLocation(location68) && (Vision.isPassableWithDig(location68));
-        int distance68 = 10_000;
-        Direction direction68 = null;
-        int weight68 = canVisit68 ? (Vision.isDirt(location68) ? 6 : 1) : 10_000;
+        MapLocation location56 = location40.add(Direction.NORTHEAST);
+        boolean canVisit56 = Vision.canSenseLocation(location56) && (Vision.isPassableWithDig(location56));
+        int distance56 = 10_000;
+        Direction direction56 = null;
+        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1) : 10_000;
 
         if (canVisit1) {
             distance1 = weight1;
@@ -1153,619 +1081,247 @@ public class BellmanFordNavigator extends Globals {
             }
         //}
 
-        //if (canVisit49) {
-            if (distance25 + weight49 < distance49) {
-                distance49 = distance25 + weight49;
-                direction49 = direction25;
-            }
-
-            if (distance26 + weight49 < distance49) {
-                distance49 = distance26 + weight49;
-                direction49 = direction26;
-            }
-
-            if (distance27 + weight49 < distance49) {
-                distance49 = distance27 + weight49;
-                direction49 = direction27;
-            }
-        //}
-
-        //if (canVisit54) {
-            if (distance30 + weight54 < distance54) {
-                distance54 = distance30 + weight54;
-                direction54 = direction30;
-            }
-
-            if (distance31 + weight54 < distance54) {
-                distance54 = distance31 + weight54;
-                direction54 = direction31;
-            }
-
-            if (distance32 + weight54 < distance54) {
-                distance54 = distance32 + weight54;
-                direction54 = direction32;
-            }
-        //}
-
-        //if (canVisit59) {
-            if (distance35 + weight59 < distance59) {
-                distance59 = distance35 + weight59;
-                direction59 = direction35;
-            }
-
-            if (distance36 + weight59 < distance59) {
-                distance59 = distance36 + weight59;
-                direction59 = direction36;
-            }
-
-            if (distance37 + weight59 < distance59) {
-                distance59 = distance37 + weight59;
-                direction59 = direction37;
-            }
-        //}
-
-        //if (canVisit64) {
-            if (distance40 + weight64 < distance64) {
-                distance64 = distance40 + weight64;
-                direction64 = direction40;
-            }
-
-            if (distance41 + weight64 < distance64) {
-                distance64 = distance41 + weight64;
-                direction64 = direction41;
-            }
-
-            if (distance42 + weight64 < distance64) {
-                distance64 = distance42 + weight64;
-                direction64 = direction42;
-            }
-        //}
-
-        //if (canVisit50) {
-            if (distance26 + weight50 < distance50) {
-                distance50 = distance26 + weight50;
-                direction50 = direction26;
-            }
-
-            if (distance49 + weight50 < distance50) {
-                distance50 = distance49 + weight50;
-                direction50 = direction49;
-            }
-
-            if (distance28 + weight50 < distance50) {
-                distance50 = distance28 + weight50;
-                direction50 = direction28;
-            }
-
-            if (distance25 + weight50 < distance50) {
-                distance50 = distance25 + weight50;
-                direction50 = direction25;
-            }
-        //}
-
-        //if (canVisit51) {
-            if (distance27 + weight51 < distance51) {
-                distance51 = distance27 + weight51;
-                direction51 = direction27;
-            }
-
-            if (distance49 + weight51 < distance51) {
-                distance51 = distance49 + weight51;
-                direction51 = direction49;
-            }
-
-            if (distance25 + weight51 < distance51) {
-                distance51 = distance25 + weight51;
-                direction51 = direction25;
-            }
-
-            if (distance29 + weight51 < distance51) {
-                distance51 = distance29 + weight51;
-                direction51 = direction29;
-            }
-        //}
-
-        //if (canVisit55) {
-            if (distance31 + weight55 < distance55) {
-                distance55 = distance31 + weight55;
-                direction55 = direction31;
-            }
-
-            if (distance54 + weight55 < distance55) {
-                distance55 = distance54 + weight55;
-                direction55 = direction54;
-            }
-
-            if (distance33 + weight55 < distance55) {
-                distance55 = distance33 + weight55;
-                direction55 = direction33;
-            }
-
-            if (distance30 + weight55 < distance55) {
-                distance55 = distance30 + weight55;
-                direction55 = direction30;
-            }
-        //}
-
-        //if (canVisit56) {
-            if (distance32 + weight56 < distance56) {
-                distance56 = distance32 + weight56;
-                direction56 = direction32;
-            }
-
-            if (distance54 + weight56 < distance56) {
-                distance56 = distance54 + weight56;
-                direction56 = direction54;
-            }
-
-            if (distance30 + weight56 < distance56) {
-                distance56 = distance30 + weight56;
-                direction56 = direction30;
-            }
-
-            if (distance34 + weight56 < distance56) {
-                distance56 = distance34 + weight56;
-                direction56 = direction34;
-            }
-        //}
-
-        //if (canVisit60) {
-            if (distance59 + weight60 < distance60) {
-                distance60 = distance59 + weight60;
-                direction60 = direction59;
-            }
-
-            if (distance36 + weight60 < distance60) {
-                distance60 = distance36 + weight60;
-                direction60 = direction36;
-            }
-
-            if (distance38 + weight60 < distance60) {
-                distance60 = distance38 + weight60;
-                direction60 = direction38;
-            }
-
-            if (distance35 + weight60 < distance60) {
-                distance60 = distance35 + weight60;
-                direction60 = direction35;
-            }
-        //}
-
-        //if (canVisit61) {
-            if (distance59 + weight61 < distance61) {
-                distance61 = distance59 + weight61;
-                direction61 = direction59;
-            }
-
-            if (distance37 + weight61 < distance61) {
-                distance61 = distance37 + weight61;
-                direction61 = direction37;
-            }
-
-            if (distance35 + weight61 < distance61) {
-                distance61 = distance35 + weight61;
-                direction61 = direction35;
-            }
-
-            if (distance39 + weight61 < distance61) {
-                distance61 = distance39 + weight61;
-                direction61 = direction39;
-            }
-        //}
-
-        //if (canVisit65) {
-            if (distance64 + weight65 < distance65) {
-                distance65 = distance64 + weight65;
-                direction65 = direction64;
-            }
-
-            if (distance41 + weight65 < distance65) {
-                distance65 = distance41 + weight65;
-                direction65 = direction41;
-            }
-
-            if (distance43 + weight65 < distance65) {
-                distance65 = distance43 + weight65;
-                direction65 = direction43;
-            }
-
-            if (distance40 + weight65 < distance65) {
-                distance65 = distance40 + weight65;
-                direction65 = direction40;
-            }
-        //}
-
-        //if (canVisit66) {
-            if (distance64 + weight66 < distance66) {
-                distance66 = distance64 + weight66;
-                direction66 = direction64;
-            }
-
-            if (distance42 + weight66 < distance66) {
-                distance66 = distance42 + weight66;
-                direction66 = direction42;
-            }
-
-            if (distance40 + weight66 < distance66) {
-                distance66 = distance40 + weight66;
-                direction66 = direction40;
-            }
-
-            if (distance44 + weight66 < distance66) {
-                distance66 = distance44 + weight66;
-                direction66 = direction44;
-            }
-        //}
-
         //if (canVisit45) {
-            if (distance38 + weight45 < distance45) {
-                distance45 = distance38 + weight45;
-                direction45 = direction38;
+            if (distance25 + weight45 < distance45) {
+                distance45 = distance25 + weight45;
+                direction45 = direction25;
             }
 
-            if (distance28 + weight45 < distance45) {
-                distance45 = distance28 + weight45;
-                direction45 = direction28;
+            if (distance26 + weight45 < distance45) {
+                distance45 = distance26 + weight45;
+                direction45 = direction26;
             }
 
-            if (distance21 + weight45 < distance45) {
-                distance45 = distance21 + weight45;
-                direction45 = direction21;
-            }
-        //}
-
-        //if (canVisit46) {
-            if (distance43 + weight46 < distance46) {
-                distance46 = distance43 + weight46;
-                direction46 = direction43;
-            }
-
-            if (distance29 + weight46 < distance46) {
-                distance46 = distance29 + weight46;
-                direction46 = direction29;
-            }
-
-            if (distance22 + weight46 < distance46) {
-                distance46 = distance22 + weight46;
-                direction46 = direction22;
-            }
-        //}
-
-        //if (canVisit47) {
-            if (distance39 + weight47 < distance47) {
-                distance47 = distance39 + weight47;
-                direction47 = direction39;
-            }
-
-            if (distance33 + weight47 < distance47) {
-                distance47 = distance33 + weight47;
-                direction47 = direction33;
-            }
-
-            if (distance23 + weight47 < distance47) {
-                distance47 = distance23 + weight47;
-                direction47 = direction23;
+            if (distance27 + weight45 < distance45) {
+                distance45 = distance27 + weight45;
+                direction45 = direction27;
             }
         //}
 
         //if (canVisit48) {
-            if (distance44 + weight48 < distance48) {
-                distance48 = distance44 + weight48;
-                direction48 = direction44;
+            if (distance30 + weight48 < distance48) {
+                distance48 = distance30 + weight48;
+                direction48 = direction30;
             }
 
-            if (distance34 + weight48 < distance48) {
-                distance48 = distance34 + weight48;
-                direction48 = direction34;
+            if (distance31 + weight48 < distance48) {
+                distance48 = distance31 + weight48;
+                direction48 = direction31;
             }
 
-            if (distance24 + weight48 < distance48) {
-                distance48 = distance24 + weight48;
-                direction48 = direction24;
+            if (distance32 + weight48 < distance48) {
+                distance48 = distance32 + weight48;
+                direction48 = direction32;
+            }
+        //}
+
+        //if (canVisit51) {
+            if (distance35 + weight51 < distance51) {
+                distance51 = distance35 + weight51;
+                direction51 = direction35;
+            }
+
+            if (distance36 + weight51 < distance51) {
+                distance51 = distance36 + weight51;
+                direction51 = direction36;
+            }
+
+            if (distance37 + weight51 < distance51) {
+                distance51 = distance37 + weight51;
+                direction51 = direction37;
+            }
+        //}
+
+        //if (canVisit54) {
+            if (distance40 + weight54 < distance54) {
+                distance54 = distance40 + weight54;
+                direction54 = direction40;
+            }
+
+            if (distance41 + weight54 < distance54) {
+                distance54 = distance41 + weight54;
+                direction54 = direction41;
+            }
+
+            if (distance42 + weight54 < distance54) {
+                distance54 = distance42 + weight54;
+                direction54 = direction42;
+            }
+        //}
+
+        //if (canVisit46) {
+            if (distance26 + weight46 < distance46) {
+                distance46 = distance26 + weight46;
+                direction46 = direction26;
+            }
+
+            if (distance45 + weight46 < distance46) {
+                distance46 = distance45 + weight46;
+                direction46 = direction45;
+            }
+
+            if (distance28 + weight46 < distance46) {
+                distance46 = distance28 + weight46;
+                direction46 = direction28;
+            }
+
+            if (distance25 + weight46 < distance46) {
+                distance46 = distance25 + weight46;
+                direction46 = direction25;
+            }
+        //}
+
+        //if (canVisit47) {
+            if (distance27 + weight47 < distance47) {
+                distance47 = distance27 + weight47;
+                direction47 = direction27;
+            }
+
+            if (distance45 + weight47 < distance47) {
+                distance47 = distance45 + weight47;
+                direction47 = direction45;
+            }
+
+            if (distance25 + weight47 < distance47) {
+                distance47 = distance25 + weight47;
+                direction47 = direction25;
+            }
+
+            if (distance29 + weight47 < distance47) {
+                distance47 = distance29 + weight47;
+                direction47 = direction29;
+            }
+        //}
+
+        //if (canVisit49) {
+            if (distance31 + weight49 < distance49) {
+                distance49 = distance31 + weight49;
+                direction49 = direction31;
+            }
+
+            if (distance48 + weight49 < distance49) {
+                distance49 = distance48 + weight49;
+                direction49 = direction48;
+            }
+
+            if (distance33 + weight49 < distance49) {
+                distance49 = distance33 + weight49;
+                direction49 = direction33;
+            }
+
+            if (distance30 + weight49 < distance49) {
+                distance49 = distance30 + weight49;
+                direction49 = direction30;
+            }
+        //}
+
+        //if (canVisit50) {
+            if (distance32 + weight50 < distance50) {
+                distance50 = distance32 + weight50;
+                direction50 = direction32;
+            }
+
+            if (distance48 + weight50 < distance50) {
+                distance50 = distance48 + weight50;
+                direction50 = direction48;
+            }
+
+            if (distance30 + weight50 < distance50) {
+                distance50 = distance30 + weight50;
+                direction50 = direction30;
+            }
+
+            if (distance34 + weight50 < distance50) {
+                distance50 = distance34 + weight50;
+                direction50 = direction34;
             }
         //}
 
         //if (canVisit52) {
-            if (distance28 + weight52 < distance52) {
-                distance52 = distance28 + weight52;
-                direction52 = direction28;
+            if (distance51 + weight52 < distance52) {
+                distance52 = distance51 + weight52;
+                direction52 = direction51;
             }
 
-            if (distance50 + weight52 < distance52) {
-                distance52 = distance50 + weight52;
-                direction52 = direction50;
+            if (distance36 + weight52 < distance52) {
+                distance52 = distance36 + weight52;
+                direction52 = direction36;
             }
 
-            if (distance45 + weight52 < distance52) {
-                distance52 = distance45 + weight52;
-                direction52 = direction45;
+            if (distance38 + weight52 < distance52) {
+                distance52 = distance38 + weight52;
+                direction52 = direction38;
             }
 
-            if (distance26 + weight52 < distance52) {
-                distance52 = distance26 + weight52;
-                direction52 = direction26;
+            if (distance35 + weight52 < distance52) {
+                distance52 = distance35 + weight52;
+                direction52 = direction35;
             }
         //}
 
         //if (canVisit53) {
-            if (distance29 + weight53 < distance53) {
-                distance53 = distance29 + weight53;
-                direction53 = direction29;
-            }
-
             if (distance51 + weight53 < distance53) {
                 distance53 = distance51 + weight53;
                 direction53 = direction51;
             }
 
-            if (distance27 + weight53 < distance53) {
-                distance53 = distance27 + weight53;
-                direction53 = direction27;
+            if (distance37 + weight53 < distance53) {
+                distance53 = distance37 + weight53;
+                direction53 = direction37;
             }
 
-            if (distance46 + weight53 < distance53) {
-                distance53 = distance46 + weight53;
-                direction53 = direction46;
-            }
-        //}
-
-        //if (canVisit57) {
-            if (distance33 + weight57 < distance57) {
-                distance57 = distance33 + weight57;
-                direction57 = direction33;
+            if (distance35 + weight53 < distance53) {
+                distance53 = distance35 + weight53;
+                direction53 = direction35;
             }
 
-            if (distance55 + weight57 < distance57) {
-                distance57 = distance55 + weight57;
-                direction57 = direction55;
-            }
-
-            if (distance47 + weight57 < distance57) {
-                distance57 = distance47 + weight57;
-                direction57 = direction47;
-            }
-
-            if (distance31 + weight57 < distance57) {
-                distance57 = distance31 + weight57;
-                direction57 = direction31;
-            }
-        //}
-
-        //if (canVisit58) {
-            if (distance34 + weight58 < distance58) {
-                distance58 = distance34 + weight58;
-                direction58 = direction34;
-            }
-
-            if (distance56 + weight58 < distance58) {
-                distance58 = distance56 + weight58;
-                direction58 = direction56;
-            }
-
-            if (distance32 + weight58 < distance58) {
-                distance58 = distance32 + weight58;
-                direction58 = direction32;
-            }
-
-            if (distance48 + weight58 < distance58) {
-                distance58 = distance48 + weight58;
-                direction58 = direction48;
-            }
-        //}
-
-        //if (canVisit62) {
-            if (distance60 + weight62 < distance62) {
-                distance62 = distance60 + weight62;
-                direction62 = direction60;
-            }
-
-            if (distance38 + weight62 < distance62) {
-                distance62 = distance38 + weight62;
-                direction62 = direction38;
-            }
-
-            if (distance45 + weight62 < distance62) {
-                distance62 = distance45 + weight62;
-                direction62 = direction45;
-            }
-
-            if (distance36 + weight62 < distance62) {
-                distance62 = distance36 + weight62;
-                direction62 = direction36;
-            }
-        //}
-
-        //if (canVisit63) {
-            if (distance61 + weight63 < distance63) {
-                distance63 = distance61 + weight63;
-                direction63 = direction61;
-            }
-
-            if (distance39 + weight63 < distance63) {
-                distance63 = distance39 + weight63;
-                direction63 = direction39;
-            }
-
-            if (distance37 + weight63 < distance63) {
-                distance63 = distance37 + weight63;
-                direction63 = direction37;
-            }
-
-            if (distance47 + weight63 < distance63) {
-                distance63 = distance47 + weight63;
-                direction63 = direction47;
-            }
-        //}
-
-        //if (canVisit67) {
-            if (distance65 + weight67 < distance67) {
-                distance67 = distance65 + weight67;
-                direction67 = direction65;
-            }
-
-            if (distance43 + weight67 < distance67) {
-                distance67 = distance43 + weight67;
-                direction67 = direction43;
-            }
-
-            if (distance46 + weight67 < distance67) {
-                distance67 = distance46 + weight67;
-                direction67 = direction46;
-            }
-
-            if (distance41 + weight67 < distance67) {
-                distance67 = distance41 + weight67;
-                direction67 = direction41;
-            }
-        //}
-
-        //if (canVisit68) {
-            if (distance66 + weight68 < distance68) {
-                distance68 = distance66 + weight68;
-                direction68 = direction66;
-            }
-
-            if (distance44 + weight68 < distance68) {
-                distance68 = distance44 + weight68;
-                direction68 = direction44;
-            }
-
-            if (distance42 + weight68 < distance68) {
-                distance68 = distance42 + weight68;
-                direction68 = direction42;
-            }
-
-            if (distance48 + weight68 < distance68) {
-                distance68 = distance48 + weight68;
-                direction68 = direction48;
-            }
-        //}
-
-        //if (canVisit48) {
-            if (distance68 + weight48 < distance48) {
-                distance48 = distance68 + weight48;
-                direction48 = direction68;
-            }
-
-            if (distance58 + weight48 < distance48) {
-                distance48 = distance58 + weight48;
-                direction48 = direction58;
-            }
-        //}
-
-        //if (canVisit47) {
-            if (distance63 + weight47 < distance47) {
-                distance47 = distance63 + weight47;
-                direction47 = direction63;
-            }
-
-            if (distance57 + weight47 < distance47) {
-                distance47 = distance57 + weight47;
-                direction47 = direction57;
-            }
-        //}
-
-        //if (canVisit46) {
-            if (distance53 + weight46 < distance46) {
-                distance46 = distance53 + weight46;
-                direction46 = direction53;
-            }
-
-            if (distance67 + weight46 < distance46) {
-                distance46 = distance67 + weight46;
-                direction46 = direction67;
-            }
-        //}
-
-        //if (canVisit45) {
-            if (distance52 + weight45 < distance45) {
-                distance45 = distance52 + weight45;
-                direction45 = direction52;
-            }
-
-            if (distance62 + weight45 < distance45) {
-                distance45 = distance62 + weight45;
-                direction45 = direction62;
-            }
-        //}
-
-        //if (canVisit66) {
-            if (distance68 + weight66 < distance66) {
-                distance66 = distance68 + weight66;
-                direction66 = direction68;
-            }
-        //}
-
-        //if (canVisit65) {
-            if (distance67 + weight65 < distance65) {
-                distance65 = distance67 + weight65;
-                direction65 = direction67;
-            }
-        //}
-
-        //if (canVisit61) {
-            if (distance63 + weight61 < distance61) {
-                distance61 = distance63 + weight61;
-                direction61 = direction63;
-            }
-        //}
-
-        //if (canVisit60) {
-            if (distance62 + weight60 < distance60) {
-                distance60 = distance62 + weight60;
-                direction60 = direction62;
-            }
-        //}
-
-        //if (canVisit56) {
-            if (distance58 + weight56 < distance56) {
-                distance56 = distance58 + weight56;
-                direction56 = direction58;
+            if (distance39 + weight53 < distance53) {
+                distance53 = distance39 + weight53;
+                direction53 = direction39;
             }
         //}
 
         //if (canVisit55) {
-            if (distance57 + weight55 < distance55) {
-                distance55 = distance57 + weight55;
-                direction55 = direction57;
+            if (distance54 + weight55 < distance55) {
+                distance55 = distance54 + weight55;
+                direction55 = direction54;
+            }
+
+            if (distance41 + weight55 < distance55) {
+                distance55 = distance41 + weight55;
+                direction55 = direction41;
+            }
+
+            if (distance43 + weight55 < distance55) {
+                distance55 = distance43 + weight55;
+                direction55 = direction43;
+            }
+
+            if (distance40 + weight55 < distance55) {
+                distance55 = distance40 + weight55;
+                direction55 = direction40;
             }
         //}
 
-        //if (canVisit51) {
-            if (distance53 + weight51 < distance51) {
-                distance51 = distance53 + weight51;
-                direction51 = direction53;
-            }
-        //}
-
-        //if (canVisit50) {
-            if (distance52 + weight50 < distance50) {
-                distance50 = distance52 + weight50;
-                direction50 = direction52;
-            }
-        //}
-
-        //if (canVisit64) {
-            if (distance65 + weight64 < distance64) {
-                distance64 = distance65 + weight64;
-                direction64 = direction65;
+        //if (canVisit56) {
+            if (distance54 + weight56 < distance56) {
+                distance56 = distance54 + weight56;
+                direction56 = direction54;
             }
 
-            if (distance66 + weight64 < distance64) {
-                distance64 = distance66 + weight64;
-                direction64 = direction66;
-            }
-        //}
-
-        //if (canVisit59) {
-            if (distance60 + weight59 < distance59) {
-                distance59 = distance60 + weight59;
-                direction59 = direction60;
+            if (distance42 + weight56 < distance56) {
+                distance56 = distance42 + weight56;
+                direction56 = direction42;
             }
 
-            if (distance61 + weight59 < distance59) {
-                distance59 = distance61 + weight59;
-                direction59 = direction61;
+            if (distance40 + weight56 < distance56) {
+                distance56 = distance40 + weight56;
+                direction56 = direction40;
+            }
+
+            if (distance44 + weight56 < distance56) {
+                distance56 = distance44 + weight56;
+                direction56 = direction44;
             }
         //}
 
@@ -1781,32 +1337,46 @@ public class BellmanFordNavigator extends Globals {
             }
         //}
 
-        //if (canVisit49) {
-            if (distance50 + weight49 < distance49) {
-                distance49 = distance50 + weight49;
-                direction49 = direction50;
+        //if (canVisit51) {
+            if (distance52 + weight51 < distance51) {
+                distance51 = distance52 + weight51;
+                direction51 = direction52;
             }
 
-            if (distance51 + weight49 < distance49) {
-                distance49 = distance51 + weight49;
-                direction49 = direction51;
+            if (distance53 + weight51 < distance51) {
+                distance51 = distance53 + weight51;
+                direction51 = direction53;
+            }
+        //}
+
+        //if (canVisit48) {
+            if (distance49 + weight48 < distance48) {
+                distance48 = distance49 + weight48;
+                direction48 = direction49;
+            }
+
+            if (distance50 + weight48 < distance48) {
+                distance48 = distance50 + weight48;
+                direction48 = direction50;
+            }
+        //}
+
+        //if (canVisit45) {
+            if (distance46 + weight45 < distance45) {
+                distance45 = distance46 + weight45;
+                direction45 = direction46;
+            }
+
+            if (distance47 + weight45 < distance45) {
+                distance45 = distance47 + weight45;
+                direction45 = direction47;
             }
         //}
 
         //if (canVisit44) {
-            if (distance48 + weight44 < distance44) {
-                distance44 = distance48 + weight44;
-                direction44 = direction48;
-            }
-
-            if (distance68 + weight44 < distance44) {
-                distance44 = distance68 + weight44;
-                direction44 = direction68;
-            }
-
-            if (distance66 + weight44 < distance44) {
-                distance44 = distance66 + weight44;
-                direction44 = direction66;
+            if (distance56 + weight44 < distance44) {
+                distance44 = distance56 + weight44;
+                direction44 = direction56;
             }
 
             if (distance34 + weight44 < distance44) {
@@ -1816,41 +1386,21 @@ public class BellmanFordNavigator extends Globals {
         //}
 
         //if (canVisit43) {
-            if (distance46 + weight43 < distance43) {
-                distance43 = distance46 + weight43;
-                direction43 = direction46;
-            }
-
-            if (distance67 + weight43 < distance43) {
-                distance43 = distance67 + weight43;
-                direction43 = direction67;
-            }
-
             if (distance29 + weight43 < distance43) {
                 distance43 = distance29 + weight43;
                 direction43 = direction29;
             }
 
-            if (distance65 + weight43 < distance43) {
-                distance43 = distance65 + weight43;
-                direction43 = direction65;
+            if (distance55 + weight43 < distance43) {
+                distance43 = distance55 + weight43;
+                direction43 = direction55;
             }
         //}
 
         //if (canVisit39) {
-            if (distance47 + weight39 < distance39) {
-                distance39 = distance47 + weight39;
-                direction39 = direction47;
-            }
-
-            if (distance63 + weight39 < distance39) {
-                distance39 = distance63 + weight39;
-                direction39 = direction63;
-            }
-
-            if (distance61 + weight39 < distance39) {
-                distance39 = distance61 + weight39;
-                direction39 = direction61;
+            if (distance53 + weight39 < distance39) {
+                distance39 = distance53 + weight39;
+                direction39 = direction53;
             }
 
             if (distance33 + weight39 < distance39) {
@@ -1860,85 +1410,45 @@ public class BellmanFordNavigator extends Globals {
         //}
 
         //if (canVisit38) {
-            if (distance45 + weight38 < distance38) {
-                distance38 = distance45 + weight38;
-                direction38 = direction45;
-            }
-
-            if (distance62 + weight38 < distance38) {
-                distance38 = distance62 + weight38;
-                direction38 = direction62;
-            }
-
             if (distance28 + weight38 < distance38) {
                 distance38 = distance28 + weight38;
                 direction38 = direction28;
             }
 
-            if (distance60 + weight38 < distance38) {
-                distance38 = distance60 + weight38;
-                direction38 = direction60;
+            if (distance52 + weight38 < distance38) {
+                distance38 = distance52 + weight38;
+                direction38 = direction52;
             }
         //}
 
         //if (canVisit34) {
-            if (distance58 + weight34 < distance34) {
-                distance34 = distance58 + weight34;
-                direction34 = direction58;
-            }
-
-            if (distance48 + weight34 < distance34) {
-                distance34 = distance48 + weight34;
-                direction34 = direction48;
-            }
-
             if (distance44 + weight34 < distance34) {
                 distance34 = distance44 + weight34;
                 direction34 = direction44;
             }
 
-            if (distance56 + weight34 < distance34) {
-                distance34 = distance56 + weight34;
-                direction34 = direction56;
+            if (distance50 + weight34 < distance34) {
+                distance34 = distance50 + weight34;
+                direction34 = direction50;
             }
         //}
 
         //if (canVisit33) {
-            if (distance57 + weight33 < distance33) {
-                distance33 = distance57 + weight33;
-                direction33 = direction57;
-            }
-
-            if (distance47 + weight33 < distance33) {
-                distance33 = distance47 + weight33;
-                direction33 = direction47;
-            }
-
             if (distance39 + weight33 < distance33) {
                 distance33 = distance39 + weight33;
                 direction33 = direction39;
             }
 
-            if (distance55 + weight33 < distance33) {
-                distance33 = distance55 + weight33;
-                direction33 = direction55;
+            if (distance49 + weight33 < distance33) {
+                distance33 = distance49 + weight33;
+                direction33 = direction49;
             }
         //}
 
         //if (canVisit29) {
-            if (distance53 + weight29 < distance29) {
-                distance29 = distance53 + weight29;
-                direction29 = direction53;
-            }
-
-            if (distance46 + weight29 < distance29) {
-                distance29 = distance46 + weight29;
-                direction29 = direction46;
-            }
-
-            if (distance51 + weight29 < distance29) {
-                distance29 = distance51 + weight29;
-                direction29 = direction51;
+            if (distance47 + weight29 < distance29) {
+                distance29 = distance47 + weight29;
+                direction29 = direction47;
             }
 
             if (distance43 + weight29 < distance29) {
@@ -1948,19 +1458,9 @@ public class BellmanFordNavigator extends Globals {
         //}
 
         //if (canVisit28) {
-            if (distance52 + weight28 < distance28) {
-                distance28 = distance52 + weight28;
-                direction28 = direction52;
-            }
-
-            if (distance45 + weight28 < distance28) {
-                distance28 = distance45 + weight28;
-                direction28 = direction45;
-            }
-
-            if (distance50 + weight28 < distance28) {
-                distance28 = distance50 + weight28;
-                direction28 = direction50;
+            if (distance46 + weight28 < distance28) {
+                distance28 = distance46 + weight28;
+                direction28 = direction46;
             }
 
             if (distance38 + weight28 < distance28) {
@@ -1975,19 +1475,14 @@ public class BellmanFordNavigator extends Globals {
                 direction42 = direction44;
             }
 
-            if (distance66 + weight42 < distance42) {
-                distance42 = distance66 + weight42;
-                direction42 = direction66;
+            if (distance56 + weight42 < distance42) {
+                distance42 = distance56 + weight42;
+                direction42 = direction56;
             }
 
-            if (distance64 + weight42 < distance42) {
-                distance42 = distance64 + weight42;
-                direction42 = direction64;
-            }
-
-            if (distance68 + weight42 < distance42) {
-                distance42 = distance68 + weight42;
-                direction42 = direction68;
+            if (distance54 + weight42 < distance42) {
+                distance42 = distance54 + weight42;
+                direction42 = direction54;
             }
         //}
 
@@ -1997,19 +1492,14 @@ public class BellmanFordNavigator extends Globals {
                 direction41 = direction43;
             }
 
-            if (distance65 + weight41 < distance41) {
-                distance41 = distance65 + weight41;
-                direction41 = direction65;
+            if (distance55 + weight41 < distance41) {
+                distance41 = distance55 + weight41;
+                direction41 = direction55;
             }
 
-            if (distance67 + weight41 < distance41) {
-                distance41 = distance67 + weight41;
-                direction41 = direction67;
-            }
-
-            if (distance64 + weight41 < distance41) {
-                distance41 = distance64 + weight41;
-                direction41 = direction64;
+            if (distance54 + weight41 < distance41) {
+                distance41 = distance54 + weight41;
+                direction41 = direction54;
             }
         //}
 
@@ -2019,19 +1509,14 @@ public class BellmanFordNavigator extends Globals {
                 direction37 = direction39;
             }
 
-            if (distance61 + weight37 < distance37) {
-                distance37 = distance61 + weight37;
-                direction37 = direction61;
+            if (distance53 + weight37 < distance37) {
+                distance37 = distance53 + weight37;
+                direction37 = direction53;
             }
 
-            if (distance59 + weight37 < distance37) {
-                distance37 = distance59 + weight37;
-                direction37 = direction59;
-            }
-
-            if (distance63 + weight37 < distance37) {
-                distance37 = distance63 + weight37;
-                direction37 = direction63;
+            if (distance51 + weight37 < distance37) {
+                distance37 = distance51 + weight37;
+                direction37 = direction51;
             }
         //}
 
@@ -2041,26 +1526,21 @@ public class BellmanFordNavigator extends Globals {
                 direction36 = direction38;
             }
 
-            if (distance60 + weight36 < distance36) {
-                distance36 = distance60 + weight36;
-                direction36 = direction60;
+            if (distance52 + weight36 < distance36) {
+                distance36 = distance52 + weight36;
+                direction36 = direction52;
             }
 
-            if (distance62 + weight36 < distance36) {
-                distance36 = distance62 + weight36;
-                direction36 = direction62;
-            }
-
-            if (distance59 + weight36 < distance36) {
-                distance36 = distance59 + weight36;
-                direction36 = direction59;
+            if (distance51 + weight36 < distance36) {
+                distance36 = distance51 + weight36;
+                direction36 = direction51;
             }
         //}
 
         //if (canVisit32) {
-            if (distance56 + weight32 < distance32) {
-                distance32 = distance56 + weight32;
-                direction32 = direction56;
+            if (distance50 + weight32 < distance32) {
+                distance32 = distance50 + weight32;
+                direction32 = direction50;
             }
 
             if (distance34 + weight32 < distance32) {
@@ -2068,21 +1548,16 @@ public class BellmanFordNavigator extends Globals {
                 direction32 = direction34;
             }
 
-            if (distance54 + weight32 < distance32) {
-                distance32 = distance54 + weight32;
-                direction32 = direction54;
-            }
-
-            if (distance58 + weight32 < distance32) {
-                distance32 = distance58 + weight32;
-                direction32 = direction58;
+            if (distance48 + weight32 < distance32) {
+                distance32 = distance48 + weight32;
+                direction32 = direction48;
             }
         //}
 
         //if (canVisit31) {
-            if (distance55 + weight31 < distance31) {
-                distance31 = distance55 + weight31;
-                direction31 = direction55;
+            if (distance49 + weight31 < distance31) {
+                distance31 = distance49 + weight31;
+                direction31 = direction49;
             }
 
             if (distance33 + weight31 < distance31) {
@@ -2090,21 +1565,16 @@ public class BellmanFordNavigator extends Globals {
                 direction31 = direction33;
             }
 
-            if (distance57 + weight31 < distance31) {
-                distance31 = distance57 + weight31;
-                direction31 = direction57;
-            }
-
-            if (distance54 + weight31 < distance31) {
-                distance31 = distance54 + weight31;
-                direction31 = direction54;
+            if (distance48 + weight31 < distance31) {
+                distance31 = distance48 + weight31;
+                direction31 = direction48;
             }
         //}
 
         //if (canVisit27) {
-            if (distance51 + weight27 < distance27) {
-                distance27 = distance51 + weight27;
-                direction27 = direction51;
+            if (distance47 + weight27 < distance27) {
+                distance27 = distance47 + weight27;
+                direction27 = direction47;
             }
 
             if (distance29 + weight27 < distance27) {
@@ -2112,21 +1582,16 @@ public class BellmanFordNavigator extends Globals {
                 direction27 = direction29;
             }
 
-            if (distance49 + weight27 < distance27) {
-                distance27 = distance49 + weight27;
-                direction27 = direction49;
-            }
-
-            if (distance53 + weight27 < distance27) {
-                distance27 = distance53 + weight27;
-                direction27 = direction53;
+            if (distance45 + weight27 < distance27) {
+                distance27 = distance45 + weight27;
+                direction27 = direction45;
             }
         //}
 
         //if (canVisit26) {
-            if (distance50 + weight26 < distance26) {
-                distance26 = distance50 + weight26;
-                direction26 = direction50;
+            if (distance46 + weight26 < distance26) {
+                distance26 = distance46 + weight26;
+                direction26 = direction46;
             }
 
             if (distance28 + weight26 < distance26) {
@@ -2134,14 +1599,9 @@ public class BellmanFordNavigator extends Globals {
                 direction26 = direction28;
             }
 
-            if (distance52 + weight26 < distance26) {
-                distance26 = distance52 + weight26;
-                direction26 = direction52;
-            }
-
-            if (distance49 + weight26 < distance26) {
-                distance26 = distance49 + weight26;
-                direction26 = direction49;
+            if (distance45 + weight26 < distance26) {
+                distance26 = distance45 + weight26;
+                direction26 = direction45;
             }
         //}
 
@@ -2156,19 +1616,19 @@ public class BellmanFordNavigator extends Globals {
                 direction40 = direction42;
             }
 
-            if (distance64 + weight40 < distance40) {
-                distance40 = distance64 + weight40;
-                direction40 = direction64;
+            if (distance54 + weight40 < distance40) {
+                distance40 = distance54 + weight40;
+                direction40 = direction54;
             }
 
-            if (distance65 + weight40 < distance40) {
-                distance40 = distance65 + weight40;
-                direction40 = direction65;
+            if (distance55 + weight40 < distance40) {
+                distance40 = distance55 + weight40;
+                direction40 = direction55;
             }
 
-            if (distance66 + weight40 < distance40) {
-                distance40 = distance66 + weight40;
-                direction40 = direction66;
+            if (distance56 + weight40 < distance40) {
+                distance40 = distance56 + weight40;
+                direction40 = direction56;
             }
         //}
 
@@ -2183,26 +1643,26 @@ public class BellmanFordNavigator extends Globals {
                 direction35 = direction37;
             }
 
-            if (distance59 + weight35 < distance35) {
-                distance35 = distance59 + weight35;
-                direction35 = direction59;
+            if (distance51 + weight35 < distance35) {
+                distance35 = distance51 + weight35;
+                direction35 = direction51;
             }
 
-            if (distance60 + weight35 < distance35) {
-                distance35 = distance60 + weight35;
-                direction35 = direction60;
+            if (distance52 + weight35 < distance35) {
+                distance35 = distance52 + weight35;
+                direction35 = direction52;
             }
 
-            if (distance61 + weight35 < distance35) {
-                distance35 = distance61 + weight35;
-                direction35 = direction61;
+            if (distance53 + weight35 < distance35) {
+                distance35 = distance53 + weight35;
+                direction35 = direction53;
             }
         //}
 
         //if (canVisit30) {
-            if (distance54 + weight30 < distance30) {
-                distance30 = distance54 + weight30;
-                direction30 = direction54;
+            if (distance48 + weight30 < distance30) {
+                distance30 = distance48 + weight30;
+                direction30 = direction48;
             }
 
             if (distance31 + weight30 < distance30) {
@@ -2215,21 +1675,21 @@ public class BellmanFordNavigator extends Globals {
                 direction30 = direction32;
             }
 
-            if (distance55 + weight30 < distance30) {
-                distance30 = distance55 + weight30;
-                direction30 = direction55;
+            if (distance49 + weight30 < distance30) {
+                distance30 = distance49 + weight30;
+                direction30 = direction49;
             }
 
-            if (distance56 + weight30 < distance30) {
-                distance30 = distance56 + weight30;
-                direction30 = direction56;
+            if (distance50 + weight30 < distance30) {
+                distance30 = distance50 + weight30;
+                direction30 = direction50;
             }
         //}
 
         //if (canVisit25) {
-            if (distance49 + weight25 < distance25) {
-                distance25 = distance49 + weight25;
-                direction25 = direction49;
+            if (distance45 + weight25 < distance25) {
+                distance25 = distance45 + weight25;
+                direction25 = direction45;
             }
 
             if (distance26 + weight25 < distance25) {
@@ -2242,14 +1702,14 @@ public class BellmanFordNavigator extends Globals {
                 direction25 = direction27;
             }
 
-            if (distance50 + weight25 < distance25) {
-                distance25 = distance50 + weight25;
-                direction25 = direction50;
+            if (distance46 + weight25 < distance25) {
+                distance25 = distance46 + weight25;
+                direction25 = direction46;
             }
 
-            if (distance51 + weight25 < distance25) {
-                distance25 = distance51 + weight25;
-                direction25 = direction51;
+            if (distance47 + weight25 < distance25) {
+                distance25 = distance47 + weight25;
+                direction25 = direction47;
             }
         //}
 
@@ -2273,11 +1733,6 @@ public class BellmanFordNavigator extends Globals {
                 distance24 = distance32 + weight24;
                 direction24 = direction32;
             }
-
-            if (distance48 + weight24 < distance24) {
-                distance24 = distance48 + weight24;
-                direction24 = direction48;
-            }
         //}
 
         //if (canVisit23) {
@@ -2294,11 +1749,6 @@ public class BellmanFordNavigator extends Globals {
             if (distance37 + weight23 < distance23) {
                 distance23 = distance37 + weight23;
                 direction23 = direction37;
-            }
-
-            if (distance47 + weight23 < distance23) {
-                distance23 = distance47 + weight23;
-                direction23 = direction47;
             }
 
             if (distance31 + weight23 < distance23) {
@@ -2323,11 +1773,6 @@ public class BellmanFordNavigator extends Globals {
                 direction22 = direction27;
             }
 
-            if (distance46 + weight22 < distance22) {
-                distance22 = distance46 + weight22;
-                direction22 = direction46;
-            }
-
             if (distance41 + weight22 < distance22) {
                 distance22 = distance41 + weight22;
                 direction22 = direction41;
@@ -2343,11 +1788,6 @@ public class BellmanFordNavigator extends Globals {
             if (distance38 + weight21 < distance21) {
                 distance21 = distance38 + weight21;
                 direction21 = direction38;
-            }
-
-            if (distance45 + weight21 < distance21) {
-                distance21 = distance45 + weight21;
-                direction21 = direction45;
             }
 
             if (distance26 + weight21 < distance21) {
@@ -3641,491 +3081,247 @@ public class BellmanFordNavigator extends Globals {
             }
         //}
 
-        //if (canVisit49) {
-            if (distance25 + weight49 < distance49) {
-                distance49 = distance25 + weight49;
-                direction49 = direction25;
-            }
-
-            if (distance26 + weight49 < distance49) {
-                distance49 = distance26 + weight49;
-                direction49 = direction26;
-            }
-
-            if (distance27 + weight49 < distance49) {
-                distance49 = distance27 + weight49;
-                direction49 = direction27;
-            }
-        //}
-
-        //if (canVisit54) {
-            if (distance30 + weight54 < distance54) {
-                distance54 = distance30 + weight54;
-                direction54 = direction30;
-            }
-
-            if (distance31 + weight54 < distance54) {
-                distance54 = distance31 + weight54;
-                direction54 = direction31;
-            }
-
-            if (distance32 + weight54 < distance54) {
-                distance54 = distance32 + weight54;
-                direction54 = direction32;
-            }
-        //}
-
-        //if (canVisit59) {
-            if (distance35 + weight59 < distance59) {
-                distance59 = distance35 + weight59;
-                direction59 = direction35;
-            }
-
-            if (distance36 + weight59 < distance59) {
-                distance59 = distance36 + weight59;
-                direction59 = direction36;
-            }
-
-            if (distance37 + weight59 < distance59) {
-                distance59 = distance37 + weight59;
-                direction59 = direction37;
-            }
-        //}
-
-        //if (canVisit64) {
-            if (distance40 + weight64 < distance64) {
-                distance64 = distance40 + weight64;
-                direction64 = direction40;
-            }
-
-            if (distance41 + weight64 < distance64) {
-                distance64 = distance41 + weight64;
-                direction64 = direction41;
-            }
-
-            if (distance42 + weight64 < distance64) {
-                distance64 = distance42 + weight64;
-                direction64 = direction42;
-            }
-        //}
-
-        //if (canVisit50) {
-            if (distance26 + weight50 < distance50) {
-                distance50 = distance26 + weight50;
-                direction50 = direction26;
-            }
-
-            if (distance49 + weight50 < distance50) {
-                distance50 = distance49 + weight50;
-                direction50 = direction49;
-            }
-
-            if (distance28 + weight50 < distance50) {
-                distance50 = distance28 + weight50;
-                direction50 = direction28;
-            }
-
-            if (distance25 + weight50 < distance50) {
-                distance50 = distance25 + weight50;
-                direction50 = direction25;
-            }
-        //}
-
-        //if (canVisit51) {
-            if (distance27 + weight51 < distance51) {
-                distance51 = distance27 + weight51;
-                direction51 = direction27;
-            }
-
-            if (distance49 + weight51 < distance51) {
-                distance51 = distance49 + weight51;
-                direction51 = direction49;
-            }
-
-            if (distance25 + weight51 < distance51) {
-                distance51 = distance25 + weight51;
-                direction51 = direction25;
-            }
-
-            if (distance29 + weight51 < distance51) {
-                distance51 = distance29 + weight51;
-                direction51 = direction29;
-            }
-        //}
-
-        //if (canVisit55) {
-            if (distance31 + weight55 < distance55) {
-                distance55 = distance31 + weight55;
-                direction55 = direction31;
-            }
-
-            if (distance54 + weight55 < distance55) {
-                distance55 = distance54 + weight55;
-                direction55 = direction54;
-            }
-
-            if (distance33 + weight55 < distance55) {
-                distance55 = distance33 + weight55;
-                direction55 = direction33;
-            }
-
-            if (distance30 + weight55 < distance55) {
-                distance55 = distance30 + weight55;
-                direction55 = direction30;
-            }
-        //}
-
-        //if (canVisit56) {
-            if (distance32 + weight56 < distance56) {
-                distance56 = distance32 + weight56;
-                direction56 = direction32;
-            }
-
-            if (distance54 + weight56 < distance56) {
-                distance56 = distance54 + weight56;
-                direction56 = direction54;
-            }
-
-            if (distance30 + weight56 < distance56) {
-                distance56 = distance30 + weight56;
-                direction56 = direction30;
-            }
-
-            if (distance34 + weight56 < distance56) {
-                distance56 = distance34 + weight56;
-                direction56 = direction34;
-            }
-        //}
-
-        //if (canVisit60) {
-            if (distance59 + weight60 < distance60) {
-                distance60 = distance59 + weight60;
-                direction60 = direction59;
-            }
-
-            if (distance36 + weight60 < distance60) {
-                distance60 = distance36 + weight60;
-                direction60 = direction36;
-            }
-
-            if (distance38 + weight60 < distance60) {
-                distance60 = distance38 + weight60;
-                direction60 = direction38;
-            }
-
-            if (distance35 + weight60 < distance60) {
-                distance60 = distance35 + weight60;
-                direction60 = direction35;
-            }
-        //}
-
-        //if (canVisit61) {
-            if (distance59 + weight61 < distance61) {
-                distance61 = distance59 + weight61;
-                direction61 = direction59;
-            }
-
-            if (distance37 + weight61 < distance61) {
-                distance61 = distance37 + weight61;
-                direction61 = direction37;
-            }
-
-            if (distance35 + weight61 < distance61) {
-                distance61 = distance35 + weight61;
-                direction61 = direction35;
-            }
-
-            if (distance39 + weight61 < distance61) {
-                distance61 = distance39 + weight61;
-                direction61 = direction39;
-            }
-        //}
-
-        //if (canVisit65) {
-            if (distance64 + weight65 < distance65) {
-                distance65 = distance64 + weight65;
-                direction65 = direction64;
-            }
-
-            if (distance41 + weight65 < distance65) {
-                distance65 = distance41 + weight65;
-                direction65 = direction41;
-            }
-
-            if (distance43 + weight65 < distance65) {
-                distance65 = distance43 + weight65;
-                direction65 = direction43;
-            }
-
-            if (distance40 + weight65 < distance65) {
-                distance65 = distance40 + weight65;
-                direction65 = direction40;
-            }
-        //}
-
-        //if (canVisit66) {
-            if (distance64 + weight66 < distance66) {
-                distance66 = distance64 + weight66;
-                direction66 = direction64;
-            }
-
-            if (distance42 + weight66 < distance66) {
-                distance66 = distance42 + weight66;
-                direction66 = direction42;
-            }
-
-            if (distance40 + weight66 < distance66) {
-                distance66 = distance40 + weight66;
-                direction66 = direction40;
-            }
-
-            if (distance44 + weight66 < distance66) {
-                distance66 = distance44 + weight66;
-                direction66 = direction44;
-            }
-        //}
-
         //if (canVisit45) {
-            if (distance38 + weight45 < distance45) {
-                distance45 = distance38 + weight45;
-                direction45 = direction38;
+            if (distance25 + weight45 < distance45) {
+                distance45 = distance25 + weight45;
+                direction45 = direction25;
             }
 
-            if (distance28 + weight45 < distance45) {
-                distance45 = distance28 + weight45;
-                direction45 = direction28;
+            if (distance26 + weight45 < distance45) {
+                distance45 = distance26 + weight45;
+                direction45 = direction26;
             }
 
-            if (distance21 + weight45 < distance45) {
-                distance45 = distance21 + weight45;
-                direction45 = direction21;
-            }
-        //}
-
-        //if (canVisit46) {
-            if (distance43 + weight46 < distance46) {
-                distance46 = distance43 + weight46;
-                direction46 = direction43;
-            }
-
-            if (distance29 + weight46 < distance46) {
-                distance46 = distance29 + weight46;
-                direction46 = direction29;
-            }
-
-            if (distance22 + weight46 < distance46) {
-                distance46 = distance22 + weight46;
-                direction46 = direction22;
-            }
-        //}
-
-        //if (canVisit47) {
-            if (distance39 + weight47 < distance47) {
-                distance47 = distance39 + weight47;
-                direction47 = direction39;
-            }
-
-            if (distance33 + weight47 < distance47) {
-                distance47 = distance33 + weight47;
-                direction47 = direction33;
-            }
-
-            if (distance23 + weight47 < distance47) {
-                distance47 = distance23 + weight47;
-                direction47 = direction23;
+            if (distance27 + weight45 < distance45) {
+                distance45 = distance27 + weight45;
+                direction45 = direction27;
             }
         //}
 
         //if (canVisit48) {
-            if (distance44 + weight48 < distance48) {
-                distance48 = distance44 + weight48;
-                direction48 = direction44;
+            if (distance30 + weight48 < distance48) {
+                distance48 = distance30 + weight48;
+                direction48 = direction30;
             }
 
-            if (distance34 + weight48 < distance48) {
-                distance48 = distance34 + weight48;
-                direction48 = direction34;
+            if (distance31 + weight48 < distance48) {
+                distance48 = distance31 + weight48;
+                direction48 = direction31;
             }
 
-            if (distance24 + weight48 < distance48) {
-                distance48 = distance24 + weight48;
-                direction48 = direction24;
+            if (distance32 + weight48 < distance48) {
+                distance48 = distance32 + weight48;
+                direction48 = direction32;
+            }
+        //}
+
+        //if (canVisit51) {
+            if (distance35 + weight51 < distance51) {
+                distance51 = distance35 + weight51;
+                direction51 = direction35;
+            }
+
+            if (distance36 + weight51 < distance51) {
+                distance51 = distance36 + weight51;
+                direction51 = direction36;
+            }
+
+            if (distance37 + weight51 < distance51) {
+                distance51 = distance37 + weight51;
+                direction51 = direction37;
+            }
+        //}
+
+        //if (canVisit54) {
+            if (distance40 + weight54 < distance54) {
+                distance54 = distance40 + weight54;
+                direction54 = direction40;
+            }
+
+            if (distance41 + weight54 < distance54) {
+                distance54 = distance41 + weight54;
+                direction54 = direction41;
+            }
+
+            if (distance42 + weight54 < distance54) {
+                distance54 = distance42 + weight54;
+                direction54 = direction42;
+            }
+        //}
+
+        //if (canVisit46) {
+            if (distance26 + weight46 < distance46) {
+                distance46 = distance26 + weight46;
+                direction46 = direction26;
+            }
+
+            if (distance45 + weight46 < distance46) {
+                distance46 = distance45 + weight46;
+                direction46 = direction45;
+            }
+
+            if (distance28 + weight46 < distance46) {
+                distance46 = distance28 + weight46;
+                direction46 = direction28;
+            }
+
+            if (distance25 + weight46 < distance46) {
+                distance46 = distance25 + weight46;
+                direction46 = direction25;
+            }
+        //}
+
+        //if (canVisit47) {
+            if (distance27 + weight47 < distance47) {
+                distance47 = distance27 + weight47;
+                direction47 = direction27;
+            }
+
+            if (distance45 + weight47 < distance47) {
+                distance47 = distance45 + weight47;
+                direction47 = direction45;
+            }
+
+            if (distance25 + weight47 < distance47) {
+                distance47 = distance25 + weight47;
+                direction47 = direction25;
+            }
+
+            if (distance29 + weight47 < distance47) {
+                distance47 = distance29 + weight47;
+                direction47 = direction29;
+            }
+        //}
+
+        //if (canVisit49) {
+            if (distance31 + weight49 < distance49) {
+                distance49 = distance31 + weight49;
+                direction49 = direction31;
+            }
+
+            if (distance48 + weight49 < distance49) {
+                distance49 = distance48 + weight49;
+                direction49 = direction48;
+            }
+
+            if (distance33 + weight49 < distance49) {
+                distance49 = distance33 + weight49;
+                direction49 = direction33;
+            }
+
+            if (distance30 + weight49 < distance49) {
+                distance49 = distance30 + weight49;
+                direction49 = direction30;
+            }
+        //}
+
+        //if (canVisit50) {
+            if (distance32 + weight50 < distance50) {
+                distance50 = distance32 + weight50;
+                direction50 = direction32;
+            }
+
+            if (distance48 + weight50 < distance50) {
+                distance50 = distance48 + weight50;
+                direction50 = direction48;
+            }
+
+            if (distance30 + weight50 < distance50) {
+                distance50 = distance30 + weight50;
+                direction50 = direction30;
+            }
+
+            if (distance34 + weight50 < distance50) {
+                distance50 = distance34 + weight50;
+                direction50 = direction34;
             }
         //}
 
         //if (canVisit52) {
-            if (distance28 + weight52 < distance52) {
-                distance52 = distance28 + weight52;
-                direction52 = direction28;
+            if (distance51 + weight52 < distance52) {
+                distance52 = distance51 + weight52;
+                direction52 = direction51;
             }
 
-            if (distance50 + weight52 < distance52) {
-                distance52 = distance50 + weight52;
-                direction52 = direction50;
+            if (distance36 + weight52 < distance52) {
+                distance52 = distance36 + weight52;
+                direction52 = direction36;
             }
 
-            if (distance45 + weight52 < distance52) {
-                distance52 = distance45 + weight52;
-                direction52 = direction45;
+            if (distance38 + weight52 < distance52) {
+                distance52 = distance38 + weight52;
+                direction52 = direction38;
             }
 
-            if (distance26 + weight52 < distance52) {
-                distance52 = distance26 + weight52;
-                direction52 = direction26;
+            if (distance35 + weight52 < distance52) {
+                distance52 = distance35 + weight52;
+                direction52 = direction35;
             }
         //}
 
         //if (canVisit53) {
-            if (distance29 + weight53 < distance53) {
-                distance53 = distance29 + weight53;
-                direction53 = direction29;
-            }
-
             if (distance51 + weight53 < distance53) {
                 distance53 = distance51 + weight53;
                 direction53 = direction51;
             }
 
-            if (distance27 + weight53 < distance53) {
-                distance53 = distance27 + weight53;
-                direction53 = direction27;
+            if (distance37 + weight53 < distance53) {
+                distance53 = distance37 + weight53;
+                direction53 = direction37;
             }
 
-            if (distance46 + weight53 < distance53) {
-                distance53 = distance46 + weight53;
-                direction53 = direction46;
-            }
-        //}
-
-        //if (canVisit57) {
-            if (distance33 + weight57 < distance57) {
-                distance57 = distance33 + weight57;
-                direction57 = direction33;
+            if (distance35 + weight53 < distance53) {
+                distance53 = distance35 + weight53;
+                direction53 = direction35;
             }
 
-            if (distance55 + weight57 < distance57) {
-                distance57 = distance55 + weight57;
-                direction57 = direction55;
-            }
-
-            if (distance47 + weight57 < distance57) {
-                distance57 = distance47 + weight57;
-                direction57 = direction47;
-            }
-
-            if (distance31 + weight57 < distance57) {
-                distance57 = distance31 + weight57;
-                direction57 = direction31;
+            if (distance39 + weight53 < distance53) {
+                distance53 = distance39 + weight53;
+                direction53 = direction39;
             }
         //}
 
-        //if (canVisit58) {
-            if (distance34 + weight58 < distance58) {
-                distance58 = distance34 + weight58;
-                direction58 = direction34;
+        //if (canVisit55) {
+            if (distance54 + weight55 < distance55) {
+                distance55 = distance54 + weight55;
+                direction55 = direction54;
             }
 
-            if (distance56 + weight58 < distance58) {
-                distance58 = distance56 + weight58;
-                direction58 = direction56;
+            if (distance41 + weight55 < distance55) {
+                distance55 = distance41 + weight55;
+                direction55 = direction41;
             }
 
-            if (distance32 + weight58 < distance58) {
-                distance58 = distance32 + weight58;
-                direction58 = direction32;
+            if (distance43 + weight55 < distance55) {
+                distance55 = distance43 + weight55;
+                direction55 = direction43;
             }
 
-            if (distance48 + weight58 < distance58) {
-                distance58 = distance48 + weight58;
-                direction58 = direction48;
-            }
-        //}
-
-        //if (canVisit62) {
-            if (distance60 + weight62 < distance62) {
-                distance62 = distance60 + weight62;
-                direction62 = direction60;
-            }
-
-            if (distance38 + weight62 < distance62) {
-                distance62 = distance38 + weight62;
-                direction62 = direction38;
-            }
-
-            if (distance45 + weight62 < distance62) {
-                distance62 = distance45 + weight62;
-                direction62 = direction45;
-            }
-
-            if (distance36 + weight62 < distance62) {
-                distance62 = distance36 + weight62;
-                direction62 = direction36;
+            if (distance40 + weight55 < distance55) {
+                distance55 = distance40 + weight55;
+                direction55 = direction40;
             }
         //}
 
-        //if (canVisit63) {
-            if (distance61 + weight63 < distance63) {
-                distance63 = distance61 + weight63;
-                direction63 = direction61;
+        //if (canVisit56) {
+            if (distance54 + weight56 < distance56) {
+                distance56 = distance54 + weight56;
+                direction56 = direction54;
             }
 
-            if (distance39 + weight63 < distance63) {
-                distance63 = distance39 + weight63;
-                direction63 = direction39;
+            if (distance42 + weight56 < distance56) {
+                distance56 = distance42 + weight56;
+                direction56 = direction42;
             }
 
-            if (distance37 + weight63 < distance63) {
-                distance63 = distance37 + weight63;
-                direction63 = direction37;
+            if (distance40 + weight56 < distance56) {
+                distance56 = distance40 + weight56;
+                direction56 = direction40;
             }
 
-            if (distance47 + weight63 < distance63) {
-                distance63 = distance47 + weight63;
-                direction63 = direction47;
-            }
-        //}
-
-        //if (canVisit67) {
-            if (distance65 + weight67 < distance67) {
-                distance67 = distance65 + weight67;
-                direction67 = direction65;
-            }
-
-            if (distance43 + weight67 < distance67) {
-                distance67 = distance43 + weight67;
-                direction67 = direction43;
-            }
-
-            if (distance46 + weight67 < distance67) {
-                distance67 = distance46 + weight67;
-                direction67 = direction46;
-            }
-
-            if (distance41 + weight67 < distance67) {
-                distance67 = distance41 + weight67;
-                direction67 = direction41;
-            }
-        //}
-
-        //if (canVisit68) {
-            if (distance66 + weight68 < distance68) {
-                distance68 = distance66 + weight68;
-                direction68 = direction66;
-            }
-
-            if (distance44 + weight68 < distance68) {
-                distance68 = distance44 + weight68;
-                direction68 = direction44;
-            }
-
-            if (distance42 + weight68 < distance68) {
-                distance68 = distance42 + weight68;
-                direction68 = direction42;
-            }
-
-            if (distance48 + weight68 < distance68) {
-                distance68 = distance48 + weight68;
-                direction68 = direction48;
+            if (distance44 + weight56 < distance56) {
+                distance56 = distance44 + weight56;
+                direction56 = direction44;
             }
         //}
 
@@ -4133,6 +3329,48 @@ public class BellmanFordNavigator extends Globals {
         int maxScore = 0;
         int scorePen = 1;
         int currentDistance = rc.getLocation().distanceSquaredTo(target);
+
+        //double score21 = (double) (currentDistance - location21.distanceSquaredTo(target)) / (double) distance21;
+        if ((currentDistance - location21.distanceSquaredTo(target))*scorePen > maxScore*distance21) {
+            bestDirection = direction21;
+            maxScore = (currentDistance - location21.distanceSquaredTo(target));
+            scorePen = distance21;
+        }
+
+        //double score22 = (double) (currentDistance - location22.distanceSquaredTo(target)) / (double) distance22;
+        if ((currentDistance - location22.distanceSquaredTo(target))*scorePen > maxScore*distance22) {
+            bestDirection = direction22;
+            maxScore = (currentDistance - location22.distanceSquaredTo(target));
+            scorePen = distance22;
+        }
+
+        //double score23 = (double) (currentDistance - location23.distanceSquaredTo(target)) / (double) distance23;
+        if ((currentDistance - location23.distanceSquaredTo(target))*scorePen > maxScore*distance23) {
+            bestDirection = direction23;
+            maxScore = (currentDistance - location23.distanceSquaredTo(target));
+            scorePen = distance23;
+        }
+
+        //double score24 = (double) (currentDistance - location24.distanceSquaredTo(target)) / (double) distance24;
+        if ((currentDistance - location24.distanceSquaredTo(target))*scorePen > maxScore*distance24) {
+            bestDirection = direction24;
+            maxScore = (currentDistance - location24.distanceSquaredTo(target));
+            scorePen = distance24;
+        }
+
+        //double score26 = (double) (currentDistance - location26.distanceSquaredTo(target)) / (double) distance26;
+        if ((currentDistance - location26.distanceSquaredTo(target))*scorePen > maxScore*distance26) {
+            bestDirection = direction26;
+            maxScore = (currentDistance - location26.distanceSquaredTo(target));
+            scorePen = distance26;
+        }
+
+        //double score27 = (double) (currentDistance - location27.distanceSquaredTo(target)) / (double) distance27;
+        if ((currentDistance - location27.distanceSquaredTo(target))*scorePen > maxScore*distance27) {
+            bestDirection = direction27;
+            maxScore = (currentDistance - location27.distanceSquaredTo(target));
+            scorePen = distance27;
+        }
 
         //double score28 = (double) (currentDistance - location28.distanceSquaredTo(target)) / (double) distance28;
         if ((currentDistance - location28.distanceSquaredTo(target))*scorePen > maxScore*distance28) {
@@ -4146,6 +3384,20 @@ public class BellmanFordNavigator extends Globals {
             bestDirection = direction29;
             maxScore = (currentDistance - location29.distanceSquaredTo(target));
             scorePen = distance29;
+        }
+
+        //double score31 = (double) (currentDistance - location31.distanceSquaredTo(target)) / (double) distance31;
+        if ((currentDistance - location31.distanceSquaredTo(target))*scorePen > maxScore*distance31) {
+            bestDirection = direction31;
+            maxScore = (currentDistance - location31.distanceSquaredTo(target));
+            scorePen = distance31;
+        }
+
+        //double score32 = (double) (currentDistance - location32.distanceSquaredTo(target)) / (double) distance32;
+        if ((currentDistance - location32.distanceSquaredTo(target))*scorePen > maxScore*distance32) {
+            bestDirection = direction32;
+            maxScore = (currentDistance - location32.distanceSquaredTo(target));
+            scorePen = distance32;
         }
 
         //double score33 = (double) (currentDistance - location33.distanceSquaredTo(target)) / (double) distance33;
@@ -4162,6 +3414,20 @@ public class BellmanFordNavigator extends Globals {
             scorePen = distance34;
         }
 
+        //double score36 = (double) (currentDistance - location36.distanceSquaredTo(target)) / (double) distance36;
+        if ((currentDistance - location36.distanceSquaredTo(target))*scorePen > maxScore*distance36) {
+            bestDirection = direction36;
+            maxScore = (currentDistance - location36.distanceSquaredTo(target));
+            scorePen = distance36;
+        }
+
+        //double score37 = (double) (currentDistance - location37.distanceSquaredTo(target)) / (double) distance37;
+        if ((currentDistance - location37.distanceSquaredTo(target))*scorePen > maxScore*distance37) {
+            bestDirection = direction37;
+            maxScore = (currentDistance - location37.distanceSquaredTo(target));
+            scorePen = distance37;
+        }
+
         //double score38 = (double) (currentDistance - location38.distanceSquaredTo(target)) / (double) distance38;
         if ((currentDistance - location38.distanceSquaredTo(target))*scorePen > maxScore*distance38) {
             bestDirection = direction38;
@@ -4174,6 +3440,20 @@ public class BellmanFordNavigator extends Globals {
             bestDirection = direction39;
             maxScore = (currentDistance - location39.distanceSquaredTo(target));
             scorePen = distance39;
+        }
+
+        //double score41 = (double) (currentDistance - location41.distanceSquaredTo(target)) / (double) distance41;
+        if ((currentDistance - location41.distanceSquaredTo(target))*scorePen > maxScore*distance41) {
+            bestDirection = direction41;
+            maxScore = (currentDistance - location41.distanceSquaredTo(target));
+            scorePen = distance41;
+        }
+
+        //double score42 = (double) (currentDistance - location42.distanceSquaredTo(target)) / (double) distance42;
+        if ((currentDistance - location42.distanceSquaredTo(target))*scorePen > maxScore*distance42) {
+            bestDirection = direction42;
+            maxScore = (currentDistance - location42.distanceSquaredTo(target));
+            scorePen = distance42;
         }
 
         //double score43 = (double) (currentDistance - location43.distanceSquaredTo(target)) / (double) distance43;
@@ -4272,90 +3552,6 @@ public class BellmanFordNavigator extends Globals {
             bestDirection = direction56;
             maxScore = (currentDistance - location56.distanceSquaredTo(target));
             scorePen = distance56;
-        }
-
-        //double score57 = (double) (currentDistance - location57.distanceSquaredTo(target)) / (double) distance57;
-        if ((currentDistance - location57.distanceSquaredTo(target))*scorePen > maxScore*distance57) {
-            bestDirection = direction57;
-            maxScore = (currentDistance - location57.distanceSquaredTo(target));
-            scorePen = distance57;
-        }
-
-        //double score58 = (double) (currentDistance - location58.distanceSquaredTo(target)) / (double) distance58;
-        if ((currentDistance - location58.distanceSquaredTo(target))*scorePen > maxScore*distance58) {
-            bestDirection = direction58;
-            maxScore = (currentDistance - location58.distanceSquaredTo(target));
-            scorePen = distance58;
-        }
-
-        //double score59 = (double) (currentDistance - location59.distanceSquaredTo(target)) / (double) distance59;
-        if ((currentDistance - location59.distanceSquaredTo(target))*scorePen > maxScore*distance59) {
-            bestDirection = direction59;
-            maxScore = (currentDistance - location59.distanceSquaredTo(target));
-            scorePen = distance59;
-        }
-
-        //double score60 = (double) (currentDistance - location60.distanceSquaredTo(target)) / (double) distance60;
-        if ((currentDistance - location60.distanceSquaredTo(target))*scorePen > maxScore*distance60) {
-            bestDirection = direction60;
-            maxScore = (currentDistance - location60.distanceSquaredTo(target));
-            scorePen = distance60;
-        }
-
-        //double score61 = (double) (currentDistance - location61.distanceSquaredTo(target)) / (double) distance61;
-        if ((currentDistance - location61.distanceSquaredTo(target))*scorePen > maxScore*distance61) {
-            bestDirection = direction61;
-            maxScore = (currentDistance - location61.distanceSquaredTo(target));
-            scorePen = distance61;
-        }
-
-        //double score62 = (double) (currentDistance - location62.distanceSquaredTo(target)) / (double) distance62;
-        if ((currentDistance - location62.distanceSquaredTo(target))*scorePen > maxScore*distance62) {
-            bestDirection = direction62;
-            maxScore = (currentDistance - location62.distanceSquaredTo(target));
-            scorePen = distance62;
-        }
-
-        //double score63 = (double) (currentDistance - location63.distanceSquaredTo(target)) / (double) distance63;
-        if ((currentDistance - location63.distanceSquaredTo(target))*scorePen > maxScore*distance63) {
-            bestDirection = direction63;
-            maxScore = (currentDistance - location63.distanceSquaredTo(target));
-            scorePen = distance63;
-        }
-
-        //double score64 = (double) (currentDistance - location64.distanceSquaredTo(target)) / (double) distance64;
-        if ((currentDistance - location64.distanceSquaredTo(target))*scorePen > maxScore*distance64) {
-            bestDirection = direction64;
-            maxScore = (currentDistance - location64.distanceSquaredTo(target));
-            scorePen = distance64;
-        }
-
-        //double score65 = (double) (currentDistance - location65.distanceSquaredTo(target)) / (double) distance65;
-        if ((currentDistance - location65.distanceSquaredTo(target))*scorePen > maxScore*distance65) {
-            bestDirection = direction65;
-            maxScore = (currentDistance - location65.distanceSquaredTo(target));
-            scorePen = distance65;
-        }
-
-        //double score66 = (double) (currentDistance - location66.distanceSquaredTo(target)) / (double) distance66;
-        if ((currentDistance - location66.distanceSquaredTo(target))*scorePen > maxScore*distance66) {
-            bestDirection = direction66;
-            maxScore = (currentDistance - location66.distanceSquaredTo(target));
-            scorePen = distance66;
-        }
-
-        //double score67 = (double) (currentDistance - location67.distanceSquaredTo(target)) / (double) distance67;
-        if ((currentDistance - location67.distanceSquaredTo(target))*scorePen > maxScore*distance67) {
-            bestDirection = direction67;
-            maxScore = (currentDistance - location67.distanceSquaredTo(target));
-            scorePen = distance67;
-        }
-
-        //double score68 = (double) (currentDistance - location68.distanceSquaredTo(target)) / (double) distance68;
-        if ((currentDistance - location68.distanceSquaredTo(target))*scorePen > maxScore*distance68) {
-            bestDirection = direction68;
-            maxScore = (currentDistance - location68.distanceSquaredTo(target));
-            scorePen = distance68;
         }
 
         return bestDirection;

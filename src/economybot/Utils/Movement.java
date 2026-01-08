@@ -19,8 +19,9 @@ public class Movement extends Globals {
         if (targetLoc == null || rc.getLocation().equals(targetLoc) || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
         }
-
+        System.out.println(Clock.getBytecodeNum());
         Navigator.moveTo(targetLoc, true);
+        System.out.println(Clock.getBytecodeNum());
     }
 
     public static void init() {
