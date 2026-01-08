@@ -2,7 +2,6 @@ package economybot;
 
 import battlecode.common.*;
 
-import economybot.Roles.Bodyguard;
 import economybot.Utils.*;
 
 public class RobotPlayer {
@@ -21,8 +20,7 @@ public class RobotPlayer {
 
                 switch (rc.getType()){
                     case UnitType.BABY_RAT:
-                        if (rc.getID() == Comms.getBodyguard()) Bodyguard.run();
-                        else Baby.run();
+                        Baby.run();
                         break;
 
                     case UnitType.RAT_KING:

@@ -1,7 +1,6 @@
 package economybot;
 
 import battlecode.common.*;
-import economybot.Roles.Bodyguard;
 import scala.Console;
 import economybot.Utils.*;
 import economybot.Roles.Miner;
