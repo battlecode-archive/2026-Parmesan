@@ -27,6 +27,7 @@ class MapKnown {
 public class Vision extends Globals {
     static int[][] lastSeen;
     static MapKnown[][] map;
+    static RobotInfo[] enemies;
 
     public static void lookAround () throws GameActionException {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
@@ -147,6 +148,19 @@ public class Vision extends Globals {
         for (int i = 1; i < 8; i++) if (score[i] > score[best]) best = i;
         //System.out.println(Clock.getBytecodeNum());
         return directions[best];
+    }
+
+    public static void senseNearbyEnemies() throws GameActionException {
+        enemies = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+    }
+
+    public static boolean seenByEnemies() throws GameActionException{
+        for (RobotInfo ri: enemies) {
+            if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void placeTrap (MapLocation loc, TrapType trap) throws  GameActionException {
