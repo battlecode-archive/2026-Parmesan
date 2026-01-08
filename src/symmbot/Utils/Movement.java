@@ -1,4 +1,4 @@
-package economybottest.Utils;
+package symmbot.Utils;
 
 import battlecode.common.*;
 import java.util.*;

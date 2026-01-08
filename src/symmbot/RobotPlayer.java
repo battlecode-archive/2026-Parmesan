@@ -1,8 +1,8 @@
-package symbot;
+package symmbot;
 
 import battlecode.common.*;
 
-import symbot.Utils.*;
+import symmbot.Utils.*;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

@@ -1,4 +1,4 @@
-package economybottest.Utils;
+package symmbot.Utils;
 
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;

@@ -1,7 +1,7 @@
-package symbot;
+package symmbot;
 
 import battlecode.common.*;
-import symbot.Utils.*;
+import symmbot.Utils.*;
 
 public class King extends Globals {
     static boolean builtRat;
@@ -13,11 +13,13 @@ public class King extends Globals {
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
-        // Find the id of it's bodyguard
-        int bodyguard = Comms.getBodyguard();
-        boolean foundBodyguard = false;
-        for (RobotInfo bot:nearbyRobots) if (bot.getID() == bodyguard) {
-            foundBodyguard = true;
+        // Check for symmetry updates
+        for (Message msg:rc.readSqueaks(-1)) {
+            if (msg.getBytes() < 8) {
+                int curr = rc.readSharedArray(10);
+                curr |= msg.getBytes();
+                rc.writeSharedArray(10, curr);
+            }
         }
         builtRat = false;
         // Place traps now
@@ -66,15 +68,10 @@ public class King extends Globals {
                 }
             }
         }
-        if (!foundBodyguard) rc.setIndicatorString("Need a bodyguard");
         if (ptr > 0) {
             // Can build something
             int choice = rng.nextInt(ptr);
-            if (!foundBodyguard && rc.canBuildRat(poss[choice])) {
-                rc.buildRat(poss[choice]);
-                RobotInfo robot = rc.senseRobotAtLocation(poss[choice]);
-                Comms.setBodyguard(robot.getID());
-            } else if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
+            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
                 rc.buildRat(poss[choice]);
             }
         }
@@ -85,7 +82,7 @@ public class King extends Globals {
             // get the score
             MapLocation curr = rc.getLocation().add(dir);
             int currScore = 0;
-            for (RobotInfo robot:nearbyRobots) if (robot.getID() != bodyguard) {
+            for (RobotInfo robot:nearbyRobots) {
                 int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
                 if (robot.getType() == UnitType.CAT) {
                     currScore += 100*penalty;

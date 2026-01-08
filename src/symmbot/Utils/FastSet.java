@@ -1,4 +1,4 @@
-package symbot.Utils;
+package symmbot.Utils;
 
 import battlecode.common.MapLocation;
 
