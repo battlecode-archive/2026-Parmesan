@@ -14,12 +14,20 @@ public class Baby extends Globals {
     static MapLocation approx = null;
     static int pray = 0;
     static boolean kingFound = false;
+    static boolean miner = false;
 
     public static boolean wantToTurn () { return !kingFound;}
 
     public static void run () throws GameActionException {
         if (spawn == null) {
             spawn = rc.getLocation();
+            if (rc.readSharedArray(4) > attackerNumber && rc.getID()%2 == 0) {
+                miner = true;
+            }
+        }
+        if (miner) {
+            Miner.run();
+            return;
         }
         if (rc.getID()%2 == 0) {
             Miner.run();

@@ -11,6 +11,8 @@ public class Globals {
     public static final int safeCheeseReserve = 400;
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
+    public static final int cheeseCapacity = 10;
+    public static final int attackerNumber = 20;
 
     public static Random rng;
     public static int roundNum;
