@@ -8,13 +8,13 @@ public class Movement extends Globals {
     static MapLocation targetLoc = null;
     static ArrayList<MapLocation> explorePoints = new ArrayList<>();
 
-    public static void indicateAllExplorePoints(RobotController rc) throws GameActionException {
+    public static void indicateAllExplorePoints() throws GameActionException {
         for (MapLocation loc : explorePoints) {
             rc.setIndicatorDot(loc, 100, 255, 255);
         }
     }
 
-    public static void explore(RobotController rc) throws GameActionException {
+    public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
         if (targetLoc == null || rc.getLocation().equals(targetLoc) || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
@@ -37,6 +37,13 @@ public class Movement extends Globals {
                 explorePoints.add(locTR);
             }
         }
+    }
+
+    public static void circle (MapLocation loc) throws GameActionException {
+        if (!rc.isMovementReady()) return;
+        MapLocation target = loc.add(rc.getLocation().directionTo(loc).rotateLeft());
+        if (!rc.onTheMap(target)) target = loc;
+        Navigator.moveTo(target, false);
     }
 
 }

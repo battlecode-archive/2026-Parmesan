@@ -11,7 +11,9 @@ public class Bodyguard extends Globals {
         king = kingLocation();
         rc.setIndicatorDot(rc.getLocation(), 0, 255, 0);
         if (rc.getLocation().distanceSquaredTo(king) > 15) Navigator.moveTo(king, true);
-        if (rc.isTurningReady() && rng.nextInt(4) == 0) rc.turn(directions[rng.nextInt(8)]);
+        if (rc.isTurningReady() && rng.nextInt(4) == 0) {
+            Vision.turn(directions[rng.nextInt(8)]);
+        }
         MapLocation maploc = null;
         int dist = 100;
         for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && robot.getType() == UnitType.BABY_RAT) {

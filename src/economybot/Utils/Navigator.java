@@ -51,8 +51,7 @@ public class Navigator extends Globals {
                 }
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn() && bellmanFordDirection != rc.getDirection()) {
-                        rc.turn(bellmanFordDirection);
-                        Vision.lookAround();
+                        Vision.turn(bellmanFordDirection);
                     }
                     rc.move(bellmanFordDirection);
                 }

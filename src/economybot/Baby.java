@@ -25,8 +25,7 @@ public class Baby extends Globals {
                 if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
                     kingFound = true;
                     Direction dir = rc.getLocation().directionTo(ri.location);
-                    rc.turn(dir);
-                    Vision.lookAround();
+                    Vision.turn(dir);
                     break;
                 }
             }

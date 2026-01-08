@@ -3,6 +3,7 @@ package economybot.Utils;
 import battlecode.common.*;
 
 import java.awt.*;
+import java.util.Map;
 
 class MapKnown {
     boolean isPassable, isWall, isDirt, hasCheeseMine;
@@ -43,6 +44,11 @@ public class Vision extends Globals {
                 map[x][y].hasCheeseMine = mi.hasCheeseMine();
             }
         }
+    }
+
+    public static void turn (Direction dir) throws GameActionException {
+        rc.turn(dir);
+        lookAround();
     }
 
     public static Direction bestTurn () throws GameActionException {
@@ -160,6 +166,13 @@ public class Vision extends Globals {
         map[loc.x][loc.y].isPassable = false;
     }
 
+    public static void pickUpCheese (MapLocation loc) {
+        if (map[loc.x][loc.y] == null)
+            map[loc.x][loc.y] = new MapKnown();
+        map[loc.x][loc.y].cheeseAmount = 0;
+
+    }
+
     public static boolean canSenseLocation (MapLocation loc) {
         return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
     }
@@ -169,13 +182,14 @@ public class Vision extends Globals {
     }
 
     public static boolean isDirt (MapLocation loc) {
-        return false; // TODO: IGNORE DIRT FOR NOW
-        //return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
+        return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
     }
 
     public static boolean isWall (MapLocation loc) {
         return map[loc.x][loc.y].isWall;
     }
+
+    public static boolean isMine (MapLocation loc) { return map[loc.x][loc.y].hasCheeseMine;}
 
 
     public static void init () {
