@@ -30,7 +30,7 @@ public class Miner extends Globals {
                 }
             }
         }
-        if (rc.getGlobalCheese() < rc.getRawCheese()*10){
+        if (cheeseThreshold <= rc.getRawCheese()){
             Navigator.moveTo(closestKing(), true);
             if (rc.canTransferCheese(closestKing(), rc.getRawCheese()))
                 rc.transferCheese(closestKing(), rc.getRawCheese());

@@ -25,6 +25,7 @@ public class Baby extends Globals {
             if (bots > attackerNumber && rc.getID()%2 == 0) {
                 miner = true;
             }
+            miner = true;
         }
         if (miner) {
             Miner.run();
