@@ -14,11 +14,31 @@ public class Baby extends Globals {
     static int turnsStuck = 0;
     static int bestDist;
     static int approxRound = 0;
-    static int pray = 0;
     static boolean kingFound = false;
     static boolean miner = false;
 
     public static boolean wantToTurn () { return !kingFound;}
+
+    public static MapLocation newRush() throws GameActionException {
+        int knownSym = rc.readSharedArray(10);
+        MapLocation[] todo = new MapLocation[3];
+        int ptr = 0;
+        int X = rc.getMapWidth()-1, Y = rc.getMapHeight()-1;
+        if ((knownSym&1) == 0) {
+            // horizontal
+            todo[ptr++] = new MapLocation(spawn.x, Y-spawn.y);
+        }
+        if ((knownSym&2) == 0) {
+            // vertical
+            todo[ptr++] = new MapLocation(X-spawn.x, spawn.y);
+        }
+        if ((knownSym&4) == 0) {
+            // rotational
+            todo[ptr++] = new MapLocation(X-spawn.x, Y-spawn.y);
+        }
+        int pray = rng.nextInt(ptr);
+        return todo[pray];
+    }
 
     public static void run () throws GameActionException {
         if (spawn == null) {
@@ -48,26 +68,12 @@ public class Baby extends Globals {
         if (true) {
             // guess symmetry
             if (rush == null) {
-                pray = rng.nextInt(3);
-                if (pray == 0) {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, spawn.y);
-                } else if (pray == 1) {
-                    rush = new MapLocation(spawn.x, mapHeight - spawn.y - 1);
-                } else {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
-                }
+                rush = newRush();
                 bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2))) {
                 turnsStuck = 0;
-                pray = (pray+1)%3;
-                if (pray == 0) {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, spawn.y);
-                } else if (pray == 1) {
-                    rush = new MapLocation(spawn.x, mapHeight - spawn.y - 1);
-                } else {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
-                }
+                rush = newRush();
                 bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             if (!kingFound && approx != null && rc.getLocation().isWithinDistanceSquared(approx, 2)) {
@@ -75,14 +81,7 @@ public class Baby extends Globals {
             }
             if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2) || turnsStuck > 19)) {
                 turnsStuck = 0;
-                pray = (pray+1)%3;
-                if (pray == 0) {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, spawn.y);
-                } else if (pray == 1) {
-                    rush = new MapLocation(spawn.x, mapHeight - spawn.y - 1);
-                } else {
-                    rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
-                }
+                rush = newRush();
                 bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             // if it can see the enemy king, direct it towards it

@@ -8,7 +8,61 @@ public class Miner extends Globals {
     static MapLocation cheese = null;
     static MapLocation mine = null;
 
+    static int knownSym = 0;
+
     public static void run () throws GameActionException {
+        // check which symmetries to eliminate
+        int X = rc.getMapWidth()-1, Y = rc.getMapHeight()-1;
+        for (MapInfo loc:surroundings) {
+            MapLocation mloc = loc.getMapLocation();
+            MapLocation sym;
+            if (loc.isWall()) {
+                // horizontal
+                sym = new MapLocation(mloc.x, Y-mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.isWall()) knownSym |= 1;
+                }
+                // vertical
+                sym = new MapLocation(X-mloc.x, mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.isWall()) knownSym |= 2;
+                }
+                // rotational
+                sym = new MapLocation(X-mloc.x, Y-mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.isWall()) knownSym |= 4;
+                }
+            }
+            if (loc.hasCheeseMine()) {
+                // horizontal
+                sym = new MapLocation(mloc.x, Y-mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.hasCheeseMine()) knownSym |= 1;
+                }
+                // vertical
+                sym = new MapLocation(X-mloc.x, mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.hasCheeseMine()) knownSym |= 2;
+                }
+                // rotational
+                sym = new MapLocation(X-mloc.x, Y-mloc.y);
+                if (rc.canSenseLocation(sym)) {
+                    MapInfo test = rc.senseMapInfo(sym);
+                    if (!test.hasCheeseMine()) knownSym |= 4;
+                }
+            }
+        }
+        if (knownSym > 0) {
+            // have something to contribute
+            if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
+                rc.squeak(knownSym);
+            }
+        }
         if (cheese != null) {
             boolean nocheese = false;
             if (Vision.getCheese(cheese) <= 0) {
