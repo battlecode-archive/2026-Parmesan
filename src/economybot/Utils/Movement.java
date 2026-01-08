@@ -7,6 +7,8 @@ public class Movement extends Globals {
 
     static MapLocation targetLoc = null;
     static ArrayList<MapLocation> explorePoints = new ArrayList<>();
+    static int turnsStuck = 0;
+    static int bestDist;
 
     public static void indicateAllExplorePoints() throws GameActionException {
         for (MapLocation loc : explorePoints) {
@@ -16,12 +18,19 @@ public class Movement extends Globals {
 
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
+            turnsStuck = 0;
+            bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
         }
         System.out.println(Clock.getBytecodeNum());
         Navigator.moveTo(targetLoc, true);
         System.out.println(Clock.getBytecodeNum());
+        int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
+        if (newDist < bestDist) {
+            bestDist = newDist;
+            turnsStuck = 0;
+        } else turnsStuck++;
     }
 
     public static void init() {
