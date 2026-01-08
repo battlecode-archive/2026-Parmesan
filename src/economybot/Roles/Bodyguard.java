@@ -8,7 +8,8 @@ public class Bodyguard extends Globals {
 
     public static void run () throws GameActionException {
         // Search for king location
-        king = kingLocation();
+        king = closestKing();
+        if (king == null) king = rc.getLocation();
         rc.setIndicatorDot(rc.getLocation(), 0, 255, 0);
         if (rc.getLocation().distanceSquaredTo(king) > 15) Navigator.moveTo(king, true);
         if (rc.isTurningReady() && rng.nextInt(4) == 0) {

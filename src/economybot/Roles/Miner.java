@@ -14,25 +14,51 @@ public class Miner extends Globals {
             if (rc.canPickUpCheese(cheese)) {
                 rc.pickUpCheese(cheese);
                 Vision.pickUpCheese(cheese);
+                cheese = null;
                 if (rc.canTurn()) {
-                    Vision.turn(rc.getLocation().directionTo(mine));
+                    if (mine == null) {
+                        Vision.turn(Vision.bestTurn());
+                        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+                            if (Vision.isMine(mi.getMapLocation())) {
+                                mine = mi.getMapLocation();
+                            }
+                        }
+                    } else if (rc.getLocation().equals(mine)) {
+                        Vision.turn(Vision.bestTurn());
+                    } else
+                        Vision.turn(rc.getLocation().directionTo(mine));
                 }
             }
+        }
+        if (rc.getGlobalCheese() < rc.getRawCheese()*10){
+            Navigator.moveTo(closestKing(), true);
+            return;
         }
         if (mine != null) {
             Movement.circle(mine);
             if (rc.canTurn()) {
                 Direction dir = Vision.bestTurn();
                 Vision.turn(dir);
+                for (MapInfo mi: rc.senseNearbyMapInfos()) {
+                    if (Vision.getCheese(mi.getMapLocation()) > 0) {
+                        cheese = mi.getMapLocation();
+                        break;
+                    }
+                }
             }
+            return;
         }
         Movement.explore();
         Movement.indicateAllExplorePoints();
         Vision.lookAround();
-        for (MapLocation ml: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), rc.getType().visionConeRadiusSquared)) {
-            if (Vision.isMine(ml)) {
-                mine = ml;
+
+        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+            if (Vision.isMine(mi.getMapLocation())) {
+                mine = mi.getMapLocation();
                 break;
+            }
+            if (cheese == null && Vision.getCheese(mi.getMapLocation()) > 0) {
+                cheese = mi.getMapLocation();
             }
         }
     }

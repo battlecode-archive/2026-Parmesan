@@ -1,8 +1,10 @@
 package economybot;
 
 import battlecode.common.*;
+import economybot.Roles.Bodyguard;
 import scala.Console;
 import economybot.Utils.*;
+import economybot.Roles.Miner;
 
 import java.awt.*;
 
@@ -18,6 +20,10 @@ public class Baby extends Globals {
     public static void run () throws GameActionException {
         if (spawn == null) {
             spawn = rc.getLocation();
+        }
+        if (rc.getID()%2 == 0) {
+            Miner.run();
+            return;
         }
 
         if (rc.canTurn()) {
@@ -101,17 +107,6 @@ public class Baby extends Globals {
 //            Attack.trapBaby(rc);
 //            Attack.attackBaby(rc);
 
-
-
-
-
-
-
-
-            if (rc.getGlobalCheese()< rc.getRawCheese()*10){
-                //go back to king
-
-            }
         }
     }
 }

@@ -63,7 +63,7 @@ public class Globals {
 
         rng = new Random(rc.getID());
 
-        roundNum = rc.getRoundNum();
+        roundNum = rc.getRoundNum()-1;
     }
 
     public static void startTurn () throws GameActionException {
@@ -97,11 +97,13 @@ public class Globals {
         return new MapLocation[] {loc};
     }
 
-    public static int getBodyguard() throws GameActionException {
-        return (rc.readSharedArray(0) << 10) + rc.readSharedArray(1);
-    }
-
-    public static MapLocation kingLocation() throws GameActionException {
-        return new MapLocation(rc.readSharedArray(2), rc.readSharedArray(3));
+    public static MapLocation closestKing() throws GameActionException {
+        int closest = 0;
+        for (int i = 1; i < 5; i++) {
+            if (kingPos[i] == null) break;
+            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
+                closest = i;
+        }
+        return kingPos[closest];
     }
 }

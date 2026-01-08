@@ -6,24 +6,15 @@ import economybot.Utils.*;
 public class King extends Globals {
     static boolean builtRat;
 
-    public static void setBodyguard(int id) throws GameActionException {
-        int a = (id >> 10);
-        int b = id - (a << 10);
-        rc.writeSharedArray(0, a);
-        rc.writeSharedArray(1, b);
-    }
 
-    public static void setLocation() throws GameActionException {
-        rc.writeSharedArray(2, rc.getLocation().x);
-        rc.writeSharedArray(3, rc.getLocation().y);
-    }
+
 
     static int lastCatTrap = -5;
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
         // Find the id of it's bodyguard
-        int bodyguard = getBodyguard();
+        int bodyguard = Comms.getBodyguard();
         boolean foundBodyguard = false;
         for (RobotInfo bot:nearbyRobots) if (bot.getID() == bodyguard) {
             foundBodyguard = true;
@@ -82,7 +73,7 @@ public class King extends Globals {
             if (!foundBodyguard && rc.canBuildRat(poss[choice])) {
                 rc.buildRat(poss[choice]);
                 RobotInfo robot = rc.senseRobotAtLocation(poss[choice]);
-                setBodyguard(robot.getID());
+                Comms.setBodyguard(robot.getID());
             } else if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
                 rc.buildRat(poss[choice]);
             }
@@ -119,6 +110,5 @@ public class King extends Globals {
         for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && rc.canAttack(robot.getLocation())) {
             rc.attack(robot.getLocation());
         }
-        setLocation();
     }
 }

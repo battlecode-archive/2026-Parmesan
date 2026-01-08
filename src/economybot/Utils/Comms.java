@@ -12,13 +12,13 @@ public class Comms extends Globals {
 
     public static void init () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
-            rc.writeSharedArray(63, 64);
+            rc.writeSharedArray(63, 1);
         }
     }
     public static void startTurn () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
             // Locations
-            int x = getNumKings();
+            int x = (rc.readSharedArray(63)>>3*(rc.getRoundNum()%3))%8;
             rc.writeSharedArray(2*x, rc.getLocation().x);
             rc.writeSharedArray(2*x+1, rc.getLocation().y);
 
@@ -26,15 +26,15 @@ public class Comms extends Globals {
             switch (roundNum%3) {
                 case 0:
                     v += 1;
-                    v &= 455; // (1<<9)-1-(8+16+32)
+                    v &= 0b111000111;
                     break;
                 case 1:
                     v += 8;
-                    v &= 63; // (1<<6)-1
+                    v &= 0b111111;
                     break;
                 case 2:
                     v += 64;
-                    v &= 504; // (1<<9)-1-(1+2+4)
+                    v &= 0b111111000;
             }
             rc.writeSharedArray(63, v);
         } else {
@@ -49,5 +49,14 @@ public class Comms extends Globals {
     }
     public static int getNumKings () throws GameActionException {
         return (rc.readSharedArray(63)>>3*((rc.getRoundNum()+2)%3))%8;
+    }
+    public static void setBodyguard(int id) throws GameActionException {
+        int a = (id >> 10);
+        int b = id - (a << 10);
+        rc.writeSharedArray(10, a);
+        rc.writeSharedArray(11, b);
+    }
+    public static int getBodyguard() throws GameActionException {
+        return (rc.readSharedArray(10) << 10) + rc.readSharedArray(11);
     }
 }

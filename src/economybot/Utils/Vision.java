@@ -29,8 +29,7 @@ public class Vision extends Globals {
     static MapKnown[][] map;
 
     public static void lookAround () throws GameActionException {
-        MapInfo[] mis = surroundings;
-        for (MapInfo mi : mis) {
+        for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
             lastSeen[x][y] = roundNum;
             if (map[x][y] == null)
@@ -189,8 +188,15 @@ public class Vision extends Globals {
         return map[loc.x][loc.y].isWall;
     }
 
+    public static boolean isPassableWithDig (MapLocation loc) {
+        return !map[loc.x][loc.y].isWall;
+    }
+
     public static boolean isMine (MapLocation loc) { return map[loc.x][loc.y].hasCheeseMine;}
 
+    public static int getCheese (MapLocation loc) {
+        return map[loc.x][loc.y].cheeseAmount;
+    }
 
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];

@@ -21,7 +21,7 @@ public class RobotPlayer {
 
                 switch (rc.getType()){
                     case UnitType.BABY_RAT:
-                        if (rc.getID() == Globals.getBodyguard()) Bodyguard.run();
+                        if (rc.getID() == Comms.getBodyguard()) Bodyguard.run();
                         else Baby.run();
                         break;
 
