@@ -12,6 +12,7 @@ public class Baby extends Globals {
     static MapLocation spawn = null;
     static MapLocation rush = null;
     static MapLocation approx = null;
+    static int approxRound = 0;
     static int pray = 0;
     static boolean kingFound = false;
     static boolean miner = false;
@@ -89,13 +90,19 @@ public class Baby extends Globals {
             // read the sqeauks
             for (Message message:rc.readSqueaks(-1)) {
                 int m = message.getBytes();
-                approx = new MapLocation(m/1000, m%1000);
+                int r = m/10000;
+                int x = (m%10000)/100;
+                int y = m%100;
+                if (r > approxRound) {
+                    approxRound = r;
+                    approx = new MapLocation(x, y);
+                }
             }
             if (kingFound) {
-                int msg = 1000*rush.x + rush.y;
+                int msg = 10000*(rc.getRoundNum() + 20) + 100*rush.x + rush.y;
                 rc.squeak(msg);
             } else if (approx != null) {
-                int msg = 1000*approx.x + approx.y;
+                int msg = 10000*approxRound + 100*approx.x + approx.y;
                 rc.squeak(msg);
             }
             // no need to return, should be suicidal
