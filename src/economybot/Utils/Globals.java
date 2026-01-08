@@ -12,7 +12,7 @@ public class Globals {
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
     public static final int cheeseThreshold = 50;
-    public static final int attackerNumber = 20;
+    public static final int attackerNumber = 3;
 
     public static Random rng;
     public static int roundNum;
