@@ -161,7 +161,7 @@ public class BugNavigator extends Globals {
         }
 
         if (rc.canMove(direction)) {
-            if (canTurn && rc.canTurn() && direction != rc.getDirection()) {
+            if (canTurn && rc.canTurn()) {
                 Vision.turn(direction);
             }
             rc.move(direction);
