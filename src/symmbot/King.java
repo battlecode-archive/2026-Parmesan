@@ -71,7 +71,7 @@ public class King extends Globals {
         if (ptr > 0) {
             // Can build something
             int choice = rng.nextInt(ptr);
-            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
+            if (rc.getCurrentRatCost() <= 20 || rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
                 rc.buildRat(poss[choice]);
             }
         }
