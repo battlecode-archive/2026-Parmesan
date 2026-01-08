@@ -12,6 +12,8 @@ public class Baby extends Globals {
     static MapLocation spawn = null;
     static MapLocation rush = null;
     static MapLocation approx = null;
+    static int turnsStuck = 0;
+    static int bestDist;
     static int approxRound = 0;
     static int pray = 0;
     static boolean kingFound = false;
@@ -55,8 +57,10 @@ public class Baby extends Globals {
                 } else {
                     rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
                 }
+                bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
-            if (!kingFound && rc.getLocation().isWithinDistanceSquared(rush, 2)) {
+            if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2))) {
+                turnsStuck = 0;
                 pray = (pray+1)%3;
                 if (pray == 0) {
                     rush = new MapLocation(mapWidth - spawn.x - 1, spawn.y);
@@ -65,11 +69,13 @@ public class Baby extends Globals {
                 } else {
                     rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
                 }
+                bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             if (!kingFound && approx != null && rc.getLocation().isWithinDistanceSquared(approx, 2)) {
                 approx = new MapLocation(approx.x + rng.nextInt()%3, approx.y + rng.nextInt()%3);
             }
-            if (!kingFound && rc.getLocation().isWithinDistanceSquared(rush, 2)) {
+            if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2) || turnsStuck > 19)) {
+                turnsStuck = 0;
                 pray = (pray+1)%3;
                 if (pray == 0) {
                     rush = new MapLocation(mapWidth - spawn.x - 1, spawn.y);
@@ -78,6 +84,7 @@ public class Baby extends Globals {
                 } else {
                     rush = new MapLocation(mapWidth - spawn.x - 1, mapHeight - spawn.y - 1);
                 }
+                bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             // if it can see the enemy king, direct it towards it
             for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
@@ -109,7 +116,14 @@ public class Baby extends Globals {
             if (rush != null) {
                 if (kingFound) Navigator.moveTo(rush, false);
                 else if (approx != null) Navigator.moveTo(approx, true);
-                else Navigator.moveTo(rush, true);
+                else {
+                    Navigator.moveTo(rush, true);
+                    int newDist = rc.getLocation().distanceSquaredTo(rush);
+                    if (newDist < bestDist) {
+                        bestDist = newDist;
+                        turnsStuck = 0;
+                    } else turnsStuck++;
+                }
             }
 
             // first attack king
