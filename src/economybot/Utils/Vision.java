@@ -49,6 +49,7 @@ public class Vision extends Globals {
     }
 
     public static void turn (Direction dir) throws GameActionException {
+        if (dir.equals(Direction.CENTER) || dir.equals(rc.getDirection())) return;
         rc.turn(dir);
         lookAround();
     }
