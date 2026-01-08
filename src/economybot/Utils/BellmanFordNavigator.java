@@ -69,397 +69,397 @@ public class BellmanFordNavigator extends Globals {
             return null;
         }
 
-        int distance1 = 1_000_000;
+        int distance1 = 10_000;
         Direction direction1 = null;
-        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : 1) : 1_000_000;
+        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : 1) : 10_000;
 
-        int distance2 = 1_000_000;
+        int distance2 = 10_000;
         Direction direction2 = null;
-        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : 1) : 1_000_000;
+        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : 1) : 10_000;
 
-        int distance3 = 1_000_000;
+        int distance3 = 10_000;
         Direction direction3 = null;
-        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : 1) : 1_000_000;
+        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : 1) : 10_000;
 
-        int distance4 = 1_000_000;
+        int distance4 = 10_000;
         Direction direction4 = null;
-        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : 1) : 1_000_000;
+        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : 1) : 10_000;
 
-        int distance5 = 1_000_000;
+        int distance5 = 10_000;
         Direction direction5 = null;
-        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : 1) : 1_000_000;
+        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : 1) : 10_000;
 
-        int distance6 = 1_000_000;
+        int distance6 = 10_000;
         Direction direction6 = null;
-        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : 1) : 1_000_000;
+        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : 1) : 10_000;
 
-        int distance7 = 1_000_000;
+        int distance7 = 10_000;
         Direction direction7 = null;
-        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : 1) : 1_000_000;
+        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : 1) : 10_000;
 
-        int distance8 = 1_000_000;
+        int distance8 = 10_000;
         Direction direction8 = null;
-        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : 1) : 1_000_000;
+        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : 1) : 10_000;
 
         MapLocation location9 = location1.add(Direction.WEST);
         boolean canVisit9 = Vision.canSenseLocation(location9) && (Vision.isPassableWithDig(location9));
-        int distance9 = 1_000_000;
+        int distance9 = 10_000;
         Direction direction9 = null;
-        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : 1) : 1_000_000;
+        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : 1) : 10_000;
 
         MapLocation location12 = location2.add(Direction.EAST);
         boolean canVisit12 = Vision.canSenseLocation(location12) && (Vision.isPassableWithDig(location12));
-        int distance12 = 1_000_000;
+        int distance12 = 10_000;
         Direction direction12 = null;
-        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : 1) : 1_000_000;
+        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : 1) : 10_000;
 
         MapLocation location15 = location3.add(Direction.SOUTH);
         boolean canVisit15 = Vision.canSenseLocation(location15) && (Vision.isPassableWithDig(location15));
-        int distance15 = 1_000_000;
+        int distance15 = 10_000;
         Direction direction15 = null;
-        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : 1) : 1_000_000;
+        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : 1) : 10_000;
 
         MapLocation location18 = location4.add(Direction.NORTH);
         boolean canVisit18 = Vision.canSenseLocation(location18) && (Vision.isPassableWithDig(location18));
-        int distance18 = 1_000_000;
+        int distance18 = 10_000;
         Direction direction18 = null;
-        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : 1) : 1_000_000;
+        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : 1) : 10_000;
 
         MapLocation location10 = location1.add(Direction.SOUTHWEST);
         boolean canVisit10 = Vision.canSenseLocation(location10) && (Vision.isPassableWithDig(location10));
-        int distance10 = 1_000_000;
+        int distance10 = 10_000;
         Direction direction10 = null;
-        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : 1) : 1_000_000;
+        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : 1) : 10_000;
 
         MapLocation location11 = location1.add(Direction.NORTHWEST);
         boolean canVisit11 = Vision.canSenseLocation(location11) && (Vision.isPassableWithDig(location11));
-        int distance11 = 1_000_000;
+        int distance11 = 10_000;
         Direction direction11 = null;
-        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : 1) : 1_000_000;
+        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : 1) : 10_000;
 
         MapLocation location13 = location2.add(Direction.SOUTHEAST);
         boolean canVisit13 = Vision.canSenseLocation(location13) && (Vision.isPassableWithDig(location13));
-        int distance13 = 1_000_000;
+        int distance13 = 10_000;
         Direction direction13 = null;
-        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : 1) : 1_000_000;
+        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : 1) : 10_000;
 
         MapLocation location14 = location2.add(Direction.NORTHEAST);
         boolean canVisit14 = Vision.canSenseLocation(location14) && (Vision.isPassableWithDig(location14));
-        int distance14 = 1_000_000;
+        int distance14 = 10_000;
         Direction direction14 = null;
-        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : 1) : 1_000_000;
+        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : 1) : 10_000;
 
         MapLocation location16 = location3.add(Direction.SOUTHWEST);
         boolean canVisit16 = Vision.canSenseLocation(location16) && (Vision.isPassableWithDig(location16));
-        int distance16 = 1_000_000;
+        int distance16 = 10_000;
         Direction direction16 = null;
-        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : 1) : 1_000_000;
+        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : 1) : 10_000;
 
         MapLocation location17 = location3.add(Direction.SOUTHEAST);
         boolean canVisit17 = Vision.canSenseLocation(location17) && (Vision.isPassableWithDig(location17));
-        int distance17 = 1_000_000;
+        int distance17 = 10_000;
         Direction direction17 = null;
-        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : 1) : 1_000_000;
+        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : 1) : 10_000;
 
         MapLocation location19 = location4.add(Direction.NORTHWEST);
         boolean canVisit19 = Vision.canSenseLocation(location19) && (Vision.isPassableWithDig(location19));
-        int distance19 = 1_000_000;
+        int distance19 = 10_000;
         Direction direction19 = null;
-        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : 1) : 1_000_000;
+        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : 1) : 10_000;
 
         MapLocation location20 = location4.add(Direction.NORTHEAST);
         boolean canVisit20 = Vision.canSenseLocation(location20) && (Vision.isPassableWithDig(location20));
-        int distance20 = 1_000_000;
+        int distance20 = 10_000;
         Direction direction20 = null;
-        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : 1) : 1_000_000;
+        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : 1) : 10_000;
 
         MapLocation location21 = location5.add(Direction.SOUTHWEST);
         boolean canVisit21 = Vision.canSenseLocation(location21) && (Vision.isPassableWithDig(location21));
-        int distance21 = 1_000_000;
+        int distance21 = 10_000;
         Direction direction21 = null;
-        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : 1) : 1_000_000;
+        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : 1) : 10_000;
 
         MapLocation location22 = location6.add(Direction.NORTHWEST);
         boolean canVisit22 = Vision.canSenseLocation(location22) && (Vision.isPassableWithDig(location22));
-        int distance22 = 1_000_000;
+        int distance22 = 10_000;
         Direction direction22 = null;
-        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : 1) : 1_000_000;
+        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : 1) : 10_000;
 
         MapLocation location23 = location7.add(Direction.SOUTHEAST);
         boolean canVisit23 = Vision.canSenseLocation(location23) && (Vision.isPassableWithDig(location23));
-        int distance23 = 1_000_000;
+        int distance23 = 10_000;
         Direction direction23 = null;
-        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : 1) : 1_000_000;
+        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : 1) : 10_000;
 
         MapLocation location24 = location8.add(Direction.NORTHEAST);
         boolean canVisit24 = Vision.canSenseLocation(location24) && (Vision.isPassableWithDig(location24));
-        int distance24 = 1_000_000;
+        int distance24 = 10_000;
         Direction direction24 = null;
-        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : 1) : 1_000_000;
+        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : 1) : 10_000;
 
         MapLocation location25 = location9.add(Direction.WEST);
         boolean canVisit25 = Vision.canSenseLocation(location25) && (Vision.isPassableWithDig(location25));
-        int distance25 = 1_000_000;
+        int distance25 = 10_000;
         Direction direction25 = null;
-        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : 1) : 1_000_000;
+        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : 1) : 10_000;
 
         MapLocation location30 = location12.add(Direction.EAST);
         boolean canVisit30 = Vision.canSenseLocation(location30) && (Vision.isPassableWithDig(location30));
-        int distance30 = 1_000_000;
+        int distance30 = 10_000;
         Direction direction30 = null;
-        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : 1) : 1_000_000;
+        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : 1) : 10_000;
 
         MapLocation location35 = location15.add(Direction.SOUTH);
         boolean canVisit35 = Vision.canSenseLocation(location35) && (Vision.isPassableWithDig(location35));
-        int distance35 = 1_000_000;
+        int distance35 = 10_000;
         Direction direction35 = null;
-        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : 1) : 1_000_000;
+        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : 1) : 10_000;
 
         MapLocation location40 = location18.add(Direction.NORTH);
         boolean canVisit40 = Vision.canSenseLocation(location40) && (Vision.isPassableWithDig(location40));
-        int distance40 = 1_000_000;
+        int distance40 = 10_000;
         Direction direction40 = null;
-        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : 1) : 1_000_000;
+        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : 1) : 10_000;
 
         MapLocation location26 = location9.add(Direction.SOUTHWEST);
         boolean canVisit26 = Vision.canSenseLocation(location26) && (Vision.isPassableWithDig(location26));
-        int distance26 = 1_000_000;
+        int distance26 = 10_000;
         Direction direction26 = null;
-        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : 1) : 1_000_000;
+        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : 1) : 10_000;
 
         MapLocation location27 = location9.add(Direction.NORTHWEST);
         boolean canVisit27 = Vision.canSenseLocation(location27) && (Vision.isPassableWithDig(location27));
-        int distance27 = 1_000_000;
+        int distance27 = 10_000;
         Direction direction27 = null;
-        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : 1) : 1_000_000;
+        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : 1) : 10_000;
 
         MapLocation location31 = location12.add(Direction.SOUTHEAST);
         boolean canVisit31 = Vision.canSenseLocation(location31) && (Vision.isPassableWithDig(location31));
-        int distance31 = 1_000_000;
+        int distance31 = 10_000;
         Direction direction31 = null;
-        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : 1) : 1_000_000;
+        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : 1) : 10_000;
 
         MapLocation location32 = location12.add(Direction.NORTHEAST);
         boolean canVisit32 = Vision.canSenseLocation(location32) && (Vision.isPassableWithDig(location32));
-        int distance32 = 1_000_000;
+        int distance32 = 10_000;
         Direction direction32 = null;
-        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : 1) : 1_000_000;
+        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : 1) : 10_000;
 
         MapLocation location36 = location15.add(Direction.SOUTHWEST);
         boolean canVisit36 = Vision.canSenseLocation(location36) && (Vision.isPassableWithDig(location36));
-        int distance36 = 1_000_000;
+        int distance36 = 10_000;
         Direction direction36 = null;
-        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : 1) : 1_000_000;
+        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : 1) : 10_000;
 
         MapLocation location37 = location15.add(Direction.SOUTHEAST);
         boolean canVisit37 = Vision.canSenseLocation(location37) && (Vision.isPassableWithDig(location37));
-        int distance37 = 1_000_000;
+        int distance37 = 10_000;
         Direction direction37 = null;
-        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : 1) : 1_000_000;
+        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : 1) : 10_000;
 
         MapLocation location41 = location18.add(Direction.NORTHWEST);
         boolean canVisit41 = Vision.canSenseLocation(location41) && (Vision.isPassableWithDig(location41));
-        int distance41 = 1_000_000;
+        int distance41 = 10_000;
         Direction direction41 = null;
-        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : 1) : 1_000_000;
+        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : 1) : 10_000;
 
         MapLocation location42 = location18.add(Direction.NORTHEAST);
         boolean canVisit42 = Vision.canSenseLocation(location42) && (Vision.isPassableWithDig(location42));
-        int distance42 = 1_000_000;
+        int distance42 = 10_000;
         Direction direction42 = null;
-        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : 1) : 1_000_000;
+        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : 1) : 10_000;
 
         MapLocation location28 = location10.add(Direction.SOUTHWEST);
         boolean canVisit28 = Vision.canSenseLocation(location28) && (Vision.isPassableWithDig(location28));
-        int distance28 = 1_000_000;
+        int distance28 = 10_000;
         Direction direction28 = null;
-        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : 1) : 1_000_000;
+        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : 1) : 10_000;
 
         MapLocation location29 = location11.add(Direction.NORTHWEST);
         boolean canVisit29 = Vision.canSenseLocation(location29) && (Vision.isPassableWithDig(location29));
-        int distance29 = 1_000_000;
+        int distance29 = 10_000;
         Direction direction29 = null;
-        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : 1) : 1_000_000;
+        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : 1) : 10_000;
 
         MapLocation location33 = location13.add(Direction.SOUTHEAST);
         boolean canVisit33 = Vision.canSenseLocation(location33) && (Vision.isPassableWithDig(location33));
-        int distance33 = 1_000_000;
+        int distance33 = 10_000;
         Direction direction33 = null;
-        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : 1) : 1_000_000;
+        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : 1) : 10_000;
 
         MapLocation location34 = location14.add(Direction.NORTHEAST);
         boolean canVisit34 = Vision.canSenseLocation(location34) && (Vision.isPassableWithDig(location34));
-        int distance34 = 1_000_000;
+        int distance34 = 10_000;
         Direction direction34 = null;
-        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : 1) : 1_000_000;
+        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : 1) : 10_000;
 
         MapLocation location38 = location16.add(Direction.SOUTHWEST);
         boolean canVisit38 = Vision.canSenseLocation(location38) && (Vision.isPassableWithDig(location38));
-        int distance38 = 1_000_000;
+        int distance38 = 10_000;
         Direction direction38 = null;
-        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : 1) : 1_000_000;
+        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : 1) : 10_000;
 
         MapLocation location39 = location17.add(Direction.SOUTHEAST);
         boolean canVisit39 = Vision.canSenseLocation(location39) && (Vision.isPassableWithDig(location39));
-        int distance39 = 1_000_000;
+        int distance39 = 10_000;
         Direction direction39 = null;
-        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : 1) : 1_000_000;
+        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : 1) : 10_000;
 
         MapLocation location43 = location19.add(Direction.NORTHWEST);
         boolean canVisit43 = Vision.canSenseLocation(location43) && (Vision.isPassableWithDig(location43));
-        int distance43 = 1_000_000;
+        int distance43 = 10_000;
         Direction direction43 = null;
-        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : 1) : 1_000_000;
+        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : 1) : 10_000;
 
         MapLocation location44 = location20.add(Direction.NORTHEAST);
         boolean canVisit44 = Vision.canSenseLocation(location44) && (Vision.isPassableWithDig(location44));
-        int distance44 = 1_000_000;
+        int distance44 = 10_000;
         Direction direction44 = null;
-        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : 1) : 1_000_000;
+        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : 1) : 10_000;
 
         MapLocation location49 = location25.add(Direction.WEST);
         boolean canVisit49 = Vision.canSenseLocation(location49) && (Vision.isPassableWithDig(location49));
-        int distance49 = 1_000_000;
+        int distance49 = 10_000;
         Direction direction49 = null;
-        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1) : 1_000_000;
+        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1) : 10_000;
 
         MapLocation location54 = location30.add(Direction.EAST);
         boolean canVisit54 = Vision.canSenseLocation(location54) && (Vision.isPassableWithDig(location54));
-        int distance54 = 1_000_000;
+        int distance54 = 10_000;
         Direction direction54 = null;
-        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1) : 1_000_000;
+        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1) : 10_000;
 
         MapLocation location59 = location35.add(Direction.SOUTH);
         boolean canVisit59 = Vision.canSenseLocation(location59) && (Vision.isPassableWithDig(location59));
-        int distance59 = 1_000_000;
+        int distance59 = 10_000;
         Direction direction59 = null;
-        int weight59 = canVisit59 ? (Vision.isDirt(location59) ? 6 : 1) : 1_000_000;
+        int weight59 = canVisit59 ? (Vision.isDirt(location59) ? 6 : 1) : 10_000;
 
         MapLocation location64 = location40.add(Direction.NORTH);
         boolean canVisit64 = Vision.canSenseLocation(location64) && (Vision.isPassableWithDig(location64));
-        int distance64 = 1_000_000;
+        int distance64 = 10_000;
         Direction direction64 = null;
-        int weight64 = canVisit64 ? (Vision.isDirt(location64) ? 6 : 1) : 1_000_000;
+        int weight64 = canVisit64 ? (Vision.isDirt(location64) ? 6 : 1) : 10_000;
 
         MapLocation location50 = location25.add(Direction.SOUTHWEST);
         boolean canVisit50 = Vision.canSenseLocation(location50) && (Vision.isPassableWithDig(location50));
-        int distance50 = 1_000_000;
+        int distance50 = 10_000;
         Direction direction50 = null;
-        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1) : 1_000_000;
+        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1) : 10_000;
 
         MapLocation location51 = location25.add(Direction.NORTHWEST);
         boolean canVisit51 = Vision.canSenseLocation(location51) && (Vision.isPassableWithDig(location51));
-        int distance51 = 1_000_000;
+        int distance51 = 10_000;
         Direction direction51 = null;
-        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : 1) : 1_000_000;
+        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : 1) : 10_000;
 
         MapLocation location55 = location30.add(Direction.SOUTHEAST);
         boolean canVisit55 = Vision.canSenseLocation(location55) && (Vision.isPassableWithDig(location55));
-        int distance55 = 1_000_000;
+        int distance55 = 10_000;
         Direction direction55 = null;
-        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1) : 1_000_000;
+        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1) : 10_000;
 
         MapLocation location56 = location30.add(Direction.NORTHEAST);
         boolean canVisit56 = Vision.canSenseLocation(location56) && (Vision.isPassableWithDig(location56));
-        int distance56 = 1_000_000;
+        int distance56 = 10_000;
         Direction direction56 = null;
-        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1) : 1_000_000;
+        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1) : 10_000;
 
         MapLocation location60 = location35.add(Direction.SOUTHWEST);
         boolean canVisit60 = Vision.canSenseLocation(location60) && (Vision.isPassableWithDig(location60));
-        int distance60 = 1_000_000;
+        int distance60 = 10_000;
         Direction direction60 = null;
-        int weight60 = canVisit60 ? (Vision.isDirt(location60) ? 6 : 1) : 1_000_000;
+        int weight60 = canVisit60 ? (Vision.isDirt(location60) ? 6 : 1) : 10_000;
 
         MapLocation location61 = location35.add(Direction.SOUTHEAST);
         boolean canVisit61 = Vision.canSenseLocation(location61) && (Vision.isPassableWithDig(location61));
-        int distance61 = 1_000_000;
+        int distance61 = 10_000;
         Direction direction61 = null;
-        int weight61 = canVisit61 ? (Vision.isDirt(location61) ? 6 : 1) : 1_000_000;
+        int weight61 = canVisit61 ? (Vision.isDirt(location61) ? 6 : 1) : 10_000;
 
         MapLocation location65 = location40.add(Direction.NORTHWEST);
         boolean canVisit65 = Vision.canSenseLocation(location65) && (Vision.isPassableWithDig(location65));
-        int distance65 = 1_000_000;
+        int distance65 = 10_000;
         Direction direction65 = null;
-        int weight65 = canVisit65 ? (Vision.isDirt(location65) ? 6 : 1) : 1_000_000;
+        int weight65 = canVisit65 ? (Vision.isDirt(location65) ? 6 : 1) : 10_000;
 
         MapLocation location66 = location40.add(Direction.NORTHEAST);
         boolean canVisit66 = Vision.canSenseLocation(location66) && (Vision.isPassableWithDig(location66));
-        int distance66 = 1_000_000;
+        int distance66 = 10_000;
         Direction direction66 = null;
-        int weight66 = canVisit66 ? (Vision.isDirt(location66) ? 6 : 1) : 1_000_000;
+        int weight66 = canVisit66 ? (Vision.isDirt(location66) ? 6 : 1) : 10_000;
 
         MapLocation location45 = location21.add(Direction.SOUTHWEST);
         boolean canVisit45 = Vision.canSenseLocation(location45) && (Vision.isPassableWithDig(location45));
-        int distance45 = 1_000_000;
+        int distance45 = 10_000;
         Direction direction45 = null;
-        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 5 : 1) : 1_000_000;
+        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 5 : 1) : 10_000;
 
         MapLocation location46 = location22.add(Direction.NORTHWEST);
         boolean canVisit46 = Vision.canSenseLocation(location46) && (Vision.isPassableWithDig(location46));
-        int distance46 = 1_000_000;
+        int distance46 = 10_000;
         Direction direction46 = null;
-        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 5 : 1) : 1_000_000;
+        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 5 : 1) : 10_000;
 
         MapLocation location47 = location23.add(Direction.SOUTHEAST);
         boolean canVisit47 = Vision.canSenseLocation(location47) && (Vision.isPassableWithDig(location47));
-        int distance47 = 1_000_000;
+        int distance47 = 10_000;
         Direction direction47 = null;
-        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 5 : 1) : 1_000_000;
+        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 5 : 1) : 10_000;
 
         MapLocation location48 = location24.add(Direction.NORTHEAST);
         boolean canVisit48 = Vision.canSenseLocation(location48) && (Vision.isPassableWithDig(location48));
-        int distance48 = 1_000_000;
+        int distance48 = 10_000;
         Direction direction48 = null;
-        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 5 : 1) : 1_000_000;
+        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 5 : 1) : 10_000;
 
         MapLocation location52 = location26.add(Direction.SOUTHWEST);
         boolean canVisit52 = Vision.canSenseLocation(location52) && (Vision.isPassableWithDig(location52));
-        int distance52 = 1_000_000;
+        int distance52 = 10_000;
         Direction direction52 = null;
-        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : 1) : 1_000_000;
+        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : 1) : 10_000;
 
         MapLocation location53 = location27.add(Direction.NORTHWEST);
         boolean canVisit53 = Vision.canSenseLocation(location53) && (Vision.isPassableWithDig(location53));
-        int distance53 = 1_000_000;
+        int distance53 = 10_000;
         Direction direction53 = null;
-        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : 1) : 1_000_000;
+        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : 1) : 10_000;
 
         MapLocation location57 = location31.add(Direction.SOUTHEAST);
         boolean canVisit57 = Vision.canSenseLocation(location57) && (Vision.isPassableWithDig(location57));
-        int distance57 = 1_000_000;
+        int distance57 = 10_000;
         Direction direction57 = null;
-        int weight57 = canVisit57 ? (Vision.isDirt(location57) ? 6 : 1) : 1_000_000;
+        int weight57 = canVisit57 ? (Vision.isDirt(location57) ? 6 : 1) : 10_000;
 
         MapLocation location58 = location32.add(Direction.NORTHEAST);
         boolean canVisit58 = Vision.canSenseLocation(location58) && (Vision.isPassableWithDig(location58));
-        int distance58 = 1_000_000;
+        int distance58 = 10_000;
         Direction direction58 = null;
-        int weight58 = canVisit58 ? (Vision.isDirt(location58) ? 6 : 1) : 1_000_000;
+        int weight58 = canVisit58 ? (Vision.isDirt(location58) ? 6 : 1) : 10_000;
 
         MapLocation location62 = location36.add(Direction.SOUTHWEST);
         boolean canVisit62 = Vision.canSenseLocation(location62) && (Vision.isPassableWithDig(location62));
-        int distance62 = 1_000_000;
+        int distance62 = 10_000;
         Direction direction62 = null;
-        int weight62 = canVisit62 ? (Vision.isDirt(location62) ? 6 : 1) : 1_000_000;
+        int weight62 = canVisit62 ? (Vision.isDirt(location62) ? 6 : 1) : 10_000;
 
         MapLocation location63 = location37.add(Direction.SOUTHEAST);
         boolean canVisit63 = Vision.canSenseLocation(location63) && (Vision.isPassableWithDig(location63));
-        int distance63 = 1_000_000;
+        int distance63 = 10_000;
         Direction direction63 = null;
-        int weight63 = canVisit63 ? (Vision.isDirt(location63) ? 6 : 1) : 1_000_000;
+        int weight63 = canVisit63 ? (Vision.isDirt(location63) ? 6 : 1) : 10_000;
 
         MapLocation location67 = location41.add(Direction.NORTHWEST);
         boolean canVisit67 = Vision.canSenseLocation(location67) && (Vision.isPassableWithDig(location67));
-        int distance67 = 1_000_000;
+        int distance67 = 10_000;
         Direction direction67 = null;
-        int weight67 = canVisit67 ? (Vision.isDirt(location67) ? 6 : 1) : 1_000_000;
+        int weight67 = canVisit67 ? (Vision.isDirt(location67) ? 6 : 1) : 10_000;
 
         MapLocation location68 = location42.add(Direction.NORTHEAST);
         boolean canVisit68 = Vision.canSenseLocation(location68) && (Vision.isPassableWithDig(location68));
-        int distance68 = 1_000_000;
+        int distance68 = 10_000;
         Direction direction68 = null;
-        int weight68 = canVisit68 ? (Vision.isDirt(location68) ? 6 : 1) : 1_000_000;
+        int weight68 = canVisit68 ? (Vision.isDirt(location68) ? 6 : 1) : 10_000;
 
         if (canVisit1) {
             distance1 = weight1;
@@ -4130,199 +4130,232 @@ public class BellmanFordNavigator extends Globals {
         //}
 
         Direction bestDirection = null;
-        double maxScore = 0;
+        int maxScore = 0;
+        int scorePen = 1;
         int currentDistance = rc.getLocation().distanceSquaredTo(target);
 
-        double score28 = (double) (currentDistance - location28.distanceSquaredTo(target)) / (double) distance28;
-        if (score28 > maxScore) {
+        //double score28 = (double) (currentDistance - location28.distanceSquaredTo(target)) / (double) distance28;
+        if ((currentDistance - location28.distanceSquaredTo(target))*scorePen > maxScore*distance28) {
             bestDirection = direction28;
-            maxScore = score28;
+            maxScore = (currentDistance - location28.distanceSquaredTo(target));
+            scorePen = distance28;
         }
 
-        double score29 = (double) (currentDistance - location29.distanceSquaredTo(target)) / (double) distance29;
-        if (score29 > maxScore) {
+        //double score29 = (double) (currentDistance - location29.distanceSquaredTo(target)) / (double) distance29;
+        if ((currentDistance - location29.distanceSquaredTo(target))*scorePen > maxScore*distance29) {
             bestDirection = direction29;
-            maxScore = score29;
+            maxScore = (currentDistance - location29.distanceSquaredTo(target));
+            scorePen = distance29;
         }
 
-        double score33 = (double) (currentDistance - location33.distanceSquaredTo(target)) / (double) distance33;
-        if (score33 > maxScore) {
+        //double score33 = (double) (currentDistance - location33.distanceSquaredTo(target)) / (double) distance33;
+        if ((currentDistance - location33.distanceSquaredTo(target))*scorePen > maxScore*distance33) {
             bestDirection = direction33;
-            maxScore = score33;
+            maxScore = (currentDistance - location33.distanceSquaredTo(target));
+            scorePen = distance33;
         }
 
-        double score34 = (double) (currentDistance - location34.distanceSquaredTo(target)) / (double) distance34;
-        if (score34 > maxScore) {
+        //double score34 = (double) (currentDistance - location34.distanceSquaredTo(target)) / (double) distance34;
+        if ((currentDistance - location34.distanceSquaredTo(target))*scorePen > maxScore*distance34) {
             bestDirection = direction34;
-            maxScore = score34;
+            maxScore = (currentDistance - location34.distanceSquaredTo(target));
+            scorePen = distance34;
         }
 
-        double score38 = (double) (currentDistance - location38.distanceSquaredTo(target)) / (double) distance38;
-        if (score38 > maxScore) {
+        //double score38 = (double) (currentDistance - location38.distanceSquaredTo(target)) / (double) distance38;
+        if ((currentDistance - location38.distanceSquaredTo(target))*scorePen > maxScore*distance38) {
             bestDirection = direction38;
-            maxScore = score38;
+            maxScore = (currentDistance - location38.distanceSquaredTo(target));
+            scorePen = distance38;
         }
 
-        double score39 = (double) (currentDistance - location39.distanceSquaredTo(target)) / (double) distance39;
-        if (score39 > maxScore) {
+        //double score39 = (double) (currentDistance - location39.distanceSquaredTo(target)) / (double) distance39;
+        if ((currentDistance - location39.distanceSquaredTo(target))*scorePen > maxScore*distance39) {
             bestDirection = direction39;
-            maxScore = score39;
+            maxScore = (currentDistance - location39.distanceSquaredTo(target));
+            scorePen = distance39;
         }
 
-        double score43 = (double) (currentDistance - location43.distanceSquaredTo(target)) / (double) distance43;
-        if (score43 > maxScore) {
+        //double score43 = (double) (currentDistance - location43.distanceSquaredTo(target)) / (double) distance43;
+        if ((currentDistance - location43.distanceSquaredTo(target))*scorePen > maxScore*distance43) {
             bestDirection = direction43;
-            maxScore = score43;
+            maxScore = (currentDistance - location43.distanceSquaredTo(target));
+            scorePen = distance43;
         }
 
-        double score44 = (double) (currentDistance - location44.distanceSquaredTo(target)) / (double) distance44;
-        if (score44 > maxScore) {
+        //double score44 = (double) (currentDistance - location44.distanceSquaredTo(target)) / (double) distance44;
+        if ((currentDistance - location44.distanceSquaredTo(target))*scorePen > maxScore*distance44) {
             bestDirection = direction44;
-            maxScore = score44;
+            maxScore = (currentDistance - location44.distanceSquaredTo(target));
+            scorePen = distance44;
         }
 
-        double score45 = (double) (currentDistance - location45.distanceSquaredTo(target)) / (double) distance45;
-        if (score45 > maxScore) {
+        //double score45 = (double) (currentDistance - location45.distanceSquaredTo(target)) / (double) distance45;
+        if ((currentDistance - location45.distanceSquaredTo(target))*scorePen > maxScore*distance45) {
             bestDirection = direction45;
-            maxScore = score45;
+            maxScore = (currentDistance - location45.distanceSquaredTo(target));
+            scorePen = distance45;
         }
 
-        double score46 = (double) (currentDistance - location46.distanceSquaredTo(target)) / (double) distance46;
-        if (score46 > maxScore) {
+        //double score46 = (double) (currentDistance - location46.distanceSquaredTo(target)) / (double) distance46;
+        if ((currentDistance - location46.distanceSquaredTo(target))*scorePen > maxScore*distance46) {
             bestDirection = direction46;
-            maxScore = score46;
+            maxScore = (currentDistance - location46.distanceSquaredTo(target));
+            scorePen = distance46;
         }
 
-        double score47 = (double) (currentDistance - location47.distanceSquaredTo(target)) / (double) distance47;
-        if (score47 > maxScore) {
+        //double score47 = (double) (currentDistance - location47.distanceSquaredTo(target)) / (double) distance47;
+        if ((currentDistance - location47.distanceSquaredTo(target))*scorePen > maxScore*distance47) {
             bestDirection = direction47;
-            maxScore = score47;
+            maxScore = (currentDistance - location47.distanceSquaredTo(target));
+            scorePen = distance47;
         }
 
-        double score48 = (double) (currentDistance - location48.distanceSquaredTo(target)) / (double) distance48;
-        if (score48 > maxScore) {
+        //double score48 = (double) (currentDistance - location48.distanceSquaredTo(target)) / (double) distance48;
+        if ((currentDistance - location48.distanceSquaredTo(target))*scorePen > maxScore*distance48) {
             bestDirection = direction48;
-            maxScore = score48;
+            maxScore = (currentDistance - location48.distanceSquaredTo(target));
+            scorePen = distance48;
         }
 
-        double score49 = (double) (currentDistance - location49.distanceSquaredTo(target)) / (double) distance49;
-        if (score49 > maxScore) {
+        //double score49 = (double) (currentDistance - location49.distanceSquaredTo(target)) / (double) distance49;
+        if ((currentDistance - location49.distanceSquaredTo(target))*scorePen > maxScore*distance49) {
             bestDirection = direction49;
-            maxScore = score49;
+            maxScore = (currentDistance - location49.distanceSquaredTo(target));
+            scorePen = distance49;
         }
 
-        double score50 = (double) (currentDistance - location50.distanceSquaredTo(target)) / (double) distance50;
-        if (score50 > maxScore) {
+        //double score50 = (double) (currentDistance - location50.distanceSquaredTo(target)) / (double) distance50;
+        if ((currentDistance - location50.distanceSquaredTo(target))*scorePen > maxScore*distance50) {
             bestDirection = direction50;
-            maxScore = score50;
+            maxScore = (currentDistance - location50.distanceSquaredTo(target));
+            scorePen = distance50;
         }
 
-        double score51 = (double) (currentDistance - location51.distanceSquaredTo(target)) / (double) distance51;
-        if (score51 > maxScore) {
+        //double score51 = (double) (currentDistance - location51.distanceSquaredTo(target)) / (double) distance51;
+        if ((currentDistance - location51.distanceSquaredTo(target))*scorePen > maxScore*distance51) {
             bestDirection = direction51;
-            maxScore = score51;
+            maxScore = (currentDistance - location51.distanceSquaredTo(target));
+            scorePen = distance51;
         }
 
-        double score52 = (double) (currentDistance - location52.distanceSquaredTo(target)) / (double) distance52;
-        if (score52 > maxScore) {
+        //double score52 = (double) (currentDistance - location52.distanceSquaredTo(target)) / (double) distance52;
+        if ((currentDistance - location52.distanceSquaredTo(target))*scorePen > maxScore*distance52) {
             bestDirection = direction52;
-            maxScore = score52;
+            maxScore = (currentDistance - location52.distanceSquaredTo(target));
+            scorePen = distance52;
         }
 
-        double score53 = (double) (currentDistance - location53.distanceSquaredTo(target)) / (double) distance53;
-        if (score53 > maxScore) {
+        //double score53 = (double) (currentDistance - location53.distanceSquaredTo(target)) / (double) distance53;
+        if ((currentDistance - location53.distanceSquaredTo(target))*scorePen > maxScore*distance53) {
             bestDirection = direction53;
-            maxScore = score53;
+            maxScore = (currentDistance - location53.distanceSquaredTo(target));
+            scorePen = distance53;
         }
 
-        double score54 = (double) (currentDistance - location54.distanceSquaredTo(target)) / (double) distance54;
-        if (score54 > maxScore) {
+        //double score54 = (double) (currentDistance - location54.distanceSquaredTo(target)) / (double) distance54;
+        if ((currentDistance - location54.distanceSquaredTo(target))*scorePen > maxScore*distance54) {
             bestDirection = direction54;
-            maxScore = score54;
+            maxScore = (currentDistance - location54.distanceSquaredTo(target));
+            scorePen = distance54;
         }
 
-        double score55 = (double) (currentDistance - location55.distanceSquaredTo(target)) / (double) distance55;
-        if (score55 > maxScore) {
+        //double score55 = (double) (currentDistance - location55.distanceSquaredTo(target)) / (double) distance55;
+        if ((currentDistance - location55.distanceSquaredTo(target))*scorePen > maxScore*distance55) {
             bestDirection = direction55;
-            maxScore = score55;
+            maxScore = (currentDistance - location55.distanceSquaredTo(target));
+            scorePen = distance55;
         }
 
-        double score56 = (double) (currentDistance - location56.distanceSquaredTo(target)) / (double) distance56;
-        if (score56 > maxScore) {
+        //double score56 = (double) (currentDistance - location56.distanceSquaredTo(target)) / (double) distance56;
+        if ((currentDistance - location56.distanceSquaredTo(target))*scorePen > maxScore*distance56) {
             bestDirection = direction56;
-            maxScore = score56;
+            maxScore = (currentDistance - location56.distanceSquaredTo(target));
+            scorePen = distance56;
         }
 
-        double score57 = (double) (currentDistance - location57.distanceSquaredTo(target)) / (double) distance57;
-        if (score57 > maxScore) {
+        //double score57 = (double) (currentDistance - location57.distanceSquaredTo(target)) / (double) distance57;
+        if ((currentDistance - location57.distanceSquaredTo(target))*scorePen > maxScore*distance57) {
             bestDirection = direction57;
-            maxScore = score57;
+            maxScore = (currentDistance - location57.distanceSquaredTo(target));
+            scorePen = distance57;
         }
 
-        double score58 = (double) (currentDistance - location58.distanceSquaredTo(target)) / (double) distance58;
-        if (score58 > maxScore) {
+        //double score58 = (double) (currentDistance - location58.distanceSquaredTo(target)) / (double) distance58;
+        if ((currentDistance - location58.distanceSquaredTo(target))*scorePen > maxScore*distance58) {
             bestDirection = direction58;
-            maxScore = score58;
+            maxScore = (currentDistance - location58.distanceSquaredTo(target));
+            scorePen = distance58;
         }
 
-        double score59 = (double) (currentDistance - location59.distanceSquaredTo(target)) / (double) distance59;
-        if (score59 > maxScore) {
+        //double score59 = (double) (currentDistance - location59.distanceSquaredTo(target)) / (double) distance59;
+        if ((currentDistance - location59.distanceSquaredTo(target))*scorePen > maxScore*distance59) {
             bestDirection = direction59;
-            maxScore = score59;
+            maxScore = (currentDistance - location59.distanceSquaredTo(target));
+            scorePen = distance59;
         }
 
-        double score60 = (double) (currentDistance - location60.distanceSquaredTo(target)) / (double) distance60;
-        if (score60 > maxScore) {
+        //double score60 = (double) (currentDistance - location60.distanceSquaredTo(target)) / (double) distance60;
+        if ((currentDistance - location60.distanceSquaredTo(target))*scorePen > maxScore*distance60) {
             bestDirection = direction60;
-            maxScore = score60;
+            maxScore = (currentDistance - location60.distanceSquaredTo(target));
+            scorePen = distance60;
         }
 
-        double score61 = (double) (currentDistance - location61.distanceSquaredTo(target)) / (double) distance61;
-        if (score61 > maxScore) {
+        //double score61 = (double) (currentDistance - location61.distanceSquaredTo(target)) / (double) distance61;
+        if ((currentDistance - location61.distanceSquaredTo(target))*scorePen > maxScore*distance61) {
             bestDirection = direction61;
-            maxScore = score61;
+            maxScore = (currentDistance - location61.distanceSquaredTo(target));
+            scorePen = distance61;
         }
 
-        double score62 = (double) (currentDistance - location62.distanceSquaredTo(target)) / (double) distance62;
-        if (score62 > maxScore) {
+        //double score62 = (double) (currentDistance - location62.distanceSquaredTo(target)) / (double) distance62;
+        if ((currentDistance - location62.distanceSquaredTo(target))*scorePen > maxScore*distance62) {
             bestDirection = direction62;
-            maxScore = score62;
+            maxScore = (currentDistance - location62.distanceSquaredTo(target));
+            scorePen = distance62;
         }
 
-        double score63 = (double) (currentDistance - location63.distanceSquaredTo(target)) / (double) distance63;
-        if (score63 > maxScore) {
+        //double score63 = (double) (currentDistance - location63.distanceSquaredTo(target)) / (double) distance63;
+        if ((currentDistance - location63.distanceSquaredTo(target))*scorePen > maxScore*distance63) {
             bestDirection = direction63;
-            maxScore = score63;
+            maxScore = (currentDistance - location63.distanceSquaredTo(target));
+            scorePen = distance63;
         }
 
-        double score64 = (double) (currentDistance - location64.distanceSquaredTo(target)) / (double) distance64;
-        if (score64 > maxScore) {
+        //double score64 = (double) (currentDistance - location64.distanceSquaredTo(target)) / (double) distance64;
+        if ((currentDistance - location64.distanceSquaredTo(target))*scorePen > maxScore*distance64) {
             bestDirection = direction64;
-            maxScore = score64;
+            maxScore = (currentDistance - location64.distanceSquaredTo(target));
+            scorePen = distance64;
         }
 
-        double score65 = (double) (currentDistance - location65.distanceSquaredTo(target)) / (double) distance65;
-        if (score65 > maxScore) {
+        //double score65 = (double) (currentDistance - location65.distanceSquaredTo(target)) / (double) distance65;
+        if ((currentDistance - location65.distanceSquaredTo(target))*scorePen > maxScore*distance65) {
             bestDirection = direction65;
-            maxScore = score65;
+            maxScore = (currentDistance - location65.distanceSquaredTo(target));
+            scorePen = distance65;
         }
 
-        double score66 = (double) (currentDistance - location66.distanceSquaredTo(target)) / (double) distance66;
-        if (score66 > maxScore) {
+        //double score66 = (double) (currentDistance - location66.distanceSquaredTo(target)) / (double) distance66;
+        if ((currentDistance - location66.distanceSquaredTo(target))*scorePen > maxScore*distance66) {
             bestDirection = direction66;
-            maxScore = score66;
+            maxScore = (currentDistance - location66.distanceSquaredTo(target));
+            scorePen = distance66;
         }
 
-        double score67 = (double) (currentDistance - location67.distanceSquaredTo(target)) / (double) distance67;
-        if (score67 > maxScore) {
+        //double score67 = (double) (currentDistance - location67.distanceSquaredTo(target)) / (double) distance67;
+        if ((currentDistance - location67.distanceSquaredTo(target))*scorePen > maxScore*distance67) {
             bestDirection = direction67;
-            maxScore = score67;
+            maxScore = (currentDistance - location67.distanceSquaredTo(target));
+            scorePen = distance67;
         }
 
-        double score68 = (double) (currentDistance - location68.distanceSquaredTo(target)) / (double) distance68;
-        if (score68 > maxScore) {
+        //double score68 = (double) (currentDistance - location68.distanceSquaredTo(target)) / (double) distance68;
+        if ((currentDistance - location68.distanceSquaredTo(target))*scorePen > maxScore*distance68) {
             bestDirection = direction68;
-            maxScore = score68;
+            maxScore = (currentDistance - location68.distanceSquaredTo(target));
+            scorePen = distance68;
         }
 
         return bestDirection;

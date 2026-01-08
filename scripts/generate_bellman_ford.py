@@ -126,9 +126,9 @@ public class BellmanFordNavigator extends Globals {{
             """.rstrip()
 
         content += f"""
-        int distance{id} = 1_000_000;
+        int distance{id} = 10_000;
         Direction direction{id} = null;
-        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {2 + max(abs(dx), abs(dy))} : 1) : 1_000_000;
+        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {2 + max(abs(dx), abs(dy))} : 1) : 10_000;
         """.rstrip() + "\n"
 
     for i, (side, ordered_offsets) in enumerate([
@@ -174,17 +174,19 @@ public class BellmanFordNavigator extends Globals {{
 
     content += f"""
         Direction bestDirection = null;
-        double maxScore = 0;
+        int maxScore = 0;
+        int scorePen = 1;
         int currentDistance = rc.getLocation().distanceSquaredTo(target);
     """.rstrip() + "\n"
 
     outer_ring_ids = [data["id"] for data in offsets.values() if data["outer_ring"]]
     for id in outer_ring_ids:
         content += f"""
-        double score{id} = (double) (currentDistance - location{id}.distanceSquaredTo(target)) / (double) distance{id};
-        if (score{id} > maxScore) {{
+        //double score{id} = (double) (currentDistance - location{id}.distanceSquaredTo(target)) / (double) distance{id};
+        if ((currentDistance - location{id}.distanceSquaredTo(target))*scorePen > maxScore*distance{id}) {{
             bestDirection = direction{id};
-            maxScore = score{id};
+            maxScore = (currentDistance - location{id}.distanceSquaredTo(target));
+            scorePen = distance{id};
         }}
         """.rstrip() + "\n"
 
