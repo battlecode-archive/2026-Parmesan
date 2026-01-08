@@ -40,9 +40,7 @@ public class Navigator extends Globals {
         }
 
         if (roundsSinceMovingCloserToTarget < 3) {
-            rc.setIndicatorString("MOVING");
             Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
-            rc.setIndicatorString("aoe");
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
@@ -53,7 +51,10 @@ public class Navigator extends Globals {
                     if (canTurn && rc.canTurn() && bellmanFordDirection != rc.getDirection()) {
                         Vision.turn(bellmanFordDirection);
                     }
-                    if (rc.canMove(bellmanFordDirection)) rc.move(bellmanFordDirection);
+                    if (rc.canMove(bellmanFordDirection)) {
+                        rc.move(bellmanFordDirection);
+                        Vision.lookAround();
+                    }
                 }
 
                 //Logger.log("bf " + bellmanFordDirection);

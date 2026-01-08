@@ -165,6 +165,7 @@ public class BugNavigator extends Globals {
                 Vision.turn(direction);
             }
             rc.move(direction);
+            Vision.lookAround();
         }
 
         //Logger.log("bug " + direction);

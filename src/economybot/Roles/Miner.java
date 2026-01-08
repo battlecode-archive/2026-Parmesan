@@ -75,6 +75,7 @@ public class Miner extends Globals {
             */
             if (cheese == null && Vision.getCheese(mi.getMapLocation()) > 0) {
                 cheese = mi.getMapLocation();
+                break;
             }
         }
     }

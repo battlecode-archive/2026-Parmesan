@@ -31,16 +31,18 @@ public class Vision extends Globals {
     public static void lookAround () throws GameActionException {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
-            lastSeen[x][y] = roundNum;
-            if (map[x][y] == null)
-                map[x][y] = new MapKnown(mi);
-            else {
-                map[x][y].isDirt = mi.isDirt();
-                map[x][y].isWall = mi.isWall();
-                map[x][y].isPassable = !map[x][y].isDirt && !map[x][y].isWall;
-                map[x][y].trap = mi.getTrap();
-                map[x][y].cheeseAmount = mi.getCheeseAmount();
-                map[x][y].hasCheeseMine = mi.hasCheeseMine();
+            if (lastSeen[x][y] != roundNum && (map[x][y] == null || !map[x][y].isWall)) {
+                lastSeen[x][y] = roundNum;
+                if (map[x][y] == null)
+                    map[x][y] = new MapKnown(mi);
+                else {
+                    map[x][y].isDirt = mi.isDirt();
+                    map[x][y].isWall = mi.isWall();
+                    map[x][y].isPassable = !map[x][y].isDirt && !map[x][y].isWall;
+                    map[x][y].trap = mi.getTrap();
+                    map[x][y].cheeseAmount = mi.getCheeseAmount();
+                    map[x][y].hasCheeseMine = mi.hasCheeseMine();
+                }
             }
         }
     }
