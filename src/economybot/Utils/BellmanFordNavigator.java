@@ -69,399 +69,397 @@ public class BellmanFordNavigator extends Globals {
             return null;
         }
 
-        boolean checkOpponents = /*TODO: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam).length > 0*/ false;
-
         int distance1 = 1_000_000;
         Direction direction1 = null;
-        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location1, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : 1) : 1_000_000;
 
         int distance2 = 1_000_000;
         Direction direction2 = null;
-        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location2, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : 1) : 1_000_000;
 
         int distance3 = 1_000_000;
         Direction direction3 = null;
-        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location3, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : 1) : 1_000_000;
 
         int distance4 = 1_000_000;
         Direction direction4 = null;
-        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location4, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : 1) : 1_000_000;
 
         int distance5 = 1_000_000;
         Direction direction5 = null;
-        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location5, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : 1) : 1_000_000;
 
         int distance6 = 1_000_000;
         Direction direction6 = null;
-        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location6, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : 1) : 1_000_000;
 
         int distance7 = 1_000_000;
         Direction direction7 = null;
-        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location7, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : 1) : 1_000_000;
 
         int distance8 = 1_000_000;
         Direction direction8 = null;
-        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location8, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : 1) : 1_000_000;
 
         MapLocation location9 = location1.add(Direction.WEST);
-        boolean canVisit9 = Vision.canSenseLocation(location9) && ((Vision.isPassableWithDig(location9)));
+        boolean canVisit9 = Vision.canSenseLocation(location9) && (Vision.isPassableWithDig(location9));
         int distance9 = 1_000_000;
         Direction direction9 = null;
-        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location9, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : 1) : 1_000_000;
 
         MapLocation location12 = location2.add(Direction.EAST);
-        boolean canVisit12 = Vision.canSenseLocation(location12) && ((Vision.isPassableWithDig(location12)));
+        boolean canVisit12 = Vision.canSenseLocation(location12) && (Vision.isPassableWithDig(location12));
         int distance12 = 1_000_000;
         Direction direction12 = null;
-        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location12, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : 1) : 1_000_000;
 
         MapLocation location15 = location3.add(Direction.SOUTH);
-        boolean canVisit15 = Vision.canSenseLocation(location15) && ((Vision.isPassableWithDig(location15)));
+        boolean canVisit15 = Vision.canSenseLocation(location15) && (Vision.isPassableWithDig(location15));
         int distance15 = 1_000_000;
         Direction direction15 = null;
-        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location15, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : 1) : 1_000_000;
 
         MapLocation location18 = location4.add(Direction.NORTH);
-        boolean canVisit18 = Vision.canSenseLocation(location18) && ((Vision.isPassableWithDig(location18)));
+        boolean canVisit18 = Vision.canSenseLocation(location18) && (Vision.isPassableWithDig(location18));
         int distance18 = 1_000_000;
         Direction direction18 = null;
-        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location18, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : 1) : 1_000_000;
 
         MapLocation location10 = location1.add(Direction.SOUTHWEST);
-        boolean canVisit10 = Vision.canSenseLocation(location10) && ((Vision.isPassableWithDig(location10)));
+        boolean canVisit10 = Vision.canSenseLocation(location10) && (Vision.isPassableWithDig(location10));
         int distance10 = 1_000_000;
         Direction direction10 = null;
-        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location10, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : 1) : 1_000_000;
 
         MapLocation location11 = location1.add(Direction.NORTHWEST);
-        boolean canVisit11 = Vision.canSenseLocation(location11) && ((Vision.isPassableWithDig(location11)));
+        boolean canVisit11 = Vision.canSenseLocation(location11) && (Vision.isPassableWithDig(location11));
         int distance11 = 1_000_000;
         Direction direction11 = null;
-        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location11, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : 1) : 1_000_000;
 
         MapLocation location13 = location2.add(Direction.SOUTHEAST);
-        boolean canVisit13 = Vision.canSenseLocation(location13) && ((Vision.isPassableWithDig(location13)));
+        boolean canVisit13 = Vision.canSenseLocation(location13) && (Vision.isPassableWithDig(location13));
         int distance13 = 1_000_000;
         Direction direction13 = null;
-        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location13, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : 1) : 1_000_000;
 
         MapLocation location14 = location2.add(Direction.NORTHEAST);
-        boolean canVisit14 = Vision.canSenseLocation(location14) && ((Vision.isPassableWithDig(location14)));
+        boolean canVisit14 = Vision.canSenseLocation(location14) && (Vision.isPassableWithDig(location14));
         int distance14 = 1_000_000;
         Direction direction14 = null;
-        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location14, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : 1) : 1_000_000;
 
         MapLocation location16 = location3.add(Direction.SOUTHWEST);
-        boolean canVisit16 = Vision.canSenseLocation(location16) && ((Vision.isPassableWithDig(location16)));
+        boolean canVisit16 = Vision.canSenseLocation(location16) && (Vision.isPassableWithDig(location16));
         int distance16 = 1_000_000;
         Direction direction16 = null;
-        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location16, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : 1) : 1_000_000;
 
         MapLocation location17 = location3.add(Direction.SOUTHEAST);
-        boolean canVisit17 = Vision.canSenseLocation(location17) && ((Vision.isPassableWithDig(location17)));
+        boolean canVisit17 = Vision.canSenseLocation(location17) && (Vision.isPassableWithDig(location17));
         int distance17 = 1_000_000;
         Direction direction17 = null;
-        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location17, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : 1) : 1_000_000;
 
         MapLocation location19 = location4.add(Direction.NORTHWEST);
-        boolean canVisit19 = Vision.canSenseLocation(location19) && ((Vision.isPassableWithDig(location19)));
+        boolean canVisit19 = Vision.canSenseLocation(location19) && (Vision.isPassableWithDig(location19));
         int distance19 = 1_000_000;
         Direction direction19 = null;
-        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location19, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : 1) : 1_000_000;
 
         MapLocation location20 = location4.add(Direction.NORTHEAST);
-        boolean canVisit20 = Vision.canSenseLocation(location20) && ((Vision.isPassableWithDig(location20)));
+        boolean canVisit20 = Vision.canSenseLocation(location20) && (Vision.isPassableWithDig(location20));
         int distance20 = 1_000_000;
         Direction direction20 = null;
-        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location20, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : 1) : 1_000_000;
 
         MapLocation location21 = location5.add(Direction.SOUTHWEST);
-        boolean canVisit21 = Vision.canSenseLocation(location21) && ((Vision.isPassableWithDig(location21)));
+        boolean canVisit21 = Vision.canSenseLocation(location21) && (Vision.isPassableWithDig(location21));
         int distance21 = 1_000_000;
         Direction direction21 = null;
-        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location21, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : 1) : 1_000_000;
 
         MapLocation location22 = location6.add(Direction.NORTHWEST);
-        boolean canVisit22 = Vision.canSenseLocation(location22) && ((Vision.isPassableWithDig(location22)));
+        boolean canVisit22 = Vision.canSenseLocation(location22) && (Vision.isPassableWithDig(location22));
         int distance22 = 1_000_000;
         Direction direction22 = null;
-        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location22, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : 1) : 1_000_000;
 
         MapLocation location23 = location7.add(Direction.SOUTHEAST);
-        boolean canVisit23 = Vision.canSenseLocation(location23) && ((Vision.isPassableWithDig(location23)));
+        boolean canVisit23 = Vision.canSenseLocation(location23) && (Vision.isPassableWithDig(location23));
         int distance23 = 1_000_000;
         Direction direction23 = null;
-        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location23, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : 1) : 1_000_000;
 
         MapLocation location24 = location8.add(Direction.NORTHEAST);
-        boolean canVisit24 = Vision.canSenseLocation(location24) && ((Vision.isPassableWithDig(location24)));
+        boolean canVisit24 = Vision.canSenseLocation(location24) && (Vision.isPassableWithDig(location24));
         int distance24 = 1_000_000;
         Direction direction24 = null;
-        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location24, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : 1) : 1_000_000;
 
         MapLocation location25 = location9.add(Direction.WEST);
-        boolean canVisit25 = Vision.canSenseLocation(location25) && ((Vision.isPassableWithDig(location25)));
+        boolean canVisit25 = Vision.canSenseLocation(location25) && (Vision.isPassableWithDig(location25));
         int distance25 = 1_000_000;
         Direction direction25 = null;
-        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location25, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : 1) : 1_000_000;
 
         MapLocation location30 = location12.add(Direction.EAST);
-        boolean canVisit30 = Vision.canSenseLocation(location30) && ((Vision.isPassableWithDig(location30)));
+        boolean canVisit30 = Vision.canSenseLocation(location30) && (Vision.isPassableWithDig(location30));
         int distance30 = 1_000_000;
         Direction direction30 = null;
-        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location30, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : 1) : 1_000_000;
 
         MapLocation location35 = location15.add(Direction.SOUTH);
-        boolean canVisit35 = Vision.canSenseLocation(location35) && ((Vision.isPassableWithDig(location35)));
+        boolean canVisit35 = Vision.canSenseLocation(location35) && (Vision.isPassableWithDig(location35));
         int distance35 = 1_000_000;
         Direction direction35 = null;
-        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location35, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : 1) : 1_000_000;
 
         MapLocation location40 = location18.add(Direction.NORTH);
-        boolean canVisit40 = Vision.canSenseLocation(location40) && ((Vision.isPassableWithDig(location40)));
+        boolean canVisit40 = Vision.canSenseLocation(location40) && (Vision.isPassableWithDig(location40));
         int distance40 = 1_000_000;
         Direction direction40 = null;
-        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location40, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : 1) : 1_000_000;
 
         MapLocation location26 = location9.add(Direction.SOUTHWEST);
-        boolean canVisit26 = Vision.canSenseLocation(location26) && ((Vision.isPassableWithDig(location26)));
+        boolean canVisit26 = Vision.canSenseLocation(location26) && (Vision.isPassableWithDig(location26));
         int distance26 = 1_000_000;
         Direction direction26 = null;
-        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location26, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : 1) : 1_000_000;
 
         MapLocation location27 = location9.add(Direction.NORTHWEST);
-        boolean canVisit27 = Vision.canSenseLocation(location27) && ((Vision.isPassableWithDig(location27)));
+        boolean canVisit27 = Vision.canSenseLocation(location27) && (Vision.isPassableWithDig(location27));
         int distance27 = 1_000_000;
         Direction direction27 = null;
-        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location27, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : 1) : 1_000_000;
 
         MapLocation location31 = location12.add(Direction.SOUTHEAST);
-        boolean canVisit31 = Vision.canSenseLocation(location31) && ((Vision.isPassableWithDig(location31)));
+        boolean canVisit31 = Vision.canSenseLocation(location31) && (Vision.isPassableWithDig(location31));
         int distance31 = 1_000_000;
         Direction direction31 = null;
-        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location31, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : 1) : 1_000_000;
 
         MapLocation location32 = location12.add(Direction.NORTHEAST);
-        boolean canVisit32 = Vision.canSenseLocation(location32) && ((Vision.isPassableWithDig(location32)));
+        boolean canVisit32 = Vision.canSenseLocation(location32) && (Vision.isPassableWithDig(location32));
         int distance32 = 1_000_000;
         Direction direction32 = null;
-        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location32, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : 1) : 1_000_000;
 
         MapLocation location36 = location15.add(Direction.SOUTHWEST);
-        boolean canVisit36 = Vision.canSenseLocation(location36) && ((Vision.isPassableWithDig(location36)));
+        boolean canVisit36 = Vision.canSenseLocation(location36) && (Vision.isPassableWithDig(location36));
         int distance36 = 1_000_000;
         Direction direction36 = null;
-        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location36, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : 1) : 1_000_000;
 
         MapLocation location37 = location15.add(Direction.SOUTHEAST);
-        boolean canVisit37 = Vision.canSenseLocation(location37) && ((Vision.isPassableWithDig(location37)));
+        boolean canVisit37 = Vision.canSenseLocation(location37) && (Vision.isPassableWithDig(location37));
         int distance37 = 1_000_000;
         Direction direction37 = null;
-        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location37, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : 1) : 1_000_000;
 
         MapLocation location41 = location18.add(Direction.NORTHWEST);
-        boolean canVisit41 = Vision.canSenseLocation(location41) && ((Vision.isPassableWithDig(location41)));
+        boolean canVisit41 = Vision.canSenseLocation(location41) && (Vision.isPassableWithDig(location41));
         int distance41 = 1_000_000;
         Direction direction41 = null;
-        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location41, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : 1) : 1_000_000;
 
         MapLocation location42 = location18.add(Direction.NORTHEAST);
-        boolean canVisit42 = Vision.canSenseLocation(location42) && ((Vision.isPassableWithDig(location42)));
+        boolean canVisit42 = Vision.canSenseLocation(location42) && (Vision.isPassableWithDig(location42));
         int distance42 = 1_000_000;
         Direction direction42 = null;
-        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location42, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : 1) : 1_000_000;
 
         MapLocation location28 = location10.add(Direction.SOUTHWEST);
-        boolean canVisit28 = Vision.canSenseLocation(location28) && ((Vision.isPassableWithDig(location28)));
+        boolean canVisit28 = Vision.canSenseLocation(location28) && (Vision.isPassableWithDig(location28));
         int distance28 = 1_000_000;
         Direction direction28 = null;
-        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location28, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : 1) : 1_000_000;
 
         MapLocation location29 = location11.add(Direction.NORTHWEST);
-        boolean canVisit29 = Vision.canSenseLocation(location29) && ((Vision.isPassableWithDig(location29)));
+        boolean canVisit29 = Vision.canSenseLocation(location29) && (Vision.isPassableWithDig(location29));
         int distance29 = 1_000_000;
         Direction direction29 = null;
-        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location29, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : 1) : 1_000_000;
 
         MapLocation location33 = location13.add(Direction.SOUTHEAST);
-        boolean canVisit33 = Vision.canSenseLocation(location33) && ((Vision.isPassableWithDig(location33)));
+        boolean canVisit33 = Vision.canSenseLocation(location33) && (Vision.isPassableWithDig(location33));
         int distance33 = 1_000_000;
         Direction direction33 = null;
-        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location33, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : 1) : 1_000_000;
 
         MapLocation location34 = location14.add(Direction.NORTHEAST);
-        boolean canVisit34 = Vision.canSenseLocation(location34) && ((Vision.isPassableWithDig(location34)));
+        boolean canVisit34 = Vision.canSenseLocation(location34) && (Vision.isPassableWithDig(location34));
         int distance34 = 1_000_000;
         Direction direction34 = null;
-        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location34, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : 1) : 1_000_000;
 
         MapLocation location38 = location16.add(Direction.SOUTHWEST);
-        boolean canVisit38 = Vision.canSenseLocation(location38) && ((Vision.isPassableWithDig(location38)));
+        boolean canVisit38 = Vision.canSenseLocation(location38) && (Vision.isPassableWithDig(location38));
         int distance38 = 1_000_000;
         Direction direction38 = null;
-        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location38, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : 1) : 1_000_000;
 
         MapLocation location39 = location17.add(Direction.SOUTHEAST);
-        boolean canVisit39 = Vision.canSenseLocation(location39) && ((Vision.isPassableWithDig(location39)));
+        boolean canVisit39 = Vision.canSenseLocation(location39) && (Vision.isPassableWithDig(location39));
         int distance39 = 1_000_000;
         Direction direction39 = null;
-        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location39, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : 1) : 1_000_000;
 
         MapLocation location43 = location19.add(Direction.NORTHWEST);
-        boolean canVisit43 = Vision.canSenseLocation(location43) && ((Vision.isPassableWithDig(location43)));
+        boolean canVisit43 = Vision.canSenseLocation(location43) && (Vision.isPassableWithDig(location43));
         int distance43 = 1_000_000;
         Direction direction43 = null;
-        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location43, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : 1) : 1_000_000;
 
         MapLocation location44 = location20.add(Direction.NORTHEAST);
-        boolean canVisit44 = Vision.canSenseLocation(location44) && ((Vision.isPassableWithDig(location44)));
+        boolean canVisit44 = Vision.canSenseLocation(location44) && (Vision.isPassableWithDig(location44));
         int distance44 = 1_000_000;
         Direction direction44 = null;
-        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location44, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : 1) : 1_000_000;
 
         MapLocation location49 = location25.add(Direction.WEST);
-        boolean canVisit49 = Vision.canSenseLocation(location49) && ((Vision.isPassableWithDig(location49)));
+        boolean canVisit49 = Vision.canSenseLocation(location49) && (Vision.isPassableWithDig(location49));
         int distance49 = 1_000_000;
         Direction direction49 = null;
-        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location49, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : 1) : 1_000_000;
 
         MapLocation location54 = location30.add(Direction.EAST);
-        boolean canVisit54 = Vision.canSenseLocation(location54) && ((Vision.isPassableWithDig(location54)));
+        boolean canVisit54 = Vision.canSenseLocation(location54) && (Vision.isPassableWithDig(location54));
         int distance54 = 1_000_000;
         Direction direction54 = null;
-        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location54, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : 1) : 1_000_000;
 
         MapLocation location59 = location35.add(Direction.SOUTH);
-        boolean canVisit59 = Vision.canSenseLocation(location59) && ((Vision.isPassableWithDig(location59)));
+        boolean canVisit59 = Vision.canSenseLocation(location59) && (Vision.isPassableWithDig(location59));
         int distance59 = 1_000_000;
         Direction direction59 = null;
-        int weight59 = canVisit59 ? (Vision.isDirt(location59) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location59, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight59 = canVisit59 ? (Vision.isDirt(location59) ? 6 : 1) : 1_000_000;
 
         MapLocation location64 = location40.add(Direction.NORTH);
-        boolean canVisit64 = Vision.canSenseLocation(location64) && ((Vision.isPassableWithDig(location64)));
+        boolean canVisit64 = Vision.canSenseLocation(location64) && (Vision.isPassableWithDig(location64));
         int distance64 = 1_000_000;
         Direction direction64 = null;
-        int weight64 = canVisit64 ? (Vision.isDirt(location64) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location64, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight64 = canVisit64 ? (Vision.isDirt(location64) ? 6 : 1) : 1_000_000;
 
         MapLocation location50 = location25.add(Direction.SOUTHWEST);
-        boolean canVisit50 = Vision.canSenseLocation(location50) && ((Vision.isPassableWithDig(location50)));
+        boolean canVisit50 = Vision.canSenseLocation(location50) && (Vision.isPassableWithDig(location50));
         int distance50 = 1_000_000;
         Direction direction50 = null;
-        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location50, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : 1) : 1_000_000;
 
         MapLocation location51 = location25.add(Direction.NORTHWEST);
-        boolean canVisit51 = Vision.canSenseLocation(location51) && ((Vision.isPassableWithDig(location51)));
+        boolean canVisit51 = Vision.canSenseLocation(location51) && (Vision.isPassableWithDig(location51));
         int distance51 = 1_000_000;
         Direction direction51 = null;
-        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location51, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : 1) : 1_000_000;
 
         MapLocation location55 = location30.add(Direction.SOUTHEAST);
-        boolean canVisit55 = Vision.canSenseLocation(location55) && ((Vision.isPassableWithDig(location55)));
+        boolean canVisit55 = Vision.canSenseLocation(location55) && (Vision.isPassableWithDig(location55));
         int distance55 = 1_000_000;
         Direction direction55 = null;
-        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location55, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : 1) : 1_000_000;
 
         MapLocation location56 = location30.add(Direction.NORTHEAST);
-        boolean canVisit56 = Vision.canSenseLocation(location56) && ((Vision.isPassableWithDig(location56)));
+        boolean canVisit56 = Vision.canSenseLocation(location56) && (Vision.isPassableWithDig(location56));
         int distance56 = 1_000_000;
         Direction direction56 = null;
-        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location56, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : 1) : 1_000_000;
 
         MapLocation location60 = location35.add(Direction.SOUTHWEST);
-        boolean canVisit60 = Vision.canSenseLocation(location60) && ((Vision.isPassableWithDig(location60)));
+        boolean canVisit60 = Vision.canSenseLocation(location60) && (Vision.isPassableWithDig(location60));
         int distance60 = 1_000_000;
         Direction direction60 = null;
-        int weight60 = canVisit60 ? (Vision.isDirt(location60) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location60, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight60 = canVisit60 ? (Vision.isDirt(location60) ? 6 : 1) : 1_000_000;
 
         MapLocation location61 = location35.add(Direction.SOUTHEAST);
-        boolean canVisit61 = Vision.canSenseLocation(location61) && ((Vision.isPassableWithDig(location61)));
+        boolean canVisit61 = Vision.canSenseLocation(location61) && (Vision.isPassableWithDig(location61));
         int distance61 = 1_000_000;
         Direction direction61 = null;
-        int weight61 = canVisit61 ? (Vision.isDirt(location61) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location61, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight61 = canVisit61 ? (Vision.isDirt(location61) ? 6 : 1) : 1_000_000;
 
         MapLocation location65 = location40.add(Direction.NORTHWEST);
-        boolean canVisit65 = Vision.canSenseLocation(location65) && ((Vision.isPassableWithDig(location65)));
+        boolean canVisit65 = Vision.canSenseLocation(location65) && (Vision.isPassableWithDig(location65));
         int distance65 = 1_000_000;
         Direction direction65 = null;
-        int weight65 = canVisit65 ? (Vision.isDirt(location65) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location65, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight65 = canVisit65 ? (Vision.isDirt(location65) ? 6 : 1) : 1_000_000;
 
         MapLocation location66 = location40.add(Direction.NORTHEAST);
-        boolean canVisit66 = Vision.canSenseLocation(location66) && ((Vision.isPassableWithDig(location66)));
+        boolean canVisit66 = Vision.canSenseLocation(location66) && (Vision.isPassableWithDig(location66));
         int distance66 = 1_000_000;
         Direction direction66 = null;
-        int weight66 = canVisit66 ? (Vision.isDirt(location66) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location66, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight66 = canVisit66 ? (Vision.isDirt(location66) ? 6 : 1) : 1_000_000;
 
         MapLocation location45 = location21.add(Direction.SOUTHWEST);
-        boolean canVisit45 = Vision.canSenseLocation(location45) && ((Vision.isPassableWithDig(location45)));
+        boolean canVisit45 = Vision.canSenseLocation(location45) && (Vision.isPassableWithDig(location45));
         int distance45 = 1_000_000;
         Direction direction45 = null;
-        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location45, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 5 : 1) : 1_000_000;
 
         MapLocation location46 = location22.add(Direction.NORTHWEST);
-        boolean canVisit46 = Vision.canSenseLocation(location46) && ((Vision.isPassableWithDig(location46)));
+        boolean canVisit46 = Vision.canSenseLocation(location46) && (Vision.isPassableWithDig(location46));
         int distance46 = 1_000_000;
         Direction direction46 = null;
-        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location46, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 5 : 1) : 1_000_000;
 
         MapLocation location47 = location23.add(Direction.SOUTHEAST);
-        boolean canVisit47 = Vision.canSenseLocation(location47) && ((Vision.isPassableWithDig(location47)));
+        boolean canVisit47 = Vision.canSenseLocation(location47) && (Vision.isPassableWithDig(location47));
         int distance47 = 1_000_000;
         Direction direction47 = null;
-        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location47, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 5 : 1) : 1_000_000;
 
         MapLocation location48 = location24.add(Direction.NORTHEAST);
-        boolean canVisit48 = Vision.canSenseLocation(location48) && ((Vision.isPassableWithDig(location48)));
+        boolean canVisit48 = Vision.canSenseLocation(location48) && (Vision.isPassableWithDig(location48));
         int distance48 = 1_000_000;
         Direction direction48 = null;
-        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 5 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location48, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 5 : 1) : 1_000_000;
 
         MapLocation location52 = location26.add(Direction.SOUTHWEST);
-        boolean canVisit52 = Vision.canSenseLocation(location52) && ((Vision.isPassableWithDig(location52)));
+        boolean canVisit52 = Vision.canSenseLocation(location52) && (Vision.isPassableWithDig(location52));
         int distance52 = 1_000_000;
         Direction direction52 = null;
-        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location52, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : 1) : 1_000_000;
 
         MapLocation location53 = location27.add(Direction.NORTHWEST);
-        boolean canVisit53 = Vision.canSenseLocation(location53) && ((Vision.isPassableWithDig(location53)));
+        boolean canVisit53 = Vision.canSenseLocation(location53) && (Vision.isPassableWithDig(location53));
         int distance53 = 1_000_000;
         Direction direction53 = null;
-        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location53, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : 1) : 1_000_000;
 
         MapLocation location57 = location31.add(Direction.SOUTHEAST);
-        boolean canVisit57 = Vision.canSenseLocation(location57) && ((Vision.isPassableWithDig(location57)));
+        boolean canVisit57 = Vision.canSenseLocation(location57) && (Vision.isPassableWithDig(location57));
         int distance57 = 1_000_000;
         Direction direction57 = null;
-        int weight57 = canVisit57 ? (Vision.isDirt(location57) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location57, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight57 = canVisit57 ? (Vision.isDirt(location57) ? 6 : 1) : 1_000_000;
 
         MapLocation location58 = location32.add(Direction.NORTHEAST);
-        boolean canVisit58 = Vision.canSenseLocation(location58) && ((Vision.isPassableWithDig(location58)));
+        boolean canVisit58 = Vision.canSenseLocation(location58) && (Vision.isPassableWithDig(location58));
         int distance58 = 1_000_000;
         Direction direction58 = null;
-        int weight58 = canVisit58 ? (Vision.isDirt(location58) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location58, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight58 = canVisit58 ? (Vision.isDirt(location58) ? 6 : 1) : 1_000_000;
 
         MapLocation location62 = location36.add(Direction.SOUTHWEST);
-        boolean canVisit62 = Vision.canSenseLocation(location62) && ((Vision.isPassableWithDig(location62)));
+        boolean canVisit62 = Vision.canSenseLocation(location62) && (Vision.isPassableWithDig(location62));
         int distance62 = 1_000_000;
         Direction direction62 = null;
-        int weight62 = canVisit62 ? (Vision.isDirt(location62) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location62, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight62 = canVisit62 ? (Vision.isDirt(location62) ? 6 : 1) : 1_000_000;
 
         MapLocation location63 = location37.add(Direction.SOUTHEAST);
-        boolean canVisit63 = Vision.canSenseLocation(location63) && ((Vision.isPassableWithDig(location63)));
+        boolean canVisit63 = Vision.canSenseLocation(location63) && (Vision.isPassableWithDig(location63));
         int distance63 = 1_000_000;
         Direction direction63 = null;
-        int weight63 = canVisit63 ? (Vision.isDirt(location63) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location63, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight63 = canVisit63 ? (Vision.isDirt(location63) ? 6 : 1) : 1_000_000;
 
         MapLocation location67 = location41.add(Direction.NORTHWEST);
-        boolean canVisit67 = Vision.canSenseLocation(location67) && ((Vision.isPassableWithDig(location67)));
+        boolean canVisit67 = Vision.canSenseLocation(location67) && (Vision.isPassableWithDig(location67));
         int distance67 = 1_000_000;
         Direction direction67 = null;
-        int weight67 = canVisit67 ? (Vision.isDirt(location67) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location67, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight67 = canVisit67 ? (Vision.isDirt(location67) ? 6 : 1) : 1_000_000;
 
         MapLocation location68 = location42.add(Direction.NORTHEAST);
-        boolean canVisit68 = Vision.canSenseLocation(location68) && ((Vision.isPassableWithDig(location68)));
+        boolean canVisit68 = Vision.canSenseLocation(location68) && (Vision.isPassableWithDig(location68));
         int distance68 = 1_000_000;
         Direction direction68 = null;
-        int weight68 = canVisit68 ? (Vision.isDirt(location68) ? 6 : 1)/* + (checkOpponents ? rc.senseNearbyRobots(location68, 10, opponentTeam).length : 0)*/ : 1_000_000;
+        int weight68 = canVisit68 ? (Vision.isDirt(location68) ? 6 : 1) : 1_000_000;
 
         if (canVisit1) {
             distance1 = weight1;
@@ -503,7 +501,7 @@ public class BellmanFordNavigator extends Globals {
             direction8 = Direction.NORTHEAST;
         }
 
-        if (canVisit9) {
+        //if (canVisit9) {
             if (distance1 + weight9 < distance9) {
                 distance9 = distance1 + weight9;
                 direction9 = direction1;
@@ -518,9 +516,9 @@ public class BellmanFordNavigator extends Globals {
                 distance9 = distance6 + weight9;
                 direction9 = direction6;
             }
-        }
+        //}
 
-        if (canVisit12) {
+        //if (canVisit12) {
             if (distance2 + weight12 < distance12) {
                 distance12 = distance2 + weight12;
                 direction12 = direction2;
@@ -535,9 +533,9 @@ public class BellmanFordNavigator extends Globals {
                 distance12 = distance8 + weight12;
                 direction12 = direction8;
             }
-        }
+        //}
 
-        if (canVisit15) {
+        //if (canVisit15) {
             if (distance3 + weight15 < distance15) {
                 distance15 = distance3 + weight15;
                 direction15 = direction3;
@@ -552,9 +550,9 @@ public class BellmanFordNavigator extends Globals {
                 distance15 = distance7 + weight15;
                 direction15 = direction7;
             }
-        }
+        //}
 
-        if (canVisit18) {
+        //if (canVisit18) {
             if (distance4 + weight18 < distance18) {
                 distance18 = distance4 + weight18;
                 direction18 = direction4;
@@ -569,9 +567,9 @@ public class BellmanFordNavigator extends Globals {
                 distance18 = distance8 + weight18;
                 direction18 = direction8;
             }
-        }
+        //}
 
-        if (canVisit10) {
+        //if (canVisit10) {
             if (distance5 + weight10 < distance10) {
                 distance10 = distance5 + weight10;
                 direction10 = direction5;
@@ -586,9 +584,9 @@ public class BellmanFordNavigator extends Globals {
                 distance10 = distance1 + weight10;
                 direction10 = direction1;
             }
-        }
+        //}
 
-        if (canVisit11) {
+        //if (canVisit11) {
             if (distance6 + weight11 < distance11) {
                 distance11 = distance6 + weight11;
                 direction11 = direction6;
@@ -603,9 +601,9 @@ public class BellmanFordNavigator extends Globals {
                 distance11 = distance1 + weight11;
                 direction11 = direction1;
             }
-        }
+        //}
 
-        if (canVisit13) {
+        //if (canVisit13) {
             if (distance7 + weight13 < distance13) {
                 distance13 = distance7 + weight13;
                 direction13 = direction7;
@@ -620,9 +618,9 @@ public class BellmanFordNavigator extends Globals {
                 distance13 = distance2 + weight13;
                 direction13 = direction2;
             }
-        }
+        //}
 
-        if (canVisit14) {
+        //if (canVisit14) {
             if (distance8 + weight14 < distance14) {
                 distance14 = distance8 + weight14;
                 direction14 = direction8;
@@ -637,9 +635,9 @@ public class BellmanFordNavigator extends Globals {
                 distance14 = distance2 + weight14;
                 direction14 = direction2;
             }
-        }
+        //}
 
-        if (canVisit16) {
+        //if (canVisit16) {
             if (distance15 + weight16 < distance16) {
                 distance16 = distance15 + weight16;
                 direction16 = direction15;
@@ -654,9 +652,9 @@ public class BellmanFordNavigator extends Globals {
                 distance16 = distance3 + weight16;
                 direction16 = direction3;
             }
-        }
+        //}
 
-        if (canVisit17) {
+        //if (canVisit17) {
             if (distance15 + weight17 < distance17) {
                 distance17 = distance15 + weight17;
                 direction17 = direction15;
@@ -671,9 +669,9 @@ public class BellmanFordNavigator extends Globals {
                 distance17 = distance3 + weight17;
                 direction17 = direction3;
             }
-        }
+        //}
 
-        if (canVisit19) {
+        //if (canVisit19) {
             if (distance18 + weight19 < distance19) {
                 distance19 = distance18 + weight19;
                 direction19 = direction18;
@@ -688,9 +686,9 @@ public class BellmanFordNavigator extends Globals {
                 distance19 = distance4 + weight19;
                 direction19 = direction4;
             }
-        }
+        //}
 
-        if (canVisit20) {
+        //if (canVisit20) {
             if (distance18 + weight20 < distance20) {
                 distance20 = distance18 + weight20;
                 direction20 = direction18;
@@ -705,9 +703,9 @@ public class BellmanFordNavigator extends Globals {
                 distance20 = distance4 + weight20;
                 direction20 = direction4;
             }
-        }
+        //}
 
-        if (canVisit21) {
+        //if (canVisit21) {
             if (distance16 + weight21 < distance21) {
                 distance21 = distance16 + weight21;
                 direction21 = direction16;
@@ -722,9 +720,9 @@ public class BellmanFordNavigator extends Globals {
                 distance21 = distance5 + weight21;
                 direction21 = direction5;
             }
-        }
+        //}
 
-        if (canVisit22) {
+        //if (canVisit22) {
             if (distance19 + weight22 < distance22) {
                 distance22 = distance19 + weight22;
                 direction22 = direction19;
@@ -739,9 +737,9 @@ public class BellmanFordNavigator extends Globals {
                 distance22 = distance6 + weight22;
                 direction22 = direction6;
             }
-        }
+        //}
 
-        if (canVisit23) {
+        //if (canVisit23) {
             if (distance17 + weight23 < distance23) {
                 distance23 = distance17 + weight23;
                 direction23 = direction17;
@@ -756,9 +754,9 @@ public class BellmanFordNavigator extends Globals {
                 distance23 = distance7 + weight23;
                 direction23 = direction7;
             }
-        }
+        //}
 
-        if (canVisit24) {
+        //if (canVisit24) {
             if (distance20 + weight24 < distance24) {
                 distance24 = distance20 + weight24;
                 direction24 = direction20;
@@ -773,9 +771,9 @@ public class BellmanFordNavigator extends Globals {
                 distance24 = distance8 + weight24;
                 direction24 = direction8;
             }
-        }
+        //}
 
-        if (canVisit25) {
+        //if (canVisit25) {
             if (distance9 + weight25 < distance25) {
                 distance25 = distance9 + weight25;
                 direction25 = direction9;
@@ -790,9 +788,9 @@ public class BellmanFordNavigator extends Globals {
                 distance25 = distance11 + weight25;
                 direction25 = direction11;
             }
-        }
+        //}
 
-        if (canVisit30) {
+        //if (canVisit30) {
             if (distance12 + weight30 < distance30) {
                 distance30 = distance12 + weight30;
                 direction30 = direction12;
@@ -807,9 +805,9 @@ public class BellmanFordNavigator extends Globals {
                 distance30 = distance14 + weight30;
                 direction30 = direction14;
             }
-        }
+        //}
 
-        if (canVisit35) {
+        //if (canVisit35) {
             if (distance15 + weight35 < distance35) {
                 distance35 = distance15 + weight35;
                 direction35 = direction15;
@@ -824,9 +822,9 @@ public class BellmanFordNavigator extends Globals {
                 distance35 = distance17 + weight35;
                 direction35 = direction17;
             }
-        }
+        //}
 
-        if (canVisit40) {
+        //if (canVisit40) {
             if (distance18 + weight40 < distance40) {
                 distance40 = distance18 + weight40;
                 direction40 = direction18;
@@ -841,9 +839,9 @@ public class BellmanFordNavigator extends Globals {
                 distance40 = distance20 + weight40;
                 direction40 = direction20;
             }
-        }
+        //}
 
-        if (canVisit26) {
+        //if (canVisit26) {
             if (distance10 + weight26 < distance26) {
                 distance26 = distance10 + weight26;
                 direction26 = direction10;
@@ -863,9 +861,9 @@ public class BellmanFordNavigator extends Globals {
                 distance26 = distance9 + weight26;
                 direction26 = direction9;
             }
-        }
+        //}
 
-        if (canVisit27) {
+        //if (canVisit27) {
             if (distance11 + weight27 < distance27) {
                 distance27 = distance11 + weight27;
                 direction27 = direction11;
@@ -885,9 +883,9 @@ public class BellmanFordNavigator extends Globals {
                 distance27 = distance22 + weight27;
                 direction27 = direction22;
             }
-        }
+        //}
 
-        if (canVisit31) {
+        //if (canVisit31) {
             if (distance13 + weight31 < distance31) {
                 distance31 = distance13 + weight31;
                 direction31 = direction13;
@@ -907,9 +905,9 @@ public class BellmanFordNavigator extends Globals {
                 distance31 = distance12 + weight31;
                 direction31 = direction12;
             }
-        }
+        //}
 
-        if (canVisit32) {
+        //if (canVisit32) {
             if (distance14 + weight32 < distance32) {
                 distance32 = distance14 + weight32;
                 direction32 = direction14;
@@ -929,9 +927,9 @@ public class BellmanFordNavigator extends Globals {
                 distance32 = distance24 + weight32;
                 direction32 = direction24;
             }
-        }
+        //}
 
-        if (canVisit36) {
+        //if (canVisit36) {
             if (distance35 + weight36 < distance36) {
                 distance36 = distance35 + weight36;
                 direction36 = direction35;
@@ -951,9 +949,9 @@ public class BellmanFordNavigator extends Globals {
                 distance36 = distance15 + weight36;
                 direction36 = direction15;
             }
-        }
+        //}
 
-        if (canVisit37) {
+        //if (canVisit37) {
             if (distance35 + weight37 < distance37) {
                 distance37 = distance35 + weight37;
                 direction37 = direction35;
@@ -973,9 +971,9 @@ public class BellmanFordNavigator extends Globals {
                 distance37 = distance23 + weight37;
                 direction37 = direction23;
             }
-        }
+        //}
 
-        if (canVisit41) {
+        //if (canVisit41) {
             if (distance40 + weight41 < distance41) {
                 distance41 = distance40 + weight41;
                 direction41 = direction40;
@@ -995,9 +993,9 @@ public class BellmanFordNavigator extends Globals {
                 distance41 = distance18 + weight41;
                 direction41 = direction18;
             }
-        }
+        //}
 
-        if (canVisit42) {
+        //if (canVisit42) {
             if (distance40 + weight42 < distance42) {
                 distance42 = distance40 + weight42;
                 direction42 = direction40;
@@ -1017,9 +1015,9 @@ public class BellmanFordNavigator extends Globals {
                 distance42 = distance24 + weight42;
                 direction42 = direction24;
             }
-        }
+        //}
 
-        if (canVisit28) {
+        //if (canVisit28) {
             if (distance21 + weight28 < distance28) {
                 distance28 = distance21 + weight28;
                 direction28 = direction21;
@@ -1034,9 +1032,9 @@ public class BellmanFordNavigator extends Globals {
                 distance28 = distance10 + weight28;
                 direction28 = direction10;
             }
-        }
+        //}
 
-        if (canVisit29) {
+        //if (canVisit29) {
             if (distance22 + weight29 < distance29) {
                 distance29 = distance22 + weight29;
                 direction29 = direction22;
@@ -1051,9 +1049,9 @@ public class BellmanFordNavigator extends Globals {
                 distance29 = distance11 + weight29;
                 direction29 = direction11;
             }
-        }
+        //}
 
-        if (canVisit33) {
+        //if (canVisit33) {
             if (distance23 + weight33 < distance33) {
                 distance33 = distance23 + weight33;
                 direction33 = direction23;
@@ -1068,9 +1066,9 @@ public class BellmanFordNavigator extends Globals {
                 distance33 = distance13 + weight33;
                 direction33 = direction13;
             }
-        }
+        //}
 
-        if (canVisit34) {
+        //if (canVisit34) {
             if (distance24 + weight34 < distance34) {
                 distance34 = distance24 + weight34;
                 direction34 = direction24;
@@ -1085,9 +1083,9 @@ public class BellmanFordNavigator extends Globals {
                 distance34 = distance14 + weight34;
                 direction34 = direction14;
             }
-        }
+        //}
 
-        if (canVisit38) {
+        //if (canVisit38) {
             if (distance36 + weight38 < distance38) {
                 distance38 = distance36 + weight38;
                 direction38 = direction36;
@@ -1102,9 +1100,9 @@ public class BellmanFordNavigator extends Globals {
                 distance38 = distance16 + weight38;
                 direction38 = direction16;
             }
-        }
+        //}
 
-        if (canVisit39) {
+        //if (canVisit39) {
             if (distance37 + weight39 < distance39) {
                 distance39 = distance37 + weight39;
                 direction39 = direction37;
@@ -1119,9 +1117,9 @@ public class BellmanFordNavigator extends Globals {
                 distance39 = distance17 + weight39;
                 direction39 = direction17;
             }
-        }
+        //}
 
-        if (canVisit43) {
+        //if (canVisit43) {
             if (distance41 + weight43 < distance43) {
                 distance43 = distance41 + weight43;
                 direction43 = direction41;
@@ -1136,9 +1134,9 @@ public class BellmanFordNavigator extends Globals {
                 distance43 = distance19 + weight43;
                 direction43 = direction19;
             }
-        }
+        //}
 
-        if (canVisit44) {
+        //if (canVisit44) {
             if (distance42 + weight44 < distance44) {
                 distance44 = distance42 + weight44;
                 direction44 = direction42;
@@ -1153,9 +1151,9 @@ public class BellmanFordNavigator extends Globals {
                 distance44 = distance20 + weight44;
                 direction44 = direction20;
             }
-        }
+        //}
 
-        if (canVisit49) {
+        //if (canVisit49) {
             if (distance25 + weight49 < distance49) {
                 distance49 = distance25 + weight49;
                 direction49 = direction25;
@@ -1170,9 +1168,9 @@ public class BellmanFordNavigator extends Globals {
                 distance49 = distance27 + weight49;
                 direction49 = direction27;
             }
-        }
+        //}
 
-        if (canVisit54) {
+        //if (canVisit54) {
             if (distance30 + weight54 < distance54) {
                 distance54 = distance30 + weight54;
                 direction54 = direction30;
@@ -1187,9 +1185,9 @@ public class BellmanFordNavigator extends Globals {
                 distance54 = distance32 + weight54;
                 direction54 = direction32;
             }
-        }
+        //}
 
-        if (canVisit59) {
+        //if (canVisit59) {
             if (distance35 + weight59 < distance59) {
                 distance59 = distance35 + weight59;
                 direction59 = direction35;
@@ -1204,9 +1202,9 @@ public class BellmanFordNavigator extends Globals {
                 distance59 = distance37 + weight59;
                 direction59 = direction37;
             }
-        }
+        //}
 
-        if (canVisit64) {
+        //if (canVisit64) {
             if (distance40 + weight64 < distance64) {
                 distance64 = distance40 + weight64;
                 direction64 = direction40;
@@ -1221,9 +1219,9 @@ public class BellmanFordNavigator extends Globals {
                 distance64 = distance42 + weight64;
                 direction64 = direction42;
             }
-        }
+        //}
 
-        if (canVisit50) {
+        //if (canVisit50) {
             if (distance26 + weight50 < distance50) {
                 distance50 = distance26 + weight50;
                 direction50 = direction26;
@@ -1243,9 +1241,9 @@ public class BellmanFordNavigator extends Globals {
                 distance50 = distance25 + weight50;
                 direction50 = direction25;
             }
-        }
+        //}
 
-        if (canVisit51) {
+        //if (canVisit51) {
             if (distance27 + weight51 < distance51) {
                 distance51 = distance27 + weight51;
                 direction51 = direction27;
@@ -1265,9 +1263,9 @@ public class BellmanFordNavigator extends Globals {
                 distance51 = distance29 + weight51;
                 direction51 = direction29;
             }
-        }
+        //}
 
-        if (canVisit55) {
+        //if (canVisit55) {
             if (distance31 + weight55 < distance55) {
                 distance55 = distance31 + weight55;
                 direction55 = direction31;
@@ -1287,9 +1285,9 @@ public class BellmanFordNavigator extends Globals {
                 distance55 = distance30 + weight55;
                 direction55 = direction30;
             }
-        }
+        //}
 
-        if (canVisit56) {
+        //if (canVisit56) {
             if (distance32 + weight56 < distance56) {
                 distance56 = distance32 + weight56;
                 direction56 = direction32;
@@ -1309,9 +1307,9 @@ public class BellmanFordNavigator extends Globals {
                 distance56 = distance34 + weight56;
                 direction56 = direction34;
             }
-        }
+        //}
 
-        if (canVisit60) {
+        //if (canVisit60) {
             if (distance59 + weight60 < distance60) {
                 distance60 = distance59 + weight60;
                 direction60 = direction59;
@@ -1331,9 +1329,9 @@ public class BellmanFordNavigator extends Globals {
                 distance60 = distance35 + weight60;
                 direction60 = direction35;
             }
-        }
+        //}
 
-        if (canVisit61) {
+        //if (canVisit61) {
             if (distance59 + weight61 < distance61) {
                 distance61 = distance59 + weight61;
                 direction61 = direction59;
@@ -1353,9 +1351,9 @@ public class BellmanFordNavigator extends Globals {
                 distance61 = distance39 + weight61;
                 direction61 = direction39;
             }
-        }
+        //}
 
-        if (canVisit65) {
+        //if (canVisit65) {
             if (distance64 + weight65 < distance65) {
                 distance65 = distance64 + weight65;
                 direction65 = direction64;
@@ -1375,9 +1373,9 @@ public class BellmanFordNavigator extends Globals {
                 distance65 = distance40 + weight65;
                 direction65 = direction40;
             }
-        }
+        //}
 
-        if (canVisit66) {
+        //if (canVisit66) {
             if (distance64 + weight66 < distance66) {
                 distance66 = distance64 + weight66;
                 direction66 = direction64;
@@ -1397,9 +1395,9 @@ public class BellmanFordNavigator extends Globals {
                 distance66 = distance44 + weight66;
                 direction66 = direction44;
             }
-        }
+        //}
 
-        if (canVisit45) {
+        //if (canVisit45) {
             if (distance38 + weight45 < distance45) {
                 distance45 = distance38 + weight45;
                 direction45 = direction38;
@@ -1414,9 +1412,9 @@ public class BellmanFordNavigator extends Globals {
                 distance45 = distance21 + weight45;
                 direction45 = direction21;
             }
-        }
+        //}
 
-        if (canVisit46) {
+        //if (canVisit46) {
             if (distance43 + weight46 < distance46) {
                 distance46 = distance43 + weight46;
                 direction46 = direction43;
@@ -1431,9 +1429,9 @@ public class BellmanFordNavigator extends Globals {
                 distance46 = distance22 + weight46;
                 direction46 = direction22;
             }
-        }
+        //}
 
-        if (canVisit47) {
+        //if (canVisit47) {
             if (distance39 + weight47 < distance47) {
                 distance47 = distance39 + weight47;
                 direction47 = direction39;
@@ -1448,9 +1446,9 @@ public class BellmanFordNavigator extends Globals {
                 distance47 = distance23 + weight47;
                 direction47 = direction23;
             }
-        }
+        //}
 
-        if (canVisit48) {
+        //if (canVisit48) {
             if (distance44 + weight48 < distance48) {
                 distance48 = distance44 + weight48;
                 direction48 = direction44;
@@ -1465,9 +1463,9 @@ public class BellmanFordNavigator extends Globals {
                 distance48 = distance24 + weight48;
                 direction48 = direction24;
             }
-        }
+        //}
 
-        if (canVisit52) {
+        //if (canVisit52) {
             if (distance28 + weight52 < distance52) {
                 distance52 = distance28 + weight52;
                 direction52 = direction28;
@@ -1487,9 +1485,9 @@ public class BellmanFordNavigator extends Globals {
                 distance52 = distance26 + weight52;
                 direction52 = direction26;
             }
-        }
+        //}
 
-        if (canVisit53) {
+        //if (canVisit53) {
             if (distance29 + weight53 < distance53) {
                 distance53 = distance29 + weight53;
                 direction53 = direction29;
@@ -1509,9 +1507,9 @@ public class BellmanFordNavigator extends Globals {
                 distance53 = distance46 + weight53;
                 direction53 = direction46;
             }
-        }
+        //}
 
-        if (canVisit57) {
+        //if (canVisit57) {
             if (distance33 + weight57 < distance57) {
                 distance57 = distance33 + weight57;
                 direction57 = direction33;
@@ -1531,9 +1529,9 @@ public class BellmanFordNavigator extends Globals {
                 distance57 = distance31 + weight57;
                 direction57 = direction31;
             }
-        }
+        //}
 
-        if (canVisit58) {
+        //if (canVisit58) {
             if (distance34 + weight58 < distance58) {
                 distance58 = distance34 + weight58;
                 direction58 = direction34;
@@ -1553,9 +1551,9 @@ public class BellmanFordNavigator extends Globals {
                 distance58 = distance48 + weight58;
                 direction58 = direction48;
             }
-        }
+        //}
 
-        if (canVisit62) {
+        //if (canVisit62) {
             if (distance60 + weight62 < distance62) {
                 distance62 = distance60 + weight62;
                 direction62 = direction60;
@@ -1575,9 +1573,9 @@ public class BellmanFordNavigator extends Globals {
                 distance62 = distance36 + weight62;
                 direction62 = direction36;
             }
-        }
+        //}
 
-        if (canVisit63) {
+        //if (canVisit63) {
             if (distance61 + weight63 < distance63) {
                 distance63 = distance61 + weight63;
                 direction63 = direction61;
@@ -1597,9 +1595,9 @@ public class BellmanFordNavigator extends Globals {
                 distance63 = distance47 + weight63;
                 direction63 = direction47;
             }
-        }
+        //}
 
-        if (canVisit67) {
+        //if (canVisit67) {
             if (distance65 + weight67 < distance67) {
                 distance67 = distance65 + weight67;
                 direction67 = direction65;
@@ -1619,9 +1617,9 @@ public class BellmanFordNavigator extends Globals {
                 distance67 = distance41 + weight67;
                 direction67 = direction41;
             }
-        }
+        //}
 
-        if (canVisit68) {
+        //if (canVisit68) {
             if (distance66 + weight68 < distance68) {
                 distance68 = distance66 + weight68;
                 direction68 = direction66;
@@ -1641,9 +1639,9 @@ public class BellmanFordNavigator extends Globals {
                 distance68 = distance48 + weight68;
                 direction68 = direction48;
             }
-        }
+        //}
 
-        if (canVisit48) {
+        //if (canVisit48) {
             if (distance68 + weight48 < distance48) {
                 distance48 = distance68 + weight48;
                 direction48 = direction68;
@@ -1653,9 +1651,9 @@ public class BellmanFordNavigator extends Globals {
                 distance48 = distance58 + weight48;
                 direction48 = direction58;
             }
-        }
+        //}
 
-        if (canVisit47) {
+        //if (canVisit47) {
             if (distance63 + weight47 < distance47) {
                 distance47 = distance63 + weight47;
                 direction47 = direction63;
@@ -1665,9 +1663,9 @@ public class BellmanFordNavigator extends Globals {
                 distance47 = distance57 + weight47;
                 direction47 = direction57;
             }
-        }
+        //}
 
-        if (canVisit46) {
+        //if (canVisit46) {
             if (distance53 + weight46 < distance46) {
                 distance46 = distance53 + weight46;
                 direction46 = direction53;
@@ -1677,9 +1675,9 @@ public class BellmanFordNavigator extends Globals {
                 distance46 = distance67 + weight46;
                 direction46 = direction67;
             }
-        }
+        //}
 
-        if (canVisit45) {
+        //if (canVisit45) {
             if (distance52 + weight45 < distance45) {
                 distance45 = distance52 + weight45;
                 direction45 = direction52;
@@ -1689,65 +1687,65 @@ public class BellmanFordNavigator extends Globals {
                 distance45 = distance62 + weight45;
                 direction45 = direction62;
             }
-        }
+        //}
 
-        if (canVisit66) {
+        //if (canVisit66) {
             if (distance68 + weight66 < distance66) {
                 distance66 = distance68 + weight66;
                 direction66 = direction68;
             }
-        }
+        //}
 
-        if (canVisit65) {
+        //if (canVisit65) {
             if (distance67 + weight65 < distance65) {
                 distance65 = distance67 + weight65;
                 direction65 = direction67;
             }
-        }
+        //}
 
-        if (canVisit61) {
+        //if (canVisit61) {
             if (distance63 + weight61 < distance61) {
                 distance61 = distance63 + weight61;
                 direction61 = direction63;
             }
-        }
+        //}
 
-        if (canVisit60) {
+        //if (canVisit60) {
             if (distance62 + weight60 < distance60) {
                 distance60 = distance62 + weight60;
                 direction60 = direction62;
             }
-        }
+        //}
 
-        if (canVisit56) {
+        //if (canVisit56) {
             if (distance58 + weight56 < distance56) {
                 distance56 = distance58 + weight56;
                 direction56 = direction58;
             }
-        }
+        //}
 
-        if (canVisit55) {
+        //if (canVisit55) {
             if (distance57 + weight55 < distance55) {
                 distance55 = distance57 + weight55;
                 direction55 = direction57;
             }
-        }
+        //}
 
-        if (canVisit51) {
+        //if (canVisit51) {
             if (distance53 + weight51 < distance51) {
                 distance51 = distance53 + weight51;
                 direction51 = direction53;
             }
-        }
+        //}
 
-        if (canVisit50) {
+        //if (canVisit50) {
             if (distance52 + weight50 < distance50) {
                 distance50 = distance52 + weight50;
                 direction50 = direction52;
             }
-        }
+        //}
 
-        if (canVisit64) {
+        //if (canVisit64) {
             if (distance65 + weight64 < distance64) {
                 distance64 = distance65 + weight64;
                 direction64 = direction65;
@@ -1757,9 +1755,9 @@ public class BellmanFordNavigator extends Globals {
                 distance64 = distance66 + weight64;
                 direction64 = direction66;
             }
-        }
+        //}
 
-        if (canVisit59) {
+        //if (canVisit59) {
             if (distance60 + weight59 < distance59) {
                 distance59 = distance60 + weight59;
                 direction59 = direction60;
@@ -1769,9 +1767,9 @@ public class BellmanFordNavigator extends Globals {
                 distance59 = distance61 + weight59;
                 direction59 = direction61;
             }
-        }
+        //}
 
-        if (canVisit54) {
+        //if (canVisit54) {
             if (distance55 + weight54 < distance54) {
                 distance54 = distance55 + weight54;
                 direction54 = direction55;
@@ -1781,9 +1779,9 @@ public class BellmanFordNavigator extends Globals {
                 distance54 = distance56 + weight54;
                 direction54 = direction56;
             }
-        }
+        //}
 
-        if (canVisit49) {
+        //if (canVisit49) {
             if (distance50 + weight49 < distance49) {
                 distance49 = distance50 + weight49;
                 direction49 = direction50;
@@ -1793,9 +1791,9 @@ public class BellmanFordNavigator extends Globals {
                 distance49 = distance51 + weight49;
                 direction49 = direction51;
             }
-        }
+        //}
 
-        if (canVisit44) {
+        //if (canVisit44) {
             if (distance48 + weight44 < distance44) {
                 distance44 = distance48 + weight44;
                 direction44 = direction48;
@@ -1815,9 +1813,9 @@ public class BellmanFordNavigator extends Globals {
                 distance44 = distance34 + weight44;
                 direction44 = direction34;
             }
-        }
+        //}
 
-        if (canVisit43) {
+        //if (canVisit43) {
             if (distance46 + weight43 < distance43) {
                 distance43 = distance46 + weight43;
                 direction43 = direction46;
@@ -1837,9 +1835,9 @@ public class BellmanFordNavigator extends Globals {
                 distance43 = distance65 + weight43;
                 direction43 = direction65;
             }
-        }
+        //}
 
-        if (canVisit39) {
+        //if (canVisit39) {
             if (distance47 + weight39 < distance39) {
                 distance39 = distance47 + weight39;
                 direction39 = direction47;
@@ -1859,9 +1857,9 @@ public class BellmanFordNavigator extends Globals {
                 distance39 = distance33 + weight39;
                 direction39 = direction33;
             }
-        }
+        //}
 
-        if (canVisit38) {
+        //if (canVisit38) {
             if (distance45 + weight38 < distance38) {
                 distance38 = distance45 + weight38;
                 direction38 = direction45;
@@ -1881,9 +1879,9 @@ public class BellmanFordNavigator extends Globals {
                 distance38 = distance60 + weight38;
                 direction38 = direction60;
             }
-        }
+        //}
 
-        if (canVisit34) {
+        //if (canVisit34) {
             if (distance58 + weight34 < distance34) {
                 distance34 = distance58 + weight34;
                 direction34 = direction58;
@@ -1903,9 +1901,9 @@ public class BellmanFordNavigator extends Globals {
                 distance34 = distance56 + weight34;
                 direction34 = direction56;
             }
-        }
+        //}
 
-        if (canVisit33) {
+        //if (canVisit33) {
             if (distance57 + weight33 < distance33) {
                 distance33 = distance57 + weight33;
                 direction33 = direction57;
@@ -1925,9 +1923,9 @@ public class BellmanFordNavigator extends Globals {
                 distance33 = distance55 + weight33;
                 direction33 = direction55;
             }
-        }
+        //}
 
-        if (canVisit29) {
+        //if (canVisit29) {
             if (distance53 + weight29 < distance29) {
                 distance29 = distance53 + weight29;
                 direction29 = direction53;
@@ -1947,9 +1945,9 @@ public class BellmanFordNavigator extends Globals {
                 distance29 = distance43 + weight29;
                 direction29 = direction43;
             }
-        }
+        //}
 
-        if (canVisit28) {
+        //if (canVisit28) {
             if (distance52 + weight28 < distance28) {
                 distance28 = distance52 + weight28;
                 direction28 = direction52;
@@ -1969,9 +1967,9 @@ public class BellmanFordNavigator extends Globals {
                 distance28 = distance38 + weight28;
                 direction28 = direction38;
             }
-        }
+        //}
 
-        if (canVisit42) {
+        //if (canVisit42) {
             if (distance44 + weight42 < distance42) {
                 distance42 = distance44 + weight42;
                 direction42 = direction44;
@@ -1991,9 +1989,9 @@ public class BellmanFordNavigator extends Globals {
                 distance42 = distance68 + weight42;
                 direction42 = direction68;
             }
-        }
+        //}
 
-        if (canVisit41) {
+        //if (canVisit41) {
             if (distance43 + weight41 < distance41) {
                 distance41 = distance43 + weight41;
                 direction41 = direction43;
@@ -2013,9 +2011,9 @@ public class BellmanFordNavigator extends Globals {
                 distance41 = distance64 + weight41;
                 direction41 = direction64;
             }
-        }
+        //}
 
-        if (canVisit37) {
+        //if (canVisit37) {
             if (distance39 + weight37 < distance37) {
                 distance37 = distance39 + weight37;
                 direction37 = direction39;
@@ -2035,9 +2033,9 @@ public class BellmanFordNavigator extends Globals {
                 distance37 = distance63 + weight37;
                 direction37 = direction63;
             }
-        }
+        //}
 
-        if (canVisit36) {
+        //if (canVisit36) {
             if (distance38 + weight36 < distance36) {
                 distance36 = distance38 + weight36;
                 direction36 = direction38;
@@ -2057,9 +2055,9 @@ public class BellmanFordNavigator extends Globals {
                 distance36 = distance59 + weight36;
                 direction36 = direction59;
             }
-        }
+        //}
 
-        if (canVisit32) {
+        //if (canVisit32) {
             if (distance56 + weight32 < distance32) {
                 distance32 = distance56 + weight32;
                 direction32 = direction56;
@@ -2079,9 +2077,9 @@ public class BellmanFordNavigator extends Globals {
                 distance32 = distance58 + weight32;
                 direction32 = direction58;
             }
-        }
+        //}
 
-        if (canVisit31) {
+        //if (canVisit31) {
             if (distance55 + weight31 < distance31) {
                 distance31 = distance55 + weight31;
                 direction31 = direction55;
@@ -2101,9 +2099,9 @@ public class BellmanFordNavigator extends Globals {
                 distance31 = distance54 + weight31;
                 direction31 = direction54;
             }
-        }
+        //}
 
-        if (canVisit27) {
+        //if (canVisit27) {
             if (distance51 + weight27 < distance27) {
                 distance27 = distance51 + weight27;
                 direction27 = direction51;
@@ -2123,9 +2121,9 @@ public class BellmanFordNavigator extends Globals {
                 distance27 = distance53 + weight27;
                 direction27 = direction53;
             }
-        }
+        //}
 
-        if (canVisit26) {
+        //if (canVisit26) {
             if (distance50 + weight26 < distance26) {
                 distance26 = distance50 + weight26;
                 direction26 = direction50;
@@ -2145,9 +2143,9 @@ public class BellmanFordNavigator extends Globals {
                 distance26 = distance49 + weight26;
                 direction26 = direction49;
             }
-        }
+        //}
 
-        if (canVisit40) {
+        //if (canVisit40) {
             if (distance41 + weight40 < distance40) {
                 distance40 = distance41 + weight40;
                 direction40 = direction41;
@@ -2172,9 +2170,9 @@ public class BellmanFordNavigator extends Globals {
                 distance40 = distance66 + weight40;
                 direction40 = direction66;
             }
-        }
+        //}
 
-        if (canVisit35) {
+        //if (canVisit35) {
             if (distance36 + weight35 < distance35) {
                 distance35 = distance36 + weight35;
                 direction35 = direction36;
@@ -2199,9 +2197,9 @@ public class BellmanFordNavigator extends Globals {
                 distance35 = distance61 + weight35;
                 direction35 = direction61;
             }
-        }
+        //}
 
-        if (canVisit30) {
+        //if (canVisit30) {
             if (distance54 + weight30 < distance30) {
                 distance30 = distance54 + weight30;
                 direction30 = direction54;
@@ -2226,9 +2224,9 @@ public class BellmanFordNavigator extends Globals {
                 distance30 = distance56 + weight30;
                 direction30 = direction56;
             }
-        }
+        //}
 
-        if (canVisit25) {
+        //if (canVisit25) {
             if (distance49 + weight25 < distance25) {
                 distance25 = distance49 + weight25;
                 direction25 = direction49;
@@ -2253,9 +2251,9 @@ public class BellmanFordNavigator extends Globals {
                 distance25 = distance51 + weight25;
                 direction25 = direction51;
             }
-        }
+        //}
 
-        if (canVisit24) {
+        //if (canVisit24) {
             if (distance34 + weight24 < distance24) {
                 distance24 = distance34 + weight24;
                 direction24 = direction34;
@@ -2280,9 +2278,9 @@ public class BellmanFordNavigator extends Globals {
                 distance24 = distance48 + weight24;
                 direction24 = direction48;
             }
-        }
+        //}
 
-        if (canVisit23) {
+        //if (canVisit23) {
             if (distance33 + weight23 < distance23) {
                 distance23 = distance33 + weight23;
                 direction23 = direction33;
@@ -2307,9 +2305,9 @@ public class BellmanFordNavigator extends Globals {
                 distance23 = distance31 + weight23;
                 direction23 = direction31;
             }
-        }
+        //}
 
-        if (canVisit22) {
+        //if (canVisit22) {
             if (distance29 + weight22 < distance22) {
                 distance22 = distance29 + weight22;
                 direction22 = direction29;
@@ -2334,9 +2332,9 @@ public class BellmanFordNavigator extends Globals {
                 distance22 = distance41 + weight22;
                 direction22 = direction41;
             }
-        }
+        //}
 
-        if (canVisit21) {
+        //if (canVisit21) {
             if (distance28 + weight21 < distance21) {
                 distance21 = distance28 + weight21;
                 direction21 = direction28;
@@ -2361,9 +2359,9 @@ public class BellmanFordNavigator extends Globals {
                 distance21 = distance36 + weight21;
                 direction21 = direction36;
             }
-        }
+        //}
 
-        if (canVisit20) {
+        //if (canVisit20) {
             if (distance24 + weight20 < distance20) {
                 distance20 = distance24 + weight20;
                 direction20 = direction24;
@@ -2388,9 +2386,9 @@ public class BellmanFordNavigator extends Globals {
                 distance20 = distance44 + weight20;
                 direction20 = direction44;
             }
-        }
+        //}
 
-        if (canVisit19) {
+        //if (canVisit19) {
             if (distance22 + weight19 < distance19) {
                 distance19 = distance22 + weight19;
                 direction19 = direction22;
@@ -2415,9 +2413,9 @@ public class BellmanFordNavigator extends Globals {
                 distance19 = distance40 + weight19;
                 direction19 = direction40;
             }
-        }
+        //}
 
-        if (canVisit17) {
+        //if (canVisit17) {
             if (distance23 + weight17 < distance17) {
                 distance17 = distance23 + weight17;
                 direction17 = direction23;
@@ -2442,9 +2440,9 @@ public class BellmanFordNavigator extends Globals {
                 distance17 = distance13 + weight17;
                 direction17 = direction13;
             }
-        }
+        //}
 
-        if (canVisit16) {
+        //if (canVisit16) {
             if (distance21 + weight16 < distance16) {
                 distance16 = distance21 + weight16;
                 direction16 = direction21;
@@ -2469,9 +2467,9 @@ public class BellmanFordNavigator extends Globals {
                 distance16 = distance35 + weight16;
                 direction16 = direction35;
             }
-        }
+        //}
 
-        if (canVisit14) {
+        //if (canVisit14) {
             if (distance32 + weight14 < distance14) {
                 distance14 = distance32 + weight14;
                 direction14 = direction32;
@@ -2496,9 +2494,9 @@ public class BellmanFordNavigator extends Globals {
                 distance14 = distance34 + weight14;
                 direction14 = direction34;
             }
-        }
+        //}
 
-        if (canVisit13) {
+        //if (canVisit13) {
             if (distance31 + weight13 < distance13) {
                 distance13 = distance31 + weight13;
                 direction13 = direction31;
@@ -2523,9 +2521,9 @@ public class BellmanFordNavigator extends Globals {
                 distance13 = distance30 + weight13;
                 direction13 = direction30;
             }
-        }
+        //}
 
-        if (canVisit11) {
+        //if (canVisit11) {
             if (distance27 + weight11 < distance11) {
                 distance11 = distance27 + weight11;
                 direction11 = direction27;
@@ -2550,9 +2548,9 @@ public class BellmanFordNavigator extends Globals {
                 distance11 = distance19 + weight11;
                 direction11 = direction19;
             }
-        }
+        //}
 
-        if (canVisit10) {
+        //if (canVisit10) {
             if (distance26 + weight10 < distance10) {
                 distance10 = distance26 + weight10;
                 direction10 = direction26;
@@ -2577,9 +2575,9 @@ public class BellmanFordNavigator extends Globals {
                 distance10 = distance16 + weight10;
                 direction10 = direction16;
             }
-        }
+        //}
 
-        if (canVisit18) {
+        //if (canVisit18) {
             if (distance19 + weight18 < distance18) {
                 distance18 = distance19 + weight18;
                 direction18 = direction19;
@@ -2604,9 +2602,9 @@ public class BellmanFordNavigator extends Globals {
                 distance18 = distance42 + weight18;
                 direction18 = direction42;
             }
-        }
+        //}
 
-        if (canVisit15) {
+        //if (canVisit15) {
             if (distance16 + weight15 < distance15) {
                 distance15 = distance16 + weight15;
                 direction15 = direction16;
@@ -2631,9 +2629,9 @@ public class BellmanFordNavigator extends Globals {
                 distance15 = distance37 + weight15;
                 direction15 = direction37;
             }
-        }
+        //}
 
-        if (canVisit12) {
+        //if (canVisit12) {
             if (distance30 + weight12 < distance12) {
                 distance12 = distance30 + weight12;
                 direction12 = direction30;
@@ -2658,9 +2656,9 @@ public class BellmanFordNavigator extends Globals {
                 distance12 = distance32 + weight12;
                 direction12 = direction32;
             }
-        }
+        //}
 
-        if (canVisit9) {
+        //if (canVisit9) {
             if (distance25 + weight9 < distance9) {
                 distance9 = distance25 + weight9;
                 direction9 = direction25;
@@ -2685,9 +2683,9 @@ public class BellmanFordNavigator extends Globals {
                 distance9 = distance27 + weight9;
                 direction9 = direction27;
             }
-        }
+        //}
 
-        if (canVisit8) {
+        //if (canVisit8) {
             if (distance14 + weight8 < distance8) {
                 distance8 = distance14 + weight8;
                 direction8 = direction14;
@@ -2712,9 +2710,9 @@ public class BellmanFordNavigator extends Globals {
                 distance8 = distance24 + weight8;
                 direction8 = direction24;
             }
-        }
+        //}
 
-        if (canVisit7) {
+        //if (canVisit7) {
             if (distance13 + weight7 < distance7) {
                 distance7 = distance13 + weight7;
                 direction7 = direction13;
@@ -2739,9 +2737,9 @@ public class BellmanFordNavigator extends Globals {
                 distance7 = distance12 + weight7;
                 direction7 = direction12;
             }
-        }
+        //}
 
-        if (canVisit6) {
+        //if (canVisit6) {
             if (distance11 + weight6 < distance6) {
                 distance6 = distance11 + weight6;
                 direction6 = direction11;
@@ -2766,9 +2764,9 @@ public class BellmanFordNavigator extends Globals {
                 distance6 = distance18 + weight6;
                 direction6 = direction18;
             }
-        }
+        //}
 
-        if (canVisit5) {
+        //if (canVisit5) {
             if (distance10 + weight5 < distance5) {
                 distance5 = distance10 + weight5;
                 direction5 = direction10;
@@ -2793,9 +2791,9 @@ public class BellmanFordNavigator extends Globals {
                 distance5 = distance15 + weight5;
                 direction5 = direction15;
             }
-        }
+        //}
 
-        if (canVisit4) {
+        //if (canVisit4) {
             if (distance6 + weight4 < distance4) {
                 distance4 = distance6 + weight4;
                 direction4 = direction6;
@@ -2830,9 +2828,9 @@ public class BellmanFordNavigator extends Globals {
                 distance4 = distance20 + weight4;
                 direction4 = direction20;
             }
-        }
+        //}
 
-        if (canVisit3) {
+        //if (canVisit3) {
             if (distance5 + weight3 < distance3) {
                 distance3 = distance5 + weight3;
                 direction3 = direction5;
@@ -2867,9 +2865,9 @@ public class BellmanFordNavigator extends Globals {
                 distance3 = distance2 + weight3;
                 direction3 = direction2;
             }
-        }
+        //}
 
-        if (canVisit2) {
+        //if (canVisit2) {
             if (distance12 + weight2 < distance2) {
                 distance2 = distance12 + weight2;
                 direction2 = direction12;
@@ -2904,9 +2902,9 @@ public class BellmanFordNavigator extends Globals {
                 distance2 = distance14 + weight2;
                 direction2 = direction14;
             }
-        }
+        //}
 
-        if (canVisit1) {
+        //if (canVisit1) {
             if (distance9 + weight1 < distance1) {
                 distance1 = distance9 + weight1;
                 direction1 = direction9;
@@ -2941,9 +2939,9 @@ public class BellmanFordNavigator extends Globals {
                 distance1 = distance4 + weight1;
                 direction1 = direction4;
             }
-        }
+        //}
 
-        if (canVisit5) {
+        //if (canVisit5) {
             if (distance3 + weight5 < distance5) {
                 distance5 = distance3 + weight5;
                 direction5 = direction3;
@@ -2953,9 +2951,9 @@ public class BellmanFordNavigator extends Globals {
                 distance5 = distance1 + weight5;
                 direction5 = direction1;
             }
-        }
+        //}
 
-        if (canVisit6) {
+        //if (canVisit6) {
             if (distance4 + weight6 < distance6) {
                 distance6 = distance4 + weight6;
                 direction6 = direction4;
@@ -2965,9 +2963,9 @@ public class BellmanFordNavigator extends Globals {
                 distance6 = distance1 + weight6;
                 direction6 = direction1;
             }
-        }
+        //}
 
-        if (canVisit7) {
+        //if (canVisit7) {
             if (distance3 + weight7 < distance7) {
                 distance7 = distance3 + weight7;
                 direction7 = direction3;
@@ -2977,9 +2975,9 @@ public class BellmanFordNavigator extends Globals {
                 distance7 = distance2 + weight7;
                 direction7 = direction2;
             }
-        }
+        //}
 
-        if (canVisit8) {
+        //if (canVisit8) {
             if (distance4 + weight8 < distance8) {
                 distance8 = distance4 + weight8;
                 direction8 = direction4;
@@ -2989,9 +2987,9 @@ public class BellmanFordNavigator extends Globals {
                 distance8 = distance2 + weight8;
                 direction8 = direction2;
             }
-        }
+        //}
 
-        if (canVisit9) {
+        //if (canVisit9) {
             if (distance1 + weight9 < distance9) {
                 distance9 = distance1 + weight9;
                 direction9 = direction1;
@@ -3006,9 +3004,9 @@ public class BellmanFordNavigator extends Globals {
                 distance9 = distance6 + weight9;
                 direction9 = direction6;
             }
-        }
+        //}
 
-        if (canVisit12) {
+        //if (canVisit12) {
             if (distance2 + weight12 < distance12) {
                 distance12 = distance2 + weight12;
                 direction12 = direction2;
@@ -3023,9 +3021,9 @@ public class BellmanFordNavigator extends Globals {
                 distance12 = distance8 + weight12;
                 direction12 = direction8;
             }
-        }
+        //}
 
-        if (canVisit15) {
+        //if (canVisit15) {
             if (distance3 + weight15 < distance15) {
                 distance15 = distance3 + weight15;
                 direction15 = direction3;
@@ -3040,9 +3038,9 @@ public class BellmanFordNavigator extends Globals {
                 distance15 = distance7 + weight15;
                 direction15 = direction7;
             }
-        }
+        //}
 
-        if (canVisit18) {
+        //if (canVisit18) {
             if (distance4 + weight18 < distance18) {
                 distance18 = distance4 + weight18;
                 direction18 = direction4;
@@ -3057,9 +3055,9 @@ public class BellmanFordNavigator extends Globals {
                 distance18 = distance8 + weight18;
                 direction18 = direction8;
             }
-        }
+        //}
 
-        if (canVisit10) {
+        //if (canVisit10) {
             if (distance5 + weight10 < distance10) {
                 distance10 = distance5 + weight10;
                 direction10 = direction5;
@@ -3074,9 +3072,9 @@ public class BellmanFordNavigator extends Globals {
                 distance10 = distance1 + weight10;
                 direction10 = direction1;
             }
-        }
+        //}
 
-        if (canVisit11) {
+        //if (canVisit11) {
             if (distance6 + weight11 < distance11) {
                 distance11 = distance6 + weight11;
                 direction11 = direction6;
@@ -3091,9 +3089,9 @@ public class BellmanFordNavigator extends Globals {
                 distance11 = distance1 + weight11;
                 direction11 = direction1;
             }
-        }
+        //}
 
-        if (canVisit13) {
+        //if (canVisit13) {
             if (distance7 + weight13 < distance13) {
                 distance13 = distance7 + weight13;
                 direction13 = direction7;
@@ -3108,9 +3106,9 @@ public class BellmanFordNavigator extends Globals {
                 distance13 = distance2 + weight13;
                 direction13 = direction2;
             }
-        }
+        //}
 
-        if (canVisit14) {
+        //if (canVisit14) {
             if (distance8 + weight14 < distance14) {
                 distance14 = distance8 + weight14;
                 direction14 = direction8;
@@ -3125,9 +3123,9 @@ public class BellmanFordNavigator extends Globals {
                 distance14 = distance2 + weight14;
                 direction14 = direction2;
             }
-        }
+        //}
 
-        if (canVisit16) {
+        //if (canVisit16) {
             if (distance15 + weight16 < distance16) {
                 distance16 = distance15 + weight16;
                 direction16 = direction15;
@@ -3142,9 +3140,9 @@ public class BellmanFordNavigator extends Globals {
                 distance16 = distance3 + weight16;
                 direction16 = direction3;
             }
-        }
+        //}
 
-        if (canVisit17) {
+        //if (canVisit17) {
             if (distance15 + weight17 < distance17) {
                 distance17 = distance15 + weight17;
                 direction17 = direction15;
@@ -3159,9 +3157,9 @@ public class BellmanFordNavigator extends Globals {
                 distance17 = distance3 + weight17;
                 direction17 = direction3;
             }
-        }
+        //}
 
-        if (canVisit19) {
+        //if (canVisit19) {
             if (distance18 + weight19 < distance19) {
                 distance19 = distance18 + weight19;
                 direction19 = direction18;
@@ -3176,9 +3174,9 @@ public class BellmanFordNavigator extends Globals {
                 distance19 = distance4 + weight19;
                 direction19 = direction4;
             }
-        }
+        //}
 
-        if (canVisit20) {
+        //if (canVisit20) {
             if (distance18 + weight20 < distance20) {
                 distance20 = distance18 + weight20;
                 direction20 = direction18;
@@ -3193,9 +3191,9 @@ public class BellmanFordNavigator extends Globals {
                 distance20 = distance4 + weight20;
                 direction20 = direction4;
             }
-        }
+        //}
 
-        if (canVisit21) {
+        //if (canVisit21) {
             if (distance16 + weight21 < distance21) {
                 distance21 = distance16 + weight21;
                 direction21 = direction16;
@@ -3210,9 +3208,9 @@ public class BellmanFordNavigator extends Globals {
                 distance21 = distance5 + weight21;
                 direction21 = direction5;
             }
-        }
+        //}
 
-        if (canVisit22) {
+        //if (canVisit22) {
             if (distance19 + weight22 < distance22) {
                 distance22 = distance19 + weight22;
                 direction22 = direction19;
@@ -3227,9 +3225,9 @@ public class BellmanFordNavigator extends Globals {
                 distance22 = distance6 + weight22;
                 direction22 = direction6;
             }
-        }
+        //}
 
-        if (canVisit23) {
+        //if (canVisit23) {
             if (distance17 + weight23 < distance23) {
                 distance23 = distance17 + weight23;
                 direction23 = direction17;
@@ -3244,9 +3242,9 @@ public class BellmanFordNavigator extends Globals {
                 distance23 = distance7 + weight23;
                 direction23 = direction7;
             }
-        }
+        //}
 
-        if (canVisit24) {
+        //if (canVisit24) {
             if (distance20 + weight24 < distance24) {
                 distance24 = distance20 + weight24;
                 direction24 = direction20;
@@ -3261,9 +3259,9 @@ public class BellmanFordNavigator extends Globals {
                 distance24 = distance8 + weight24;
                 direction24 = direction8;
             }
-        }
+        //}
 
-        if (canVisit25) {
+        //if (canVisit25) {
             if (distance9 + weight25 < distance25) {
                 distance25 = distance9 + weight25;
                 direction25 = direction9;
@@ -3278,9 +3276,9 @@ public class BellmanFordNavigator extends Globals {
                 distance25 = distance11 + weight25;
                 direction25 = direction11;
             }
-        }
+        //}
 
-        if (canVisit30) {
+        //if (canVisit30) {
             if (distance12 + weight30 < distance30) {
                 distance30 = distance12 + weight30;
                 direction30 = direction12;
@@ -3295,9 +3293,9 @@ public class BellmanFordNavigator extends Globals {
                 distance30 = distance14 + weight30;
                 direction30 = direction14;
             }
-        }
+        //}
 
-        if (canVisit35) {
+        //if (canVisit35) {
             if (distance15 + weight35 < distance35) {
                 distance35 = distance15 + weight35;
                 direction35 = direction15;
@@ -3312,9 +3310,9 @@ public class BellmanFordNavigator extends Globals {
                 distance35 = distance17 + weight35;
                 direction35 = direction17;
             }
-        }
+        //}
 
-        if (canVisit40) {
+        //if (canVisit40) {
             if (distance18 + weight40 < distance40) {
                 distance40 = distance18 + weight40;
                 direction40 = direction18;
@@ -3329,9 +3327,9 @@ public class BellmanFordNavigator extends Globals {
                 distance40 = distance20 + weight40;
                 direction40 = direction20;
             }
-        }
+        //}
 
-        if (canVisit26) {
+        //if (canVisit26) {
             if (distance10 + weight26 < distance26) {
                 distance26 = distance10 + weight26;
                 direction26 = direction10;
@@ -3351,9 +3349,9 @@ public class BellmanFordNavigator extends Globals {
                 distance26 = distance9 + weight26;
                 direction26 = direction9;
             }
-        }
+        //}
 
-        if (canVisit27) {
+        //if (canVisit27) {
             if (distance11 + weight27 < distance27) {
                 distance27 = distance11 + weight27;
                 direction27 = direction11;
@@ -3373,9 +3371,9 @@ public class BellmanFordNavigator extends Globals {
                 distance27 = distance22 + weight27;
                 direction27 = direction22;
             }
-        }
+        //}
 
-        if (canVisit31) {
+        //if (canVisit31) {
             if (distance13 + weight31 < distance31) {
                 distance31 = distance13 + weight31;
                 direction31 = direction13;
@@ -3395,9 +3393,9 @@ public class BellmanFordNavigator extends Globals {
                 distance31 = distance12 + weight31;
                 direction31 = direction12;
             }
-        }
+        //}
 
-        if (canVisit32) {
+        //if (canVisit32) {
             if (distance14 + weight32 < distance32) {
                 distance32 = distance14 + weight32;
                 direction32 = direction14;
@@ -3417,9 +3415,9 @@ public class BellmanFordNavigator extends Globals {
                 distance32 = distance24 + weight32;
                 direction32 = direction24;
             }
-        }
+        //}
 
-        if (canVisit36) {
+        //if (canVisit36) {
             if (distance35 + weight36 < distance36) {
                 distance36 = distance35 + weight36;
                 direction36 = direction35;
@@ -3439,9 +3437,9 @@ public class BellmanFordNavigator extends Globals {
                 distance36 = distance15 + weight36;
                 direction36 = direction15;
             }
-        }
+        //}
 
-        if (canVisit37) {
+        //if (canVisit37) {
             if (distance35 + weight37 < distance37) {
                 distance37 = distance35 + weight37;
                 direction37 = direction35;
@@ -3461,9 +3459,9 @@ public class BellmanFordNavigator extends Globals {
                 distance37 = distance23 + weight37;
                 direction37 = direction23;
             }
-        }
+        //}
 
-        if (canVisit41) {
+        //if (canVisit41) {
             if (distance40 + weight41 < distance41) {
                 distance41 = distance40 + weight41;
                 direction41 = direction40;
@@ -3483,9 +3481,9 @@ public class BellmanFordNavigator extends Globals {
                 distance41 = distance18 + weight41;
                 direction41 = direction18;
             }
-        }
+        //}
 
-        if (canVisit42) {
+        //if (canVisit42) {
             if (distance40 + weight42 < distance42) {
                 distance42 = distance40 + weight42;
                 direction42 = direction40;
@@ -3505,9 +3503,9 @@ public class BellmanFordNavigator extends Globals {
                 distance42 = distance24 + weight42;
                 direction42 = direction24;
             }
-        }
+        //}
 
-        if (canVisit28) {
+        //if (canVisit28) {
             if (distance21 + weight28 < distance28) {
                 distance28 = distance21 + weight28;
                 direction28 = direction21;
@@ -3522,9 +3520,9 @@ public class BellmanFordNavigator extends Globals {
                 distance28 = distance10 + weight28;
                 direction28 = direction10;
             }
-        }
+        //}
 
-        if (canVisit29) {
+        //if (canVisit29) {
             if (distance22 + weight29 < distance29) {
                 distance29 = distance22 + weight29;
                 direction29 = direction22;
@@ -3539,9 +3537,9 @@ public class BellmanFordNavigator extends Globals {
                 distance29 = distance11 + weight29;
                 direction29 = direction11;
             }
-        }
+        //}
 
-        if (canVisit33) {
+        //if (canVisit33) {
             if (distance23 + weight33 < distance33) {
                 distance33 = distance23 + weight33;
                 direction33 = direction23;
@@ -3556,9 +3554,9 @@ public class BellmanFordNavigator extends Globals {
                 distance33 = distance13 + weight33;
                 direction33 = direction13;
             }
-        }
+        //}
 
-        if (canVisit34) {
+        //if (canVisit34) {
             if (distance24 + weight34 < distance34) {
                 distance34 = distance24 + weight34;
                 direction34 = direction24;
@@ -3573,9 +3571,9 @@ public class BellmanFordNavigator extends Globals {
                 distance34 = distance14 + weight34;
                 direction34 = direction14;
             }
-        }
+        //}
 
-        if (canVisit38) {
+        //if (canVisit38) {
             if (distance36 + weight38 < distance38) {
                 distance38 = distance36 + weight38;
                 direction38 = direction36;
@@ -3590,9 +3588,9 @@ public class BellmanFordNavigator extends Globals {
                 distance38 = distance16 + weight38;
                 direction38 = direction16;
             }
-        }
+        //}
 
-        if (canVisit39) {
+        //if (canVisit39) {
             if (distance37 + weight39 < distance39) {
                 distance39 = distance37 + weight39;
                 direction39 = direction37;
@@ -3607,9 +3605,9 @@ public class BellmanFordNavigator extends Globals {
                 distance39 = distance17 + weight39;
                 direction39 = direction17;
             }
-        }
+        //}
 
-        if (canVisit43) {
+        //if (canVisit43) {
             if (distance41 + weight43 < distance43) {
                 distance43 = distance41 + weight43;
                 direction43 = direction41;
@@ -3624,9 +3622,9 @@ public class BellmanFordNavigator extends Globals {
                 distance43 = distance19 + weight43;
                 direction43 = direction19;
             }
-        }
+        //}
 
-        if (canVisit44) {
+        //if (canVisit44) {
             if (distance42 + weight44 < distance44) {
                 distance44 = distance42 + weight44;
                 direction44 = direction42;
@@ -3641,9 +3639,9 @@ public class BellmanFordNavigator extends Globals {
                 distance44 = distance20 + weight44;
                 direction44 = direction20;
             }
-        }
+        //}
 
-        if (canVisit49) {
+        //if (canVisit49) {
             if (distance25 + weight49 < distance49) {
                 distance49 = distance25 + weight49;
                 direction49 = direction25;
@@ -3658,9 +3656,9 @@ public class BellmanFordNavigator extends Globals {
                 distance49 = distance27 + weight49;
                 direction49 = direction27;
             }
-        }
+        //}
 
-        if (canVisit54) {
+        //if (canVisit54) {
             if (distance30 + weight54 < distance54) {
                 distance54 = distance30 + weight54;
                 direction54 = direction30;
@@ -3675,9 +3673,9 @@ public class BellmanFordNavigator extends Globals {
                 distance54 = distance32 + weight54;
                 direction54 = direction32;
             }
-        }
+        //}
 
-        if (canVisit59) {
+        //if (canVisit59) {
             if (distance35 + weight59 < distance59) {
                 distance59 = distance35 + weight59;
                 direction59 = direction35;
@@ -3692,9 +3690,9 @@ public class BellmanFordNavigator extends Globals {
                 distance59 = distance37 + weight59;
                 direction59 = direction37;
             }
-        }
+        //}
 
-        if (canVisit64) {
+        //if (canVisit64) {
             if (distance40 + weight64 < distance64) {
                 distance64 = distance40 + weight64;
                 direction64 = direction40;
@@ -3709,9 +3707,9 @@ public class BellmanFordNavigator extends Globals {
                 distance64 = distance42 + weight64;
                 direction64 = direction42;
             }
-        }
+        //}
 
-        if (canVisit50) {
+        //if (canVisit50) {
             if (distance26 + weight50 < distance50) {
                 distance50 = distance26 + weight50;
                 direction50 = direction26;
@@ -3731,9 +3729,9 @@ public class BellmanFordNavigator extends Globals {
                 distance50 = distance25 + weight50;
                 direction50 = direction25;
             }
-        }
+        //}
 
-        if (canVisit51) {
+        //if (canVisit51) {
             if (distance27 + weight51 < distance51) {
                 distance51 = distance27 + weight51;
                 direction51 = direction27;
@@ -3753,9 +3751,9 @@ public class BellmanFordNavigator extends Globals {
                 distance51 = distance29 + weight51;
                 direction51 = direction29;
             }
-        }
+        //}
 
-        if (canVisit55) {
+        //if (canVisit55) {
             if (distance31 + weight55 < distance55) {
                 distance55 = distance31 + weight55;
                 direction55 = direction31;
@@ -3775,9 +3773,9 @@ public class BellmanFordNavigator extends Globals {
                 distance55 = distance30 + weight55;
                 direction55 = direction30;
             }
-        }
+        //}
 
-        if (canVisit56) {
+        //if (canVisit56) {
             if (distance32 + weight56 < distance56) {
                 distance56 = distance32 + weight56;
                 direction56 = direction32;
@@ -3797,9 +3795,9 @@ public class BellmanFordNavigator extends Globals {
                 distance56 = distance34 + weight56;
                 direction56 = direction34;
             }
-        }
+        //}
 
-        if (canVisit60) {
+        //if (canVisit60) {
             if (distance59 + weight60 < distance60) {
                 distance60 = distance59 + weight60;
                 direction60 = direction59;
@@ -3819,9 +3817,9 @@ public class BellmanFordNavigator extends Globals {
                 distance60 = distance35 + weight60;
                 direction60 = direction35;
             }
-        }
+        //}
 
-        if (canVisit61) {
+        //if (canVisit61) {
             if (distance59 + weight61 < distance61) {
                 distance61 = distance59 + weight61;
                 direction61 = direction59;
@@ -3841,9 +3839,9 @@ public class BellmanFordNavigator extends Globals {
                 distance61 = distance39 + weight61;
                 direction61 = direction39;
             }
-        }
+        //}
 
-        if (canVisit65) {
+        //if (canVisit65) {
             if (distance64 + weight65 < distance65) {
                 distance65 = distance64 + weight65;
                 direction65 = direction64;
@@ -3863,9 +3861,9 @@ public class BellmanFordNavigator extends Globals {
                 distance65 = distance40 + weight65;
                 direction65 = direction40;
             }
-        }
+        //}
 
-        if (canVisit66) {
+        //if (canVisit66) {
             if (distance64 + weight66 < distance66) {
                 distance66 = distance64 + weight66;
                 direction66 = direction64;
@@ -3885,9 +3883,9 @@ public class BellmanFordNavigator extends Globals {
                 distance66 = distance44 + weight66;
                 direction66 = direction44;
             }
-        }
+        //}
 
-        if (canVisit45) {
+        //if (canVisit45) {
             if (distance38 + weight45 < distance45) {
                 distance45 = distance38 + weight45;
                 direction45 = direction38;
@@ -3902,9 +3900,9 @@ public class BellmanFordNavigator extends Globals {
                 distance45 = distance21 + weight45;
                 direction45 = direction21;
             }
-        }
+        //}
 
-        if (canVisit46) {
+        //if (canVisit46) {
             if (distance43 + weight46 < distance46) {
                 distance46 = distance43 + weight46;
                 direction46 = direction43;
@@ -3919,9 +3917,9 @@ public class BellmanFordNavigator extends Globals {
                 distance46 = distance22 + weight46;
                 direction46 = direction22;
             }
-        }
+        //}
 
-        if (canVisit47) {
+        //if (canVisit47) {
             if (distance39 + weight47 < distance47) {
                 distance47 = distance39 + weight47;
                 direction47 = direction39;
@@ -3936,9 +3934,9 @@ public class BellmanFordNavigator extends Globals {
                 distance47 = distance23 + weight47;
                 direction47 = direction23;
             }
-        }
+        //}
 
-        if (canVisit48) {
+        //if (canVisit48) {
             if (distance44 + weight48 < distance48) {
                 distance48 = distance44 + weight48;
                 direction48 = direction44;
@@ -3953,9 +3951,9 @@ public class BellmanFordNavigator extends Globals {
                 distance48 = distance24 + weight48;
                 direction48 = direction24;
             }
-        }
+        //}
 
-        if (canVisit52) {
+        //if (canVisit52) {
             if (distance28 + weight52 < distance52) {
                 distance52 = distance28 + weight52;
                 direction52 = direction28;
@@ -3975,9 +3973,9 @@ public class BellmanFordNavigator extends Globals {
                 distance52 = distance26 + weight52;
                 direction52 = direction26;
             }
-        }
+        //}
 
-        if (canVisit53) {
+        //if (canVisit53) {
             if (distance29 + weight53 < distance53) {
                 distance53 = distance29 + weight53;
                 direction53 = direction29;
@@ -3997,9 +3995,9 @@ public class BellmanFordNavigator extends Globals {
                 distance53 = distance46 + weight53;
                 direction53 = direction46;
             }
-        }
+        //}
 
-        if (canVisit57) {
+        //if (canVisit57) {
             if (distance33 + weight57 < distance57) {
                 distance57 = distance33 + weight57;
                 direction57 = direction33;
@@ -4019,9 +4017,9 @@ public class BellmanFordNavigator extends Globals {
                 distance57 = distance31 + weight57;
                 direction57 = direction31;
             }
-        }
+        //}
 
-        if (canVisit58) {
+        //if (canVisit58) {
             if (distance34 + weight58 < distance58) {
                 distance58 = distance34 + weight58;
                 direction58 = direction34;
@@ -4041,9 +4039,9 @@ public class BellmanFordNavigator extends Globals {
                 distance58 = distance48 + weight58;
                 direction58 = direction48;
             }
-        }
+        //}
 
-        if (canVisit62) {
+        //if (canVisit62) {
             if (distance60 + weight62 < distance62) {
                 distance62 = distance60 + weight62;
                 direction62 = direction60;
@@ -4063,9 +4061,9 @@ public class BellmanFordNavigator extends Globals {
                 distance62 = distance36 + weight62;
                 direction62 = direction36;
             }
-        }
+        //}
 
-        if (canVisit63) {
+        //if (canVisit63) {
             if (distance61 + weight63 < distance63) {
                 distance63 = distance61 + weight63;
                 direction63 = direction61;
@@ -4085,9 +4083,9 @@ public class BellmanFordNavigator extends Globals {
                 distance63 = distance47 + weight63;
                 direction63 = direction47;
             }
-        }
+        //}
 
-        if (canVisit67) {
+        //if (canVisit67) {
             if (distance65 + weight67 < distance67) {
                 distance67 = distance65 + weight67;
                 direction67 = direction65;
@@ -4107,9 +4105,9 @@ public class BellmanFordNavigator extends Globals {
                 distance67 = distance41 + weight67;
                 direction67 = direction41;
             }
-        }
+        //}
 
-        if (canVisit68) {
+        //if (canVisit68) {
             if (distance66 + weight68 < distance68) {
                 distance68 = distance66 + weight68;
                 direction68 = direction66;
@@ -4129,7 +4127,7 @@ public class BellmanFordNavigator extends Globals {
                 distance68 = distance48 + weight68;
                 direction68 = direction48;
             }
-        }
+        //}
 
         Direction bestDirection = null;
         double maxScore = 0;
