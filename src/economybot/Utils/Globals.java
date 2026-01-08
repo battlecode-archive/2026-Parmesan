@@ -8,7 +8,7 @@ public class Globals {
     public static RobotController rc;
 
     public static final int trapGlobalCheeseThreshold = 250;
-    public static final int safeCheeseReserve = 400;
+    public static final int safeCheeseReserve = 600;
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
     public static final int cheeseThreshold = 50;

@@ -30,6 +30,11 @@ public class Miner extends Globals {
                 }
             }
         }
+        if (mine != null) {
+            // try to place a mine at (+1, +1) and (-1, -1)
+            if (rc.canPlaceRatTrap(mine.add(Direction.NORTHEAST))) rc.placeRatTrap(mine.add(Direction.NORTHEAST));
+            if (rc.canPlaceRatTrap(mine.add(Direction.SOUTHWEST))) rc.placeRatTrap(mine.add(Direction.SOUTHWEST));
+        }
         if (cheeseThreshold <= rc.getRawCheese()){
             Navigator.moveTo(closestKing(), true);
             if (rc.canTransferCheese(closestKing(), rc.getRawCheese()))
