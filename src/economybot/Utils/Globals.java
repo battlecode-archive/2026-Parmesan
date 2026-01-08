@@ -74,6 +74,18 @@ public class Globals {
         nearbyRobots = rc.senseNearbyRobots();
     }
 
+    public static void debugBytecode(String tag) {
+        System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
+    }
+
+    public static int getNumberKings () throws GameActionException {
+        return (rc.readSharedArray(63) >> 3 * ((rc.getRoundNum() + 2) % 3)) % 8;
+    }
+
+    public static int approxNumberBabies() {
+        return 4 * ((rc.getCurrentRatCost() / 10) - 1);
+    }
+
     public static MapLocation[] getRobotLocations(MapLocation loc, UnitType type) {
         if (type == UnitType.RAT_KING) {
             return new MapLocation[] {

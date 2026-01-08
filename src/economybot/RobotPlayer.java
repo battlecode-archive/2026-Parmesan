@@ -2,7 +2,6 @@ package economybot;
 
 import battlecode.common.*;
 
-import economybot.Roles.Bodyguard;
 import economybot.Utils.*;
 
 public class RobotPlayer {
