@@ -50,7 +50,7 @@ public class Navigator extends Globals {
                     Vision.digDirt(bellmanFordLocation);
                 }
                 if (rc.canMove(bellmanFordDirection)) {
-                    if (canTurn && rc.canTurn()) {
+                    if (canTurn && rc.canTurn() && bellmanFordDirection != rc.getDirection()) {
                         rc.turn(bellmanFordDirection);
                         Vision.lookAround();
                     }
