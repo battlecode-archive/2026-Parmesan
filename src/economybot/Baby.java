@@ -21,15 +21,12 @@ public class Baby extends Globals {
     public static void run () throws GameActionException {
         if (spawn == null) {
             spawn = rc.getLocation();
-            if (rc.readSharedArray(4) > attackerNumber && rc.getID()%2 == 0) {
+            int bots = 4*((rc.getCurrentRatCost()/10) - 1);
+            if (bots > attackerNumber && rc.getID()%2 == 0) {
                 miner = true;
             }
         }
         if (miner) {
-            Miner.run();
-            return;
-        }
-        if (rc.getID()%2 == 0) {
             Miner.run();
             return;
         }

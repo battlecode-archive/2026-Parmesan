@@ -13,9 +13,6 @@ public class King extends Globals {
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
-        // Write how many spawned bots there are
-        int bots = (rc.getCurrentRatCost()/10) - 1;
-        rc.writeSharedArray(4, bots+1);
         // Find the id of it's bodyguard
         int bodyguard = Comms.getBodyguard();
         boolean foundBodyguard = false;
