@@ -76,7 +76,7 @@ public class Attack extends Globals {
                     rc.move(d1);
 
                     Direction face = rc.getLocation().directionTo(eLoc);
-                    if (rc.canTurn(face)) rc.turn(face);
+                    if (rc.canTurn(face)) Vision.turn(face);
 
                     if (rc.canCarryRat(enemy.location)) {
                         rc.carryRat(enemy.location);

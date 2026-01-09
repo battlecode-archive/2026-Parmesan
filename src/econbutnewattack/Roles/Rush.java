@@ -8,7 +8,7 @@ import econbutnewattack.Utils.Vision;
 
 public class Rush extends Globals {
 
-    static MapLocation rush = null;
+    public static MapLocation rush = null;
     static MapLocation approx = null;
     static int turnsStuck = 0;
     static int bestDist;
