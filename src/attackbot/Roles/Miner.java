@@ -1,14 +1,11 @@
 package attackbot.Roles;
 
 import battlecode.common.*;
-import attackbot.Utils.FastSet;
-import attackbot.Utils.Globals;
-import attackbot.Utils.Navigator;
-import attackbot.Utils.Vision;
+import attackbot.Utils.*;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 100;
+    final static int minerReturnThreshold = 80;
     final static int minerSecondaryReturnThreshold = 20;
 
     static final Direction[] mineDirections = {
@@ -80,7 +77,7 @@ public class Miner extends Globals {
             // return to king if i have a respectable amount of cheese
             if (rc.getRawCheese() >= minerSecondaryReturnThreshold || rc.getRawCheese() >= rc.getGlobalCheese()) {
                 returningToKing = true;
-                returnToKing();
+                returnToKing(false);
             }
             // otherwise ditch mine and become soldier
             else {
@@ -93,11 +90,11 @@ public class Miner extends Globals {
         return true;
     }
 
-    public static void returnToKing() throws GameActionException {
+    public static void returnToKing(boolean urgent) throws GameActionException {
         rc.setIndicatorString("miner: returning to king");
         Navigator.moveTo(closestKing(), true);
 
-        for (Direction d: adjacentDirections) {
+        for (Direction d: adjacentDirections) if (!urgent) {
             if (rc.canPickUpCheese(rc.getLocation().add(d))) {
                 rc.pickUpCheese(rc.getLocation().add(d));
             }
@@ -144,64 +141,39 @@ public class Miner extends Globals {
     static int knownSym = 0;
 
     public static void run() throws GameActionException {
-
-        // check which symmetries to eliminate
-        int X = rc.getMapWidth()-1, Y = rc.getMapHeight()-1;
-        for (MapInfo loc:surroundings) {
-            MapLocation mloc = loc.getMapLocation();
-            MapLocation sym;
-            if (loc.isWall()) {
-                // horizontal
-                sym = new MapLocation(mloc.x, Y-mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.isWall()) knownSym |= 1;
-                }
-                // vertical
-                sym = new MapLocation(X-mloc.x, mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.isWall()) knownSym |= 2;
-                }
-                // rotational
-                sym = new MapLocation(X-mloc.x, Y-mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.isWall()) knownSym |= 4;
-                }
-            }
-            if (loc.hasCheeseMine()) {
-                // horizontal
-                sym = new MapLocation(mloc.x, Y-mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.hasCheeseMine()) knownSym |= 1;
-                }
-                // vertical
-                sym = new MapLocation(X-mloc.x, mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.hasCheeseMine()) knownSym |= 2;
-                }
-                // rotational
-                sym = new MapLocation(X-mloc.x, Y-mloc.y);
-                if (rc.canSenseLocation(sym)) {
-                    MapInfo test = rc.senseMapInfo(sym);
-                    if (!test.hasCheeseMine()) knownSym |= 4;
-                }
-            }
-        }
-        if ((knownSym|symmetry) != symmetry) {
-            // have something to contribute
-            if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
-                rc.squeak(knownSym);
-            }
-        }
-
         // return to king
         if (returningToKing) {
-            returnToKing();
+            returnToKing(false);
             return;
+        }
+
+        // read the help signals
+        if (rc.readSharedArray(60) > 0) {
+            returnToKing(true);
+            return;
+        }
+
+        // choose the closest thing to attack
+        if (enemyRobots.length > 0) {
+            if (rc.getGlobalCheese() > emergencyReserve && rc.getRawCheese() <= 20) {
+                // attack the enemy
+                RobotInfo target = null;
+                for (RobotInfo robot:enemyRobots) if (robot.getType() == UnitType.BABY_RAT) {
+                    if (target == null) target = robot;
+                    else if (rc.getLocation().distanceSquaredTo(target.getLocation()) > rc.getLocation().distanceSquaredTo(robot.getLocation())) {
+                        target = robot;
+                    }
+                }
+                if (target != null) {
+                    Attack.attackBaby();
+                    return;
+                }
+            } else {
+                // run to safety with the cheese
+                returningToKing = true;
+                returnToKing(true);
+                return;
+            }
         }
 
         // pick up cheese
@@ -228,7 +200,7 @@ public class Miner extends Globals {
                     // check to return if i have a lot of cheese
                     if (rc.getRawCheese() >= minerReturnThreshold || rc.getRawCheese() >= rc.getGlobalCheese()) {
                         returningToKing = true;
-                        returnToKing();
+                        returnToKing(false);
                     }
 
                     // look for next cheese, and turn towards

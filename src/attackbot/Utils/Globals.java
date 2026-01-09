@@ -9,8 +9,14 @@ public class Globals {
 
     public static final int trapGlobalCheeseThreshold = 250;
     public static final int safeCheeseReserve = 600;
+    public static final int emergencyReserve = 250;
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
+    public static final int help1Health = 250;
+    public static final int help1Enemies = 3;
+    public static final int help2Health = 100;
+    public static final int help2Enemies = 2;
+    public static final int endgame = 1900;
     public static final int cheeseThreshold = 50;
     public static final int attackerNumber = 2;
 

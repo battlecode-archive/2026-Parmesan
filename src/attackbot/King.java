@@ -3,6 +3,7 @@ package attackbot;
 import battlecode.common.*;
 import attackbot.Utils.Comms;
 import attackbot.Utils.Globals;
+import attackbot.Roles.Rush;
 
 public class King extends Globals {
     static boolean builtRat;
@@ -11,11 +12,6 @@ public class King extends Globals {
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
-
-        if (healthLost > 0 && rc.getHealth() < 200 && rc.getGlobalCheese() > 5) {
-            Comms.panic();
-        }
-
         // Check for symmetry updates
         for (Message msg:rc.readSqueaks(-1)) {
             if (msg.getBytes() < 8 && (msg.getBytes()|symmetry) != symmetry) {
@@ -48,8 +44,7 @@ public class King extends Globals {
         }
         // Rats
         MapLocation bestTrap = null;
-        int sumDistance = 100000000, enemies = 0;
-        for (RobotInfo robot: enemyRobots) enemies ++;
+        int sumDistance = 100000000;
         for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
             int currDistance = 0;
             for (RobotInfo robot: enemyRobots) {
@@ -60,7 +55,7 @@ public class King extends Globals {
                 bestTrap = cand;
             }
         }
-        if (enemies >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
+        if (enemyRobots.length >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
             rc.placeRatTrap(bestTrap);
             lastRatTrap = rc.getRoundNum();
         }
@@ -77,10 +72,19 @@ public class King extends Globals {
             }
         }
         if (ptr > 0) {
-            // Can build something
-            int choice = rng.nextInt(ptr);
-            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && rc.canBuildRat(poss[choice])) {
-                rc.buildRat(poss[choice]);
+            // Build facing centre
+            if (Rush.spawnLoc == null) Rush.spawnLoc = rc.getLocation();
+            MapLocation target = Rush.newRush(true), todo = null;
+            int bestDist = 1000000;
+            for (int i = 0; i < ptr; i ++) {
+                // Value of building here
+                if (poss[i].distanceSquaredTo(target) < bestDist) {
+                    bestDist = poss[i].distanceSquaredTo(target);
+                    todo = poss[i];
+                }
+            }
+            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > safeCheeseReserve && todo != null && rc.canBuildRat(todo)) {
+                rc.buildRat(todo);
             }
         }
         // Find the place with the minimum penalty
@@ -113,6 +117,15 @@ public class King extends Globals {
         // try to attack any robot
         for (RobotInfo robot : enemyRobots) if (rc.canAttack(robot.location)) {
             rc.attack(robot.location);
+        }
+
+        // Send emergency signal
+        if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {
+            rc.writeSharedArray(60, 2);
+        } else if (rc.getHealth() <= help1Health && enemyRobots.length >= help1Enemies) {
+            rc.writeSharedArray(60, 1);
+        } else {
+            rc.writeSharedArray(60, 0);
         }
     }
 }
