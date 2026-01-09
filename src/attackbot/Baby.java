@@ -40,8 +40,6 @@ public class Baby extends Globals {
             }
         }
 
-        if (Attack.fightCat()) return;
-
         // check for emergency mode
         if (rc.readSharedArray(60) > 0 && rc.canBecomeRatKing()) {
             rc.becomeRatKing();
