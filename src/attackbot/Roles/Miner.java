@@ -8,7 +8,7 @@ import attackbot.Utils.Vision;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 50;
+    final static int minerReturnThreshold = 100;
     final static int minerSecondaryReturnThreshold = 20;
 
     static final Direction[] mineDirections = {
@@ -94,6 +94,7 @@ public class Miner extends Globals {
     }
 
     public static void returnToKing() throws GameActionException {
+        rc.setIndicatorString("miner: returning to king");
         Navigator.moveTo(closestKing(), true);
 
         for (Direction d: adjacentDirections) {
@@ -102,6 +103,14 @@ public class Miner extends Globals {
             }
         }
 
+        MapLocation loc = closestKing();
+        if (rc.canTransferCheese(loc, rc.getRawCheese())) {
+            rc.transferCheese(loc, rc.getRawCheese());
+            cheese = null;
+            returningToKing = false;
+        }
+
+        /*
         for (RobotInfo robot : nearbyRobots) {
             if (robot.getTeam().equals(rc.getTeam()) && robot.getType().isRatKingType()) {
                 if (rc.canTransferCheese(robot.getLocation(), rc.getRawCheese())) {
@@ -113,6 +122,8 @@ public class Miner extends Globals {
                 }
             }
         }
+        */
+
 
 //        if (rc.canTransferCheese(closestKing(), rc.getRawCheese())) {
 //            rc.transferCheese(closestKing(), rc.getRawCheese());
@@ -124,6 +135,7 @@ public class Miner extends Globals {
     }
 
     public static Boolean shouldBeMiner() throws GameActionException {
+        if (rc.getRawCheese() == 0) returningToKing = false;
         if (mine != null || cheese != null || returningToKing) return true;
         if (findMine()) return true;
         return false;
@@ -179,7 +191,7 @@ public class Miner extends Globals {
                 }
             }
         }
-        if (knownSym > 0) {
+        if ((knownSym|symmetry) != symmetry) {
             // have something to contribute
             if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
                 rc.squeak(knownSym);
@@ -188,7 +200,6 @@ public class Miner extends Globals {
 
         // return to king
         if (returningToKing) {
-            rc.setIndicatorString("miner: returning to king");
             returnToKing();
             return;
         }
