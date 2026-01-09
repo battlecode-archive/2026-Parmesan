@@ -8,7 +8,7 @@ import attackbot.Utils.Vision;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 200;
+    final static int minerReturnThreshold = 100;
     final static int minerSecondaryReturnThreshold = 20;
 
     static final Direction[] mineDirections = {
