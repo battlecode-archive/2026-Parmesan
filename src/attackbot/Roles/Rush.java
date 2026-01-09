@@ -19,8 +19,8 @@ public class Rush extends Globals {
     public static void run (MapLocation spawn) throws GameActionException {
 
         if (rc.canTurn()) {
-            for (RobotInfo ri : nearbyRobots) {
-                if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
+            for (RobotInfo ri : enemyRobots) {
+                if (ri.getType() == UnitType.RAT_KING) {
                     kingFound = true;
                     Direction dir = rc.getLocation().directionTo(ri.location);
                     Vision.turn(dir);

@@ -1,8 +1,6 @@
 package attackbot.Utils;
 
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
-import battlecode.common.UnitType;
+import battlecode.common.*;
 
 
 public class Comms extends Globals {
@@ -23,15 +21,15 @@ public class Comms extends Globals {
             switch (rc.getRoundNum()%3) {
                 case 0:
                     v += 1;
-                    v &= 0b111000111;
+                    v &= 0b1111000111;
                     break;
                 case 1:
                     v += 8;
-                    v &= 0b111111;
+                    v &= 0b1000111111;
                     break;
                 case 2:
                     v += 64;
-                    v &= 0b111111000;
+                    v &= 0b1111111000;
             }
             rc.writeSharedArray(63, v);
         } else {
@@ -55,5 +53,31 @@ public class Comms extends Globals {
     }
     public static void squeakNonsense () throws GameActionException {
         rc.squeak(2147483647);
+    }
+    public static MapLocation lowestID() throws GameActionException {
+        int minID = 1000000;
+        MapLocation ret = null;
+        for (Message msg: rc.readSqueaks(rc.getRoundNum()-1)) {
+            if (msg.getSenderID() <= minID && msg.getBytes() == 2147483647) {
+                minID = msg.getSenderID();
+                ret = msg.getSource();
+            }
+        }
+        for (Message msg: rc.readSqueaks(rc.getRoundNum())) {
+            if (msg.getSenderID() <= minID && msg.getBytes() == 2147483647) {
+                minID = msg.getSenderID();
+                ret = msg.getSource();
+            }
+        }
+        return ret;
+    }
+    public static void panic () throws GameActionException {
+        rc.writeSharedArray(63, rc.readSharedArray(63)|512);
+    }
+    public static boolean doPanic () throws GameActionException {
+        return (rc.readSharedArray(63)&512) != 0;
+    }
+    public static void stopPanic () throws GameActionException {
+        rc.writeSharedArray(63, rc.readSharedArray(63)&0b0111111111);
     }
 }
