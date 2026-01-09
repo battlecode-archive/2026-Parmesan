@@ -25,15 +25,21 @@ public class Vision extends Globals {
     static int[][] lastSeen;
     static MapKnown[][] map;
     static RobotInfo[] enemies;
+    static MapLocation[] walls;
+    static int numWalls = 0;
+    static MapLocation[] mines;
+    static int numMines = 0;
 
     public static void lookAround () throws GameActionException {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
             if (lastSeen[x][y] != rc.getRoundNum()&& (map[x][y] == null || !map[x][y].isWall)) {
                 lastSeen[x][y] = rc.getRoundNum();
-                if (map[x][y] == null)
+                if (map[x][y] == null) {
                     map[x][y] = new MapKnown(mi);
-                else {
+                    walls[numWalls++] = mi.getMapLocation();
+                    mines[numMines++] = mi.getMapLocation();
+                } else {
                     map[x][y].isDirt = mi.isDirt();
                     map[x][y].isWall = mi.isWall();
                     map[x][y].isPassable = !map[x][y].isDirt && !map[x][y].isWall;
@@ -215,6 +221,8 @@ public class Vision extends Globals {
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
+        walls = new MapLocation[720];
+        mines = new MapLocation[144];
     }
 
     public static void startTurn () throws GameActionException {
