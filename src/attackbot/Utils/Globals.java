@@ -31,6 +31,7 @@ public class Globals {
     public static RobotInfo[] nearbyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+    public static MapLocation catLoc;
 
     public static int health;
     public static int healthLost;
@@ -82,6 +83,9 @@ public class Globals {
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
         healthLost = health-rc.getHealth();
         health = rc.getHealth();
+        catLoc = null;
+        for (RobotInfo ri: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL))
+            catLoc = ri.getLocation();
     }
 
     public static void debugBytecode(String tag) {
