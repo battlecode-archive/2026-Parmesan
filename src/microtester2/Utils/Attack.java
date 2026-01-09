@@ -153,16 +153,25 @@ public class Attack extends Globals {
             //can move
             return;
         }
+        RobotInfo closest = null;
         for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
-            if(rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
+            if (closest == null || info.location.distanceSquaredTo(rc.getLocation())<closest.location.distanceSquaredTo(rc.getLocation()))
+                closest = info;
+            if(info.type != UnitType.RAT_KING && rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
                 rc.placeRatTrap(info.location.add(info.location.directionTo(rc.getLocation())));
                 if(rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
             }
             if(rc.canAttack(info.location)){
                 rc.attack(info.location);
-                if(rc.canMove(info.location.directionTo(rc.getLocation())))
+                if(rc.getType() != UnitType.RAT_KING &&  rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
+            }
+        }
+        if(closest!=null){
+            Vision.turn(rc.getLocation().directionTo(closest.location));
+            if(closest.location.distanceSquaredTo(rc.getLocation()) <= 8 && rc.canMove(closest.location.directionTo(rc.getLocation()))){
+                rc.move(closest.location.directionTo(rc.getLocation()));
             }
         }
     }
