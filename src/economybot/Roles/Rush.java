@@ -96,7 +96,7 @@ public class Rush extends Globals {
             // no need to return, should be suicidal
             if (rush != null) {
                 if (kingFound) Navigator.moveTo(rush, false);
-                else if (approx != null) Navigator.moveTo(approx, true);
+                else if (approx != null) Navigator.moveTo(closestOnMap(approx), true);
                 else {
                     Navigator.moveTo(rush, true);
                     int newDist = rc.getLocation().distanceSquaredTo(rush);

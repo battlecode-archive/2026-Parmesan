@@ -2,6 +2,7 @@ package economybot.Utils;
 
 import battlecode.common.*;
 
+import java.util.Map;
 import java.util.Random;
 
 public class Globals {
@@ -118,5 +119,9 @@ public class Globals {
                 closest = i;
         }
         return kingPos[closest];
+    }
+
+    public static MapLocation closestOnMap (MapLocation ml) {
+        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
     }
 }
