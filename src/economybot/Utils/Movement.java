@@ -23,9 +23,9 @@ public class Movement extends Globals {
             turnsStuck = 0;
             bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
         }
-        System.out.println(Clock.getBytecodeNum());
+
         Navigator.moveTo(targetLoc, true);
-        System.out.println(Clock.getBytecodeNum());
+
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {
             bestDist = newDist;

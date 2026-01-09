@@ -15,7 +15,6 @@ public class Globals {
     public static final int attackerNumber = 2;
 
     public static Random rng;
-    public static int roundNum;
     public static final Direction[] directions = {
             Direction.NORTH,
             Direction.NORTHEAST,
@@ -30,7 +29,10 @@ public class Globals {
 
     public static MapInfo[] surroundings = null;
     public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+
+    public static int symmetry = 0;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -51,7 +53,7 @@ public class Globals {
             Direction.NORTHWEST
     };
 
-    public static void init(RobotController robotController) {
+    public static void init(RobotController robotController) throws  GameActionException {
         rc = robotController;
 
         mapWidth = rc.getMapWidth();
@@ -65,21 +67,18 @@ public class Globals {
 
         rng = new Random(rc.getID());
 
-        roundNum = rc.getRoundNum()-1;
+        symmetry = Comms.getSymmetry();
     }
 
     public static void startTurn () throws GameActionException {
-        roundNum++;
+
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
+        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
     }
 
     public static void debugBytecode(String tag) {
         System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
-    }
-
-    public static int getNumberKings () throws GameActionException {
-        return (rc.readSharedArray(63) >> 3 * ((rc.getRoundNum() + 2) % 3)) % 8;
     }
 
     public static int approxNumberBabies() {

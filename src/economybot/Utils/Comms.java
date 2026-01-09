@@ -23,7 +23,7 @@ public class Comms extends Globals {
             rc.writeSharedArray(2*x+1, rc.getLocation().y);
 
             int v = rc.readSharedArray(63);
-            switch (roundNum%3) {
+            switch (rc.getRoundNum()%3) {
                 case 0:
                     v += 1;
                     v &= 0b111000111;
@@ -50,13 +50,10 @@ public class Comms extends Globals {
     public static int getNumKings () throws GameActionException {
         return (rc.readSharedArray(63)>>3*((rc.getRoundNum()+2)%3))%8;
     }
-    public static void setBodyguard(int id) throws GameActionException {
-        int a = (id >> 10);
-        int b = id - (a << 10);
-        rc.writeSharedArray(10, a);
-        rc.writeSharedArray(11, b);
+    public static int getSymmetry () throws  GameActionException {
+        return rc.readSharedArray(10);
     }
-    public static int getBodyguard() throws GameActionException {
-        return (rc.readSharedArray(10) << 10) + rc.readSharedArray(11);
+    public static void updateSymmetry (int x) throws GameActionException {
+        rc.writeSharedArray(10, x);
     }
 }

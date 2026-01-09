@@ -15,10 +15,9 @@ public class King extends Globals {
     public static void run () throws GameActionException {
         // Check for symmetry updates
         for (Message msg:rc.readSqueaks(-1)) {
-            if (msg.getBytes() < 8) {
-                int curr = rc.readSharedArray(10);
-                curr |= msg.getBytes();
-                rc.writeSharedArray(10, curr);
+            if (msg.getBytes() < 8 && (msg.getBytes()|symmetry) != symmetry) {
+                symmetry |= msg.getBytes();
+                Comms.updateSymmetry(symmetry);
             }
         }
         builtRat = false;
@@ -41,10 +40,10 @@ public class King extends Globals {
         // Rats
         MapLocation bestTrap = null;
         int sumDistance = 100000000, enemies = 0;
-        for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && robot.getType() == UnitType.BABY_RAT) enemies ++;
+        for (RobotInfo robot: enemyRobots) enemies ++;
         for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
             int currDistance = 0;
-            for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam()) {
+            for (RobotInfo robot: enemyRobots) {
                 currDistance += cand.distanceSquaredTo(robot.getLocation());
             }
             if (currDistance < sumDistance) {
@@ -84,15 +83,14 @@ public class King extends Globals {
             int currScore = 0;
             for (RobotInfo robot:nearbyRobots) {
                 int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
-                if (robot.getType() == UnitType.CAT) {
-                    currScore += 100*penalty;
-                }
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 15*penalty;
                     } else {
                         currScore += 2*penalty;
                     }
+                } else if (robot.getType() == UnitType.CAT) {
+                    currScore += 100*penalty;
                 }
             }
             if (currScore <= score) {
@@ -104,8 +102,8 @@ public class King extends Globals {
             rc.move(best);
         }
         // try to attack any robot
-        for (RobotInfo robot:nearbyRobots) if (robot.getTeam() != rc.getTeam() && rc.canAttack(robot.getLocation())) {
-            rc.attack(robot.getLocation());
+        for (RobotInfo robot : enemyRobots) if (rc.canAttack(robot.location)) {
+            rc.attack(robot.location);
         }
     }
 }
