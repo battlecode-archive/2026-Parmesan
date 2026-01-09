@@ -1,5 +1,6 @@
 package attackbot;
 
+import attackbot.Roles.NewKing;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.RobotInfo;
@@ -33,7 +34,14 @@ public class Baby extends Globals {
                 explorer = true;
             }
         }
-        Attack.attack(rc);
+
+        if (NewKing.shouldMakeKing()) {
+            NewKing.run();
+            Attack.attack();
+            return;
+        }
+
+        Attack.attack();
         if (catSeen > 0) {
             Rush.run(spawn);
             catSeen--;

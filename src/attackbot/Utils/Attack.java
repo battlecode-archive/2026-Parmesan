@@ -47,7 +47,7 @@ public class Attack extends Globals {
         return trapType(UnitType.CAT);
     }
 
-    public static boolean canPickUp(RobotController rc,MapLocation pos, RobotInfo enemy){
+    public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
         int d = pos.distanceSquaredTo(enemy.location);
         if(d>2) return false;
         if(rc.getHealth()>enemy.health) return true;
@@ -55,7 +55,7 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
-    public static boolean attemptKidnap(RobotController rc) throws GameActionException{
+    public static boolean attemptKidnap() throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
             MapLocation myLoc = rc.getLocation();
@@ -81,7 +81,7 @@ public class Attack extends Globals {
                     if (!rc.canMove(d1)) continue;
 
                     // enemy cannot see next tile
-                    if (canPickUp(rc,rc.getLocation().add(d1),enemy)) {
+                    if (canPickUp(rc.getLocation().add(d1),enemy)) {
                         rc.move(d1);
 
                         Direction face = rc.getLocation().directionTo(eLoc);
@@ -101,8 +101,8 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static void attack(RobotController rc) throws GameActionException {
-        if(attemptKidnap(rc)){
+    public static void attack() throws GameActionException {
+        if(attemptKidnap()){
             //can move
             return;
         }
