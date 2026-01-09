@@ -47,76 +47,75 @@ public class Attack extends Globals {
         return trapType(UnitType.CAT);
     }
 
-    public static void attack(RobotController rc, RobotInfo enemy) throws GameActionException {
-        MapLocation myLoc = rc.getLocation();
-        MapLocation eLoc = enemy.location;
-        int d = myLoc.distanceSquaredTo(eLoc);
+    public static boolean canPickUp(RobotController rc,MapLocation pos, RobotInfo enemy){
+        int d = pos.distanceSquaredTo(enemy.location);
+        if(d>2) return false;
+        if(rc.getHealth()>enemy.health) return true;
+        Direction d1 = enemy.location.directionTo(pos);
+        Direction d2 = enemy.direction;
+        return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
+    }
+    public static boolean attemptKidnap(RobotController rc) throws GameActionException{
+        for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
+            MapLocation myLoc = rc.getLocation();
+            MapLocation eLoc = enemy.location;
+            int d = myLoc.distanceSquaredTo(eLoc);
 
-        if (d <= 2) {
-
-            // If can pick up
-            if (rc.canCarryRat(enemy.location)) {
-                rc.carryRat(enemy.location);
-                if (rc.canThrowRat()) {
-                    rc.throwRat();
-                }
-                return;
-            }
-
-            // Can't pick up
-            // Move diagonally so enemy can't see → rotate → pick up → throw
-            for (Direction d1 : Direction.allDirections()) {
-                if(d1.dx ==0 ||d1.dy == 0) continue;
-
-                MapLocation next = myLoc.add(d1);
-                if (!rc.canMove(d1)) continue;
-
-                // enemy cannot see next tile
-                if (enemy.direction != enemy.location.directionTo(rc.getLocation())) {
-                    rc.move(d1);
-
-                    Direction face = rc.getLocation().directionTo(eLoc);
-                    if (rc.canTurn(face)) rc.turn(face);
-
-                    if (rc.canCarryRat(enemy.location)) {
-                        rc.carryRat(enemy.location);
-                        if (rc.canThrowRat()) {
-                            rc.throwRat();
-                        }
-                        return;
-                    }
-                }
-            }
-        }
-
-        // 3. If can pickup after moving in → move in then throw
-        if (d > 2) {
-            Direction in = myLoc.directionTo(eLoc);
-            if (rc.canMove(in)) {
-                rc.move(in);
+            if (d <= 4) {
+                rc.setIndicatorString("kidnap?");
+                // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
                     rc.carryRat(enemy.location);
                     if (rc.canThrowRat()) {
                         rc.throwRat();
                     }
-                    return;
+                    return true;
+                }
+
+                // Can't pick up
+                // Move diagonally so enemy can't see → rotate → pick up → throw
+                for (Direction d1 : Direction.allDirections()) {
+                    if(d1.dx ==0 ||d1.dy == 0) continue;
+
+                    if (!rc.canMove(d1)) continue;
+
+                    // enemy cannot see next tile
+                    if (canPickUp(rc,rc.getLocation().add(d1),enemy)) {
+                        rc.move(d1);
+
+                        Direction face = rc.getLocation().directionTo(eLoc);
+                        rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
+                        if (rc.canTurn(face)) Vision.turn(face);
+
+                        if (rc.canCarryRat(enemy.location)) {
+                            rc.carryRat(enemy.location);
+                            if (rc.canThrowRat()) {
+                                rc.throwRat();
+                            }
+                            return true;
+                        }
+                    }
                 }
             }
         }
-
-        // 4. Else attack
-        if (rc.canAttack(enemy.location)) {
-            rc.attack(enemy.location);
+        return false;
+    }
+    public static void attack(RobotController rc) throws GameActionException {
+        if(attemptKidnap(rc)){
+            //can move
             return;
         }
-
-        // 5. Fallback: HP comparison
-        if (rc.getHealth() > enemy.health) {
-            Direction in = myLoc.directionTo(eLoc);
-            if (rc.canMove(in)) rc.move(in);
-        } else {
-            Direction away = eLoc.directionTo(myLoc);
-            if (rc.canMove(away)) rc.move(away);
+        for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
+            if(rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
+                rc.placeRatTrap(info.location.add(info.location.directionTo(rc.getLocation())));
+                if(rc.canMove(info.location.directionTo(rc.getLocation())))
+                    rc.move(info.location.directionTo(rc.getLocation()));
+            }
+            if(rc.canAttack(info.location)){
+                rc.attack(info.location);
+                if(rc.canMove(info.location.directionTo(rc.getLocation())))
+                    rc.move(info.location.directionTo(rc.getLocation()));
+            }
         }
     }
 

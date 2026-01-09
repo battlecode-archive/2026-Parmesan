@@ -13,9 +13,7 @@ public class Baby extends Globals {
     static MapLocation target = null;
 
     public static void run () throws GameActionException {
-
-        for (RobotInfo robot: rc.senseNearbyRobots(-1,rc.getTeam().opponent()))
-            Attack.attack(rc,robot);
+        Attack.attack(rc);
 
 
 
