@@ -57,6 +57,7 @@ public class Attack extends Globals {
     }
     public static boolean attemptKidnap(RobotController rc) throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
+            if(enemy.type == UnitType.RAT_KING) continue;
             MapLocation myLoc = rc.getLocation();
             MapLocation eLoc = enemy.location;
             int d = myLoc.distanceSquaredTo(eLoc);
@@ -106,14 +107,14 @@ public class Attack extends Globals {
             return;
         }
         for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
-            if(rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
+            if(info.type != UnitType.RAT_KING && rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
                 rc.placeRatTrap(info.location.add(info.location.directionTo(rc.getLocation())));
                 if(rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
             }
             if(rc.canAttack(info.location)){
                 rc.attack(info.location);
-                if(rc.canMove(info.location.directionTo(rc.getLocation())))
+                if(rc.getType() != UnitType.RAT_KING &&  rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
             }
         }
