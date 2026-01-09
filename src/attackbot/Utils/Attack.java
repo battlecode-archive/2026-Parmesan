@@ -127,7 +127,7 @@ public class Attack extends Globals {
 
                         Direction face = rc.getLocation().directionTo(eLoc);
                         rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
-                        if (rc.canTurn(face)) microtester2.Utils.Vision.turn(face);
+                        if (rc.canTurn(face)) Vision.turn(face);
 
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
@@ -146,7 +146,7 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static void attack(RobotController rc) throws GameActionException {
+    public static void attack() throws GameActionException {
         if(attemptKidnap(rc)){
             //can move
             return;
