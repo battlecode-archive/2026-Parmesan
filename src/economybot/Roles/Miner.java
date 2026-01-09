@@ -93,6 +93,12 @@ public class Miner extends Globals {
     public static void returnToKing() throws GameActionException {
         Navigator.moveTo(closestKing(), true);
 
+        for (Direction d: adjacentDirections) {
+            if (rc.canPickUpCheese(rc.getLocation().add(d))) {
+                rc.pickUpCheese(rc.getLocation().add(d));
+            }
+        }
+
         for (RobotInfo robot : nearbyRobots) {
             if (robot.getTeam().equals(rc.getTeam()) && robot.getType().isRatKingType()) {
                 if (rc.canTransferCheese(robot.getLocation(), rc.getRawCheese())) {
