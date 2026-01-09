@@ -26,11 +26,17 @@ public class King extends Globals {
         MapLocation catLoc = null, catAttack = null;
         int distCat = 1000000;
         for (RobotInfo robot:nearbyRobots) if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
-        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (catLoc != null && rc.canPlaceCatTrap(cand)) {
-            int dist = cand.distanceSquaredTo(catLoc);
-            if (dist < distCat) {
-                distCat = dist;
-                catAttack = cand;
+        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) {
+            if (catLoc != null && rc.canPlaceCatTrap(cand)) {
+                int dist = cand.distanceSquaredTo(catLoc);
+                if (dist < distCat) {
+                    distCat = dist;
+                    catAttack = cand;
+                }
+            }
+            // also eat cheese :)
+            if (rc.canPickUpCheese(cand)) {
+                rc.pickUpCheese(cand);
             }
         }
         if (rc.getRoundNum() - lastCatTrap >= catSpacing && catAttack != null && rc.canPlaceCatTrap(catAttack)) {
