@@ -53,4 +53,7 @@ public class Comms extends Globals {
     public static void updateSymmetry (int x) throws GameActionException {
         rc.writeSharedArray(10, x);
     }
+    public static void squeakNonsense () throws GameActionException {
+        rc.squeak(2147483647);
+    }
 }
