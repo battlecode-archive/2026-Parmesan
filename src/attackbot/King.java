@@ -7,13 +7,15 @@ import attackbot.Utils.Globals;
 public class King extends Globals {
     static boolean builtRat;
 
-
-
-
     static int lastCatTrap = -5;
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
+
+        if (healthLost > 0 && rc.getHealth() < 200 && rc.getGlobalCheese() > 5) {
+            Comms.panic();
+        }
+
         // Check for symmetry updates
         for (Message msg:rc.readSqueaks(-1)) {
             if (msg.getBytes() < 8 && (msg.getBytes()|symmetry) != symmetry) {

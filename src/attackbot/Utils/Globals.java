@@ -32,6 +32,9 @@ public class Globals {
     public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
 
+    public static int health;
+    public static int healthLost;
+
     public static int symmetry = 0;
 
     public static int mapWidth;
@@ -68,6 +71,8 @@ public class Globals {
         rng = new Random(rc.getID());
 
         symmetry = Comms.getSymmetry();
+
+        health = rc.getHealth();
     }
 
     public static void startTurn () throws GameActionException {
@@ -75,6 +80,8 @@ public class Globals {
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+        healthLost = health-rc.getHealth();
+        health = rc.getHealth();
     }
 
     public static void debugBytecode(String tag) {
