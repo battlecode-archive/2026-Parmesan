@@ -104,11 +104,14 @@ public class Attack extends Globals {
     public static void prioritizeKing() throws GameActionException{
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.health<20 && rc.canCarryRat(ally.location)){
-                rc.carryRat(ally.location);
                 Direction d = bestThrowingDirection();
-                if(rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
-                    rc.turn(d);
-                    rc.throwRat();
+                if(d!=null) {
+                    rc.carryRat(ally.location);
+                    if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
+                        rc.turn(d);
+                        if(rc.canThrowRat())
+                            rc.throwRat();
+                    }
                 }
             }
         }

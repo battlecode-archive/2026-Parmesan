@@ -50,7 +50,7 @@ public class Attack extends Globals {
         return trapType(UnitType.CAT);
     }
 
-    public static boolean canPickUp(RobotController rc,MapLocation pos, RobotInfo enemy){
+    public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
         int d = pos.distanceSquaredTo(enemy.location);
         if(d>2) return false;
         if(rc.getHealth()>enemy.health) return true;
@@ -58,10 +58,11 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
-    public static Direction bestThrowingDirection(RobotController rc) throws GameActionException {
+    public static Direction bestThrowingDirection() throws GameActionException {
         Direction best = null;
         int bestDis = Integer.MAX_VALUE;
-        for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
+        for(RobotInfo info: rc.senseNearbyRobots(-1)){
+            if(info.type == UnitType.RAT_KING && info.getTeam() == rc.getTeam().opponent()){best = rc.getLocation().directionTo(info.location); break;}
             int dx = info.location.x-rc.getLocation().x;
             int dy = info.location.y-rc.getLocation().y;
             if(dx == 0 && bestDis>Math.abs(dy)){
@@ -101,6 +102,19 @@ public class Attack extends Globals {
         if (rc.canTurn(face)) Vision.turn(face);
     }
     public static void prioritizeKing() throws GameActionException{
+        for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
+            if(ally.health<20 && rc.canCarryRat(ally.location)){
+                Direction d = bestThrowingDirection();
+                if(d!=null) {
+                    rc.carryRat(ally.location);
+                    if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
+                        rc.turn(d);
+                        if(rc.canThrowRat())
+                            rc.throwRat();
+                    }
+                }
+            }
+        }
         for(RobotInfo enemy: enemyRobots){
             if(enemy.type == UnitType.RAT_KING){
                 for(Direction dir: Direction.cardinalDirections()){
@@ -138,7 +152,7 @@ public class Attack extends Globals {
                 // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
                     rc.carryRat(enemy.location);
-                    Direction best = bestThrowingDirection(rc);
+                    Direction best = bestThrowingDirection();
                     if(rc.canTurn(best)){
                         rc.turn(best);
                     }
@@ -156,7 +170,7 @@ public class Attack extends Globals {
                     if (!rc.canMove(d1)) continue;
 
                     // enemy cannot see next tile
-                    if (canPickUp(rc,rc.getLocation().add(d1),enemy)) {
+                    if (canPickUp(rc.getLocation().add(d1),enemy)) {
                         rc.move(d1);
 
                         Direction face = rc.getLocation().directionTo(eLoc);
@@ -165,7 +179,7 @@ public class Attack extends Globals {
 
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
-                            Direction best = bestThrowingDirection(rc);
+                            Direction best = bestThrowingDirection();
                             if(rc.canTurn(best)){
                                 rc.turn(best);
                             }
@@ -181,11 +195,11 @@ public class Attack extends Globals {
         return false;
     }
     public static void attack(RobotController rc) throws GameActionException {
-        prioritizeKing();
         if(attemptKidnap(rc)){
             //can move
             return;
         }
+        prioritizeKing();
         RobotInfo closest = null;
         for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
             if (closest == null || info.location.distanceSquaredTo(rc.getLocation())<closest.location.distanceSquaredTo(rc.getLocation()))
@@ -195,13 +209,10 @@ public class Attack extends Globals {
                 if(rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
             }
-            if(rc.canAttack(info.location)){
-                rc.attack(info.location);
-                if(rc.getType() != UnitType.RAT_KING &&  rc.canMove(info.location.directionTo(rc.getLocation())))
-                    rc.move(info.location.directionTo(rc.getLocation()));
-            }
         }
         if(closest!=null){
+            if(rc.canAttack(closest.location))
+                rc.attack(closest.location);
             if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
                 if (rc.canMove(rc.getLocation().directionTo(closest.location)) && closest.direction!=closest.location.directionTo(rc.getLocation())) {
                     rc.move(rc.getLocation().directionTo(closest.location));
@@ -214,6 +225,7 @@ public class Attack extends Globals {
             }
         }
     }
+
 
     public static Boolean attackType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
