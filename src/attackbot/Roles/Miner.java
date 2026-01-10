@@ -5,9 +5,9 @@ import attackbot.Utils.*;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 60;
+    final static int minerReturnThreshold = 35;
     final static double distanceScaling = 0.013;
-    final static int minerSecondaryReturnThreshold = 40;
+    final static int minerSecondaryReturnThreshold = 20;
 
     static final Direction[] mineDirections = {
             Direction.CENTER,
