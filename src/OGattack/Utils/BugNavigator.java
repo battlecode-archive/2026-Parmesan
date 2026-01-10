@@ -17,9 +17,11 @@ public class BugNavigator extends Globals {
     private static OGattack.Utils.FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
-        if (currentTarget == null || !currentTarget.equals(target)) {
+        if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
             reset();
         }
+        if (!target.equals(currentTarget))
+            minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {
@@ -66,7 +68,6 @@ public class BugNavigator extends Globals {
 
     public static void reset() {
         currentTarget = null;
-        minDistanceToTarget = Integer.MAX_VALUE;
         obstacleOnRight = true;
         currentObstacle = null;
         visitedStates = new FastSet();
