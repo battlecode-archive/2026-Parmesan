@@ -20,10 +20,11 @@ public class Baby extends Globals {
     public static void run () throws GameActionException {
         // Update some cat positions
         timeBetween ++;
-        for (RobotInfo robot:nearbyRobots) if (robot.getType() == UnitType.CAT) {
-            lastKnownCat = robot.getLocation();
+        for (RobotInfo ri: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
+            lastKnownCat = ri.location;
             timeBetween = 0;
         }
+
 
         for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
             if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
