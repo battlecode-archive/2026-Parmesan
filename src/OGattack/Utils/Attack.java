@@ -100,6 +100,28 @@ public class Attack extends Globals {
         rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
         if (rc.canTurn(face)) Vision.turn(face);
     }
+    public static void prioritizeKing() throws GameActionException{
+        for(RobotInfo enemy: enemyRobots){
+            if(enemy.type == UnitType.RAT_KING){
+                for(Direction dir: Direction.cardinalDirections()){
+                    MapLocation adj = enemy.location.add(dir).add(dir);
+                    if(rc.canPlaceRatTrap(adj)){
+                        rc.placeRatTrap(adj);
+                    }
+                }
+                if(rc.canAttack(enemy.location)){
+                    rc.attack(enemy.location);
+                }
+                for(Direction dir: Direction.allDirections()){
+                    if(rc.canAttack(enemy.location.add(dir)))
+                        rc.attack(enemy.location.add(dir));
+                }
+                if(rc.canMove(rc.getLocation().directionTo(enemy.location))){
+                    rc.move(rc.getLocation().directionTo(enemy.location));
+                }
+            }
+        }
+    }
     public static boolean attemptKidnap(RobotController rc) throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
@@ -159,6 +181,7 @@ public class Attack extends Globals {
         return false;
     }
     public static void attack(RobotController rc) throws GameActionException {
+        prioritizeKing();
         if(attemptKidnap(rc)){
             //can move
             return;
