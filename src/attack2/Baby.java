@@ -13,7 +13,6 @@ public class Baby extends Globals {
     public static int privateSym = 0;
 
     public static void run () throws GameActionException {
-
         for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
             if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
                 catSeen = 12;
@@ -77,10 +76,18 @@ public class Baby extends Globals {
         int knownSym = rc.readSharedArray(10);
         privateSym |= knownSym;
         if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
-            int curr = rc.readSharedArray(10);
-            if ((curr|privateSym) != curr) {
+            if (privateSym != knownSym) {
                 rc.squeak(privateSym);
                 System.out.println("Updated sym");
+            }
+        } else if (privateSym != knownSym && rc.getRoundNum()%2 == 0) {
+            rc.squeak(privateSym);
+        }
+
+        // Listen for other stuff
+        for (Message message:rc.readSqueaks(-1)) {
+            if (message.getBytes() < 8) {
+                privateSym |= message.getBytes();
             }
         }
     }
