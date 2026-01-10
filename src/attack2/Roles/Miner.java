@@ -238,7 +238,7 @@ public class Miner extends Globals {
             }
             // otherwise move towards the mine
             else {
-                Navigator.moveTo(mine, false);
+                Navigator.moveTo(mine, Math.max(Math.abs(mine.x-rc.getLocation().x), Math.abs(mine.y-rc.getLocation().y)) > 2);
                 if (rc.canTurn()) {
                     Vision.turn(rc.getLocation().directionTo(mine));
                     checkMineVacancy();
