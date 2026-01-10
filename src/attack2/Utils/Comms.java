@@ -1,40 +1,38 @@
-package rushbot.Utils;
+package attack2.Utils;
 
+import attack2.Utils.Globals;
 import battlecode.common.GameActionException;
-import battlecode.common.GameConstants;
-import battlecode.common.RobotController;
-import battlecode.common.UnitType;
 import battlecode.common.MapLocation;
-
+import battlecode.common.UnitType;
 
 
 public class Comms extends Globals {
 
     public static void init () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
-            rc.writeSharedArray(63, 64);
+            rc.writeSharedArray(63, 1);
         }
     }
     public static void startTurn () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
             // Locations
-            int x = getNumKings();
+            int x = (rc.readSharedArray(63)>>3*(rc.getRoundNum()%3))%8;
             rc.writeSharedArray(2*x, rc.getLocation().x);
             rc.writeSharedArray(2*x+1, rc.getLocation().y);
 
             int v = rc.readSharedArray(63);
-            switch (roundNum%3) {
+            switch (rc.getRoundNum()%3) {
                 case 0:
                     v += 1;
-                    v &= 455; // (1<<9)-1-(8+16+32)
+                    v &= 0b111000111;
                     break;
                 case 1:
                     v += 8;
-                    v &= 63; // (1<<6)-1
+                    v &= 0b111111;
                     break;
                 case 2:
                     v += 64;
-                    v &= 504; // (1<<9)-1-(1+2+4)
+                    v &= 0b111111000;
             }
             rc.writeSharedArray(63, v);
         } else {
@@ -49,5 +47,14 @@ public class Comms extends Globals {
     }
     public static int getNumKings () throws GameActionException {
         return (rc.readSharedArray(63)>>3*((rc.getRoundNum()+2)%3))%8;
+    }
+    public static int getSymmetry () throws  GameActionException {
+        return rc.readSharedArray(10);
+    }
+    public static void updateSymmetry (int x) throws GameActionException {
+        rc.writeSharedArray(10, x);
+    }
+    public static void squeakNonsense () throws GameActionException {
+        rc.squeak(2147483647);
     }
 }

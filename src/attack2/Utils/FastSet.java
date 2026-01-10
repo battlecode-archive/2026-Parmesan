@@ -1,4 +1,4 @@
-package rushbot.Utils;
+package attack2.Utils;
 
 import battlecode.common.MapLocation;
 

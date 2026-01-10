@@ -1,6 +1,9 @@
-package testbot.Utils;
+package attack2.Utils;
 
 
+import attack2.Utils.FastSet;
+import attack2.Utils.Globals;
+import attack2.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -11,16 +14,18 @@ public class BugNavigator extends Globals {
     private static int minDistanceToTarget;
     private static boolean obstacleOnRight;
     private static MapLocation currentObstacle;
-    private static FastSet visitedStates;
+    private static attack2.Utils.FastSet visitedStates;
 
-    public static void moveTo(MapLocation target) throws GameActionException {
-        if (currentTarget == null || !currentTarget.equals(target)) {
+    public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
+        if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
             reset();
         }
+        if (!target.equals(currentTarget))
+            minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {
-            if (canMoveWithFill(adjacentDirections[i])) {
+            if (canMoveWithDig(adjacentDirections[i])) {
                 hasOptions = true;
                 break;
             }
@@ -38,7 +43,7 @@ public class BugNavigator extends Globals {
             minDistanceToTarget = distanceToTarget;
         }
 
-        if (currentObstacle != null && Vision.canSenseLocation(currentObstacle) && Vision.sensePassability(currentObstacle)) {
+        if (currentObstacle != null && attack2.Utils.Vision.canSenseLocation(currentObstacle) && attack2.Utils.Vision.sensePassability(currentObstacle)) {
             reset();
         }
 
@@ -50,20 +55,19 @@ public class BugNavigator extends Globals {
 
         if (currentObstacle == null) {
             Direction forward = myLocation.directionTo(target);
-            if (canMoveWithFill(forward)) {
-                moveWithFill(forward);
+            if (canMoveWithDig(forward)) {
+                moveWithDig(forward, canTurn);
                 return;
             }
 
             setInitialDirection();
         }
 
-        followWall(true);
+        followWall(true, canTurn);
     }
 
     public static void reset() {
         currentTarget = null;
-        minDistanceToTarget = Integer.MAX_VALUE;
         obstacleOnRight = true;
         currentObstacle = null;
         visitedStates = new FastSet();
@@ -76,7 +80,7 @@ public class BugNavigator extends Globals {
         Direction left = forward.rotateLeft();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(left);
-            if (Vision.canSenseLocation(location) && Vision.sensePassability(location)) {
+            if (attack2.Utils.Vision.canSenseLocation(location) && attack2.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -86,7 +90,7 @@ public class BugNavigator extends Globals {
         Direction right = forward.rotateRight();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(right);
-            if (Vision.canSenseLocation(location) && Vision.sensePassability(location)) {
+            if (attack2.Utils.Vision.canSenseLocation(location) && attack2.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -114,24 +118,24 @@ public class BugNavigator extends Globals {
         }
     }
 
-    private static void followWall(boolean canRotate) throws GameActionException {
+    private static void followWall(boolean canRotate, boolean canTurn) throws GameActionException {
         Direction direction = rc.getLocation().directionTo(currentObstacle);
 
         for (int i = 8; --i >= 0; ) {
             direction = obstacleOnRight ? direction.rotateLeft() : direction.rotateRight();
-            if (canMoveWithFill(direction)) {
-                moveWithFill(direction);
+            if (canMoveWithDig(direction)) {
+                moveWithDig(direction, canTurn);
                 return;
             }
 
             MapLocation location = rc.adjacentLocation(direction);
             if (canRotate && !rc.onTheMap(location)) {
                 obstacleOnRight = !obstacleOnRight;
-                followWall(false);
+                followWall(false, canTurn);
                 return;
             }
 
-            if (Vision.canSenseLocation(location) && !Vision.sensePassability(location)) {
+            if (attack2.Utils.Vision.canSenseLocation(location) && !attack2.Utils.Vision.sensePassability(location)) {
                 currentObstacle = location;
             }
         }
@@ -149,19 +153,23 @@ public class BugNavigator extends Globals {
         return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
     }
 
-    private static boolean canMoveWithFill(Direction direction) {
-        return rc.canMove(direction) || rc.canPlaceDirt(rc.adjacentLocation(direction));
+    private static boolean canMoveWithDig(Direction direction) {
+        return rc.canMove(direction) || rc.canRemoveDirt(rc.adjacentLocation(direction));
     }
 
-    private static void moveWithFill(Direction direction) throws GameActionException {
-        MapLocation fillLocation = rc.adjacentLocation(direction);
-        if (rc.canPlaceDirt(fillLocation)) {
-            rc.placeDirt(fillLocation);
-            Vision.placeDirt(fillLocation);
+    private static void moveWithDig(Direction direction, boolean canTurn) throws GameActionException {
+        MapLocation DigLocation = rc.adjacentLocation(direction);
+        if (rc.canRemoveDirt(DigLocation)) {
+            rc.removeDirt(DigLocation);
+            attack2.Utils.Vision.digDirt(DigLocation);
         }
 
         if (rc.canMove(direction)) {
+            if (canTurn && rc.canTurn()) {
+                attack2.Utils.Vision.turn(direction);
+            }
             rc.move(direction);
+            Vision.lookAround();
         }
 
         //Logger.log("bug " + direction);

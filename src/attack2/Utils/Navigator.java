@@ -1,5 +1,9 @@
-package rushbot.Utils;
+package attack2.Utils;
 
+import attack2.Utils.BellmanFordNavigator;
+import attack2.Utils.BugNavigator;
+import attack2.Utils.Globals;
+import attack2.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -18,8 +22,12 @@ public class Navigator extends Globals {
             return;
         }
 
-        if (currentTarget == null || !currentTarget.equals(target)) {
+
+        if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
             reset();
+        }
+        if (!target.equals(currentTarget)) {
+            minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
         }
 
         currentTarget = target;
@@ -40,21 +48,21 @@ public class Navigator extends Globals {
         }
 
         if (roundsSinceMovingCloserToTarget < 3) {
-            rc.setIndicatorString("MOVING");
             Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
-            rc.setIndicatorString("aoe");
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
                     rc.removeDirt(bellmanFordLocation);
-                    Vision.digDirt(bellmanFordLocation);
+                    attack2.Utils.Vision.digDirt(bellmanFordLocation);
                 }
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
-                        rc.turn(bellmanFordDirection);
+                        attack2.Utils.Vision.turn(bellmanFordDirection);
+                    }
+                    if (rc.canMove(bellmanFordDirection)) {
+                        rc.move(bellmanFordDirection);
                         Vision.lookAround();
                     }
-                    rc.move(bellmanFordDirection);
                 }
 
                 //Logger.log("bf " + bellmanFordDirection);
@@ -70,13 +78,12 @@ public class Navigator extends Globals {
             return;
         }
 
-        BugNavigator.moveTo(target, canTurn);
+        attack2.Utils.BugNavigator.moveTo(target, canTurn);
     }
 
     public static void reset() {
         currentTarget = null;
 
-        minDistanceToTarget = Integer.MAX_VALUE;
         roundsSinceMovingCloserToTarget = 0;
 
         BugNavigator.reset();

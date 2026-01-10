@@ -1,5 +1,6 @@
-package rushbot.Utils;
+package attack2.Utils;
 
+import attack2.Utils.Comms;
 import battlecode.common.*;
 
 import java.util.Random;
@@ -8,12 +9,19 @@ public class Globals {
     public static RobotController rc;
 
     public static final int trapGlobalCheeseThreshold = 250;
-    public static final int safeCheeseReserve = 400;
+    public static final int safeCheeseReserve = 600;
+    public static final int emergencyReserve = 250;
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
+    public static final int help1Health = 250;
+    public static final int help1Enemies = 3;
+    public static final int help2Health = 100;
+    public static final int help2Enemies = 2;
+    public static final int endgame = 1900;
+    public static final int cheeseThreshold = 50;
+    public static final int attackerNumber = 2;
 
     public static Random rng;
-    public static int roundNum;
     public static final Direction[] directions = {
             Direction.NORTH,
             Direction.NORTHEAST,
@@ -28,7 +36,10 @@ public class Globals {
 
     public static MapInfo[] surroundings = null;
     public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+
+    public static int symmetry = 0;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -49,7 +60,7 @@ public class Globals {
             Direction.NORTHWEST
     };
 
-    public static void init(RobotController robotController) {
+    public static void init(RobotController robotController) throws  GameActionException {
         rc = robotController;
 
         mapWidth = rc.getMapWidth();
@@ -63,13 +74,22 @@ public class Globals {
 
         rng = new Random(rc.getID());
 
-        roundNum = rc.getRoundNum();
+        symmetry = Comms.getSymmetry();
     }
 
     public static void startTurn () throws GameActionException {
-        roundNum++;
+
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
+        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+    }
+
+    public static void debugBytecode(String tag) {
+        System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
+    }
+
+    public static int approxNumberBabies() {
+        return 4 * ((rc.getCurrentRatCost() / 10) - 1);
     }
 
     public static MapLocation[] getRobotLocations(MapLocation loc, UnitType type) {
@@ -97,11 +117,17 @@ public class Globals {
         return new MapLocation[] {loc};
     }
 
-    public static int getBodyguard() throws GameActionException {
-        return (rc.readSharedArray(0) << 10) + rc.readSharedArray(1);
+    public static MapLocation closestKing() throws GameActionException {
+        int closest = 0;
+        for (int i = 1; i < 5; i++) {
+            if (kingPos[i] == null) break;
+            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
+                closest = i;
+        }
+        return kingPos[closest];
     }
 
-    public static MapLocation kingLocation() throws GameActionException {
-        return new MapLocation(rc.readSharedArray(2), rc.readSharedArray(3));
+    public static MapLocation closestOnMap (MapLocation ml) {
+        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
     }
 }

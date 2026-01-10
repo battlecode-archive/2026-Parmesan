@@ -4,7 +4,7 @@ import battlecode.common.*;
 import OGattack.Utils.Comms;
 import OGattack.Utils.Globals;
 import OGattack.Roles.Rush;
-import rushbot.Utils.Vision;
+import OGattack.Utils.Vision;
 
 public class King extends Globals {
     static boolean builtRat;
