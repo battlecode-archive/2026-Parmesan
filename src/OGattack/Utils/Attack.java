@@ -112,6 +112,10 @@ public class Attack extends Globals {
                 if(rc.canAttack(enemy.location)){
                     rc.attack(enemy.location);
                 }
+                for(Direction dir: Direction.allDirections()){
+                    if(rc.canAttack(enemy.location.add(dir)))
+                        rc.attack(enemy.location.add(dir));
+                }
                 if(rc.canMove(rc.getLocation().directionTo(enemy.location))){
                     rc.move(rc.getLocation().directionTo(enemy.location));
                 }
