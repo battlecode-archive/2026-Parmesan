@@ -127,6 +127,10 @@ public class Globals {
         return kingPos[closest];
     }
 
+    public static Boolean isOnMap(MapLocation ml) {
+        return ml.x < mapWidth && ml.x >= 0 && ml.y < mapHeight && ml.y >= 0;
+    }
+
     public static MapLocation closestOnMap (MapLocation ml) {
         return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
     }
