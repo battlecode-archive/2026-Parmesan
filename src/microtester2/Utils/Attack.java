@@ -94,14 +94,23 @@ public class Attack extends Globals {
             return best;
         return rc.getLocation().directionTo(target);
     }
+    public static void lockIn(RobotInfo enemy) throws GameActionException {
+        Direction face = rc.getLocation().directionTo(enemy.location);
+        rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
+        if (rc.canTurn(face)) Vision.turn(face);
+    }
     public static boolean attemptKidnap(RobotController rc) throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
+            if(enemy.health<=10 && rc.canAttack(enemy.location)){
+                rc.attack(enemy.location);
+                continue;
+            }
             MapLocation myLoc = rc.getLocation();
             MapLocation eLoc = enemy.location;
             int d = myLoc.distanceSquaredTo(eLoc);
 
-            if (d <= 4) {
+            if (d <= 8) {
                 rc.setIndicatorString("kidnap?");
                 // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
@@ -169,9 +178,14 @@ public class Attack extends Globals {
             }
         }
         if(closest!=null){
-            Vision.turn(rc.getLocation().directionTo(closest.location));
-            if(closest.location.distanceSquaredTo(rc.getLocation()) <= 8 && rc.canMove(closest.location.directionTo(rc.getLocation()))){
-                rc.move(closest.location.directionTo(rc.getLocation()));
+            if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
+                if (rc.canMove(rc.getLocation().directionTo(closest.location)) && closest.direction!=closest.location.directionTo(rc.getLocation())) {
+                    rc.move(rc.getLocation().directionTo(closest.location));
+                }else if(rc.getLocation().distanceSquaredTo(closest.location)<8 &&  rc.canMove(closest.location.directionTo(rc.getLocation())) && closest.direction==closest.location.directionTo(rc.getLocation())){
+                    rc.move(closest.location.directionTo(rc.getLocation()));
+                }
+                Vision.turn(rc.getLocation().directionTo(closest.location));
+
             }
         }
     }
