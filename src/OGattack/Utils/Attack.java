@@ -2,6 +2,7 @@ package OGattack.Utils;
 
 import OGattack.Utils.Globals;
 import OGattack.Utils.Vision;
+import attackbot.Roles.Rush;
 import battlecode.common.*;
 
 public class Attack extends Globals {
@@ -57,18 +58,68 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
+    public static Direction bestThrowingDirection(RobotController rc) throws GameActionException {
+        Direction best = null;
+        int bestDis = Integer.MAX_VALUE;
+        for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
+            int dx = info.location.x-rc.getLocation().x;
+            int dy = info.location.y-rc.getLocation().y;
+            if(dx == 0 && bestDis>Math.abs(dy)){
+                bestDis = Math.abs(dy);
+                best = rc.getLocation().directionTo(info.location);
+            } else if(dy ==0 && bestDis>Math.abs(dx)){
+                bestDis = Math.abs(dx);
+                best = rc.getLocation().directionTo(info.location);
+            }else if(Math.abs(dx) == Math.abs(dy) && bestDis>Math.abs(dx)){
+                bestDis = Math.abs(dx);
+                best = rc.getLocation().directionTo(info.location);
+            }
+        }
+        if(best!=null)
+            return best;
+        for(RobotInfo info: rc.senseNearbyRobots(-1,Team.NEUTRAL)){
+            int dx = info.location.x-rc.getLocation().x;
+            int dy = info.location.y-rc.getLocation().y;
+            if(dx == 0 && bestDis>Math.abs(dy)){
+                bestDis = Math.abs(dy);
+                best = rc.getLocation().directionTo(info.location);
+            } else if(dy ==0 && bestDis>Math.abs(dx)){
+                bestDis = Math.abs(dx);
+                best = rc.getLocation().directionTo(info.location);
+            }else if(Math.abs(dx) == Math.abs(dy) && bestDis>Math.abs(dx)){
+                bestDis = Math.abs(dx);
+                best = rc.getLocation().directionTo(info.location);
+            }
+        }
+        if(best!=null)
+            return best;
+        return rc.getLocation().directionTo(Rush.rush);
+    }
+    public static void lockIn(RobotInfo enemy) throws GameActionException {
+        Direction face = rc.getLocation().directionTo(enemy.location);
+        rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
+        if (rc.canTurn(face)) Vision.turn(face);
+    }
     public static boolean attemptKidnap(RobotController rc) throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
+            if(enemy.health<=10 && rc.canAttack(enemy.location)){
+                rc.attack(enemy.location);
+                continue;
+            }
             MapLocation myLoc = rc.getLocation();
             MapLocation eLoc = enemy.location;
             int d = myLoc.distanceSquaredTo(eLoc);
 
-            if (d <= 4) {
+            if (d <= 8) {
                 rc.setIndicatorString("kidnap?");
                 // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
                     rc.carryRat(enemy.location);
+                    Direction best = bestThrowingDirection(rc);
+                    if(rc.canTurn(best)){
+                        rc.turn(best);
+                    }
                     if (rc.canThrowRat()) {
                         rc.throwRat();
                     }
@@ -92,6 +143,10 @@ public class Attack extends Globals {
 
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
+                            Direction best = bestThrowingDirection(rc);
+                            if(rc.canTurn(best)){
+                                rc.turn(best);
+                            }
                             if (rc.canThrowRat()) {
                                 rc.throwRat();
                             }
@@ -108,7 +163,10 @@ public class Attack extends Globals {
             //can move
             return;
         }
+        RobotInfo closest = null;
         for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
+            if (closest == null || info.location.distanceSquaredTo(rc.getLocation())<closest.location.distanceSquaredTo(rc.getLocation()))
+                closest = info;
             if(info.type != UnitType.RAT_KING && rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
                 rc.placeRatTrap(info.location.add(info.location.directionTo(rc.getLocation())));
                 if(rc.canMove(info.location.directionTo(rc.getLocation())))
@@ -118,6 +176,18 @@ public class Attack extends Globals {
                 rc.attack(info.location);
                 if(rc.getType() != UnitType.RAT_KING &&  rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
+            }
+        }
+        if(closest!=null){
+            if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
+                if (rc.canMove(rc.getLocation().directionTo(closest.location)) && closest.direction!=closest.location.directionTo(rc.getLocation())) {
+                    rc.move(rc.getLocation().directionTo(closest.location));
+                }else if(rc.getLocation().distanceSquaredTo(closest.location)<8 &&  rc.canMove(closest.location.directionTo(rc.getLocation())) && closest.direction==closest.location.directionTo(rc.getLocation())){
+                    rc.move(closest.location.directionTo(rc.getLocation()));
+                }
+                if(rc.canTurn())
+                    Vision.turn(rc.getLocation().directionTo(closest.location));
+
             }
         }
     }
