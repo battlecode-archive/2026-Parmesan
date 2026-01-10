@@ -5,8 +5,9 @@ import attackbot.Utils.*;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 80;
-    final static int minerSecondaryReturnThreshold = 20;
+    final static int minerReturnThreshold = 60;
+    final static double distanceScaling = 0.013;
+    final static int minerSecondaryReturnThreshold = 40;
 
     static final Direction[] mineDirections = {
             Direction.CENTER,
@@ -75,7 +76,7 @@ public class Miner extends Globals {
     public static Boolean checkMineVacancy() throws GameActionException {
         if (mineIsOccupied(mine)) {
             // return to king if i have a respectable amount of cheese
-            if (rc.getRawCheese() >= minerSecondaryReturnThreshold || rc.getRawCheese() >= rc.getGlobalCheese()) {
+            if ((double)rc.getRawCheese() >= (double)minerReturnThreshold+(double)rc.getLocation().bottomLeftDistanceSquaredTo(closestKing())*distanceScaling || (rc.getRawCheese() >= minerSecondaryReturnThreshold && rc.getRawCheese() >= rc.getGlobalCheese())) {
                 returningToKing = true;
                 returnToKing(false);
             }
