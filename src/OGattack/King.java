@@ -4,6 +4,7 @@ import battlecode.common.*;
 import OGattack.Utils.Comms;
 import OGattack.Utils.Globals;
 import OGattack.Roles.Rush;
+import rushbot.Utils.Vision;
 
 public class King extends Globals {
     static boolean builtRat;
@@ -20,19 +21,65 @@ public class King extends Globals {
         }
         if (rc.getRoundNum()%100 == 0) System.out.println(symmetry);
         builtRat = false;
-        // Place traps now
+
+        // Move first before building traps and dirt
+        // Find the place with the minimum penalty
+        Direction best = null;
+        int score = 100000000;
+        for (Direction dir:directions) if (rc.canMove(dir)) {
+            // get the score
+            MapLocation curr = rc.getLocation().add(dir);
+            int currScore = 0;
+            for (RobotInfo robot:nearbyRobots) {
+                int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
+                if (robot.getType() == UnitType.BABY_RAT) {
+                    if (robot.getTeam() != rc.getTeam()) {
+                        currScore += 15*penalty;
+                    } else {
+                        currScore += 2*penalty;
+                    }
+                } else if (robot.getType() == UnitType.CAT) {
+                    currScore += 100*penalty;
+                }
+            }
+            if (currScore <= score) {
+                score = currScore;
+                best = dir;
+            }
+        }
+        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
+            rc.move(best);
+        }
+
         // Cats
         MapLocation catLoc = null, catAttack = null;
         int distCat = 1000000;
-        for (RobotInfo robot:nearbyRobots) if (robot.getType() == UnitType.CAT) catLoc = robot.getLocation();
-        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) {
-            if (catLoc != null && rc.canPlaceCatTrap(cand)) {
-                int dist = cand.distanceSquaredTo(catLoc);
-                if (dist < distCat) {
-                    distCat = dist;
-                    catAttack = cand;
+        for (RobotInfo robot: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) catLoc = robot.getLocation();
+        if (catLoc != null) {
+            if (rc.isActionReady()) {
+                MapLocation attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc));
+                attempt = attempt.add(attempt.directionTo(catLoc));
+                if (rc.canPlaceDirt(attempt)) {
+                    rc.placeDirt(attempt);
+                } else {
+                    attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc)).add(rc.getLocation().directionTo(catLoc));
+                    if (rc.canPlaceDirt(attempt)) {
+                        rc.placeDirt(attempt);
+                    }
+                }
+                // only place cat traps if cat is too close AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+                for (MapLocation cand : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
+                    if (catLoc != null && rc.canPlaceCatTrap(cand)) {
+                        int dist = cand.distanceSquaredTo(catLoc);
+                        if (dist < distCat) {
+                            distCat = dist;
+                            catAttack = cand;
+                        }
+                    }
                 }
             }
+        }
+        for (MapLocation cand: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
             // also eat cheese :)
             if (rc.canPickUpCheese(cand)) {
                 rc.pickUpCheese(cand);
@@ -87,33 +134,7 @@ public class King extends Globals {
                 rc.buildRat(todo);
             }
         }
-        // Find the place with the minimum penalty
-        Direction best = null;
-        int score = 100000000;
-        for (Direction dir:directions) if (rc.canMove(dir)) {
-            // get the score
-            MapLocation curr = rc.getLocation().add(dir);
-            int currScore = 0;
-            for (RobotInfo robot:nearbyRobots) {
-                int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
-                if (robot.getType() == UnitType.BABY_RAT) {
-                    if (robot.getTeam() != rc.getTeam()) {
-                        currScore += 15*penalty;
-                    } else {
-                        currScore += 2*penalty;
-                    }
-                } else if (robot.getType() == UnitType.CAT) {
-                    currScore += 100*penalty;
-                }
-            }
-            if (currScore <= score) {
-                score = currScore;
-                best = dir;
-            }
-        }
-        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
-            rc.move(best);
-        }
+
         // try to attack any robot
         for (RobotInfo robot : enemyRobots) if (rc.canAttack(robot.location)) {
             rc.attack(robot.location);
