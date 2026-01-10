@@ -27,12 +27,6 @@ public class Movement extends Globals {
 
         Navigator.moveTo(targetLoc, true);
 
-        // tries to turn randomly x5
-        for (int i = 0; i < 5; i ++) {
-            Direction dir = directions[rng.nextInt(8)];
-            if (rc.canTurn(dir)) rc.turn(dir);
-        }
-
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {
             bestDist = newDist;

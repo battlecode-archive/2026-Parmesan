@@ -25,10 +25,10 @@ public class Vision extends Globals {
     public static int[][] lastSeen;
     static MapKnown[][] map;
     public static RobotInfo[] enemies;
-    public static MapLocation[] walls;
+    /*public static MapLocation[] walls;
     public static int numWalls = 0;
     public static MapLocation[] mines;
-    public static int numMines = 0;
+    public static int numMines = 0;*/
 
     public static void lookAround () throws GameActionException {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
@@ -221,8 +221,8 @@ public class Vision extends Globals {
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
-        walls = new MapLocation[720];
-        mines = new MapLocation[144];
+//        walls = new MapLocation[720];
+//        mines = new MapLocation[144];
     }
 
     public static void startTurn () throws GameActionException {

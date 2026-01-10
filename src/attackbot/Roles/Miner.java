@@ -142,21 +142,21 @@ public class Miner extends Globals {
     static int knownSym = 0;
 
     public static void run() throws GameActionException {
-        // return to king
-        if (returningToKing) {
-            returnToKing(false);
-            return;
-        }
-
         // read the help signals
         if (rc.readSharedArray(60) > 0) {
             returnToKing(true);
             return;
         }
 
+        // return to king
+        if (returningToKing) {
+            returnToKing(false);
+            return;
+        }
+
         // choose the closest thing to attack
         if (enemyRobots.length > 0) {
-            if (rc.getGlobalCheese() > emergencyReserve && rc.getRawCheese() <= 20) {
+            if (rc.getGlobalCheese() > emergencyReserve && rc.getRawCheese() <= 40) {
                 // attack the enemy
                 RobotInfo target = null;
                 for (RobotInfo robot:enemyRobots) if (robot.getType() == UnitType.BABY_RAT) {

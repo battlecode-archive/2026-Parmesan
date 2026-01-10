@@ -12,20 +12,7 @@ public class Baby extends Globals {
     static int catSeen = 0;
     public static int privateSym = 0;
 
-    // Cat stuff
-    // Cat fighting
-    public static MapLocation lastKnownCat = null;
-    public static int timeBetween = 0;
-
     public static void run () throws GameActionException {
-        // Update some cat positions
-        timeBetween ++;
-        for (RobotInfo ri: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
-            lastKnownCat = ri.location;
-            timeBetween = 0;
-        }
-
-
         for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
             if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
                 catSeen = 12;
@@ -36,7 +23,7 @@ public class Baby extends Globals {
         if (spawn == null) {
             spawn = rc.getLocation();
 
-            if (rc.getID() % 3 == 0) {
+            if (rc.getID() % 4 == 0) {
                 explorer = true;
             }
         }
@@ -49,15 +36,7 @@ public class Baby extends Globals {
 
         Attack.attack();
 
-        // checks if the king is seen
-        for (RobotInfo robot:enemyRobots) if (robot.getType() == UnitType.RAT_KING) {
-            Rush.kingFound = true;
-            Rush.rush = robot.getLocation();
-        }
-
-        if (Rush.kingFound) {
-            Rush.run(spawn);
-        } else if (catSeen > 0) {
+        if (catSeen > 0) {
             Rush.run(spawn);
             catSeen--;
         } else if (Miner.shouldBeMiner()) {

@@ -56,6 +56,13 @@ public class Rush extends Globals {
             todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
         }
         int pray = rng.nextInt(ptr);
+        if (king) return todo[pray];
+
+        if (triedSym) {
+            MapLocation bruh = todo[pray];
+            return legal(new MapLocation(bruh.x + rng.nextInt()%20, bruh.y + rng.nextInt()%20));
+        }
+        triedSym = true;
         guessedSym = guesses[pray];
         return todo[pray];
     }
