@@ -22,8 +22,12 @@ public class Navigator extends Globals {
             return;
         }
 
-        if (currentTarget == null || !currentTarget.equals(target)) {
+
+        if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
             reset();
+        }
+        if (!target.equals(currentTarget)) {
+            minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
         }
 
         currentTarget = target;
@@ -80,7 +84,6 @@ public class Navigator extends Globals {
     public static void reset() {
         currentTarget = null;
 
-        minDistanceToTarget = Integer.MAX_VALUE;
         roundsSinceMovingCloserToTarget = 0;
 
         BugNavigator.reset();
