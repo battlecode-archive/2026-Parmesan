@@ -195,13 +195,10 @@ public class Attack extends Globals {
                 if(rc.canMove(info.location.directionTo(rc.getLocation())))
                     rc.move(info.location.directionTo(rc.getLocation()));
             }
-            if(rc.canAttack(info.location)){
-                rc.attack(info.location);
-                if(rc.getType() != UnitType.RAT_KING &&  rc.canMove(info.location.directionTo(rc.getLocation())))
-                    rc.move(info.location.directionTo(rc.getLocation()));
-            }
         }
         if(closest!=null){
+            if(rc.canAttack(closest.location))
+                rc.attack(closest.location);
             if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
                 if (rc.canMove(rc.getLocation().directionTo(closest.location)) && closest.direction!=closest.location.directionTo(rc.getLocation())) {
                     rc.move(rc.getLocation().directionTo(closest.location));
