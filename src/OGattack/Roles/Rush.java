@@ -9,7 +9,7 @@ import OGattack.Utils.Vision;
 
 public class Rush extends Globals {
 
-    static MapLocation rush = null;
+    public static MapLocation rush = null;
     static MapLocation approx = null;
     public static MapLocation spawnLoc = null;
     static int guessedSym = 0;
