@@ -168,7 +168,7 @@ public class Attack extends Globals {
             }
         }
         if(closest!=null){
-            if(rc.canTurn() && rc.getLocation() != closest.location)
+            if(rc.canTurn())
                 Vision.turn(rc.getLocation().directionTo(closest.location));
             if(closest.location.distanceSquaredTo(rc.getLocation()) <= 8 && rc.canMove(closest.location.directionTo(rc.getLocation()))){
                 rc.move(closest.location.directionTo(rc.getLocation()));
