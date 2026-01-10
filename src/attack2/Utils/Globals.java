@@ -1,0 +1,133 @@
+package attack2.Utils;
+
+import attack2.Utils.Comms;
+import battlecode.common.*;
+
+import java.util.Random;
+
+public class Globals {
+    public static RobotController rc;
+
+    public static final int trapGlobalCheeseThreshold = 250;
+    public static final int safeCheeseReserve = 600;
+    public static final int emergencyReserve = 250;
+    public static final int catSpacing = 4;
+    public static final int ratSpacing = 2;
+    public static final int help1Health = 250;
+    public static final int help1Enemies = 3;
+    public static final int help2Health = 100;
+    public static final int help2Enemies = 2;
+    public static final int endgame = 1900;
+    public static final int cheeseThreshold = 50;
+    public static final int attackerNumber = 2;
+
+    public static Random rng;
+    public static final Direction[] directions = {
+            Direction.NORTH,
+            Direction.NORTHEAST,
+            Direction.EAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTH,
+            Direction.SOUTHWEST,
+            Direction.WEST,
+            Direction.NORTHWEST,
+            Direction.CENTER
+    };
+
+    public static MapInfo[] surroundings = null;
+    public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] enemyRobots = null;
+    public static MapLocation[] kingPos = null;
+
+    public static int symmetry = 0;
+
+    public static int mapWidth;
+    public static int mapHeight;
+
+    public static int myId;
+    public static Team myTeam;
+    public static Team opponentTeam;
+
+    public static Direction[] allDirections = Direction.values();
+    public static Direction[] adjacentDirections = {
+            Direction.NORTH,
+            Direction.EAST,
+            Direction.SOUTH,
+            Direction.WEST,
+            Direction.NORTHEAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTHWEST,
+            Direction.NORTHWEST
+    };
+
+    public static void init(RobotController robotController) throws  GameActionException {
+        rc = robotController;
+
+        mapWidth = rc.getMapWidth();
+        mapHeight = rc.getMapHeight();
+
+        myId = rc.getID();
+        myTeam = rc.getTeam();
+        opponentTeam = myTeam.opponent();
+
+        kingPos = new MapLocation[5];
+
+        rng = new Random(rc.getID());
+
+        symmetry = Comms.getSymmetry();
+    }
+
+    public static void startTurn () throws GameActionException {
+
+        surroundings = rc.senseNearbyMapInfos();
+        nearbyRobots = rc.senseNearbyRobots();
+        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+    }
+
+    public static void debugBytecode(String tag) {
+        System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
+    }
+
+    public static int approxNumberBabies() {
+        return 4 * ((rc.getCurrentRatCost() / 10) - 1);
+    }
+
+    public static MapLocation[] getRobotLocations(MapLocation loc, UnitType type) {
+        if (type == UnitType.RAT_KING) {
+            return new MapLocation[] {
+                    loc.add(directions[0]),
+                    loc.add(directions[1]),
+                    loc.add(directions[2]),
+                    loc.add(directions[3]),
+                    loc.add(directions[4]),
+                    loc.add(directions[5]),
+                    loc.add(directions[6]),
+                    loc.add(directions[7]),
+                    loc.add(directions[8])
+            };
+        }
+        if (type == UnitType.CAT) {
+            return new MapLocation[] {
+                    loc.add(Direction.NORTH),
+                    loc.add(Direction.NORTHEAST),
+                    loc.add(Direction.EAST),
+                    loc.add(Direction.CENTER)
+            };
+        }
+        return new MapLocation[] {loc};
+    }
+
+    public static MapLocation closestKing() throws GameActionException {
+        int closest = 0;
+        for (int i = 1; i < 5; i++) {
+            if (kingPos[i] == null) break;
+            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
+                closest = i;
+        }
+        return kingPos[closest];
+    }
+
+    public static MapLocation closestOnMap (MapLocation ml) {
+        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
+    }
+}

@@ -130,7 +130,7 @@ public class BellmanFordNavigator extends Globals {{
         content += f"""
         int distance{id} = 10_000;
         Direction direction{id} = null;
-        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {2 + max(abs(dx), abs(dy))} : 1) : 10_000;
+        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {2 + max(abs(dx), abs(dy))} : (1 + (rc.canSenseRobotAtLocation(location{id}) && rc.senseRobotAtLocation(location{id}).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
         """.rstrip() + "\n"
 
     for i, (side, ordered_offsets) in enumerate([

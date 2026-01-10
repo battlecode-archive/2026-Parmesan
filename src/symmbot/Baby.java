@@ -16,8 +16,16 @@ public class Baby extends Globals {
     static int approxRound = 0;
     static boolean kingFound = false;
     static boolean miner = false;
+    static boolean triedSym = false;
 
-    public static boolean wantToTurn () { return !kingFound;}
+    public static MapLocation legal(MapLocation loc) {
+        int x = loc.x, y = loc.y;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x >= mapWidth) x = mapWidth-1;
+        if (y >= mapHeight) y = mapHeight-1;
+        return new MapLocation(x, y);
+    }
 
     public static MapLocation newRush() throws GameActionException {
         int knownSym = rc.readSharedArray(10);
@@ -37,6 +45,11 @@ public class Baby extends Globals {
             todo[ptr++] = new MapLocation(X-spawn.x, Y-spawn.y);
         }
         int pray = rng.nextInt(ptr);
+        if (triedSym) {
+            MapLocation bruh = todo[pray];
+            return legal(new MapLocation(bruh.x + rng.nextInt()%20, bruh.y + rng.nextInt()%20));
+        }
+        triedSym = true;
         return todo[pray];
     }
 
@@ -64,7 +77,6 @@ public class Baby extends Globals {
             }
         }
 
-
         if (true) {
             // guess symmetry
             if (rush == null) {
@@ -77,7 +89,7 @@ public class Baby extends Globals {
                 bestDist = rc.getLocation().distanceSquaredTo(rush);
             }
             if (!kingFound && approx != null && rc.getLocation().isWithinDistanceSquared(approx, 2)) {
-                approx = new MapLocation(approx.x + rng.nextInt()%3, approx.y + rng.nextInt()%3);
+                approx = legal(new MapLocation(approx.x + rng.nextInt()%10, approx.y + rng.nextInt()%10));
             }
             if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2) || turnsStuck > 19)) {
                 turnsStuck = 0;
@@ -124,7 +136,6 @@ public class Baby extends Globals {
                 }
             }
 
-            // first attack king
 
             // Attack.trapKing(rc);
              Attack.attackKing();
