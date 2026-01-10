@@ -12,6 +12,7 @@ public class King extends Globals {
     static int lastRatTrap = -5;
 
     public static void run () throws GameActionException {
+        rc.setIndicatorString("Cheese: "+rc.getGlobalCheese());
         // Check for symmetry updates
         for (Message msg:rc.readSqueaks(-1)) {
             if (msg.getBytes() < 8 && (msg.getBytes()|symmetry) != symmetry) {
@@ -64,11 +65,9 @@ public class King extends Globals {
         MapLocation[] canSee = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
         int ptr = 0;
         for (MapLocation maploc:canSee) {
-            if (rc.getLocation().distanceSquaredTo(maploc) > 4) {
-                if (rc.canBuildRat(maploc)) {
-                    builtRat = true;
-                    poss[ptr++] = maploc;
-                }
+            if (rc.canBuildRat(maploc)) {
+                builtRat = true;
+                poss[ptr++] = maploc;
             }
         }
         if (ptr > 0) {
