@@ -30,8 +30,8 @@ public class Rush extends Globals {
 
     public static MapLocation newRush(boolean king) throws GameActionException {
         int knownSym = Baby.privateSym;
-        MapLocation[] todo = new MapLocation[3];
-        int[] guesses = new int[3];
+        MapLocation[] todo = new MapLocation[6];
+        int[] guesses = new int[6];
         int ptr = 0;
         int X = rc.getMapWidth()-1, Y = rc.getMapHeight()-1;
         if ((knownSym&1) == 0) {
@@ -46,6 +46,12 @@ public class Rush extends Globals {
         }
         if ((knownSym&4) == 0) {
             // rotational
+            guesses[ptr] = 4;
+            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
+            guesses[ptr] = 4;
+            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
+            guesses[ptr] = 4;
+            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
             guesses[ptr] = 4;
             todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
         }
