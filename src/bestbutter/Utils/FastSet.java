@@ -1,4 +1,4 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
 import battlecode.common.MapLocation;
 

@@ -1,10 +1,10 @@
-package buttercontrol;
+package bestbutter;
 
 import battlecode.common.*;
-import buttercontrol.Roles.AntiCat;
-import buttercontrol.Roles.Miner;
-import buttercontrol.Roles.Rush;
-import buttercontrol.Utils.*;
+import bestbutter.Roles.AntiCat;
+import bestbutter.Roles.Miner;
+import bestbutter.Roles.Rush;
+import bestbutter.Utils.*;
 
 public class Baby extends Globals {
 

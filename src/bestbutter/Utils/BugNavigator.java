@@ -1,9 +1,9 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
 
-import buttercontrol.Utils.FastSet;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Vision;
+import bestbutter.Utils.FastSet;
+import bestbutter.Utils.Globals;
+import bestbutter.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -16,7 +16,7 @@ public class BugNavigator extends Globals {
 
     private static boolean obstacleOnRight;
     private static MapLocation currentObstacle;
-    private static buttercontrol.Utils.FastSet visitedStates;
+    private static bestbutter.Utils.FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
@@ -56,7 +56,7 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
         }
 
-        if (currentObstacle != null && buttercontrol.Utils.Vision.canSenseLocation(currentObstacle) && buttercontrol.Utils.Vision.sensePassability(currentObstacle)) {
+        if (currentObstacle != null && bestbutter.Utils.Vision.canSenseLocation(currentObstacle) && bestbutter.Utils.Vision.sensePassability(currentObstacle)) {
             reset();
         }
 
@@ -93,7 +93,7 @@ public class BugNavigator extends Globals {
         Direction left = forward.rotateLeft();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(left);
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (bestbutter.Utils.Vision.canSenseLocation(location) && bestbutter.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -103,7 +103,7 @@ public class BugNavigator extends Globals {
         Direction right = forward.rotateRight();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(right);
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (bestbutter.Utils.Vision.canSenseLocation(location) && bestbutter.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -148,7 +148,7 @@ public class BugNavigator extends Globals {
                 return;
             }
 
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && !buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (bestbutter.Utils.Vision.canSenseLocation(location) && !bestbutter.Utils.Vision.sensePassability(location)) {
                 currentObstacle = location;
             }
         }
@@ -174,12 +174,12 @@ public class BugNavigator extends Globals {
         MapLocation DigLocation = rc.adjacentLocation(direction);
         if (rc.canRemoveDirt(DigLocation)) {
             rc.removeDirt(DigLocation);
-            buttercontrol.Utils.Vision.digDirt(DigLocation);
+            bestbutter.Utils.Vision.digDirt(DigLocation);
         }
 
         if (rc.canMove(direction)) {
             if (canTurn && rc.canTurn()) {
-                buttercontrol.Utils.Vision.turn(direction);
+                bestbutter.Utils.Vision.turn(direction);
                 Vision.lookAround();
             }
             rc.move(direction);

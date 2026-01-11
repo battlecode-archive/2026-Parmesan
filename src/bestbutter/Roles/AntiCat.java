@@ -1,9 +1,9 @@
-package buttercontrol.Roles;
+package bestbutter.Roles;
 
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import buttercontrol.Utils.*;
+import bestbutter.Utils.*;
 
 public class AntiCat extends Globals {
     public static int lastTime = -1, inARow = 0;

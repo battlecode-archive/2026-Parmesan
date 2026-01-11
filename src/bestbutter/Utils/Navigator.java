@@ -1,9 +1,9 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
-import buttercontrol.Utils.BellmanFordNavigator;
-import buttercontrol.Utils.BugNavigator;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Vision;
+import bestbutter.Utils.BellmanFordNavigator;
+import bestbutter.Utils.BugNavigator;
+import bestbutter.Utils.Globals;
+import bestbutter.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -63,11 +63,11 @@ public class Navigator extends Globals {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
                     rc.removeDirt(bellmanFordLocation);
-                    buttercontrol.Utils.Vision.digDirt(bellmanFordLocation);
+                    bestbutter.Utils.Vision.digDirt(bellmanFordLocation);
                 }
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
-                        buttercontrol.Utils.Vision.turn(bellmanFordDirection);
+                        bestbutter.Utils.Vision.turn(bellmanFordDirection);
                         //Vision.lookAround();
                     }
                     if (rc.canMove(bellmanFordDirection)) {
@@ -89,7 +89,7 @@ public class Navigator extends Globals {
             return;
         }
 
-        buttercontrol.Utils.BugNavigator.moveTo(target, canTurn);
+        bestbutter.Utils.BugNavigator.moveTo(target, canTurn);
     }
 
     public static void reset() {

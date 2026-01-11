@@ -1,11 +1,11 @@
-package buttercontrol.Roles;
+package bestbutter.Roles;
 
-import buttercontrol.Baby;
+import bestbutter.Baby;
 import battlecode.common.*;
-import buttercontrol.Utils.Attack;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Navigator;
-import buttercontrol.Utils.Vision;
+import bestbutter.Utils.Attack;
+import bestbutter.Utils.Globals;
+import bestbutter.Utils.Navigator;
+import bestbutter.Utils.Vision;
 
 public class Rush extends Globals {
 

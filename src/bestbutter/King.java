@@ -1,11 +1,11 @@
-package buttercontrol;
+package bestbutter;
 
 import battlecode.common.*;
-import buttercontrol.Utils.Comms;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Roles.Rush;
-import buttercontrol.Utils.Vision;
-import buttercontrol.Utils.Attack;
+import bestbutter.Utils.Comms;
+import bestbutter.Utils.Globals;
+import bestbutter.Roles.Rush;
+import bestbutter.Utils.Vision;
+import bestbutter.Utils.Attack;
 
 public class King extends Globals {
 

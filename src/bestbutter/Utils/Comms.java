@@ -1,6 +1,6 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
-import buttercontrol.Utils.Globals;
+import bestbutter.Utils.Globals;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.UnitType;

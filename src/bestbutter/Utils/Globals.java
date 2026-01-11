@@ -1,6 +1,6 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
-import buttercontrol.Utils.Comms;
+import bestbutter.Utils.Comms;
 import battlecode.common.*;
 
 import java.util.Random;

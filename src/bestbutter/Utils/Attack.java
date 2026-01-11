@@ -1,8 +1,8 @@
-package buttercontrol.Utils;
+package bestbutter.Utils;
 
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Vision;
-import buttercontrol.Roles.Rush;
+import bestbutter.Utils.Globals;
+import bestbutter.Utils.Vision;
+import bestbutter.Roles.Rush;
 import battlecode.common.*;
 
 public class Attack extends Globals {

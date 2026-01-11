@@ -1,7 +1,7 @@
-package buttercontrol.Roles;
+package bestbutter.Roles;
 
 import battlecode.common.*;
-import buttercontrol.Utils.*;
+import bestbutter.Utils.*;
 
 public class Miner extends Globals {
 
