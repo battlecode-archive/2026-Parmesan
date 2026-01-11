@@ -1,6 +1,7 @@
 package buttercontrol;
 
 import battlecode.common.*;
+import buttercontrol.Roles.AntiCat;
 import buttercontrol.Roles.Miner;
 import buttercontrol.Roles.Rush;
 import buttercontrol.Utils.*;
@@ -9,13 +10,13 @@ public class Baby extends Globals {
 
     static MapLocation spawn = null;
     static boolean explorer = false;
-    static int catSeen = 0;
     public static int privateSym = 0;
 
     public static void run () throws GameActionException {
+        MapLocation catLoc = null;
         for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
             if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
-                catSeen = 12;
+                catLoc = ri.location;
                 break;
             }
         }
@@ -35,9 +36,8 @@ public class Baby extends Globals {
         }
 
         Attack.attack(rc);
-        if (catSeen > 0) {
-            Rush.run(spawn);
-            catSeen--;
+        if (catLoc != null && AntiCat.run(catLoc)) {
+            // lmao do nothing here
         } else if (Miner.shouldBeMiner()) {
             Miner.run();
         } else if (explorer) {
@@ -78,17 +78,23 @@ public class Baby extends Globals {
         if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
             if (privateSym != knownSym) {
                 rc.squeak(privateSym);
+                hasSqueaked = true;
                 System.out.println("Updated sym");
             }
         } else if (privateSym != knownSym && rc.getRoundNum()%2 == 0) {
             rc.squeak(privateSym);
+            hasSqueaked = true;
         }
 
         // Listen for other stuff
         for (Message message:rc.readSqueaks(-1)) {
             if (message.getBytes() < 8) {
+                System.out.println(message.getBytes());
                 privateSym |= message.getBytes();
             }
         }
+
+        // Squeak to draw cat attention
+        if (!hasSqueaked && !Miner.returningToKing) Comms.squeakNonsense();
     }
 }

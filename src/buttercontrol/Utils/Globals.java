@@ -43,6 +43,7 @@ public class Globals {
     public static MapLocation[] kingPos = null;
 
     public static int symmetry = 0;
+    public static boolean hasSqueaked;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -85,6 +86,7 @@ public class Globals {
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+        hasSqueaked = false;
     }
 
     public static void debugBytecode(String tag) {

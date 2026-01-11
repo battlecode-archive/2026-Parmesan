@@ -24,7 +24,7 @@ public class Miner extends Globals {
 
     static MapLocation mine = null;
     static MapLocation cheese = null;
-    static Boolean returningToKing = false;
+    public static Boolean returningToKing = false;
 
     public static Boolean amOccupyingMine(MapLocation loc) {
         return rc.getLocation().isAdjacentTo(loc);

@@ -55,6 +55,7 @@ public class Comms extends Globals {
         rc.writeSharedArray(10, x);
     }
     public static void squeakNonsense () throws GameActionException {
-        rc.squeak(2147483647);
+        rc.squeak(520);
+        hasSqueaked = true;
     }
 }

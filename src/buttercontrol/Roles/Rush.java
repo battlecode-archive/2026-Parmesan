@@ -9,7 +9,7 @@ import buttercontrol.Utils.Vision;
 
 public class Rush extends Globals {
 
-    static MapLocation rush = null;
+    public static MapLocation rush = null;
     static MapLocation approx = null;
     public static MapLocation spawnLoc = null;
     static int guessedSym = 0;
@@ -142,9 +142,11 @@ public class Rush extends Globals {
         if (kingFound) {
             int msg = 10000 * (rc.getRoundNum() + 20) + 100 * rush.x + rush.y;
             rc.squeak(msg);
+            hasSqueaked = true;
         } else if (approx != null) {
             int msg = 10000 * approxRound + 100 * approx.x + approx.y;
             rc.squeak(msg);
+            hasSqueaked = true;
         }
         // no need to return, should be suicidal
         if (rush != null) {
