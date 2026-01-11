@@ -142,6 +142,12 @@ public class Attack extends Globals {
             if(enemy.health<=10 && rc.canAttack(enemy.location)){
                 rc.attack(enemy.location);
                 continue;
+            }else if(enemy.health<=10 && rc.canMove(rc.getLocation().directionTo(enemy.location)) && rc.isActionReady()){
+                rc.move(rc.getLocation().directionTo(enemy.location));
+                if(rc.canAttack(enemy.location)){
+                    rc.attack(enemy.location);
+                }
+                continue;
             }
             MapLocation myLoc = rc.getLocation();
             MapLocation eLoc = enemy.location;
