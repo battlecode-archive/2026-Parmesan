@@ -1,11 +1,11 @@
-package bestbutter;
+package butterbest;
 
 import battlecode.common.*;
-import bestbutter.Utils.Comms;
-import bestbutter.Utils.Globals;
-import bestbutter.Roles.Rush;
-import bestbutter.Utils.Vision;
-import bestbutter.Utils.Attack;
+import butterbest.Utils.Comms;
+import butterbest.Utils.Globals;
+import butterbest.Roles.Rush;
+import butterbest.Utils.Vision;
+import butterbest.Utils.Attack;
 
 public class King extends Globals {
 
@@ -59,9 +59,14 @@ public class King extends Globals {
         return res;
     }
 
+    public static int insaneSpawnAmountThreshold() {
+        return rc.getCurrentRatCost() * 30;
+    }
+
     public static void spawnIf() throws GameActionException {
         if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10)) {
-            spawn();
+            if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                spawn();
         }
     }
 

@@ -1,6 +1,6 @@
-package bestbutter.Utils;
+package butterbest.Utils;
 
-import bestbutter.Utils.Comms;
+import butterbest.Utils.Comms;
 import battlecode.common.*;
 
 import java.util.Random;
@@ -20,6 +20,7 @@ public class Globals {
     public static final int endgame = 1950;
     public static final int cheeseThreshold = 50;
     public static final int minNumberRats = 12;
+    public static final int maxNumberRats = 20;
     public static final int minCheese = 110;
     public static final int attackerNumber = 2;
     public static final double secondBestMoveChance = 0.2;

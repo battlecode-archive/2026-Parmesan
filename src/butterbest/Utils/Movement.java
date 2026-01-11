@@ -1,8 +1,8 @@
-package bestbutter.Utils;
+package butterbest.Utils;
 
-import bestbutter.Utils.Globals;
-import bestbutter.Utils.Navigator;
-import bestbutter.Utils.Vision;
+import butterbest.Utils.Globals;
+import butterbest.Utils.Navigator;
+import butterbest.Utils.Vision;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 
@@ -23,13 +23,13 @@ public class Movement extends Globals {
 
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (bestbutter.Utils.Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (butterbest.Utils.Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
             turnsStuck = 0;
             bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
         }
 
-        bestbutter.Utils.Navigator.moveTo(targetLoc, true);
+        butterbest.Utils.Navigator.moveTo(targetLoc, true);
 
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {

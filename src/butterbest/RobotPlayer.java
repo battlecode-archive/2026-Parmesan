@@ -1,15 +1,15 @@
-package bestbutter;
+package butterbest;
 
-import bestbutter.Baby;
-import bestbutter.King;
+import butterbest.Baby;
+import butterbest.King;
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
-import bestbutter.Utils.Comms;
-import bestbutter.Utils.Globals;
-import bestbutter.Utils.Movement;
-import bestbutter.Utils.Vision;
+import butterbest.Utils.Comms;
+import butterbest.Utils.Globals;
+import butterbest.Utils.Movement;
+import butterbest.Utils.Vision;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

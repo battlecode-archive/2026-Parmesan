@@ -1,6 +1,6 @@
-package bestbutter.Utils;
+package butterbest.Utils;
 
-import bestbutter.Utils.Globals;
+import butterbest.Utils.Globals;
 import battlecode.common.*;
 
 class MapKnown {
