@@ -95,7 +95,6 @@ public class Attack extends Globals {
         if(best!=null)
             return best;
 
-        if(rc.getLocation().directionTo(Rush.rush) == null) return rc.getDirection();
         return rc.getLocation().directionTo(Rush.rush);
     }
     public static void lockIn(RobotInfo enemy) throws GameActionException {
@@ -231,7 +230,9 @@ public class Attack extends Globals {
             if(rc.canAttack(closest.location))
                 rc.attack(closest.location);
             if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
-                if(rc.getLocation().distanceSquaredTo(closest.location)<8 &&  rc.canMove(closest.location.directionTo(rc.getLocation())) && closest.direction==closest.location.directionTo(rc.getLocation())){
+                if (rc.canMove(rc.getLocation().directionTo(closest.location)) && closest.direction!=closest.location.directionTo(rc.getLocation())) {
+                    rc.move(rc.getLocation().directionTo(closest.location));
+                }else if(rc.getLocation().distanceSquaredTo(closest.location)<8 &&  rc.canMove(closest.location.directionTo(rc.getLocation())) && closest.direction==closest.location.directionTo(rc.getLocation())){
                     rc.move(closest.location.directionTo(rc.getLocation()));
                 }
                 if(rc.canTurn())
