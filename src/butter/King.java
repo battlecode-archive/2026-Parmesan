@@ -60,7 +60,7 @@ public class King extends Globals {
     }
 
     public static void spawnIf() throws GameActionException {
-        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold()) {
+        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10)) {
             spawn();
         }
     }
