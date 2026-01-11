@@ -88,7 +88,7 @@ public class King extends Globals {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 5000 * penalty;
                     } else {
-                        currScore -= (10 + robot.getRawCheeseAmount()) * penalty;
+                        currScore -= (20 + robot.getRawCheeseAmount()) * penalty;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
                     currScore += 100000 * penalty; // cat super scary

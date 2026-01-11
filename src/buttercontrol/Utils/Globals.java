@@ -13,6 +13,7 @@ public class Globals {
     public static final int emergencyReserve = 250;
     public static final int catSpacing = 4;
     public static final int ratSpacing = 2;
+    public static final int pacifistRounds = 200;
     public static final int help1Health = 250;
     public static final int help1Enemies = 3;
     public static final int help2Health = 100;

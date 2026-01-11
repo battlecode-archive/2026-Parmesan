@@ -131,6 +131,8 @@ public class Rush extends Globals {
         // read the squeaks
         for (Message message : rc.readSqueaks(-1)) {
             int m = message.getBytes();
+            if ((m&(1 << 30)) == 0) continue;
+            m ^= (1 << 30);
             int r = m / 10000;
             int x = (m % 10000) / 100;
             int y = m % 100;
@@ -141,10 +143,12 @@ public class Rush extends Globals {
         }
         if (kingFound) {
             int msg = 10000 * (rc.getRoundNum() + 20) + 100 * rush.x + rush.y;
+            msg |= (1 << 30);
             rc.squeak(msg);
             hasSqueaked = true;
         } else if (approx != null) {
             int msg = 10000 * approxRound + 100 * approx.x + approx.y;
+            msg |= (1 << 30);
             rc.squeak(msg);
             hasSqueaked = true;
         }

@@ -11,8 +11,26 @@ public class Baby extends Globals {
     static MapLocation spawn = null;
     static boolean explorer = false;
     public static int privateSym = 0;
+    static int lastKnownHP = -1;
+    static int noCombat = 0;
 
     public static void run () throws GameActionException {
+        // newborn
+        if (spawn == null) {
+            spawn = rc.getLocation();
+            lastKnownHP = rc.getHealth();
+
+            if (rc.getID() % 2 == 0) {
+                explorer = true;
+            }
+        }
+        // update last known damage
+        if (rc.getHealth() < lastKnownHP) {
+            lastKnownHP = rc.getHealth();
+            noCombat = 0;
+        } else {
+            noCombat ++;
+        }
         MapLocation catLoc = null;
         for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
             if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
@@ -20,19 +38,15 @@ public class Baby extends Globals {
                 break;
             }
         }
-        // newborn
-        if (spawn == null) {
-            spawn = rc.getLocation();
-
-            if (rc.getID() % 2 == 0) {
-                explorer = true;
-            }
-        }
 
         // check for emergency mode
         if (rc.readSharedArray(60) > 0 && rc.canBecomeRatKing()) {
             rc.becomeRatKing();
             return;
+        }
+
+        if (noCombat > pacifistRounds) {
+            explorer = true;
         }
 
         Attack.attack(rc);

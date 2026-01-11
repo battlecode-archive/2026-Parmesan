@@ -217,7 +217,7 @@ public class Attack extends Globals {
         }
         prioritizeKing();
         RobotInfo closest = null;
-        for(RobotInfo info: rc.senseNearbyRobots(-1,opponentTeam)){
+        for(RobotInfo info:enemyRobots) {
             if (closest == null || info.location.distanceSquaredTo(rc.getLocation())<closest.location.distanceSquaredTo(rc.getLocation()))
                 closest = info;
             if(info.type != UnitType.RAT_KING && rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation())))) {
@@ -248,7 +248,7 @@ public class Attack extends Globals {
 
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
-            for (RobotInfo nearbyRobot: rc.senseNearbyRobots(-1, Team.NEUTRAL)) {
+            for (RobotInfo nearbyRobot:nearbyRobots) if (nearbyRobot.getTeam() == Team.NEUTRAL) {
                 if (rc.canAttack(nearbyRobot.location)) {
                     rc.attack(nearbyRobot.location);
                     break;
@@ -258,9 +258,19 @@ public class Attack extends Globals {
             for (RobotInfo nearbyRobot : enemyRobots) {
                 if (nearbyRobot.getType() == type) {
                     // attack if can
+                    int boost = 1;
+                    if (type == UnitType.RAT_KING) {
+                        if (rc.getAllCheese() >= 50) boost = 5;
+                    } else if (rc.getAllCheese() < safeCheeseReserve/2) boost = 0;
+                    else {
+                        if (nearbyRobot.getHealth() <= 10) boost = 0;
+                        else if (nearbyRobot.getHealth() == 12) boost = 2;
+                        else if (nearbyRobot.getHealth() == 13) boost = 5;
+                    }
                     for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
-                        if (rc.canAttack(loc)) {
-                            rc.attack(loc);
+                        if (rc.canAttack(loc, boost)) {
+                            rc.setIndicatorString("Boost: " + boost);
+                            rc.attack(loc, boost);
                             return true;
                         }
                     }
