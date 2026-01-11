@@ -175,24 +175,36 @@ public class BellmanFordNavigator extends Globals {{
             """.rstrip() + "\n"
 
     content += f"""
-        Direction bestDirection = null;
-        int maxScore = 0;
-        int scorePen = 1;
+        Direction bestDirection = null/*, secondDirection = null*/;
+        double bestScore = 0, /*secondScore = 0,*/ score;
         int currentDistance = rc.getLocation().distanceSquaredTo(target);
     """.rstrip() + "\n"
 
     outer_ring_ids = [data["id"] for data in offsets.values() if data["outer_ring"]]
     for id in outer_ring_ids:
         content += f"""
-        //double score{id} = (double) (currentDistance - location{id}.distanceSquaredTo(target)) / (double) distance{id};
-        if ((currentDistance - location{id}.distanceSquaredTo(target))*scorePen > maxScore*distance{id}) {{
+        score = (double) (currentDistance - location{id}.distanceSquaredTo(target)) / (double) distance{id};
+        /*
+        if (score > secondScore) {{
+            if (score > bestScore) {{
+                secondDirection = bestDirection;
+                secondScore = bestScore;
+                bestDirection = direction{id};
+                bestScore = score;
+            }} else {{
+                secondDirection = direction{id};
+                secondScore = score;
+            }}
+        }}
+        */
+        if (score > bestScore) {{
+            bestScore = score;
             bestDirection = direction{id};
-            maxScore = (currentDistance - location{id}.distanceSquaredTo(target));
-            scorePen = distance{id};
         }}
         """.rstrip() + "\n"
 
     content += """
+        //return secondDirection == null ? bestDirection : (rng.nextDouble() < secondBestMoveChance ? secondDirection : bestDirection);
         return bestDirection;
     }
 }
