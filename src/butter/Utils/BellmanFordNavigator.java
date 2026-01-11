@@ -71,323 +71,323 @@ public class BellmanFordNavigator extends Globals {
 
         int distance1 = 10_000;
         Direction direction1 = null;
-        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : (1 + (rc.canSenseRobotAtLocation(location1) && rc.senseRobotAtLocation(location1).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight1 = canVisit1 ? (Vision.isDirt(location1) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location1) && rc.senseRobotAtLocation(location1).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance2 = 10_000;
         Direction direction2 = null;
-        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : (1 + (rc.canSenseRobotAtLocation(location2) && rc.senseRobotAtLocation(location2).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight2 = canVisit2 ? (Vision.isDirt(location2) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location2) && rc.senseRobotAtLocation(location2).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance3 = 10_000;
         Direction direction3 = null;
-        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : (1 + (rc.canSenseRobotAtLocation(location3) && rc.senseRobotAtLocation(location3).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight3 = canVisit3 ? (Vision.isDirt(location3) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location3) && rc.senseRobotAtLocation(location3).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance4 = 10_000;
         Direction direction4 = null;
-        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : (1 + (rc.canSenseRobotAtLocation(location4) && rc.senseRobotAtLocation(location4).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight4 = canVisit4 ? (Vision.isDirt(location4) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location4) && rc.senseRobotAtLocation(location4).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance5 = 10_000;
         Direction direction5 = null;
-        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : (1 + (rc.canSenseRobotAtLocation(location5) && rc.senseRobotAtLocation(location5).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight5 = canVisit5 ? (Vision.isDirt(location5) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location5) && rc.senseRobotAtLocation(location5).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance6 = 10_000;
         Direction direction6 = null;
-        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : (1 + (rc.canSenseRobotAtLocation(location6) && rc.senseRobotAtLocation(location6).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight6 = canVisit6 ? (Vision.isDirt(location6) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location6) && rc.senseRobotAtLocation(location6).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance7 = 10_000;
         Direction direction7 = null;
-        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : (1 + (rc.canSenseRobotAtLocation(location7) && rc.senseRobotAtLocation(location7).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight7 = canVisit7 ? (Vision.isDirt(location7) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location7) && rc.senseRobotAtLocation(location7).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         int distance8 = 10_000;
         Direction direction8 = null;
-        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : (1 + (rc.canSenseRobotAtLocation(location8) && rc.senseRobotAtLocation(location8).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight8 = canVisit8 ? (Vision.isDirt(location8) ? 3 : (1 /* + (rc.canSenseRobotAtLocation(location8) && rc.senseRobotAtLocation(location8).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location9 = location1.add(Direction.WEST);
         boolean canVisit9 = Vision.canSenseLocation(location9) && (Vision.isPassableWithDig(location9));
         int distance9 = 10_000;
         Direction direction9 = null;
-        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : (1 + (rc.canSenseRobotAtLocation(location9) && rc.senseRobotAtLocation(location9).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight9 = canVisit9 ? (Vision.isDirt(location9) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location9) && rc.senseRobotAtLocation(location9).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location12 = location2.add(Direction.EAST);
         boolean canVisit12 = Vision.canSenseLocation(location12) && (Vision.isPassableWithDig(location12));
         int distance12 = 10_000;
         Direction direction12 = null;
-        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : (1 + (rc.canSenseRobotAtLocation(location12) && rc.senseRobotAtLocation(location12).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight12 = canVisit12 ? (Vision.isDirt(location12) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location12) && rc.senseRobotAtLocation(location12).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location15 = location3.add(Direction.SOUTH);
         boolean canVisit15 = Vision.canSenseLocation(location15) && (Vision.isPassableWithDig(location15));
         int distance15 = 10_000;
         Direction direction15 = null;
-        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : (1 + (rc.canSenseRobotAtLocation(location15) && rc.senseRobotAtLocation(location15).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight15 = canVisit15 ? (Vision.isDirt(location15) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location15) && rc.senseRobotAtLocation(location15).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location18 = location4.add(Direction.NORTH);
         boolean canVisit18 = Vision.canSenseLocation(location18) && (Vision.isPassableWithDig(location18));
         int distance18 = 10_000;
         Direction direction18 = null;
-        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : (1 + (rc.canSenseRobotAtLocation(location18) && rc.senseRobotAtLocation(location18).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight18 = canVisit18 ? (Vision.isDirt(location18) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location18) && rc.senseRobotAtLocation(location18).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location10 = location1.add(Direction.SOUTHWEST);
         boolean canVisit10 = Vision.canSenseLocation(location10) && (Vision.isPassableWithDig(location10));
         int distance10 = 10_000;
         Direction direction10 = null;
-        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : (1 + (rc.canSenseRobotAtLocation(location10) && rc.senseRobotAtLocation(location10).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight10 = canVisit10 ? (Vision.isDirt(location10) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location10) && rc.senseRobotAtLocation(location10).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location11 = location1.add(Direction.NORTHWEST);
         boolean canVisit11 = Vision.canSenseLocation(location11) && (Vision.isPassableWithDig(location11));
         int distance11 = 10_000;
         Direction direction11 = null;
-        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : (1 + (rc.canSenseRobotAtLocation(location11) && rc.senseRobotAtLocation(location11).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight11 = canVisit11 ? (Vision.isDirt(location11) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location11) && rc.senseRobotAtLocation(location11).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location13 = location2.add(Direction.SOUTHEAST);
         boolean canVisit13 = Vision.canSenseLocation(location13) && (Vision.isPassableWithDig(location13));
         int distance13 = 10_000;
         Direction direction13 = null;
-        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : (1 + (rc.canSenseRobotAtLocation(location13) && rc.senseRobotAtLocation(location13).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight13 = canVisit13 ? (Vision.isDirt(location13) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location13) && rc.senseRobotAtLocation(location13).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location14 = location2.add(Direction.NORTHEAST);
         boolean canVisit14 = Vision.canSenseLocation(location14) && (Vision.isPassableWithDig(location14));
         int distance14 = 10_000;
         Direction direction14 = null;
-        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : (1 + (rc.canSenseRobotAtLocation(location14) && rc.senseRobotAtLocation(location14).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight14 = canVisit14 ? (Vision.isDirt(location14) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location14) && rc.senseRobotAtLocation(location14).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location16 = location3.add(Direction.SOUTHWEST);
         boolean canVisit16 = Vision.canSenseLocation(location16) && (Vision.isPassableWithDig(location16));
         int distance16 = 10_000;
         Direction direction16 = null;
-        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : (1 + (rc.canSenseRobotAtLocation(location16) && rc.senseRobotAtLocation(location16).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight16 = canVisit16 ? (Vision.isDirt(location16) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location16) && rc.senseRobotAtLocation(location16).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location17 = location3.add(Direction.SOUTHEAST);
         boolean canVisit17 = Vision.canSenseLocation(location17) && (Vision.isPassableWithDig(location17));
         int distance17 = 10_000;
         Direction direction17 = null;
-        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : (1 + (rc.canSenseRobotAtLocation(location17) && rc.senseRobotAtLocation(location17).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight17 = canVisit17 ? (Vision.isDirt(location17) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location17) && rc.senseRobotAtLocation(location17).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location19 = location4.add(Direction.NORTHWEST);
         boolean canVisit19 = Vision.canSenseLocation(location19) && (Vision.isPassableWithDig(location19));
         int distance19 = 10_000;
         Direction direction19 = null;
-        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : (1 + (rc.canSenseRobotAtLocation(location19) && rc.senseRobotAtLocation(location19).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight19 = canVisit19 ? (Vision.isDirt(location19) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location19) && rc.senseRobotAtLocation(location19).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location20 = location4.add(Direction.NORTHEAST);
         boolean canVisit20 = Vision.canSenseLocation(location20) && (Vision.isPassableWithDig(location20));
         int distance20 = 10_000;
         Direction direction20 = null;
-        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : (1 + (rc.canSenseRobotAtLocation(location20) && rc.senseRobotAtLocation(location20).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight20 = canVisit20 ? (Vision.isDirt(location20) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location20) && rc.senseRobotAtLocation(location20).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location21 = location5.add(Direction.SOUTHWEST);
         boolean canVisit21 = Vision.canSenseLocation(location21) && (Vision.isPassableWithDig(location21));
         int distance21 = 10_000;
         Direction direction21 = null;
-        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : (1 + (rc.canSenseRobotAtLocation(location21) && rc.senseRobotAtLocation(location21).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight21 = canVisit21 ? (Vision.isDirt(location21) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location21) && rc.senseRobotAtLocation(location21).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location22 = location6.add(Direction.NORTHWEST);
         boolean canVisit22 = Vision.canSenseLocation(location22) && (Vision.isPassableWithDig(location22));
         int distance22 = 10_000;
         Direction direction22 = null;
-        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : (1 + (rc.canSenseRobotAtLocation(location22) && rc.senseRobotAtLocation(location22).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight22 = canVisit22 ? (Vision.isDirt(location22) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location22) && rc.senseRobotAtLocation(location22).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location23 = location7.add(Direction.SOUTHEAST);
         boolean canVisit23 = Vision.canSenseLocation(location23) && (Vision.isPassableWithDig(location23));
         int distance23 = 10_000;
         Direction direction23 = null;
-        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : (1 + (rc.canSenseRobotAtLocation(location23) && rc.senseRobotAtLocation(location23).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight23 = canVisit23 ? (Vision.isDirt(location23) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location23) && rc.senseRobotAtLocation(location23).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location24 = location8.add(Direction.NORTHEAST);
         boolean canVisit24 = Vision.canSenseLocation(location24) && (Vision.isPassableWithDig(location24));
         int distance24 = 10_000;
         Direction direction24 = null;
-        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : (1 + (rc.canSenseRobotAtLocation(location24) && rc.senseRobotAtLocation(location24).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight24 = canVisit24 ? (Vision.isDirt(location24) ? 4 : (1 /* + (rc.canSenseRobotAtLocation(location24) && rc.senseRobotAtLocation(location24).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location25 = location9.add(Direction.WEST);
         boolean canVisit25 = Vision.canSenseLocation(location25) && (Vision.isPassableWithDig(location25));
         int distance25 = 10_000;
         Direction direction25 = null;
-        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : (1 + (rc.canSenseRobotAtLocation(location25) && rc.senseRobotAtLocation(location25).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight25 = canVisit25 ? (Vision.isDirt(location25) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location25) && rc.senseRobotAtLocation(location25).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location30 = location12.add(Direction.EAST);
         boolean canVisit30 = Vision.canSenseLocation(location30) && (Vision.isPassableWithDig(location30));
         int distance30 = 10_000;
         Direction direction30 = null;
-        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : (1 + (rc.canSenseRobotAtLocation(location30) && rc.senseRobotAtLocation(location30).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight30 = canVisit30 ? (Vision.isDirt(location30) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location30) && rc.senseRobotAtLocation(location30).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location35 = location15.add(Direction.SOUTH);
         boolean canVisit35 = Vision.canSenseLocation(location35) && (Vision.isPassableWithDig(location35));
         int distance35 = 10_000;
         Direction direction35 = null;
-        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : (1 + (rc.canSenseRobotAtLocation(location35) && rc.senseRobotAtLocation(location35).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight35 = canVisit35 ? (Vision.isDirt(location35) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location35) && rc.senseRobotAtLocation(location35).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location40 = location18.add(Direction.NORTH);
         boolean canVisit40 = Vision.canSenseLocation(location40) && (Vision.isPassableWithDig(location40));
         int distance40 = 10_000;
         Direction direction40 = null;
-        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : (1 + (rc.canSenseRobotAtLocation(location40) && rc.senseRobotAtLocation(location40).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight40 = canVisit40 ? (Vision.isDirt(location40) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location40) && rc.senseRobotAtLocation(location40).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location26 = location9.add(Direction.SOUTHWEST);
         boolean canVisit26 = Vision.canSenseLocation(location26) && (Vision.isPassableWithDig(location26));
         int distance26 = 10_000;
         Direction direction26 = null;
-        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : (1 + (rc.canSenseRobotAtLocation(location26) && rc.senseRobotAtLocation(location26).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight26 = canVisit26 ? (Vision.isDirt(location26) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location26) && rc.senseRobotAtLocation(location26).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location27 = location9.add(Direction.NORTHWEST);
         boolean canVisit27 = Vision.canSenseLocation(location27) && (Vision.isPassableWithDig(location27));
         int distance27 = 10_000;
         Direction direction27 = null;
-        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : (1 + (rc.canSenseRobotAtLocation(location27) && rc.senseRobotAtLocation(location27).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight27 = canVisit27 ? (Vision.isDirt(location27) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location27) && rc.senseRobotAtLocation(location27).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location31 = location12.add(Direction.SOUTHEAST);
         boolean canVisit31 = Vision.canSenseLocation(location31) && (Vision.isPassableWithDig(location31));
         int distance31 = 10_000;
         Direction direction31 = null;
-        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : (1 + (rc.canSenseRobotAtLocation(location31) && rc.senseRobotAtLocation(location31).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight31 = canVisit31 ? (Vision.isDirt(location31) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location31) && rc.senseRobotAtLocation(location31).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location32 = location12.add(Direction.NORTHEAST);
         boolean canVisit32 = Vision.canSenseLocation(location32) && (Vision.isPassableWithDig(location32));
         int distance32 = 10_000;
         Direction direction32 = null;
-        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : (1 + (rc.canSenseRobotAtLocation(location32) && rc.senseRobotAtLocation(location32).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight32 = canVisit32 ? (Vision.isDirt(location32) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location32) && rc.senseRobotAtLocation(location32).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location36 = location15.add(Direction.SOUTHWEST);
         boolean canVisit36 = Vision.canSenseLocation(location36) && (Vision.isPassableWithDig(location36));
         int distance36 = 10_000;
         Direction direction36 = null;
-        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : (1 + (rc.canSenseRobotAtLocation(location36) && rc.senseRobotAtLocation(location36).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight36 = canVisit36 ? (Vision.isDirt(location36) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location36) && rc.senseRobotAtLocation(location36).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location37 = location15.add(Direction.SOUTHEAST);
         boolean canVisit37 = Vision.canSenseLocation(location37) && (Vision.isPassableWithDig(location37));
         int distance37 = 10_000;
         Direction direction37 = null;
-        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : (1 + (rc.canSenseRobotAtLocation(location37) && rc.senseRobotAtLocation(location37).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight37 = canVisit37 ? (Vision.isDirt(location37) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location37) && rc.senseRobotAtLocation(location37).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location41 = location18.add(Direction.NORTHWEST);
         boolean canVisit41 = Vision.canSenseLocation(location41) && (Vision.isPassableWithDig(location41));
         int distance41 = 10_000;
         Direction direction41 = null;
-        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : (1 + (rc.canSenseRobotAtLocation(location41) && rc.senseRobotAtLocation(location41).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight41 = canVisit41 ? (Vision.isDirt(location41) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location41) && rc.senseRobotAtLocation(location41).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location42 = location18.add(Direction.NORTHEAST);
         boolean canVisit42 = Vision.canSenseLocation(location42) && (Vision.isPassableWithDig(location42));
         int distance42 = 10_000;
         Direction direction42 = null;
-        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : (1 + (rc.canSenseRobotAtLocation(location42) && rc.senseRobotAtLocation(location42).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight42 = canVisit42 ? (Vision.isDirt(location42) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location42) && rc.senseRobotAtLocation(location42).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location28 = location10.add(Direction.SOUTHWEST);
         boolean canVisit28 = Vision.canSenseLocation(location28) && (Vision.isPassableWithDig(location28));
         int distance28 = 10_000;
         Direction direction28 = null;
-        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : (1 + (rc.canSenseRobotAtLocation(location28) && rc.senseRobotAtLocation(location28).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight28 = canVisit28 ? (Vision.isDirt(location28) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location28) && rc.senseRobotAtLocation(location28).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location29 = location11.add(Direction.NORTHWEST);
         boolean canVisit29 = Vision.canSenseLocation(location29) && (Vision.isPassableWithDig(location29));
         int distance29 = 10_000;
         Direction direction29 = null;
-        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : (1 + (rc.canSenseRobotAtLocation(location29) && rc.senseRobotAtLocation(location29).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight29 = canVisit29 ? (Vision.isDirt(location29) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location29) && rc.senseRobotAtLocation(location29).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location33 = location13.add(Direction.SOUTHEAST);
         boolean canVisit33 = Vision.canSenseLocation(location33) && (Vision.isPassableWithDig(location33));
         int distance33 = 10_000;
         Direction direction33 = null;
-        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : (1 + (rc.canSenseRobotAtLocation(location33) && rc.senseRobotAtLocation(location33).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight33 = canVisit33 ? (Vision.isDirt(location33) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location33) && rc.senseRobotAtLocation(location33).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location34 = location14.add(Direction.NORTHEAST);
         boolean canVisit34 = Vision.canSenseLocation(location34) && (Vision.isPassableWithDig(location34));
         int distance34 = 10_000;
         Direction direction34 = null;
-        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : (1 + (rc.canSenseRobotAtLocation(location34) && rc.senseRobotAtLocation(location34).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight34 = canVisit34 ? (Vision.isDirt(location34) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location34) && rc.senseRobotAtLocation(location34).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location38 = location16.add(Direction.SOUTHWEST);
         boolean canVisit38 = Vision.canSenseLocation(location38) && (Vision.isPassableWithDig(location38));
         int distance38 = 10_000;
         Direction direction38 = null;
-        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : (1 + (rc.canSenseRobotAtLocation(location38) && rc.senseRobotAtLocation(location38).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight38 = canVisit38 ? (Vision.isDirt(location38) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location38) && rc.senseRobotAtLocation(location38).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location39 = location17.add(Direction.SOUTHEAST);
         boolean canVisit39 = Vision.canSenseLocation(location39) && (Vision.isPassableWithDig(location39));
         int distance39 = 10_000;
         Direction direction39 = null;
-        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : (1 + (rc.canSenseRobotAtLocation(location39) && rc.senseRobotAtLocation(location39).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight39 = canVisit39 ? (Vision.isDirt(location39) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location39) && rc.senseRobotAtLocation(location39).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location43 = location19.add(Direction.NORTHWEST);
         boolean canVisit43 = Vision.canSenseLocation(location43) && (Vision.isPassableWithDig(location43));
         int distance43 = 10_000;
         Direction direction43 = null;
-        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : (1 + (rc.canSenseRobotAtLocation(location43) && rc.senseRobotAtLocation(location43).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight43 = canVisit43 ? (Vision.isDirt(location43) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location43) && rc.senseRobotAtLocation(location43).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location44 = location20.add(Direction.NORTHEAST);
         boolean canVisit44 = Vision.canSenseLocation(location44) && (Vision.isPassableWithDig(location44));
         int distance44 = 10_000;
         Direction direction44 = null;
-        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : (1 + (rc.canSenseRobotAtLocation(location44) && rc.senseRobotAtLocation(location44).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight44 = canVisit44 ? (Vision.isDirt(location44) ? 5 : (1 /* + (rc.canSenseRobotAtLocation(location44) && rc.senseRobotAtLocation(location44).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location45 = location25.add(Direction.WEST);
         boolean canVisit45 = Vision.canSenseLocation(location45) && (Vision.isPassableWithDig(location45));
         int distance45 = 10_000;
         Direction direction45 = null;
-        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 6 : (1 + (rc.canSenseRobotAtLocation(location45) && rc.senseRobotAtLocation(location45).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight45 = canVisit45 ? (Vision.isDirt(location45) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location45) && rc.senseRobotAtLocation(location45).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location48 = location30.add(Direction.EAST);
         boolean canVisit48 = Vision.canSenseLocation(location48) && (Vision.isPassableWithDig(location48));
         int distance48 = 10_000;
         Direction direction48 = null;
-        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 6 : (1 + (rc.canSenseRobotAtLocation(location48) && rc.senseRobotAtLocation(location48).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight48 = canVisit48 ? (Vision.isDirt(location48) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location48) && rc.senseRobotAtLocation(location48).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location51 = location35.add(Direction.SOUTH);
         boolean canVisit51 = Vision.canSenseLocation(location51) && (Vision.isPassableWithDig(location51));
         int distance51 = 10_000;
         Direction direction51 = null;
-        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : (1 + (rc.canSenseRobotAtLocation(location51) && rc.senseRobotAtLocation(location51).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight51 = canVisit51 ? (Vision.isDirt(location51) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location51) && rc.senseRobotAtLocation(location51).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location54 = location40.add(Direction.NORTH);
         boolean canVisit54 = Vision.canSenseLocation(location54) && (Vision.isPassableWithDig(location54));
         int distance54 = 10_000;
         Direction direction54 = null;
-        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : (1 + (rc.canSenseRobotAtLocation(location54) && rc.senseRobotAtLocation(location54).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight54 = canVisit54 ? (Vision.isDirt(location54) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location54) && rc.senseRobotAtLocation(location54).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location46 = location25.add(Direction.SOUTHWEST);
         boolean canVisit46 = Vision.canSenseLocation(location46) && (Vision.isPassableWithDig(location46));
         int distance46 = 10_000;
         Direction direction46 = null;
-        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 6 : (1 + (rc.canSenseRobotAtLocation(location46) && rc.senseRobotAtLocation(location46).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight46 = canVisit46 ? (Vision.isDirt(location46) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location46) && rc.senseRobotAtLocation(location46).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location47 = location25.add(Direction.NORTHWEST);
         boolean canVisit47 = Vision.canSenseLocation(location47) && (Vision.isPassableWithDig(location47));
         int distance47 = 10_000;
         Direction direction47 = null;
-        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 6 : (1 + (rc.canSenseRobotAtLocation(location47) && rc.senseRobotAtLocation(location47).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight47 = canVisit47 ? (Vision.isDirt(location47) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location47) && rc.senseRobotAtLocation(location47).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location49 = location30.add(Direction.SOUTHEAST);
         boolean canVisit49 = Vision.canSenseLocation(location49) && (Vision.isPassableWithDig(location49));
         int distance49 = 10_000;
         Direction direction49 = null;
-        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : (1 + (rc.canSenseRobotAtLocation(location49) && rc.senseRobotAtLocation(location49).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight49 = canVisit49 ? (Vision.isDirt(location49) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location49) && rc.senseRobotAtLocation(location49).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location50 = location30.add(Direction.NORTHEAST);
         boolean canVisit50 = Vision.canSenseLocation(location50) && (Vision.isPassableWithDig(location50));
         int distance50 = 10_000;
         Direction direction50 = null;
-        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : (1 + (rc.canSenseRobotAtLocation(location50) && rc.senseRobotAtLocation(location50).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight50 = canVisit50 ? (Vision.isDirt(location50) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location50) && rc.senseRobotAtLocation(location50).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location52 = location35.add(Direction.SOUTHWEST);
         boolean canVisit52 = Vision.canSenseLocation(location52) && (Vision.isPassableWithDig(location52));
         int distance52 = 10_000;
         Direction direction52 = null;
-        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : (1 + (rc.canSenseRobotAtLocation(location52) && rc.senseRobotAtLocation(location52).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight52 = canVisit52 ? (Vision.isDirt(location52) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location52) && rc.senseRobotAtLocation(location52).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location53 = location35.add(Direction.SOUTHEAST);
         boolean canVisit53 = Vision.canSenseLocation(location53) && (Vision.isPassableWithDig(location53));
         int distance53 = 10_000;
         Direction direction53 = null;
-        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : (1 + (rc.canSenseRobotAtLocation(location53) && rc.senseRobotAtLocation(location53).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight53 = canVisit53 ? (Vision.isDirt(location53) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location53) && rc.senseRobotAtLocation(location53).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location55 = location40.add(Direction.NORTHWEST);
         boolean canVisit55 = Vision.canSenseLocation(location55) && (Vision.isPassableWithDig(location55));
         int distance55 = 10_000;
         Direction direction55 = null;
-        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : (1 + (rc.canSenseRobotAtLocation(location55) && rc.senseRobotAtLocation(location55).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight55 = canVisit55 ? (Vision.isDirt(location55) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location55) && rc.senseRobotAtLocation(location55).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         MapLocation location56 = location40.add(Direction.NORTHEAST);
         boolean canVisit56 = Vision.canSenseLocation(location56) && (Vision.isPassableWithDig(location56));
         int distance56 = 10_000;
         Direction direction56 = null;
-        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : (1 + (rc.canSenseRobotAtLocation(location56) && rc.senseRobotAtLocation(location56).getTeam().equals(myTeam) ? 0 : 1))) : 10_000;
+        int weight56 = canVisit56 ? (Vision.isDirt(location56) ? 6 : (1 /* + (rc.canSenseRobotAtLocation(location56) && rc.senseRobotAtLocation(location56).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
 
         if (canVisit1) {
             distance1 = weight1;
