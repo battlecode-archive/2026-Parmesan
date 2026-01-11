@@ -201,6 +201,15 @@ public class Attack extends Globals {
         return false;
     }
     public static void attack(RobotController rc) throws GameActionException {
+        if(rc.canThrowRat()){
+            Direction best = bestThrowingDirection();
+            if(best!=null && rc.canTurn(best)){
+                rc.turn(best);
+            }
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+            }
+        }
         if(attemptKidnap(rc)){
             //can move
             return;
