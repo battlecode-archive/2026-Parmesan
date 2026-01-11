@@ -246,13 +246,22 @@ public class Attack extends Globals {
         if (!rc.isActionReady()) return false;
 
         // find attackable robot of type
-        for (RobotInfo nearbyRobot : nearbyRobots) {
-            if (nearbyRobot.getTeam() != rc.getTeam() && nearbyRobot.getType() == type) {
-                // attack if can
-                for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
-                    if (rc.canAttack(loc)) {
-                        rc.attack(loc);
-                        return true;
+        if (type.equals(UnitType.CAT)) {
+            for (RobotInfo nearbyRobot: rc.senseNearbyRobots(-1, Team.NEUTRAL)) {
+                if (rc.canAttack(nearbyRobot.location)) {
+                    rc.attack(nearbyRobot.location);
+                    break;
+                }
+            }
+        } else {
+            for (RobotInfo nearbyRobot : enemyRobots) {
+                if (nearbyRobot.getType() == type) {
+                    // attack if can
+                    for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
+                        if (rc.canAttack(loc)) {
+                            rc.attack(loc);
+                            return true;
+                        }
                     }
                 }
             }
