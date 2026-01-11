@@ -23,7 +23,7 @@ public class Baby extends Globals {
         if (spawn == null) {
             spawn = rc.getLocation();
 
-            if (rc.getID() % 4 == 0) {
+            if (rc.getID() % 2 == 0) {
                 explorer = true;
             }
         }
