@@ -36,6 +36,7 @@ public class Baby extends Globals {
 
         Attack.attack(rc);
         if (catSeen > 0) {
+            // try to evade the cat
             Rush.run(spawn);
             catSeen--;
         } else if (Miner.shouldBeMiner()) {
