@@ -51,7 +51,7 @@ public class King extends Globals {
     public static int spawnAmountThreshold() {
         // return safeCheeseReserve;
 
-        int res = rc.getCurrentRatCost() * (20 - 10 * (rc.getRoundNum()/2000));
+        int res = rc.getCurrentRatCost() * (20 - (15*rc.getRoundNum()/2000));
 
         // should it be dependent on map size?
         // maybe smaller map = lower threshold -> rush
