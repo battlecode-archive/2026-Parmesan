@@ -41,6 +41,8 @@ public class General extends Globals {
         return false;
     }
     public static void run () throws GameActionException {
-        Comms.setGeneralDirection(Direction.values()[rng.nextInt(9)]);
+        MapLocation prev = rc.getLocation();
+        Navigator.moveTo(Symmetry.symmetricallyOpposite(closestKing,Symmetry.getPossibleSymmetries()[0]), true);
+        Comms.setGeneralDirection(prev.directionTo(rc.getLocation()));
     }
 }
