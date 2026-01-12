@@ -4,7 +4,7 @@ import newbot.Utils.*;
 import battlecode.common.*;
 
 public class General extends Globals {
-    public static void makeGeneral () throws GameActionException {
+    public static boolean makeGeneral () throws GameActionException {
         MapLocation bestLoc = null;
         int bestID = rc.getID();
         for (Message msg: rc.readSqueaks(rc.getRoundNum()-1)) {
@@ -26,6 +26,14 @@ public class General extends Globals {
         if (bestLoc == null && rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
             Navigator.moveTo(rc.getLocation().add(closestKing.directionTo(rc.getLocation())), true);
         }
+        if (rc.canBecomeRatKing()) {
+            rc.becomeRatKing();
+            Comms.init();
+            return true;
+        }
+        return false;
+    }
+    public static void run () throws GameActionException {
         Comms.setGeneralDirection();
     }
 }
