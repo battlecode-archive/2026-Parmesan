@@ -31,7 +31,18 @@ public class King extends Globals {
         }
 
         if (spdSize > 0) {
-            rc.buildRat(spawnPositionCandidates[rng.nextInt(spdSize)]);
+            // build facing centre
+            MapLocation target = Symmetry.symmetricallyOpposite(rc.getLocation(), 4), todo = null;
+            int bestDist = 1000000;
+
+            for (int i = 0; i < spdSize; i++) {
+                // value of building here
+                if (spawnPositionCandidates[i].distanceSquaredTo(target) < bestDist) {
+                    bestDist = spawnPositionCandidates[i].distanceSquaredTo(target);
+                    todo = spawnPositionCandidates[i];
+                }
+            }
+            rc.buildRat(todo);
         }
     }
 
