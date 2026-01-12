@@ -13,7 +13,7 @@ public class Baby extends Globals {
     public static void run () throws GameActionException {
         Attack.attack(rc);
         if(turns == 1) {
-            if(closestKing==kingPos[0])
+            if(closestKing.equals(kingPos[0]))
                 role = 0;
             else
                 role = 1;
@@ -32,14 +32,7 @@ public class Baby extends Globals {
         }
 
         if(role == 0){
-            if(enemyRobots.length>0 && rc.getLocation().distanceSquaredTo(kingPos[0])<25){
-                Miner.returnToKing(true);
-            } else {
-                if (Miner.shouldBeMiner())
-                    Miner.run();
-                else
-                    Movement.explore();
-            }
+            Miner.run();
         } else {
             Soldier.run();
         }
@@ -59,6 +52,7 @@ public class Baby extends Globals {
 
 
 
+        if (rc.canTurn()) Vision.turn(Vision.bestTurn());
 
 
 

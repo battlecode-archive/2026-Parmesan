@@ -42,7 +42,7 @@ public class General extends Globals {
     }
     public static void run () throws GameActionException {
         MapLocation prev = rc.getLocation();
-        Navigator.moveTo(Symmetry.symmetricallyOpposite(closestKing,Symmetry.getPossibleSymmetries()[Symmetry.getPossibleSymmetries().length-1]), true);
+        Navigator.moveTo(Symmetry.symmetricallyOpposite(closestKing,Symmetry.getPossibleSymmetries()[0]), true);
         Comms.setGeneralDirection(prev.directionTo(rc.getLocation()));
         if(rc.getGlobalCheese()>400 && rc.canBuildRat(rc.getLocation().add(prev.directionTo(rc.getLocation())).add(prev.directionTo(rc.getLocation()))))
             rc.buildRat(rc.getLocation().add(prev.directionTo(rc.getLocation())).add(prev.directionTo(rc.getLocation())));

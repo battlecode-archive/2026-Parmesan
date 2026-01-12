@@ -6,6 +6,8 @@ import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.UnitType;
 
+import static battlecode.common.Direction.DIRECTION_ORDER;
+
 
 public class Comms extends Globals {
 
@@ -67,7 +69,6 @@ public class Comms extends Globals {
         rc.writeSharedArray(11, dir.getDirectionOrderNum());
     }
     public static Direction getGeneralDirection () throws GameActionException {
-        System.out.println(Direction.values()[0]);
-        return Direction.values()[rc.readSharedArray(11)];
+        return DIRECTION_ORDER[rc.readSharedArray(11)];
     }
 }

@@ -23,6 +23,8 @@ public class Globals {
     public static final int minNumberRats = 12;
     public static final int maxNumberRats = 20;
     public static final int minCheese = 110;
+    public final static int minerReturnThreshold = 80;
+    public final static int minerSecondaryReturnThreshold = 20;
     public static final int attackerNumber = 2;
     public static final double secondBestMoveChance = 0.2;
 
