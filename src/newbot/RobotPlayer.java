@@ -21,9 +21,9 @@ public class RobotPlayer {
         while (true) {
             try {
 
+                Comms.startTurn();
                 Globals.startTurn();
                 Vision.startTurn();
-                Comms.startTurn();
 
                 switch (rc.getType()){
                     case UnitType.BABY_RAT:

@@ -42,6 +42,7 @@ public class Globals {
     public static MapInfo[] surroundings = null;
     public static RobotInfo[] nearbyRobots = null;
     public static RobotInfo[] enemyRobots = null;
+    public static int numKings = 0;
     public static MapLocation[] kingPos = null;
     public static MapLocation closestKing = null;
 
@@ -91,6 +92,7 @@ public class Globals {
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
         hasSqueaked = false;
 
+        numKings = Comms.getNumKings();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;

@@ -63,10 +63,11 @@ public class Comms extends Globals {
         rc.squeak(-1);
         hasSqueaked = true;
     }
-    public static void setGeneralDirection () throws GameActionException {
-        rc.writeSharedArray(11, rc.getDirection().getDirectionOrderNum()-1);
+    public static void setGeneralDirection (Direction dir) throws GameActionException {
+        rc.writeSharedArray(11, dir.getDirectionOrderNum());
     }
     public static Direction getGeneralDirection () throws GameActionException {
-        return Direction.values()[rc.readSharedArray(11)+1];
+        System.out.println(Direction.values()[0]);
+        return Direction.values()[rc.readSharedArray(11)];
     }
 }

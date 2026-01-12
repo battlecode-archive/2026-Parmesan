@@ -23,18 +23,22 @@ public class General extends Globals {
                 }
             }
         }
-        if (bestID != rc.getID() && rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
-            Navigator.moveTo(rc.getLocation().add(closestKing.directionTo(rc.getLocation())), true);
+        if (bestID == rc.getID()) {
+            if (closestKing != null && rc.getLocation().distanceSquaredTo(closestKing) <= 8)
+                Navigator.moveTo(closestOnMap(rc.getLocation().add(closestKing.directionTo(rc.getLocation()))), true);
+        } else {
+            Navigator.moveTo(bestLoc, true);
         }
         if (rc.canBecomeRatKing()) {
             rc.becomeRatKing();
             Comms.init();
+            Comms.startTurn();
             return true;
         }
         Comms.squeakGeneral();
         return false;
     }
     public static void run () throws GameActionException {
-        Comms.setGeneralDirection();
+        Comms.setGeneralDirection(Direction.values()[rng.nextInt(9)]);
     }
 }
