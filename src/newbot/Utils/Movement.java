@@ -50,9 +50,6 @@ public class Movement extends Globals {
         }
     }
 
-    public static void exploreSafe() throws GameActionException {
-
-    }
 
     public static void circle (MapLocation loc) throws GameActionException {
         if (!rc.isMovementReady()) return;

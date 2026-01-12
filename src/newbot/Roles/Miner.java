@@ -5,8 +5,6 @@ import newbot.Utils.*;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 80;
-    final static int minerSecondaryReturnThreshold = 20;
 
     static final Direction[] mineDirections = {
             Direction.CENTER,
@@ -118,6 +116,9 @@ public class Miner extends Globals {
     static int knownSym = 0;
 
     public static void run() throws GameActionException {
+        if (!shouldBeMiner()) {
+            Movement.explore();
+        }
         // return to king
         if (returningToKing) {
             returnToKing(false);

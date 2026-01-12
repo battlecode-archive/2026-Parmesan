@@ -15,6 +15,31 @@ public class King extends Globals {
 
     // SPAWNING ------------------------------------------------------------ //
 
+    public static int spawnAmountThreshold() {
+        // return safeCheeseReserve;
+
+        int res = rc.getCurrentRatCost() * (15 - (12*rc.getRoundNum()/2000));
+
+        // should it be dependent on map size?
+        // maybe smaller map = lower threshold -> rush
+
+        return res;
+    }
+
+    public static int insaneSpawnAmountThreshold() {
+        return rc.getCurrentRatCost() * 30;
+    }
+
+    public static void spawnIf() throws GameActionException {
+        //if (numKings == 1 || isGeneral) {
+        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats / 4) * 10 + 10)) {
+            if (rc.getCurrentRatCost() < (maxNumberRats / 4) * 10 + 10 || rc.getGlobalCheese() - rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                spawn();
+        }
+        // }
+    }
+
+
     public static void spawn() throws GameActionException {
         MapLocation kingLoc = rc.getLocation();
         MapLocation[] spawnPositionCandidates = new MapLocation[17];
@@ -48,29 +73,7 @@ public class King extends Globals {
         }
     }
 
-    public static int spawnAmountThreshold() {
-        // return safeCheeseReserve;
 
-        int res = rc.getCurrentRatCost() * (20 - (15*rc.getRoundNum()/2000));
-
-        // should it be dependent on map size?
-        // maybe smaller map = lower threshold -> rush
-
-        return res;
-    }
-
-    public static int insaneSpawnAmountThreshold() {
-        return rc.getCurrentRatCost() * 30;
-    }
-
-    public static void spawnIf() throws GameActionException {
-        //if (numKings == 1 || isGeneral) {
-            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats / 4) * 10 + 10)) {
-                if (rc.getCurrentRatCost() < (maxNumberRats / 4) * 10 + 10 || rc.getGlobalCheese() - rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
-                    spawn();
-            }
-       // }
-    }
 
     // SURVIVAL ------------------------------------------------------------ //
 
@@ -89,8 +92,6 @@ public class King extends Globals {
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 5000 * penalty;
-                    } else {
-                        currScore += 200 * penalty;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
                     currScore += 100000 * penalty; // cat super scary
