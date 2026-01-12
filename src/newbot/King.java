@@ -3,7 +3,6 @@ package newbot;
 import battlecode.common.*;
 import newbot.Utils.Comms;
 import newbot.Utils.Globals;
-import newbot.Roles.Rush;
 import newbot.Utils.Attack;
 import newbot.Utils.Symmetry;
 
@@ -32,19 +31,7 @@ public class King extends Globals {
         }
 
         if (spdSize > 0) {
-            // build facing centre
-            if (Rush.spawnLoc == null) Rush.spawnLoc = rc.getLocation();
-            MapLocation target = Rush.getNewRushLocation(), todo = null;
-            int bestDist = 1000000;
-
-            for (int i = 0; i < spdSize; i++) {
-                // value of building here
-                if (spawnPositionCandidates[i].distanceSquaredTo(target) < bestDist) {
-                    bestDist = spawnPositionCandidates[i].distanceSquaredTo(target);
-                    todo = spawnPositionCandidates[i];
-                }
-            }
-            rc.buildRat(todo);
+            rc.buildRat(spawnPositionCandidates[rng.nextInt(spdSize)]);
         }
     }
 

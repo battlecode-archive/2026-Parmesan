@@ -1,8 +1,5 @@
 package newbot.Utils;
 
-import newbot.Utils.Globals;
-import newbot.Utils.Vision;
-import newbot.Roles.Rush;
 import battlecode.common.*;
 public class Attack extends Globals {
 
@@ -94,7 +91,7 @@ public class Attack extends Globals {
         if(best!=null)
             return best;
 
-        return rc.getLocation().directionTo(Rush.rush);
+        return closestKing().directionTo(rc.getLocation());
     }
     public static void lockIn(RobotInfo enemy) throws GameActionException {
         Direction face = rc.getLocation().directionTo(enemy.location);
