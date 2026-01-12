@@ -11,7 +11,7 @@ public class Comms extends Globals {
 
     public static void init () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
-            rc.writeSharedArray(63, 1);
+            rc.writeSharedArray(63, 1<<3*((rc.getRoundNum()+2)%3));
         }
     }
     public static void startTurn () throws GameActionException {
