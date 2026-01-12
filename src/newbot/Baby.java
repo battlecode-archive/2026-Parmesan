@@ -52,6 +52,7 @@ public class Baby extends Globals {
 
 
 
+        if (rc.canTurn()) Vision.turn(Vision.bestTurn());
 
 
 
