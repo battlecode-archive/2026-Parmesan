@@ -64,10 +64,12 @@ public class King extends Globals {
     }
 
     public static void spawnIf() throws GameActionException {
-        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10)) {
-            if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
-                spawn();
-        }
+        //if (numKings == 1 || isGeneral) {
+            if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats / 4) * 10 + 10)) {
+                if (rc.getCurrentRatCost() < (maxNumberRats / 4) * 10 + 10 || rc.getGlobalCheese() - rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                    spawn();
+            }
+       // }
     }
 
     // SURVIVAL ------------------------------------------------------------ //
@@ -88,7 +90,7 @@ public class King extends Globals {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 5000 * penalty;
                     } else {
-                        currScore -= (20 + robot.getRawCheeseAmount()) * penalty;
+                        currScore += 200 * penalty;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
                     currScore += 100000 * penalty; // cat super scary

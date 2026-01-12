@@ -10,6 +10,7 @@ import newbot.Utils.Navigator;
 public class Soldier extends Globals {
     public static void run() throws GameActionException {
         Direction dir = Comms.getGeneralDirection();
+        rc.setIndicatorDot(kingPos[1], 0, 255, 0);
         Navigator.moveTo(closestOnMap(kingPos[1].add(dir).add(dir).add(dir).add(dir).add(dir)),true);
         //TODO add some reporting code later
         //for(RobotInfo info: enemyRobots){
