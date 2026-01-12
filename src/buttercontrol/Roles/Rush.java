@@ -1,72 +1,82 @@
 package buttercontrol.Roles;
 
-import buttercontrol.Baby;
 import battlecode.common.*;
-import buttercontrol.Utils.Attack;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Navigator;
-import buttercontrol.Utils.Vision;
+import buttercontrol.Utils.*;
 
 public class Rush extends Globals {
 
+    public static MapLocation spawnLoc = null;
     public static MapLocation rush = null;
     static MapLocation approx = null;
-    public static MapLocation spawnLoc = null;
     static int guessedSym = 0;
     static int turnsStuck = 0;
     static int bestDist;
     static int approxRound = 0;
     static boolean kingFound = false;
-    static boolean triedSym = false;
 
-    public static MapLocation legal(MapLocation loc) {
-        int x = loc.x, y = loc.y;
-        if (x < 0) x = 0;
-        if (y < 0) y = 0;
-        if (x >= mapWidth) x = mapWidth-1;
-        if (y >= mapHeight) y = mapHeight-1;
-        return new MapLocation(x, y);
-    }
+    public static MapLocation getNewRushLocation() throws GameActionException {
 
-    public static MapLocation newRush(boolean king) throws GameActionException {
-        int knownSym = Baby.privateSym;
-        MapLocation[] todo = new MapLocation[6];
+        int[] possibleSymmetries = Symmetry.getPossibleSymmetries();
+        MapLocation[] possibleRushLocations = new MapLocation[6];
         int[] guesses = new int[6];
-        int ptr = 0;
-        int X = rc.getMapWidth()-1, Y = rc.getMapHeight()-1;
-        if ((knownSym&1) == 0) {
-            // horizontal
-            guesses[ptr] = 1;
-            todo[ptr++] = new MapLocation(spawnLoc.x, Y-spawnLoc.y);
+        int prlSize = 0;
+
+        for (int s : possibleSymmetries) {
+            guesses[prlSize] = s;
+            possibleRushLocations[prlSize++] = Symmetry.symmetricallyOpposite(spawnLoc, s);
+
+            if (s == 4) {
+                guesses[prlSize] = s;
+                possibleRushLocations[prlSize++] = Symmetry.symmetricallyOpposite(spawnLoc, s);
+                guesses[prlSize] = s;
+                possibleRushLocations[prlSize++] = Symmetry.symmetricallyOpposite(spawnLoc, s);
+                guesses[prlSize] = s;
+                possibleRushLocations[prlSize++] = Symmetry.symmetricallyOpposite(spawnLoc, s);
+            }
         }
-        if ((knownSym&2) == 0) {
-            // vertical
-            guesses[ptr] = 2;
-            todo[ptr++] = new MapLocation(X-spawnLoc.x, spawnLoc.y);
-        }
-        if ((knownSym&4) == 0) {
-            // rotational
-            guesses[ptr] = 4;
-            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
-            guesses[ptr] = 4;
-            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
-            guesses[ptr] = 4;
-            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
-            guesses[ptr] = 4;
-            todo[ptr++] = new MapLocation(X-spawnLoc.x, Y-spawnLoc.y);
-        }
-        int pray = rng.nextInt(ptr);
+
+//        int knownSym = Symmetry.symm;
+//        MapLocation[] todo = new MapLocation[6];
+//        int[] guesses = new int[6];
+//        int ptr = 0;
+//        if ((knownSym & 1) == 0) {
+//            // horizontal
+//            guesses[ptr] = 1;
+//            todo[ptr++] = new MapLocation(spawnLoc.x, mapHeight - 1 - spawnLoc.y);
+//        }
+//        if ((knownSym & 2) == 0) {
+//            // vertical
+//            guesses[ptr] = 2;
+//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, spawnLoc.y);
+//        }
+//        if ((knownSym & 4) == 0) {
+//            // rotational
+//            guesses[ptr] = 4;
+//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
+//            guesses[ptr] = 4;
+//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
+//            guesses[ptr] = 4;
+//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
+//            guesses[ptr] = 4;
+//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
+//        }
+
+        int pray = rng.nextInt(prlSize);
         guessedSym = guesses[pray];
-        if (king) return todo[pray];
-        if (triedSym) {
-            MapLocation bruh = todo[pray];
-            return legal(new MapLocation(bruh.x + rng.nextInt()%20, bruh.y + rng.nextInt()%20));
-        }
-        triedSym = true;
-        return todo[pray];
+
+        return mapLocationAddNoise(possibleRushLocations[pray], 5);
+
+//        if (king) return todo[pray];
+//        if (triedSym) {
+//            MapLocation bruh = todo[pray];
+//            return closestOnMap(new MapLocation(bruh.x + rng.nextInt()%20, bruh.y + rng.nextInt()%20));
+//        }
+//        triedSym = true;
+//        return todo[pray];
     }
 
     public static void run (MapLocation spawn) throws GameActionException {
+        if (spawnLoc == null) spawnLoc = spawn;
         spawnLoc = spawn;
 
         if (rc.canTurn()) {
@@ -97,18 +107,18 @@ public class Rush extends Globals {
         // guess symmetry
         if (kingFound) guessedSym = 0;
         if (guessedSym > 0) {
-            if ((Baby.privateSym&guessedSym) > 0) {
+            if ((Symmetry.symm & guessedSym) > 0) {
                 guessedSym = 0;
                 rush = null;
             }
         }
         if (rush == null) {
-            rush = newRush(false);
+            rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
         if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2))) {
             turnsStuck = 0;
-            rush = newRush(false);
+            rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
         if (!kingFound && approx != null && rc.getLocation().isWithinDistanceSquared(approx, 2)) {
@@ -116,7 +126,7 @@ public class Rush extends Globals {
         }
         if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2) || turnsStuck > 19)) {
             turnsStuck = 0;
-            rush = newRush(false);
+            rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
         // if it can see the enemy king, direct it towards it
