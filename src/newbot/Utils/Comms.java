@@ -66,7 +66,7 @@ public class Comms extends Globals {
     public static void setGeneralDirection () throws GameActionException {
         rc.writeSharedArray(11, rc.getDirection().getDirectionOrderNum()-1);
     }
-    public static Direction getGeneral () throws GameActionException {
+    public static Direction getGeneralDirection () throws GameActionException {
         return Direction.values()[rc.readSharedArray(11)+1];
     }
 }
