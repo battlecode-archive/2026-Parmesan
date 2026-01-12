@@ -23,16 +23,22 @@ public class Symmetry extends Globals {
     }
 
     public static int[] getPossibleSymmetries() {
-        if (symm == 0) return new int[] {1, 2, 4};
-        if (symm == 1) return new int[] {2, 4};
-        if (symm == 2) return new int[] {1, 4};
+        if (symm < 4) {
+            if (symm < 2) {
+                if (symm == 0) return new int[] {1, 2, 4};
+                return new int[] {2, 4};
+            }
+            if (symm == 2) return new int[] {1, 4};
+            return new int[] {4};
+        }
         if (symm == 4) return new int[] {2, 4};
-        if (symm == 3) return new int[] {4};
         if (symm == 5) return new int[] {2};
-        if (symm == 6) return new int[] {1};
+        return new int[] {1};
+        /*
         rc.setIndicatorString("what the hecky? no symmetries!");
         System.out.println("what the hecky? no symmetries!");
         return null;
+         */
     }
 
     public static void updateNearbySymmetry() throws GameActionException {
