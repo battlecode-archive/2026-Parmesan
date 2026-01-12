@@ -21,6 +21,8 @@ Attacking:
 
 - Maintain x babies in your army
 
+- General can set a target location for all soldiers to go towards (if needed)
+
 Comms:
 
 - Does there exist general
