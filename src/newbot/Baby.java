@@ -7,8 +7,53 @@ import newbot.Utils.*;
 public class Baby extends Globals {
 
 
-
+    static int role = 0; // 0: mine, 1: soldier
+    static int turns = 0;
+    static int kingid = -1;
     public static void run () throws GameActionException {
+        Attack.attack(rc);
+        if(turns == 1) {
+            for (Message message : rc.readSqueaks(-1)) {
+                if (message.getBytes() == 1234) {
+                    kingid = message.getSenderID();
+                    role = 0;
+                    rc.setIndicatorString(String.valueOf(kingid));
+                } else if (message.getBytes() == 5678) {
+                    kingid = message.getSenderID();
+                    role = 1;
+                    rc.setIndicatorString(String.valueOf(kingid));
+                }
+            }
+       }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        turns+=1;
 
     }
 }
