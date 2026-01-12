@@ -64,7 +64,7 @@ public class Rush extends Globals {
         int pray = rng.nextInt(prlSize);
         guessedSym = guesses[pray];
 
-        return mapLocationAddNoise(possibleRushLocations[pray], 5);
+        return mapLocationAddNoise(possibleRushLocations[pray], 3);
 
 //        if (king) return todo[pray];
 //        if (triedSym) {
