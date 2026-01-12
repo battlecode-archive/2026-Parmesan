@@ -1,6 +1,7 @@
 package newbot;
 
 import battlecode.common.*;
+import newbot.Roles.General;
 import newbot.Utils.Comms;
 import newbot.Utils.Globals;
 import newbot.Utils.Attack;
@@ -10,6 +11,7 @@ public class King extends Globals {
 
     static int lastCatTrap = -5;
     static int lastRatTrap = -5;
+    static boolean isGeneral = false;
 
     // SPAWNING ------------------------------------------------------------ //
 
@@ -31,7 +33,18 @@ public class King extends Globals {
         }
 
         if (spdSize > 0) {
-            rc.buildRat(spawnPositionCandidates[rng.nextInt(spdSize)]);
+            // build facing centre
+            MapLocation target = Symmetry.symmetricallyOpposite(rc.getLocation(), 4), todo = null;
+            int bestDist = 1000000;
+
+            for (int i = 0; i < spdSize; i++) {
+                // value of building here
+                if (spawnPositionCandidates[i].distanceSquaredTo(target) < bestDist) {
+                    bestDist = spawnPositionCandidates[i].distanceSquaredTo(target);
+                    todo = spawnPositionCandidates[i];
+                }
+            }
+            rc.buildRat(todo);
         }
     }
 
@@ -147,6 +160,11 @@ public class King extends Globals {
     }
 
     public static void run() throws GameActionException {
+
+        if (isGeneral) {
+            General.run();
+            return;
+        }
 
         // symmetry
         Symmetry.updateSymmetryFromGlobal();

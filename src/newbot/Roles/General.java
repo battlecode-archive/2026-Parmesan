@@ -24,8 +24,10 @@ public class General extends Globals {
             }
         }
         if (bestID == rc.getID()) {
-            if (closestKing != null && rc.getLocation().distanceSquaredTo(closestKing) <= 8)
+            if (closestKing != null && rc.getLocation().distanceSquaredTo(closestKing) <= 13)
                 Navigator.moveTo(closestOnMap(rc.getLocation().add(closestKing.directionTo(rc.getLocation()))), true);
+            else if (closestKing != null)
+                Navigator.moveTo(closestKing, true);
         } else {
             Navigator.moveTo(bestLoc, true);
         }
