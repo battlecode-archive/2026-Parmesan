@@ -2,7 +2,7 @@ package fullecon.Utils;
 
 import fullecon.Utils.Globals;
 import fullecon.Utils.Vision;
-import attackbot.Roles.Rush;
+import fullecon.Roles.Rush;
 import battlecode.common.*;
 
 public class Attack extends Globals {

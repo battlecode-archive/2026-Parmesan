@@ -2,7 +2,7 @@ package butter.Utils;
 
 import butter.Utils.Globals;
 import butter.Utils.Vision;
-import attackbot.Roles.Rush;
+import butter.Roles.Rush;
 import battlecode.common.*;
 
 public class Attack extends Globals {
