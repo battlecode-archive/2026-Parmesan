@@ -58,6 +58,14 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
+    public static boolean canGetPickedUp(MapLocation enemyPotentialPos, MapLocation pos, RobotInfo enemy, RobotController rc, Direction d2) {
+        int d = pos.distanceSquaredTo(enemyPotentialPos);
+        if (d > 2) return false;
+        if (rc.getHealth() < enemy.health) return true;
+        Direction d1 = pos.directionTo(enemyPotentialPos);
+        return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
+
+    }
     public static Direction bestThrowingDirection() throws GameActionException {
         Direction best = null;
         int bestDis = Integer.MAX_VALUE;
@@ -95,6 +103,16 @@ public class Attack extends Globals {
         if(best!=null)
             return best;
         return rc.getLocation().directionTo(Rush.rush);
+    }
+    public static boolean checkIfCanGetKidnap(MapLocation pos, RobotInfo enemy, Direction d) throws GameActionException {
+        for(RobotInfo info: enemyRobots){
+            for(Direction dir: Direction.allDirections()){
+                if(!rc.isLocationOccupied(enemy.location.add(dir)) && canGetPickedUp(enemy.location.add(dir),pos,enemy,rc,d)){
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     public static void lockIn(RobotInfo enemy) throws GameActionException {
         Direction face = rc.getLocation().directionTo(enemy.location);
@@ -170,7 +188,7 @@ public class Attack extends Globals {
                     if (!rc.canMove(d1)) continue;
 
                     // enemy cannot see next tile
-                    if (canPickUp(rc.getLocation().add(d1),enemy)) {
+                    if (canPickUp(rc.getLocation().add(d1),enemy) && !checkIfCanGetKidnap(rc.getLocation().add(d1),enemy,d1)) {
                         rc.move(d1);
 
                         Direction face = rc.getLocation().directionTo(eLoc);
