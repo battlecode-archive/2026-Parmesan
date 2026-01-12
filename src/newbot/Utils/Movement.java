@@ -1,8 +1,7 @@
 package newbot.Utils;
 
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
-
+import battlecode.common.*;
+import newbot.Utils.*;
 import java.util.ArrayList;
 
 public class Movement extends Globals {
@@ -26,7 +25,7 @@ public class Movement extends Globals {
             bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
         }
 
-        newbot.Utils.Navigator.moveTo(targetLoc, true);
+        Navigator.moveTo(targetLoc, true);
 
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {

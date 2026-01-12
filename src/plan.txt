@@ -1,0 +1,37 @@
+## New bot
+### Generals (2nd king)
+
+Original king always remains the same
+
+Conditions for creation:
+
+- No existing general (global comms)
+
+- Certain cheese & mice threshold
+
+Target:
+
+- Only rush king once (and only if general is close enough)
+
+- Targets mines
+
+Attacking:
+
+- Keep all of your army within vision radius
+
+- Maintain x babies in your army
+
+Comms:
+
+- Does there exist general
+
+- General position
+
+IMPLEMENT GENERAL-KING SWAPPING IN CASE
+
+### Babies
+- King spawn direction
+
+### Other stuff
+- Spawning reinforcements (ignoring threshold based on danger)
+- Move king on top of mine with best position and then block in with a "cage" of dirt
