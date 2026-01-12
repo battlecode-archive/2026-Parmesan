@@ -20,6 +20,10 @@ public class Baby extends Globals {
        }
         if(kingPos[1]==null)
             role = 0;
+        if(role==0)
+            rc.setIndicatorString("miner");
+        else
+            rc.setIndicatorString("soldier");
         if (numKings < 2) {
             if (General.makeGeneral()) {
                 King.isGeneral = true;
