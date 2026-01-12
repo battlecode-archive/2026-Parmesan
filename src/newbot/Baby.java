@@ -13,17 +13,10 @@ public class Baby extends Globals {
     public static void run () throws GameActionException {
         Attack.attack(rc);
         if(turns == 1) {
-            for (Message message : rc.readSqueaks(-1)) {
-                if (message.getBytes() == 1234) {
-                    kingid = message.getSenderID();
-                    role = 0;
-                    rc.setIndicatorString(String.valueOf(kingid));
-                } else if (message.getBytes() == 5678) {
-                    kingid = message.getSenderID();
-                    role = 1;
-                    rc.setIndicatorString(String.valueOf(kingid));
-                }
-            }
+            if(closestKing==kingPos[0])
+                role = 0;
+            else
+                role = 1;
        }
 
         if (numKings < 2) {
