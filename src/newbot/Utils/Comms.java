@@ -1,5 +1,6 @@
 package newbot.Utils;
 
+import battlecode.common.Direction;
 import newbot.Utils.Globals;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -61,5 +62,11 @@ public class Comms extends Globals {
     public static void squeakGeneral () throws GameActionException {
         rc.squeak(-1);
         hasSqueaked = true;
+    }
+    public static void setGeneralDirection () throws GameActionException {
+        rc.writeSharedArray(11, rc.getDirection().getDirectionOrderNum()-1);
+    }
+    public static Direction getGeneral () throws GameActionException {
+        return Direction.values()[rc.readSharedArray(11)+1];
     }
 }
