@@ -16,6 +16,9 @@ public class Navigator extends Globals {
     private static int roundsSinceMovingCloserToTarget;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
+        if (!rc.isMovementReady()) {
+            return;
+        }
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 
@@ -85,9 +88,6 @@ public class Navigator extends Globals {
             //Logger.log("bf n/a");
         }
 
-        if (!rc.isMovementReady()) {
-            return;
-        }
 
         newbot.Utils.BugNavigator.moveTo(target, canTurn);
     }
