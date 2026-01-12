@@ -1,6 +1,7 @@
 package newbot;
 
 import battlecode.common.*;
+import newbot.Roles.General;
 import newbot.Utils.Comms;
 import newbot.Utils.Globals;
 import newbot.Utils.Attack;
@@ -10,6 +11,7 @@ public class King extends Globals {
 
     static int lastCatTrap = -5;
     static int lastRatTrap = -5;
+    static boolean isGeneral = false;
 
     // SPAWNING ------------------------------------------------------------ //
 
@@ -158,6 +160,11 @@ public class King extends Globals {
     }
 
     public static void run() throws GameActionException {
+
+        if (isGeneral) {
+            General.run();
+            return;
+        }
 
         // symmetry
         Symmetry.updateSymmetryFromGlobal();

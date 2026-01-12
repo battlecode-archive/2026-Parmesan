@@ -27,8 +27,10 @@ public class Baby extends Globals {
        }
 
         if (numKings < 2) {
-            if (General.makeGeneral())
+            if (General.makeGeneral()) {
+                King.isGeneral = true;
                 return;
+            }
         }
 
         if(role == 0){
