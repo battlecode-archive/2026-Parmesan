@@ -372,6 +372,7 @@ public class Attack extends Globals {
         int bestDis = Integer.MAX_VALUE;
         for(RobotInfo info: rc.senseNearbyRobots(-1)){
             if(info.type == UnitType.RAT_KING && info.getTeam() == rc.getTeam().opponent()){best = rc.getLocation().directionTo(info.location); break;}
+            if(info.getTeam() == rc.getTeam()) continue;
             int dx = info.location.x-rc.getLocation().x;
             int dy = info.location.y-rc.getLocation().y;
             if(dx == 0 && bestDis>Math.abs(dy)){
