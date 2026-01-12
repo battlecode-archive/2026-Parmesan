@@ -1,5 +1,6 @@
 package newbot.Roles;
 
+import newbot.King;
 import newbot.Utils.*;
 import battlecode.common.*;
 
@@ -26,8 +27,10 @@ public class General extends Globals {
         if (bestID == rc.getID()) {
             if (closestKing != null && rc.getLocation().distanceSquaredTo(closestKing) <= 13)
                 Navigator.moveTo(closestOnMap(rc.getLocation().add(closestKing.directionTo(rc.getLocation()))), true);
+            /*
             else if (closestKing != null)
                 Navigator.moveTo(closestKing, true);
+             */
         } else {
             Navigator.moveTo(bestLoc, true);
         }
@@ -40,11 +43,52 @@ public class General extends Globals {
         Comms.squeakGeneral();
         return false;
     }
+
+    static Direction travelDirection;
+
+    public static void moveSafety (Direction prio) throws GameActionException {
+        // find the place with the minimum penalty
+        Direction best = null;
+        int bestScore = 100000000;
+
+        for (Direction dir : directions) if (rc.canMove(dir)) {
+            // get the score
+            MapLocation curr = rc.getLocation().add(dir);
+            int currScore = dir.equals(prio) ? -50 : 0;
+
+            for (RobotInfo robot : nearbyRobots) {
+                int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
+                if (robot.getType() == UnitType.BABY_RAT) {
+                    if (robot.getTeam() != rc.getTeam()) {
+                        currScore += 150 * penalty;
+                    } else {
+                        currScore -= (robot.getRawCheeseAmount()) * penalty;
+                    }
+                } else if (robot.getType() == UnitType.CAT) {
+                    currScore += 100000 * penalty; // cat super scary
+                }
+            }
+
+            if (currScore <= bestScore) {
+                bestScore = currScore;
+                best = dir;
+            }
+        }
+        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
+            //travelDirection = best;
+            rc.move(best);
+        }
+    }
+
     public static void run () throws GameActionException {
         MapLocation prev = rc.getLocation();
-        Navigator.moveTo(Symmetry.symmetricallyOpposite(closestKing,Symmetry.getPossibleSymmetries()[0]), true);
-        Comms.setGeneralDirection(prev.directionTo(rc.getLocation()));
-        if(rc.getGlobalCheese()>400 && rc.canBuildRat(rc.getLocation().add(prev.directionTo(rc.getLocation())).add(prev.directionTo(rc.getLocation()))))
-            rc.buildRat(rc.getLocation().add(prev.directionTo(rc.getLocation())).add(prev.directionTo(rc.getLocation())));
+        int[] possible = Symmetry.getPossibleSymmetries();
+        MapLocation target = Symmetry.symmetricallyOpposite(prev, possible[possible.length-1]);
+        rc.setIndicatorDot(target, 0, 255, 255);
+        travelDirection = prev.directionTo(target);
+        moveSafety(prev.directionTo(target));
+        //if (!prev.equals(rc.getLocation())) travelDirection = prev.directionTo(rc.getLocation());
+        Comms.setGeneralDirection(travelDirection);
+        King.spawnIf();
     }
 }
