@@ -23,7 +23,7 @@ public class General extends Globals {
                 }
             }
         }
-        if (bestLoc == null && rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
+        if (bestID != rc.getID() && rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
             Navigator.moveTo(rc.getLocation().add(closestKing.directionTo(rc.getLocation())), true);
         }
         if (rc.canBecomeRatKing()) {
@@ -31,6 +31,7 @@ public class General extends Globals {
             Comms.init();
             return true;
         }
+        Comms.squeakGeneral();
         return false;
     }
     public static void run () throws GameActionException {
