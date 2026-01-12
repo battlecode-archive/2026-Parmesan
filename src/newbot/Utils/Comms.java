@@ -58,4 +58,8 @@ public class Comms extends Globals {
         rc.squeak(520);
         hasSqueaked = true;
     }
+    public static void squeakGeneral () throws GameActionException {
+        rc.squeak(-1);
+        hasSqueaked = true;
+    }
 }
