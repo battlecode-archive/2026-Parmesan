@@ -43,6 +43,7 @@ public class Globals {
     public static RobotInfo[] nearbyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+    public static MapLocation closestKing = null;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
@@ -89,6 +90,15 @@ public class Globals {
         nearbyRobots = rc.senseNearbyRobots();
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
         hasSqueaked = false;
+
+        int closest = 0;
+        for (int i = 1; i < 5; i++) {
+            if (kingPos[i] == null) break;
+            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
+                closest = i;
+        }
+        closestKing = kingPos[closest];
+
     }
 
     public static void debugBytecode(String tag, int interval) {
@@ -128,16 +138,6 @@ public class Globals {
             };
         }
         return new MapLocation[] {loc};
-    }
-
-    public static MapLocation closestKing() throws GameActionException {
-        int closest = 0;
-        for (int i = 1; i < 5; i++) {
-            if (kingPos[i] == null) break;
-            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
-                closest = i;
-        }
-        return kingPos[closest];
     }
 
     public static MapLocation closestOnMap(MapLocation ml) {
