@@ -1,16 +1,14 @@
 package buttercontrol;
 
 import battlecode.common.*;
-import buttercontrol.Roles.AntiCat;
-import buttercontrol.Roles.Miner;
-import buttercontrol.Roles.Rush;
+import buttercontrol.Roles.*;
 import buttercontrol.Utils.*;
 
 public class Baby extends Globals {
 
     static MapLocation spawn = null;
     static boolean explorer = false;
-    public static int privateSym = 0;
+//    public static int privateSym = 0;
     static int lastKnownHP = -1;
     static int noCombat = 0;
 
@@ -54,61 +52,20 @@ public class Baby extends Globals {
             // lmao do nothing here
         } else if (Miner.shouldBeMiner()) {
             Miner.run();
+            if (Miner.returningToKing) hasSqueaked = true;
         } else if (explorer) {
             Movement.explore();
         } else {
             Rush.run(spawn);
         }
 
-        // Return the symmetry that we have discovered
-        // try to convey some symmetry to the king
-        int X = mapWidth-1, Y = mapHeight-1;
-        for (MapInfo map:surroundings) {
-            MapLocation m = map.getMapLocation();
-            if (map.hasCheeseMine()) {
-                if (Vision.lastSeen[m.x][Y-m.y] > 0) {
-                    if (!Vision.isMine(new MapLocation(m.x, Y-m.y))) privateSym |= 1;
-                }
-                if (Vision.lastSeen[X-m.x][m.y] > 0) {
-                    if (!Vision.isMine(new MapLocation(X-m.x, m.y))) privateSym |= 2;
-                }
-                if (Vision.lastSeen[X-m.x][Y-m.y] > 0) {
-                    if (!Vision.isMine(new MapLocation(X-m.x, Y-m.y))) privateSym |= 4;
-                }
-            } else if (map.isWall()) {
-                if (Vision.lastSeen[m.x][Y-m.y] > 0) {
-                    if (!Vision.isWall(new MapLocation(m.x, Y-m.y))) privateSym |= 1;
-                }
-                if (Vision.lastSeen[X-m.x][m.y] > 0) {
-                    if (!Vision.isWall(new MapLocation(X-m.x, m.y))) privateSym |= 2;
-                }
-                if (Vision.lastSeen[X-m.x][Y-m.y] > 0) {
-                    if (!Vision.isWall(new MapLocation(X-m.x, Y-m.y))) privateSym |= 4;
-                }
-            }
-        }
-        int knownSym = rc.readSharedArray(10);
-        privateSym |= knownSym;
-        if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
-            if (privateSym != knownSym) {
-                rc.squeak(privateSym);
-                hasSqueaked = true;
-                System.out.println("Updated sym");
-            }
-        } else if (privateSym != knownSym && rc.getRoundNum()%2 == 0) {
-            rc.squeak(privateSym);
-            hasSqueaked = true;
-        }
+        // symmetry stuff
+        Symmetry.updateSymmetryFromGlobal();
+        Symmetry.updateNearbySymmetry();
+        Symmetry.hearNearbySymmetrySqueaks();
+        Symmetry.commSymmetryToNearby();
 
-        // Listen for other stuff
-        for (Message message:rc.readSqueaks(-1)) {
-            if (message.getBytes() < 8) {
-                System.out.println(message.getBytes());
-                privateSym |= message.getBytes();
-            }
-        }
-
-        // Squeak to draw cat attention
-        if (!hasSqueaked && !Miner.returningToKing) Comms.squeakNonsense();
+        // squeak to draw cat attention
+        if (!hasSqueaked) Comms.squeakNonsense();
     }
 }

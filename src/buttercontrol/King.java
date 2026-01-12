@@ -4,8 +4,8 @@ import battlecode.common.*;
 import buttercontrol.Utils.Comms;
 import buttercontrol.Utils.Globals;
 import buttercontrol.Roles.Rush;
-import buttercontrol.Utils.Vision;
 import buttercontrol.Utils.Attack;
+import buttercontrol.Utils.Symmetry;
 
 public class King extends Globals {
 
@@ -23,7 +23,7 @@ public class King extends Globals {
         MapLocation cand = new MapLocation(kingLoc.x - 2, kingLoc.y - 2);
         for (int dirIndex = 0; dirIndex < 7; dirIndex += 2) {
             for (int i = 0; i < 4; i++) {
-                if (isOnMap(cand) && rc.canBuildRat(cand)) {
+                if (rc.onTheMap(cand) && rc.canBuildRat(cand)) {
                     rc.setIndicatorDot(cand, 255, 255, 255);
                     spawnPositionCandidates[spdSize++] = cand;
                 }
@@ -34,7 +34,7 @@ public class King extends Globals {
         if (spdSize > 0) {
             // build facing centre
             if (Rush.spawnLoc == null) Rush.spawnLoc = rc.getLocation();
-            MapLocation target = Rush.newRush(true), todo = null;
+            MapLocation target = Rush.getNewRushLocation(), todo = null;
             int bestDist = 1000000;
 
             for (int i = 0; i < spdSize; i++) {
@@ -159,16 +159,17 @@ public class King extends Globals {
         }
     }
 
-    public static void run () throws GameActionException {
+    public static void run() throws GameActionException {
 
-        // check for symmetry updates
-        for (Message msg : rc.readSqueaks(-1)) {
-            if (msg.getBytes() < 8 && (msg.getBytes() | symmetry) != symmetry) {
-                symmetry |= msg.getBytes();
-                Comms.updateSymmetry(symmetry);
-            }
+        // symmetry
+        Symmetry.updateSymmetryFromGlobal();
+        // if (rc.getRoundNum() != 1) Symmetry.updateNearbySymmetry(); // it's bytecode exceeding really bad :(
+        Symmetry.hearNearbySymmetrySqueaks();
+
+        // write to global
+        if (Comms.getSymmetry() != Symmetry.symm) {
+            Comms.updateSymmetry(Symmetry.symm);
         }
-        // if (rc.getRoundNum() % 100 == 0) System.out.println(symmetry);
 
         moveSafety();
 
@@ -178,7 +179,6 @@ public class King extends Globals {
         }
 
         defendCats();
-
         defendRats();
 
         spawnIf();
@@ -189,9 +189,6 @@ public class King extends Globals {
                 Attack.attackKing();
             }
         }
-        // for (RobotInfo robot : enemyRobots) if (rc.canAttack(robot.location)) {
-        //     rc.attack(robot.location);
-        // }
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {

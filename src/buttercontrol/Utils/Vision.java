@@ -1,6 +1,5 @@
 package buttercontrol.Utils;
 
-import buttercontrol.Utils.Globals;
 import battlecode.common.*;
 
 class MapKnown {
@@ -193,7 +192,7 @@ public class Vision extends Globals {
 
     }
 
-    public static boolean canSenseLocation (MapLocation loc) {
+    public static boolean hasSeenLocation(MapLocation loc) {
         return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
     }
 

@@ -1,9 +1,6 @@
 package buttercontrol.Utils;
 
 
-import buttercontrol.Utils.FastSet;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -56,7 +53,7 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
         }
 
-        if (currentObstacle != null && buttercontrol.Utils.Vision.canSenseLocation(currentObstacle) && buttercontrol.Utils.Vision.sensePassability(currentObstacle)) {
+        if (currentObstacle != null && buttercontrol.Utils.Vision.hasSeenLocation(currentObstacle) && buttercontrol.Utils.Vision.sensePassability(currentObstacle)) {
             reset();
         }
 
@@ -93,7 +90,7 @@ public class BugNavigator extends Globals {
         Direction left = forward.rotateLeft();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(left);
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (buttercontrol.Utils.Vision.hasSeenLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -103,7 +100,7 @@ public class BugNavigator extends Globals {
         Direction right = forward.rotateRight();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(right);
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (buttercontrol.Utils.Vision.hasSeenLocation(location) && buttercontrol.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -148,7 +145,7 @@ public class BugNavigator extends Globals {
                 return;
             }
 
-            if (buttercontrol.Utils.Vision.canSenseLocation(location) && !buttercontrol.Utils.Vision.sensePassability(location)) {
+            if (buttercontrol.Utils.Vision.hasSeenLocation(location) && !buttercontrol.Utils.Vision.sensePassability(location)) {
                 currentObstacle = location;
             }
         }

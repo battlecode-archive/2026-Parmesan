@@ -91,8 +91,14 @@ public class Globals {
         hasSqueaked = false;
     }
 
-    public static void debugBytecode(String tag) {
+    public static void debugBytecode(String tag, int interval) {
+        if (rc.getRoundNum() % interval != 0) return;
         System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
+    }
+
+    public static void debug(String string, int interval) {
+        if (rc.getRoundNum() % interval != 0) return;
+        System.out.println(string);
     }
 
     public static int approxNumberBabies() {
@@ -134,11 +140,12 @@ public class Globals {
         return kingPos[closest];
     }
 
-    public static Boolean isOnMap(MapLocation ml) {
-        return ml.x < mapWidth && ml.x >= 0 && ml.y < mapHeight && ml.y >= 0;
+    public static MapLocation closestOnMap(MapLocation ml) {
+        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
     }
 
-    public static MapLocation closestOnMap (MapLocation ml) {
-        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
+    public static MapLocation mapLocationAddNoise(MapLocation ml, int maxDist) {
+        ml = ml.translate(rng.nextInt() % maxDist, rng.nextInt() % maxDist);
+        return closestOnMap(ml);
     }
 }

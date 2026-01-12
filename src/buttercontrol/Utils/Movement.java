@@ -1,8 +1,5 @@
 package buttercontrol.Utils;
 
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Navigator;
-import buttercontrol.Utils.Vision;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 
@@ -23,7 +20,7 @@ public class Movement extends Globals {
 
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (buttercontrol.Utils.Vision.canSenseLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (buttercontrol.Utils.Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
             turnsStuck = 0;
             bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
@@ -52,6 +49,10 @@ public class Movement extends Globals {
                 explorePoints.add(locTR);
             }
         }
+    }
+
+    public static void exploreSafe() throws GameActionException {
+
     }
 
     public static void circle (MapLocation loc) throws GameActionException {
