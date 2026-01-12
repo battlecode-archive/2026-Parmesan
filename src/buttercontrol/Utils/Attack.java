@@ -4,7 +4,6 @@ import buttercontrol.Utils.Globals;
 import buttercontrol.Utils.Vision;
 import buttercontrol.Roles.Rush;
 import battlecode.common.*;
-
 public class Attack extends Globals {
 
     public static Boolean trapType(UnitType type) throws GameActionException {
@@ -49,7 +48,6 @@ public class Attack extends Globals {
     public static Boolean trapCat() throws GameActionException {
         return trapType(UnitType.CAT);
     }
-
     public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
         int d = pos.distanceSquaredTo(enemy.location);
         if(d>2) return false;
@@ -63,6 +61,7 @@ public class Attack extends Globals {
         int bestDis = Integer.MAX_VALUE;
         for(RobotInfo info: rc.senseNearbyRobots(-1)){
             if(info.type == UnitType.RAT_KING && info.getTeam() == rc.getTeam().opponent()){best = rc.getLocation().directionTo(info.location); break;}
+            if(info.getTeam() == rc.getTeam()) continue;
             int dx = info.location.x-rc.getLocation().x;
             int dy = info.location.y-rc.getLocation().y;
             if(dx == 0 && bestDis>Math.abs(dy)){
@@ -137,6 +136,7 @@ public class Attack extends Globals {
             }
         }
     }
+
     public static boolean attemptKidnap(RobotController rc) throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
@@ -180,10 +180,6 @@ public class Attack extends Globals {
                     if (canPickUp(rc.getLocation().add(d1),enemy)) {
                         rc.move(d1);
 
-                        Direction face = rc.getLocation().directionTo(eLoc);
-                        rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
-                        if (rc.canTurn(face)) Vision.turn(face);
-
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
                             Direction best = bestThrowingDirection();
@@ -205,7 +201,7 @@ public class Attack extends Globals {
         if(rc.canThrowRat()){
             Direction best = bestThrowingDirection();
             if(best!=null && rc.canTurn(best)){
-                rc.turn(best);
+                Vision.turn(best);
             }
             if (rc.canThrowRat()) {
                 rc.throwRat();
