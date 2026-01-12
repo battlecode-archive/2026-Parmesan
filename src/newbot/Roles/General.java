@@ -23,7 +23,7 @@ public class General extends Globals {
                 }
             }
         }
-        if (bestLoc == null && rc.getLocation().distanceSquaredTo(closestKing <= 8) {
+        if (bestLoc == null && rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
             Navigator.moveTo(rc.getLocation().add(closestKing.directionTo(rc.getLocation())), true);
         }
     }
