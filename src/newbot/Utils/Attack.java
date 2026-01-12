@@ -91,7 +91,7 @@ public class Attack extends Globals {
         if(best!=null)
             return best;
 
-        return closestKing().directionTo(rc.getLocation());
+        return closestKing.directionTo(rc.getLocation());
     }
     public static void lockIn(RobotInfo enemy) throws GameActionException {
         Direction face = rc.getLocation().directionTo(enemy.location);

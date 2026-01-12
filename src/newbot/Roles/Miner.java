@@ -92,7 +92,7 @@ public class Miner extends Globals {
 
     public static void returnToKing(boolean urgent) throws GameActionException {
         rc.setIndicatorString("miner: returning to king");
-        Navigator.moveTo(closestKing(), true);
+        Navigator.moveTo(closestKing, true);
 
         for (Direction d: adjacentDirections) if (!urgent) {
             if (rc.canPickUpCheese(rc.getLocation().add(d))) {
@@ -100,7 +100,7 @@ public class Miner extends Globals {
             }
         }
 
-        MapLocation loc = closestKing();
+        MapLocation loc = closestKing;
         if (rc.canTransferCheese(loc, rc.getRawCheese())) {
             rc.transferCheese(loc, rc.getRawCheese());
             cheese = null;
