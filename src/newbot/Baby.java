@@ -25,6 +25,14 @@ public class Baby extends Globals {
                 }
             }
        }
+        if(role == 0){
+            if(enemyRobots.length>0 && rc.getLocation().distanceSquaredTo(kingPos[0])<25){
+                Miner.returnToKing(true);
+            }else
+                Miner.run();
+        } else {
+            Soldier.run();
+        }
 
 
 
