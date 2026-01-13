@@ -4,6 +4,10 @@ import buttercontrol.Utils.Globals;
 import buttercontrol.Utils.Vision;
 import buttercontrol.Roles.Rush;
 import battlecode.common.*;
+
+import static java.lang.Math.min;
+
+
 public class Attack extends Globals {
 
     public static Boolean trapType(UnitType type) throws GameActionException {
@@ -96,6 +100,63 @@ public class Attack extends Globals {
 
         return rc.getLocation().directionTo(Rush.rush);
     }
+
+
+    public static Direction newBestThrowingDirection(RobotInfo enemy) throws GameActionException {
+        Direction best = null;
+        int score = 10;
+        for(Direction dir: Direction.allDirections()){
+            if(dir == Direction.CENTER)
+                continue;
+            MapLocation x = rc.getLocation();
+            for(int i = 0; i<8; i++) {
+                x = x.add(dir);
+                if(!rc.onTheMap(x)){
+                    if(score<=28-i*4){
+                        score = 28-i*4;
+                        best = dir;
+                    }
+                    break;
+                }
+                if (!rc.canSenseLocation(x))
+                    break;
+                MapInfo info = rc.senseMapInfo(x);
+                if (!info.isPassable()) {
+                    if (info.isWall()) {
+                        if (score <= min(enemy.health,28-i*4)) {
+                            score = min(enemy.health,28-i*4);
+                            best = dir;
+                        }
+                    } else if (info.isDirt()) {
+                        if (score <= min(enemy.health,28-i*4)) {
+                            score = min(enemy.health,28-i*4);
+                            best = dir;
+                        }
+                    }
+                    break;
+                }else if(rc.isLocationOccupied(x)){
+                    RobotInfo bot = rc.senseRobotAtLocation(x);
+                    if (bot.team == rc.getTeam() && score <= min(enemy.health,28-i*4) - min(bot.health,28-i*4)) {
+                        score = min(enemy.health,28-i*4) - min(bot.health,28-i*4);
+                        best = dir;
+                    } else if (bot.team == rc.getTeam().opponent() && score <= min(enemy.health,28-i*4) + min(bot.health,28-i*4)) {
+                        score = min(enemy.health,28-i*4) + min(bot.health,28-i*4);
+                        best = dir;
+                    }else if(bot.team==Team.NEUTRAL && score <= enemy.health) {
+                        score = enemy.health;
+                        best = dir;
+                    }
+                }
+            }
+        }
+
+        return best;
+
+    }
+
+    public static void holdingRat() throws GameActionException {
+
+    }
     public static void lockIn(RobotInfo enemy) throws GameActionException {
         Direction face = rc.getLocation().directionTo(enemy.location);
         rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
@@ -104,7 +165,7 @@ public class Attack extends Globals {
     public static void prioritizeKing() throws GameActionException{
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.health<20 && rc.canCarryRat(ally.location)){
-                Direction d = bestThrowingDirection();
+                Direction d = newBestThrowingDirection(ally);
                 if(d!=null) {
                     rc.carryRat(ally.location);
                     if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
@@ -159,7 +220,9 @@ public class Attack extends Globals {
                 // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
                     rc.carryRat(enemy.location);
-                    Direction best = bestThrowingDirection();
+                    Direction best = newBestThrowingDirection(enemy);
+                    if(best==null)
+                        return true;
                     if(rc.canTurn(best)){
                         Vision.turn(best);
                     }
@@ -178,11 +241,14 @@ public class Attack extends Globals {
 
                     // enemy cannot see next tile
                     if (canPickUp(rc.getLocation().add(d1),enemy)) {
+                        rc.setIndicatorString("KIDNAP");
                         rc.move(d1);
 
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
-                            Direction best = bestThrowingDirection();
+                            Direction best = newBestThrowingDirection(enemy);
+                            if(best==null)
+                                return true;
                             if(rc.canTurn(best)){
                                 Vision.turn(best);
                             }
@@ -199,7 +265,7 @@ public class Attack extends Globals {
     }
     public static void attack(RobotController rc) throws GameActionException {
         if(rc.canThrowRat()){
-            Direction best = bestThrowingDirection();
+            Direction best = newBestThrowingDirection(rc.getCarrying());
             if(best!=null && rc.canTurn(best)){
                 Vision.turn(best);
             }

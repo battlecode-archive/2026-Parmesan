@@ -1,0 +1,196 @@
+package badthrow.Utils;
+
+import battlecode.common.*;
+
+import java.util.Random;
+
+public class Globals {
+    public static RobotController rc;
+
+    public static final int trapGlobalCheeseThreshold = 250;
+    public static final int safeCheeseReserve = 600;
+    public static final int emergencyReserve = 250;
+    public static final int catSpacing = 4;
+    public static final int ratSpacing = 2;
+    public static final int pacifistRounds = 200;
+    public static final int help1Health = 250;
+    public static final int help1Enemies = 3;
+    public static final int help2Health = 100;
+    public static final int help2Enemies = 2;
+    public static final int endgame = 1950;
+    public static final int cheeseThreshold = 50;
+    public static final int minNumberRats = 12;
+    public static final int maxNumberRats = 20;
+    public static final int minCheese = 110;
+    public static final int attackerNumber = 2;
+    public static final double secondBestMoveChance = 0.2;
+
+    public static Random rng;
+    public static final Direction[] directions = {
+            Direction.NORTH,
+            Direction.NORTHEAST,
+            Direction.EAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTH,
+            Direction.SOUTHWEST,
+            Direction.WEST,
+            Direction.NORTHWEST,
+            Direction.CENTER
+    };
+
+    public static MapInfo[] surroundings = null;
+    public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] enemyRobots = null;
+    public static MapLocation[] kingPos = null;
+    public static Message[] newestSqueaks = null;
+    public static MapLocation closestKing;
+    public static int squeaksReadLastRound = 0;
+
+    public static int symmetry = 0;
+    public static boolean hasSqueaked;
+    public static boolean cantTurn;
+    public static boolean cantMove;
+
+    public static int mapWidth;
+    public static int mapHeight;
+
+    public static int myId;
+    public static Team myTeam;
+    public static Team opponentTeam;
+
+    public static Direction[] allDirections = Direction.values();
+    public static Direction[] adjacentDirections = {
+            Direction.NORTH,
+            Direction.EAST,
+            Direction.SOUTH,
+            Direction.WEST,
+            Direction.NORTHEAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTHWEST,
+            Direction.NORTHWEST
+    };
+
+    public static void init(RobotController robotController) throws  GameActionException {
+        rc = robotController;
+
+        mapWidth = rc.getMapWidth();
+        mapHeight = rc.getMapHeight();
+
+        myId = rc.getID();
+        myTeam = rc.getTeam();
+        opponentTeam = myTeam.opponent();
+
+        kingPos = new MapLocation[5];
+
+        cantMove = false;
+        cantTurn = false;
+
+        rng = new Random(rc.getID());
+
+        symmetry = Comms.getSymmetry();
+
+
+
+        Vision.init();
+        Comms.init();
+        Movement.init();
+
+
+    }
+
+    public static Message[] lastRound, thisRound;
+
+    public static void startTurn () throws GameActionException {
+
+        Comms.startTurn();
+
+
+
+        surroundings = rc.senseNearbyMapInfos();
+        nearbyRobots = rc.senseNearbyRobots();
+        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+
+        lastRound = rc.readSqueaks(rc.getRoundNum()-1);
+        thisRound = rc.readSqueaks(rc.getRoundNum());
+
+        newestSqueaks = new Message[lastRound.length-squeaksReadLastRound+thisRound.length];
+
+        for (int i = squeaksReadLastRound; i < lastRound.length; i++)
+            newestSqueaks[i-squeaksReadLastRound] = lastRound[i];
+        for (int i = 0; i < thisRound.length; i++)
+            newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
+
+        hasSqueaked = false;
+
+        int closest = 0;
+        for (int i = 1; i < 5; i++) {
+            if (kingPos[i] == null) break;
+            if (rc.getLocation().distanceSquaredTo(kingPos[closest]) > rc.getLocation().distanceSquaredTo(kingPos[i]))
+                closest = i;
+        }
+        closestKing = kingPos[closest];
+
+
+        Vision.startTurn();
+
+
+
+
+    }
+
+    public static void endTurn () {
+        // TODO: OPTIMISE THIS
+        squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
+    }
+
+    public static void debugBytecode(String tag, int interval) {
+        if (rc.getRoundNum() % interval != 0) return;
+        System.out.println("Bytecode used: " + Clock.getBytecodeNum() + " - " + tag);
+    }
+
+    public static void debug(String string, int interval) {
+        if (rc.getRoundNum() % interval != 0) return;
+        System.out.println(string);
+    }
+
+    public static int approxNumberBabies() {
+        return 4 * ((rc.getCurrentRatCost() / 10) - 1);
+    }
+
+    public static MapLocation[] getRobotLocations(MapLocation loc, UnitType type) {
+        if (type == UnitType.RAT_KING) {
+            return new MapLocation[] {
+                    loc.add(directions[0]),
+                    loc.add(directions[1]),
+                    loc.add(directions[2]),
+                    loc.add(directions[3]),
+                    loc.add(directions[4]),
+                    loc.add(directions[5]),
+                    loc.add(directions[6]),
+                    loc.add(directions[7]),
+                    loc.add(directions[8])
+            };
+        }
+        if (type == UnitType.CAT) {
+            return new MapLocation[] {
+                    loc.add(Direction.NORTH),
+                    loc.add(Direction.NORTHEAST),
+                    loc.add(Direction.EAST),
+                    loc.add(Direction.CENTER)
+            };
+        }
+        return new MapLocation[] {loc};
+    }
+
+    public static MapLocation closestOnMap(MapLocation ml) {
+        return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
+    }
+
+    public static MapLocation mapLocationAddNoise(MapLocation ml, int maxDist) {
+        ml = ml.translate(rng.nextInt() % maxDist, rng.nextInt() % maxDist);
+        return closestOnMap(ml);
+    }
+
+    public static void dontTurn() { cantTurn = false;}
+    public static void dontMove() { cantMove = false;}
+}

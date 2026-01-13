@@ -13,6 +13,9 @@ public class Baby extends Globals {
     static int noCombat = 0;
 
     public static void run () throws GameActionException {
+        if(rc.getRoundNum()==22){
+            System.out.println("hi");
+        }
         // newborn
         if (spawn == null) {
             spawn = rc.getLocation();
@@ -50,10 +53,10 @@ public class Baby extends Globals {
         Attack.attack(rc);
         if (catLoc != null && AntiCat.run(catLoc)) {
             // lmao do nothing here
-        } else if (Miner.shouldBeMiner()) {
+        } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
             Miner.run();
             if (Miner.returningToKing) hasSqueaked = true;
-        } else if (explorer) {
+        } else if (explorer && enemyRobots.length==0) {
             Movement.explore();
         } else {
             Rush.run(spawn);
@@ -66,6 +69,6 @@ public class Baby extends Globals {
         Symmetry.commSymmetryToNearby();
 
         // squeak to draw cat attention
-        if (rc.canTurn()) Vision.turn(Vision.bestTurn());
+        if (rc.canTurn() && enemyRobots.length==0) Vision.turn(Vision.bestTurn());
     }
 }
