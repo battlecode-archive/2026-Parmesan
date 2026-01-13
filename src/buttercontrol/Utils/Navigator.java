@@ -16,6 +16,7 @@ public class Navigator extends Globals {
     private static int roundsSinceMovingCloserToTarget;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
+        if (!rc.isMovementReady() || cantMove) return;
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 

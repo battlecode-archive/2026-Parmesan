@@ -47,6 +47,8 @@ public class Globals {
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
+    public static boolean cantTurn;
+    public static boolean cantMove;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -78,6 +80,9 @@ public class Globals {
         opponentTeam = myTeam.opponent();
 
         kingPos = new MapLocation[5];
+
+        cantMove = false;
+        cantTurn = false;
 
         rng = new Random(rc.getID());
 
@@ -148,4 +153,7 @@ public class Globals {
         ml = ml.translate(rng.nextInt() % maxDist, rng.nextInt() % maxDist);
         return closestOnMap(ml);
     }
+
+    public static void dontTurn() { cantTurn = false;}
+    public static void dontMove() { cantMove = false;}
 }
