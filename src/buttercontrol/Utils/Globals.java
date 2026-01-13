@@ -143,7 +143,8 @@ public class Globals {
     }
 
     public static void endTurn () {
-        squeaksReadLastRound = thisRound.length+(hasSqueaked ? 1 : 0);
+        // TODO: OPTIMISE THIS
+        squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
     }
 
     public static void debugBytecode(String tag, int interval) {
