@@ -99,12 +99,7 @@ public class Symmetry extends Globals {
     }
 
     public static void hearNearbySymmetrySqueaks() throws GameActionException {
-        for (Message message : rc.readSqueaks(rc.getRoundNum() - 1)) {
-            if (message.getBytes() < 8) {
-                symm |= message.getBytes();
-            }
-        }
-        for (Message message : rc.readSqueaks(rc.getRoundNum())) {
+        for (Message message : newestSqueaks) {
             if (message.getBytes() < 8) {
                 symm |= message.getBytes();
             }

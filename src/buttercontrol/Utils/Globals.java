@@ -43,7 +43,9 @@ public class Globals {
     public static RobotInfo[] nearbyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+    public static Message[] newestSqueaks = null;
     public static MapLocation closestKing;
+    public static int squeaksReadLastRound = 0;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
@@ -87,13 +89,41 @@ public class Globals {
         rng = new Random(rc.getID());
 
         symmetry = Comms.getSymmetry();
+
+
+
+        Vision.init();
+        Comms.init();
+        Movement.init();
+
+
     }
 
+    public static Message[] lastRound, thisRound;
+
     public static void startTurn () throws GameActionException {
+
+        Comms.startTurn();
+
+
 
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
         enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+
+        lastRound = rc.readSqueaks(rc.getRoundNum()-1);
+        thisRound = rc.readSqueaks(rc.getRoundNum());
+
+        newestSqueaks = new Message[lastRound.length-squeaksReadLastRound+thisRound.length];
+        System.out.println(lastRound.length);
+        System.out.println(squeaksReadLastRound);
+        System.out.println(thisRound.length);
+
+        for (int i = squeaksReadLastRound; i < lastRound.length; i++)
+            newestSqueaks[i-squeaksReadLastRound] = lastRound[i];
+        for (int i = 0; i < thisRound.length; i++)
+            newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
+
         hasSqueaked = false;
 
         int closest = 0;
@@ -104,6 +134,16 @@ public class Globals {
         }
         closestKing = kingPos[closest];
 
+
+        Vision.startTurn();
+
+
+
+
+    }
+
+    public static void endTurn () {
+        squeaksReadLastRound = thisRound.length+(hasSqueaked ? 1 : 0);
     }
 
     public static void debugBytecode(String tag, int interval) {

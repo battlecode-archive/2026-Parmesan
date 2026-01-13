@@ -15,15 +15,10 @@ public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {
         Globals.init(rc);
 
-        Vision.init();
-        Comms.init();
-        Movement.init();
         while (true) {
             try {
 
                 Globals.startTurn();
-                Vision.startTurn();
-                Comms.startTurn();
 
                 switch (rc.getType()){
                     case UnitType.BABY_RAT:
@@ -34,6 +29,10 @@ public class RobotPlayer {
                         King.run();
                         break;
                 }
+
+                Globals.endTurn();
+
+
                 Clock.yield();
             }
             catch (GameActionException e) {
