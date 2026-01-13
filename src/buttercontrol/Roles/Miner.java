@@ -91,16 +91,26 @@ public class Miner extends Globals {
     }
 
     public static void returnToKing(boolean urgent) throws GameActionException {
+        if (rc.getRawCheese() == 0) {
+            returningToKing = false;
+            return;
+        }
         rc.setIndicatorString("miner: returning to king");
-        Navigator.moveTo(closestKing(), true);
+        if (rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
+            if (rc.canTurn()) Vision.turn(rc.getLocation().directionTo(closestKing));
+            if (rc.canTransferCheese(closestKing, rc.getRawCheese()))
+                rc.transferCheese(closestKing, rc.getRawCheese());
+            return;
+        }
+        Navigator.moveTo(closestKing, true);
 
-        for (Direction d: adjacentDirections) if (!urgent) {
+        if (!urgent) for (Direction d: adjacentDirections) {
             if (rc.canPickUpCheese(rc.getLocation().add(d))) {
                 rc.pickUpCheese(rc.getLocation().add(d));
             }
         }
 
-        MapLocation loc = closestKing();
+        MapLocation loc = closestKing;
         if (rc.canTransferCheese(loc, rc.getRawCheese())) {
             rc.transferCheese(loc, rc.getRawCheese());
             cheese = null;
@@ -149,7 +159,7 @@ public class Miner extends Globals {
                 // run to safety with the cheese
                 returningToKing = true;
                 returnToKing(true);
-                return;
+                if (returningToKing) return;
             }
         }
 
