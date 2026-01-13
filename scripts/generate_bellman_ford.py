@@ -1,7 +1,7 @@
 from pathlib import Path
 from queue import Queue
 
-checkRadius = 13
+checkRadius = 17
 
 def distance(dx: int, dy: int) -> int:
     return dx ** 2 + dy ** 2
