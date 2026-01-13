@@ -66,7 +66,6 @@ public class Baby extends Globals {
         Symmetry.commSymmetryToNearby();
 
         // squeak to draw cat attention
-        if (!hasSqueaked) Comms.squeakNonsense();
         if (rc.canTurn()) Vision.turn(Vision.bestTurn());
     }
 }

@@ -115,9 +115,6 @@ public class Globals {
         thisRound = rc.readSqueaks(rc.getRoundNum());
 
         newestSqueaks = new Message[lastRound.length-squeaksReadLastRound+thisRound.length];
-        System.out.println(lastRound.length);
-        System.out.println(squeaksReadLastRound);
-        System.out.println(thisRound.length);
 
         for (int i = squeaksReadLastRound; i < lastRound.length; i++)
             newestSqueaks[i-squeaksReadLastRound] = lastRound[i];
