@@ -24,7 +24,7 @@ public class Baby extends Globals {
             rc.setIndicatorString("miner");
         else
             rc.setIndicatorString("soldier");
-        if (numKings < 2) {
+        if (numKings < 2 && rc.getGlobalCheese() > 3000) {
             if (General.makeGeneral()) {
                 King.isGeneral = true;
                 return;

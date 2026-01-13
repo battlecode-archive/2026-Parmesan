@@ -67,5 +67,6 @@ public class Baby extends Globals {
 
         // squeak to draw cat attention
         if (!hasSqueaked) Comms.squeakNonsense();
+        if (rc.canTurn()) Vision.turn(Vision.bestTurn());
     }
 }

@@ -21,8 +21,8 @@ public class Globals {
     public static final int endgame = 1950;
     public static final int cheeseThreshold = 50;
     public static final int minNumberRats = 12;
-    public static final int maxNumberRats = 20;
-    public static final int minCheese = 110;
+    public static final int maxNumberRats = 16;
+    public static final int minCheese = 200;
     public final static int minerReturnThreshold = 80;
     public final static int minerSecondaryReturnThreshold = 20;
     public static final int attackerNumber = 2;

@@ -16,9 +16,17 @@ public class Soldier extends Globals {
         else {
             Miner.run();
         }
+        if (!hasSqueaked && rc.senseNearbyRobots(-1, opponentTeam).length > 0)
+            Comms.squeakFighting();
         //TODO add some reporting code later
         //for(RobotInfo info: enemyRobots){
         //    rc.squeak(info.location.x * 100 + info.location.y);
         //}
+        for (MapLocation ml: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 2)) {
+            if (rc.canPickUpCheese(ml)) {
+                rc.pickUpCheese(ml);
+                break;
+            }
+        }
     }
 }

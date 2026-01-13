@@ -81,6 +81,7 @@ public class General extends Globals {
     }
 
     public static void run () throws GameActionException {
+        boolean hasEnemy = rc.senseNearbyRobots(-1, opponentTeam).length > 0;
         MapLocation prev = rc.getLocation();
         int[] possible = Symmetry.getPossibleSymmetries();
         MapLocation target = Symmetry.symmetricallyOpposite(prev, possible[possible.length-1]);
@@ -89,6 +90,33 @@ public class General extends Globals {
         moveSafety(prev.directionTo(target));
         //if (!prev.equals(rc.getLocation())) travelDirection = prev.directionTo(rc.getLocation());
         Comms.setGeneralDirection(travelDirection);
+        hasEnemy = hasEnemy || rc.senseNearbyRobots(-1, opponentTeam).length > 0;
+        for (Message msg: rc.readSqueaks(rc.getRoundNum())) {
+            if (msg.getBytes() == -2) {
+                hasEnemy = true;
+                break;
+            }
+        }
+        for (Message msg: rc.readSqueaks(rc.getRoundNum()-1)) {
+            if (msg.getBytes() == -2) {
+                hasEnemy = true;
+                break;
+            }
+        }
+        if (hasEnemy) Comms.declareWar();
+        else Comms.stopWar();
         King.spawnIf();
+
+
+
+        for (MapLocation ml: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 2)) {
+            if (rc.canPickUpCheese(ml)) {
+                rc.pickUpCheese(ml);
+                break;
+            }
+        }
+
+
+
     }
 }

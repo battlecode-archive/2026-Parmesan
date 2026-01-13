@@ -57,8 +57,14 @@ public class Vision extends Globals {
         lookAround();
     }
 
+    static boolean turnLeft = false;
+
     public static Direction bestTurn () throws GameActionException {
-        if (true) return rc.getDirection().rotateRight().rotateRight();
+        if (true) {
+            turnLeft = !turnLeft;
+            if (turnLeft) return rc.getDirection().rotateLeft().rotateLeft();
+            return rc.getDirection().rotateRight().rotateRight();
+        }
         //System.out.println(Clock.getBytecodeNum());
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0};
         // to save bytecode checking only 4 directions might be better
