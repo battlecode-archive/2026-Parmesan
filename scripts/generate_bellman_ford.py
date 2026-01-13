@@ -46,7 +46,7 @@ def main() -> None:
             if new_distance < distance(dx, dy):
                 if new_dx != 0 or new_dy != 0:
                     neighbors_before.append(offsets[(new_dx, new_dy)]["id"])
-            elif new_distance <= 17:
+            elif new_distance <= checkRadius:
                 queue.put((new_dx, new_dy, id, direction(direction_dx, direction_dy)))
             else:
                 outer_ring = True
@@ -67,7 +67,7 @@ def main() -> None:
             new_dx, new_dy = dx + direction_dx, dy + direction_dy
             new_distance = distance(new_dx, new_dy)
 
-            if new_distance >= distance(dx, dy) and new_distance <= 17:
+            if new_distance >= distance(dx, dy) and new_distance <= checkRadius:
                 neighbors_after.append(offsets[(new_dx, new_dy)]["id"])
 
     offsets_by_distance = list(sorted(offsets.keys(), key=lambda item: distance(item[0], item[1])))
@@ -130,7 +130,7 @@ public class BellmanFordNavigator extends Globals {{
         content += f"""
         int distance{id} = 10_000;
         Direction direction{id} = null;
-        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {4 + max(abs(dx), abs(dy))} : (1 /* + (rc.canSenseRobotAtLocation(location{id}) && rc.senseRobotAtLocation(location{id}).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
+        int weight{id} = canVisit{id} ? (Vision.isDirt(location{id}) ? {2 + max(abs(dx), abs(dy))} : (1 /* + (rc.canSenseRobotAtLocation(location{id}) && rc.senseRobotAtLocation(location{id}).getTeam().equals(myTeam) ? 0 : 1)*/)) : 10_000;
         """.rstrip() + "\n"
 
     for i, (side, ordered_offsets) in enumerate([

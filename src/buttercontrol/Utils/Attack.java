@@ -108,7 +108,7 @@ public class Attack extends Globals {
                 if(d!=null) {
                     rc.carryRat(ally.location);
                     if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
-                        rc.turn(d);
+                        Vision.turn(d);
                         if(rc.canThrowRat())
                             rc.throwRat();
                     }
@@ -161,7 +161,7 @@ public class Attack extends Globals {
                     rc.carryRat(enemy.location);
                     Direction best = bestThrowingDirection();
                     if(rc.canTurn(best)){
-                        rc.turn(best);
+                        Vision.turn(best);
                     }
                     if (rc.canThrowRat()) {
                         rc.throwRat();
@@ -184,7 +184,7 @@ public class Attack extends Globals {
                             rc.carryRat(enemy.location);
                             Direction best = bestThrowingDirection();
                             if(rc.canTurn(best)){
-                                rc.turn(best);
+                                Vision.turn(best);
                             }
                             if (rc.canThrowRat()) {
                                 rc.throwRat();
