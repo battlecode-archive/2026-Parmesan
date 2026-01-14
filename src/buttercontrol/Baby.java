@@ -54,6 +54,9 @@ public class Baby extends Globals {
             Rush.run(spawn);
         }
 
+        // Inform nearby allies of enemy information
+        Comms.squeakEnemies();
+
         // symmetry stuff
         Symmetry.updateSymmetryFromGlobal();
         Symmetry.updateNearbySymmetry();

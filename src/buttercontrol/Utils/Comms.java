@@ -4,6 +4,10 @@ import buttercontrol.Utils.Globals;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.UnitType;
+import battlecode.common.RobotInfo;
+import battlecode.common.Direction;
+
+import static battlecode.common.Direction.EAST;
 
 
 public class Comms extends Globals {
@@ -57,5 +61,88 @@ public class Comms extends Globals {
     public static void squeakNonsense () throws GameActionException {
         rc.squeak(520);
         hasSqueaked = true;
+    }
+    private static int encodeDir (Direction dir) {
+        return switch (dir) {
+            case EAST -> 0;
+            case WEST -> 1;
+            case NORTH -> 2;
+            case SOUTH -> 3;
+            case NORTHEAST -> 4;
+            case NORTHWEST -> 5;
+            case SOUTHEAST -> 6;
+            case SOUTHWEST -> 8;
+            default -> 0;
+        };
+    }
+    private static Direction decodeDir (int dir) {
+        return switch (dir) {
+            case 0 -> EAST;
+            case 1 -> Direction.WEST;
+            case 2 -> Direction.NORTH;
+            case 3 -> Direction.SOUTH;
+            case 4 -> Direction.NORTHEAST;
+            case 5 -> Direction.NORTHWEST;
+            case 6 -> Direction.SOUTHEAST;
+            case 7 -> Direction.SOUTHWEST;
+            default -> EAST;
+        };
+    }
+    public static void squeakEnemies () throws GameActionException {
+        // ignore if no threats (trust anson 1v1 micro)
+        if (enemyRobots.length < 2) return;
+        // evaluate all the threats based off some heuristic
+        RobotInfo weakest = null, strongest = null;
+        int wScore = 1000000, sScore = 0;
+        for (RobotInfo enemy:enemyRobots) {
+            // Rat king is always the strongest
+            if (enemy.getType() == UnitType.RAT_KING) {
+                strongest = enemy;
+                sScore = 1000000;
+                if (weakest == null) weakest = enemy;
+            } else {
+                int score = 1000 + 2*enemy.getHealth();
+                int penalty = Math.max(0, 6 - (rc.getLocation().distanceSquaredTo(enemy.getLocation()) / 5));
+                score += 10*penalty;
+                // cheese slows them down
+                score -= enemy.getRawCheeseAmount();
+                // having a rat is really op
+                RobotInfo gun = enemy.getCarryingRobot();
+                if (gun != null) {
+                    if (gun.getTeam() == myTeam) score += 100*penalty;
+                    else score += 60*penalty;
+                }
+                if (score <= wScore) {
+                    weakest = enemy;
+                    wScore = score;
+                }
+                if (score > sScore) {
+                    strongest = enemy;
+                    sScore = score;
+                }
+            }
+        }
+        // Communicate the weakest + strongest
+        // encode weakest
+        int msg = 0;
+        if (weakest != null) {
+            // map x, map y, direction
+            MapLocation wloc = weakest.getLocation();
+            rc.setIndicatorDot(wloc, 0, 255, 0);
+            msg += ((wloc.x) << 9) + ((wloc.y) << 3) + encodeDir(weakest.getDirection());
+        }
+        msg <<= 15;
+        if (strongest != null) {
+            // map x, map y, direction
+            MapLocation sloc = strongest.getLocation();
+            rc.setIndicatorDot(sloc, 255, 0, 0);
+            msg += ((sloc.x) << 9) + ((sloc.y) << 3) + encodeDir(strongest.getDirection());
+        }
+        // checker bit of 1 << 31
+        msg |= (1 << 31);
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
     }
 }
