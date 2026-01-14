@@ -16,18 +16,14 @@ public class King extends Globals {
 
     public static void spawn() throws GameActionException {
         MapLocation kingLoc = rc.getLocation();
-        MapLocation[] spawnPositionCandidates = new MapLocation[17];
+        MapLocation[] spawnPositionCandidates = new MapLocation[28];
         int spdSize = 0;
 
         // possible spawning locs
-        MapLocation cand = new MapLocation(kingLoc.x - 2, kingLoc.y - 2);
-        for (int dirIndex = 0; dirIndex < 7; dirIndex += 2) {
-            for (int i = 0; i < 4; i++) {
-                if (rc.onTheMap(cand) && rc.canBuildRat(cand)) {
-                    rc.setIndicatorDot(cand, 255, 255, 255);
-                    spawnPositionCandidates[spdSize++] = cand;
-                }
-                cand = cand.add(directions[dirIndex]);
+        for (MapLocation cand: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 10)) {
+            if (rc.onTheMap(cand) && rc.canBuildRat(cand)) {
+                rc.setIndicatorDot(cand, 255, 255, 255);
+                spawnPositionCandidates[spdSize++] = cand;
             }
         }
 
