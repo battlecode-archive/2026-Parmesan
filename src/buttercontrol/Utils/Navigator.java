@@ -1,9 +1,5 @@
 package buttercontrol.Utils;
 
-import buttercontrol.Utils.BellmanFordNavigator;
-import buttercontrol.Utils.BugNavigator;
-import buttercontrol.Utils.Globals;
-import buttercontrol.Utils.Vision;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
