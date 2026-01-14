@@ -1,9 +1,10 @@
-package badthrow.Utils;
+package brohelp;
 
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
+import brohelp.Utils.Globals;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

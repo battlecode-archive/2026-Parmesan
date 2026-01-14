@@ -1,7 +1,7 @@
-package badthrow.Utils.Roles;
+package brohelp.Roles;
 
-import badthrow.Utils.*;
 import battlecode.common.*;
+import brohelp.Utils.*;
 
 public class Miner extends Globals {
 

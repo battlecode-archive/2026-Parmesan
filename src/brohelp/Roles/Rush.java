@@ -1,7 +1,7 @@
-package badthrow.Roles;
+package brohelp.Roles;
 
-import badthrow.Utils.*;
 import battlecode.common.*;
+import brohelp.Utils.*;
 
 public class Rush extends Globals {
 

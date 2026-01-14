@@ -1,9 +1,9 @@
-package badthrow.Roles;
+package brohelp.Roles;
 
-import badthrow.Utils.*;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
+import brohelp.Utils.*;
 
 public class AntiCat extends Globals {
     public static int lastTime = -1, inARow = 0;

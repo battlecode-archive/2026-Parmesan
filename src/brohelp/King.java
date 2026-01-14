@@ -1,11 +1,11 @@
-package badthrow;
+package brohelp;
 
-import badthrow.Roles.Rush;
-import badthrow.Utils.Attack;
-import badthrow.Utils.Comms;
-import badthrow.Utils.Globals;
-import badthrow.Utils.Symmetry;
 import battlecode.common.*;
+import brohelp.Roles.Rush;
+import brohelp.Utils.Attack;
+import brohelp.Utils.Comms;
+import brohelp.Utils.Globals;
+import brohelp.Utils.Symmetry;
 
 public class King extends Globals {
 
@@ -88,7 +88,7 @@ public class King extends Globals {
                     if (robot.getTeam() != rc.getTeam()) {
                         currScore += 5000 * penalty;
                     } else {
-                        currScore -= (20 + robot.getRawCheeseAmount()) * penalty;
+                        currScore -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
                     currScore += 100000 * penalty; // cat super scary

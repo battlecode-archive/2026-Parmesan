@@ -1,7 +1,7 @@
-package badthrow.Utils;
+package brohelp.Utils;
 
-import badthrow.Roles.Rush;
 import battlecode.common.*;
+import brohelp.Roles.Rush;
 
 import static java.lang.Math.min;
 
@@ -109,6 +109,13 @@ public class Attack extends Globals {
             MapLocation x = rc.getLocation();
             for(int i = 0; i<8; i++) {
                 x = x.add(dir);
+                if(!rc.onTheMap(x)){
+                    if(score<=28-i*4){
+                        score = 28-i*4;
+                        best = dir;
+                    }
+                    break;
+                }
                 if (!rc.canSenseLocation(x))
                     break;
                 MapInfo info = rc.senseMapInfo(x);
@@ -156,7 +163,7 @@ public class Attack extends Globals {
     public static void prioritizeKing() throws GameActionException{
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.health<20 && rc.canCarryRat(ally.location)){
-                Direction d = bestThrowingDirection();
+                Direction d = newBestThrowingDirection(ally);
                 if(d!=null) {
                     rc.carryRat(ally.location);
                     if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
@@ -211,7 +218,7 @@ public class Attack extends Globals {
                 // If can pick up
                 if (rc.canCarryRat(enemy.location)) {
                     rc.carryRat(enemy.location);
-                    Direction best = bestThrowingDirection();
+                    Direction best = newBestThrowingDirection(enemy);
                     if(best==null)
                         return true;
                     if(rc.canTurn(best)){
@@ -232,11 +239,12 @@ public class Attack extends Globals {
 
                     // enemy cannot see next tile
                     if (canPickUp(rc.getLocation().add(d1),enemy)) {
+                        rc.setIndicatorString("KIDNAP");
                         rc.move(d1);
 
                         if (rc.canCarryRat(enemy.location)) {
                             rc.carryRat(enemy.location);
-                            Direction best = bestThrowingDirection();
+                            Direction best = newBestThrowingDirection(enemy);
                             if(best==null)
                                 return true;
                             if(rc.canTurn(best)){
@@ -255,7 +263,7 @@ public class Attack extends Globals {
     }
     public static void attack(RobotController rc) throws GameActionException {
         if(rc.canThrowRat()){
-            Direction best = bestThrowingDirection();
+            Direction best = newBestThrowingDirection(rc.getCarrying());
             if(best!=null && rc.canTurn(best)){
                 Vision.turn(best);
             }

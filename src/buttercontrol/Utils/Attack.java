@@ -104,7 +104,7 @@ public class Attack extends Globals {
 
     public static Direction newBestThrowingDirection(RobotInfo enemy) throws GameActionException {
         Direction best = null;
-        int score = 10;
+        int score = 15;
         for(Direction dir: Direction.allDirections()){
             if(dir == Direction.CENTER)
                 continue;
@@ -190,9 +190,6 @@ public class Attack extends Globals {
                 for(Direction dir: Direction.allDirections()){
                     if(rc.canAttack(enemy.location.add(dir)))
                         rc.attack(enemy.location.add(dir));
-                }
-                if(rc.canMove(rc.getLocation().directionTo(enemy.location))){
-                    rc.move(rc.getLocation().directionTo(enemy.location));
                 }
             }
         }

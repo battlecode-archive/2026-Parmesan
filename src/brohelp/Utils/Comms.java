@@ -1,4 +1,4 @@
-package badthrow.Utils;
+package brohelp.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
