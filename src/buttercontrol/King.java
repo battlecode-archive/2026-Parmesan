@@ -69,36 +69,77 @@ public class King extends Globals {
     // SURVIVAL ------------------------------------------------------------ //
 
     public static void moveSafety() throws GameActionException {
-        // find the place with the minimum penalty
-        Direction best = null;
-        int bestScore = 100000000;
+        if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
+            // find the place with the minimum penalty
 
-        for (Direction dir : directions) if (rc.canMove(dir)) {
-            // get the score
-            MapLocation curr = rc.getLocation().add(dir);
-            int currScore = 0;
+        int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
+        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+            Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
+            if (rc.canMove(dir)) {
+                int penalty = 6 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()) / 5);
+                score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
+            }
+        }
+
+        for (Direction dir : adjacentDirections) if (rc.canMove(dir)) {
+            int num = dir.getDirectionOrderNum();
             for (RobotInfo robot : nearbyRobots) {
-                int penalty = Math.max(0, 6 - (curr.distanceSquaredTo(robot.getLocation()) / 5));
+                int penalty = 6 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()) / 5);
+                penalty = penalty < 0 ? 0 : penalty;
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
-                        currScore += 5000 * penalty;
+                        score[num] += 10000 * penalty;
+                        System.out.println("BAD");
                     } else {
-                        currScore -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
+                        score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 2;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
-                    currScore += 100000 * penalty; // cat super scary
+                    score[num] += 100000 * penalty; // cat super scary
                 }
             }
+        }
 
-            if (currScore <= bestScore) {
-                bestScore = currScore;
-                best = dir;
-            }
+        int best = 10000000;
+        Direction dir = null;
+        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best) {
+            best = score[0];
+            dir = Direction.DIRECTION_ORDER[0];
         }
-        if (best != null && rc.canMove(best) && best != Direction.CENTER) {
-            rc.move(best);
+        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best) {
+            best = score[1];
+            dir = Direction.DIRECTION_ORDER[1];
         }
+        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best) {
+            best = score[2];
+            dir = Direction.DIRECTION_ORDER[2];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best) {
+            best = score[3];
+            dir = Direction.DIRECTION_ORDER[3];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best) {
+            best = score[4];
+            dir = Direction.DIRECTION_ORDER[4];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best) {
+            best = score[5];
+            dir = Direction.DIRECTION_ORDER[5];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best) {
+            best = score[6];
+            dir = Direction.DIRECTION_ORDER[6];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best) {
+            best = score[7];
+            dir = Direction.DIRECTION_ORDER[7];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best) {
+            best = score[8];
+            dir = Direction.DIRECTION_ORDER[8];
+        }
+        if (!Direction.CENTER.equals(dir))
+            rc.move(dir);
     }
 
     public static void defendCats() throws GameActionException {

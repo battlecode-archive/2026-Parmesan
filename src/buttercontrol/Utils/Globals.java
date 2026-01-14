@@ -57,6 +57,7 @@ public class Globals {
 
     public static int mapWidth;
     public static int mapHeight;
+    public static int spawnRound;
 
     public static int myId;
     public static Team myTeam;
@@ -79,6 +80,8 @@ public class Globals {
 
         mapWidth = rc.getMapWidth();
         mapHeight = rc.getMapHeight();
+
+        spawnRound = rc.getRoundNum();
 
         myId = rc.getID();
         myTeam = rc.getTeam();
