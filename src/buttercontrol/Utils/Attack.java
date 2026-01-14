@@ -292,7 +292,7 @@ public class Attack extends Globals {
         prioritizeKing();
         lockIn();
         if(closestEnemy!=null){
-            if(closestEnemy.type != UnitType.RAT_KING && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese()>400) {
+            if(closestEnemy.type != UnitType.RAT_KING && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese() > useTrapCheeseThreshold) {
                 rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                 if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
