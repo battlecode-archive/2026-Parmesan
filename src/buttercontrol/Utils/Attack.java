@@ -316,8 +316,11 @@ public class Attack extends Globals {
 
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
-            if (rc.canAttack(catLoc))
-                rc.attack(catLoc);
+            for (RobotInfo nearbyRobot : nearbyRobots) if (nearbyRobot.getType() == UnitType.CAT) {
+                Direction dir = rc.getLocation().directionTo(nearbyRobot.getLocation());
+                MapLocation attempt = rc.getLocation().add(dir);
+                if (rc.canSenseRobotAtLocation(attempt) && rc.canAttack(attempt)) rc.attack(attempt);
+            }
         } else {
             for (RobotInfo nearbyRobot : enemyRobots) {
                 if (nearbyRobot.getType() == type) {
