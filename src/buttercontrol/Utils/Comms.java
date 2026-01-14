@@ -6,6 +6,7 @@ import battlecode.common.MapLocation;
 import battlecode.common.UnitType;
 import battlecode.common.RobotInfo;
 import battlecode.common.Direction;
+import battlecode.common.Message;
 
 import static battlecode.common.Direction.EAST;
 
@@ -139,10 +140,38 @@ public class Comms extends Globals {
             msg += ((sloc.x) << 9) + ((sloc.y) << 3) + encodeDir(strongest.getDirection());
         }
         // checker bit of 1 << 31
-        msg |= (1 << 31);
+        msg = -msg;
         if (!hasSqueaked) {
             rc.squeak(msg);
             hasSqueaked = true;
         }
+    }
+    Threat[] readThreats () throws GameActionException {
+        int sz = 0;
+        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+            sz += 2;
+        }
+        Threat[] threats = new Threat[sz];
+        int ptr = 0;
+        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+            int msg = -m.getBytes();
+            // strongest first
+            Direction dir = decodeDir(msg & 0b111);
+            msg = msg >> 3;
+            int x, y;
+            y = (msg & 0b111111);
+            msg = msg >> 6;
+            x = (msg & 0b111111);
+            msg = msg >> 6;
+            threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+            // weakest second
+            dir = decodeDir(msg & 0b111);
+            msg = msg >> 3;
+            y = (msg & 0b111111);
+            msg = msg >> 6;
+            x = (msg & 0b111111);
+            threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+        }
+        return threats;
     }
 }
