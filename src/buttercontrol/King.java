@@ -77,30 +77,33 @@ public class King extends Globals {
         for (MapInfo mi: rc.senseNearbyMapInfos()) {
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
             if (rc.canMove(dir)) {
-                int penalty = 6 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()) / 5);
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
                 score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
             }
         }
 
-        for (Direction dir : adjacentDirections) if (rc.canMove(dir)) {
+        for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
             int num = dir.getDirectionOrderNum();
             for (RobotInfo robot : nearbyRobots) {
-                int penalty = 6 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()) / 5);
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
                 penalty = penalty < 0 ? 0 : penalty;
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
-                        score[num] += 10000 * penalty;
-                        System.out.println("BAD");
+                        score[num] += 100000 * penalty;
                     } else {
-                        score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 2;
+                        score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
                     }
                 } else if (robot.getType() == UnitType.CAT) {
-                    score[num] += 100000 * penalty; // cat super scary
+                    score[num] += 1000000 * penalty; // cat super scary
                 }
             }
         }
 
-        int best = 10000000;
+        String scores = "";
+        for (int i = 0; i < 9; i++) scores += " "+String.valueOf(score[i]);
+        rc.setIndicatorString(scores);
+
+        int best = 1000000000;
         Direction dir = null;
         if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best) {
             best = score[0];
