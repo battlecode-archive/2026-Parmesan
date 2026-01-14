@@ -148,12 +148,12 @@ public class Comms extends Globals {
     }
     Threat[] readThreats () throws GameActionException {
         int sz = 0;
-        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+        for (Message m:newestSqueaks) if (m.getBytes() <= -1) {
             sz += 2;
         }
         Threat[] threats = new Threat[sz];
         int ptr = 0;
-        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+        for (Message m:newestSqueaks) if (m.getBytes() <= -1) {
             int msg = -m.getBytes();
             // strongest first
             Direction dir = decodeDir(msg & 0b111);
@@ -197,5 +197,18 @@ public class Comms extends Globals {
             }
         }
         return new MapLocation(-1, -1);
+    }
+    public static void beingThrown () {
+        rc.squeak(6 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+    }
+    public static Thrown[] getAlliesThrown () {
+        int sz = 0;
+        for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15)
+            sz++;
+        Thrown[] ret = new Thrown[sz];
+        for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15) {
+            // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #ASK DEVS
+        }
+        return ret;
     }
 }

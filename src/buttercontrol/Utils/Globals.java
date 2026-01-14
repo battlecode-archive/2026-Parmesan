@@ -50,6 +50,7 @@ public class Globals {
     public static RobotInfo closestEnemy;
     public static RobotInfo closestEnemyKing;
     public static int squeaksReadLastRound = 0;
+    public static MapLocation locationLastRound = null;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
@@ -164,6 +165,7 @@ public class Globals {
     public static void endTurn () {
         // TODO: OPTIMISE THIS
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
+        locationLastRound = rc.getLocation();
     }
 
     public static void debugBytecode(String tag, int interval) {
