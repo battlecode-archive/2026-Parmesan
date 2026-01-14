@@ -9,7 +9,7 @@ import static java.lang.Math.min;
 
 
 public class Attack extends Globals {
-
+    static Direction lock = null;
     public static Boolean trapType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
         if (rc.getRawCheese() < 5) return false;
@@ -157,10 +157,15 @@ public class Attack extends Globals {
     public static void holdingRat() throws GameActionException {
 
     }
-    public static void lockIn(RobotInfo enemy) throws GameActionException {
-        Direction face = rc.getLocation().directionTo(enemy.location);
-        rc.setIndicatorLine(rc.getLocation(),rc.getLocation().add(face),0,0,0);
-        if (rc.canTurn(face)) Vision.turn(face);
+    public static void lockIn() throws GameActionException {
+        if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8)
+            lock = null;
+        if(lock==null)
+            return;
+
+        if (rc.canTurn(lock)) Vision.turn(lock);
+        if(rc.canMove(lock))
+            rc.move(lock);
     }
     public static void prioritizeKing() throws GameActionException{
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
@@ -170,28 +175,31 @@ public class Attack extends Globals {
                     rc.carryRat(ally.location);
                     if (rc.canThrowRat() && rc.canTurn() || rc.getDirection() == d) {
                         Vision.turn(d);
-                        if(rc.canThrowRat())
+                        if(rc.canThrowRat()) {
+                            lock = rc.getDirection();
                             rc.throwRat();
+                        }
                     }
                 }
             }
         }
-        for(RobotInfo enemy: enemyRobots){
-            if(enemy.type == UnitType.RAT_KING){
-                for(Direction dir: Direction.cardinalDirections()){
-                    MapLocation adj = enemy.location.add(dir).add(dir);
-                    if(rc.canPlaceRatTrap(adj)){
-                        rc.placeRatTrap(adj);
-                    }
-                }
-                if(rc.canAttack(enemy.location)){
-                    rc.attack(enemy.location);
-                }
-                for(Direction dir: Direction.allDirections()){
-                    if(rc.canAttack(enemy.location.add(dir)))
-                        rc.attack(enemy.location.add(dir));
-                }
+        if(closestEnemyKing==null)
+            return;
+        for(Direction dir: Direction.cardinalDirections()){
+            MapLocation adj = closestEnemyKing.location.add(dir).add(dir);
+            if(rc.canPlaceRatTrap(adj)){
+                rc.placeRatTrap(adj);
             }
+        }
+        if(rc.canAttack(closestEnemyKing.location)){
+            rc.attack(closestEnemyKing.location);
+        }
+        for(Direction dir: Direction.allDirections()){
+            if(rc.canAttack(closestEnemyKing.location.add(dir)))
+                rc.attack(closestEnemyKing.location.add(dir));
+        }
+        if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location))){
+            rc.move(rc.getLocation().directionTo(closestEnemyKing.location));
         }
     }
 
@@ -224,6 +232,7 @@ public class Attack extends Globals {
                         Vision.turn(best);
                     }
                     if (rc.canThrowRat()) {
+                        lock = rc.getDirection();
                         rc.throwRat();
                     }
                     return true;
@@ -250,6 +259,7 @@ public class Attack extends Globals {
                                 Vision.turn(best);
                             }
                             if (rc.canThrowRat()) {
+                                lock = rc.getDirection();
                                 rc.throwRat();
                             }
                             return true;
@@ -267,6 +277,7 @@ public class Attack extends Globals {
                 Vision.turn(best);
             }
             if (rc.canThrowRat()) {
+                lock = rc.getDirection();
                 rc.throwRat();
             }
         }
@@ -275,25 +286,21 @@ public class Attack extends Globals {
             return;
         }
         prioritizeKing();
-        RobotInfo closest = null;
-        for(RobotInfo info:enemyRobots) {
-            if (closest == null || info.location.distanceSquaredTo(rc.getLocation())<closest.location.distanceSquaredTo(rc.getLocation()))
-                closest = info;
-            if(info.type != UnitType.RAT_KING && rc.canPlaceRatTrap(info.location.add(info.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese()>400) {
-                rc.placeRatTrap(info.location.add(info.location.directionTo(rc.getLocation())));
-                if(rc.canMove(info.location.directionTo(rc.getLocation())))
-                    rc.move(info.location.directionTo(rc.getLocation()));
+        lockIn();
+        if(closestEnemy!=null){
+            if(closestEnemy.type != UnitType.RAT_KING && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese()>400) {
+                rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()));
             }
-        }
-        if(closest!=null){
-            if(rc.canAttack(closest.location))
-                rc.attack(closest.location);
-            if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closest.location)).directionTo(closest.location).equals(rc.getDirection()) ) {
-                if(closest.type != UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(closest.location)<8 &&  rc.canMove(closest.location.directionTo(rc.getLocation())) && closest.direction==closest.location.directionTo(rc.getLocation())){
-                    rc.move(closest.location.directionTo(rc.getLocation()));
+            if(rc.canAttack(closestEnemy.location))
+                rc.attack(closestEnemy.location);
+            if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location).equals(rc.getDirection()) ) {
+                if(closestEnemy.type != UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(closestEnemy.location)<8 &&  rc.canMove(closestEnemy.location.directionTo(rc.getLocation())) && closestEnemy.direction==closestEnemy.location.directionTo(rc.getLocation())){
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()));
                 }
                 if(rc.canTurn())
-                    Vision.turn(rc.getLocation().directionTo(closest.location));
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 
             }
         }

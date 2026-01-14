@@ -11,7 +11,6 @@ public class Baby extends Globals {
 //    public static int privateSym = 0;
     static int lastKnownHP = -1;
     static int noCombat = 0;
-
     public static void run () throws GameActionException {
         if(rc.getRoundNum()==22){
             System.out.println("hi");
@@ -69,6 +68,7 @@ public class Baby extends Globals {
         Symmetry.commSymmetryToNearby();
 
         // squeak to draw cat attention
-        if (rc.canTurn() && enemyRobots.length==0) Vision.turn(Vision.bestTurn());
+        //if (rc.canTurn() && enemyRobots.length==0) Vision.turn(Vision.bestTurn());
+        //Attack.attack(rc);
     }
 }

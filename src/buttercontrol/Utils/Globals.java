@@ -45,6 +45,8 @@ public class Globals {
     public static MapLocation[] kingPos = null;
     public static Message[] newestSqueaks = null;
     public static MapLocation closestKing;
+    public static RobotInfo closestEnemy;
+    public static RobotInfo closestEnemyKing;
     public static int squeaksReadLastRound = 0;
 
     public static int symmetry = 0;
@@ -130,7 +132,18 @@ public class Globals {
                 closest = i;
         }
         closestKing = kingPos[closest];
-
+        closestEnemy=null;
+        closestEnemyKing = null;
+        for(RobotInfo info: enemyRobots){
+            if(info.type == UnitType.RAT_KING){
+                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing.location)){
+                    closestEnemyKing = info;
+                }
+            }
+            if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
+                closestEnemy = info;
+            }
+        }
 
         Vision.startTurn();
 
