@@ -71,7 +71,7 @@ public class Comms extends Globals {
             case NORTHEAST -> 4;
             case NORTHWEST -> 5;
             case SOUTHEAST -> 6;
-            case SOUTHWEST -> 8;
+            case SOUTHWEST -> 7;
             default -> 0;
         };
     }
@@ -90,7 +90,7 @@ public class Comms extends Globals {
     }
     public static void squeakEnemies () throws GameActionException {
         // ignore if no threats (trust anson 1v1 micro)
-        if (enemyRobots.length < 2) return;
+        if (enemyRobots.length < 2 || hasSqueaked) return;
         // evaluate all the threats based off some heuristic
         RobotInfo weakest = null, strongest = null;
         int wScore = 1000000, sScore = 0;
