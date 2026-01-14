@@ -180,7 +180,6 @@ public class Miner extends Globals {
 
                 if (rc.canPickUpCheese(cheese)) {
                     rc.pickUpCheese(cheese);
-                    Vision.pickUpCheese(cheese);
 
                     cheese = null;
 

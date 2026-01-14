@@ -4,16 +4,13 @@ import battlecode.common.*;
 
 class MapKnown {
     boolean isWall, isDirt, hasCheeseMine;
-    int cheeseAmount;
     MapKnown (MapInfo mi) {
         isWall = mi.isWall();
         isDirt = mi.isDirt();
         hasCheeseMine = mi.hasCheeseMine();
-        cheeseAmount = mi.getCheeseAmount();
     }
     MapKnown() {
         isWall = isDirt = hasCheeseMine = false;
-        cheeseAmount = 0;
     }
 }
 
@@ -38,7 +35,6 @@ public class Vision extends Globals {
                 } else {
                     map[x][y].isDirt = mi.isDirt();
                     map[x][y].isWall = mi.isWall();
-                    map[x][y].cheeseAmount = mi.getCheeseAmount();
                     map[x][y].hasCheeseMine = mi.hasCheeseMine();
                 }
             }
@@ -179,13 +175,6 @@ public class Vision extends Globals {
         map[loc.x][loc.y].isDirt = true;
     }
 
-    public static void pickUpCheese (MapLocation loc) {
-        if (map[loc.x][loc.y] == null)
-            map[loc.x][loc.y] = new MapKnown();
-        map[loc.x][loc.y].cheeseAmount = 0;
-
-    }
-
     public static boolean hasSeenLocation(MapLocation loc) {
         return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
     }
@@ -207,10 +196,6 @@ public class Vision extends Globals {
     }
 
     public static boolean isMine (MapLocation loc) { return map[loc.x][loc.y].hasCheeseMine;}
-
-    public static int getCheese (MapLocation loc) {
-        return map[loc.x][loc.y].cheeseAmount;
-    }
 
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
