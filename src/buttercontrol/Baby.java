@@ -49,6 +49,8 @@ public class Baby extends Globals {
             Miner.run();
             if (Miner.returningToKing) hasSqueaked = true;
         } else if (explorer && enemyRobots.length==0) {
+            if (rc.isMovementReady())
+                rc.setIndicatorString("EXPLORE");
             Movement.explore();
         } else {
             Rush.run(spawn);

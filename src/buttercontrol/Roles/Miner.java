@@ -128,6 +128,10 @@ public class Miner extends Globals {
     static int knownSym = 0;
 
     public static void run() throws GameActionException {
+
+        if (cheese != null) {
+            rc.setIndicatorLine(rc.getLocation(), cheese, 0, 255, 0);
+        }
         // return to king
         if (returningToKing) {
             returnToKing(false);

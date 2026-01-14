@@ -166,6 +166,10 @@ public class Attack extends Globals {
         if (rc.canTurn(lock)) Vision.turn(lock);
         if(rc.canMove(lock))
             rc.move(lock);
+
+        // TODO: ANSON IS THIS FINE?
+        if (rc.senseNearbyRobots(-1, opponentTeam).length == 0)
+            lock = null;
     }
     public static void prioritizeKing() throws GameActionException{
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
