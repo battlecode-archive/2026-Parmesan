@@ -3,21 +3,17 @@ package buttercontrol.Utils;
 import battlecode.common.*;
 
 class MapKnown {
-    boolean isPassable, isWall, isDirt, hasCheeseMine;
+    boolean isWall, isDirt, hasCheeseMine;
     int cheeseAmount;
-    TrapType trap;
     MapKnown (MapInfo mi) {
-        isPassable = mi.isPassable();
         isWall = mi.isWall();
         isDirt = mi.isDirt();
         hasCheeseMine = mi.hasCheeseMine();
         cheeseAmount = mi.getCheeseAmount();
-        trap = mi.getTrap();
     }
     MapKnown() {
-        isPassable = isWall = isDirt = hasCheeseMine = false;
+        isWall = isDirt = hasCheeseMine = false;
         cheeseAmount = 0;
-        trap = TrapType.NONE;
     }
 }
 
@@ -42,8 +38,6 @@ public class Vision extends Globals {
                 } else {
                     map[x][y].isDirt = mi.isDirt();
                     map[x][y].isWall = mi.isWall();
-                    map[x][y].isPassable = !map[x][y].isDirt && !map[x][y].isWall;
-                    map[x][y].trap = mi.getTrap();
                     map[x][y].cheeseAmount = mi.getCheeseAmount();
                     map[x][y].hasCheeseMine = mi.hasCheeseMine();
                 }
@@ -173,22 +167,16 @@ public class Vision extends Globals {
         return false;
     }
 
-    public static void placeTrap (MapLocation loc, TrapType trap) throws  GameActionException {
-        map[loc.x][loc.y].trap = trap;
-    }
-
     public static void digDirt (MapLocation loc) throws GameActionException {
         if (map[loc.x][loc.y] == null)
             map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = false;
-        map[loc.x][loc.y].isPassable = !map[loc.x][loc.y].isWall;
     }
 
     public static void placeDirt (MapLocation loc) throws GameActionException {
         if (map[loc.x][loc.y] == null)
             map[loc.x][loc.y] = new MapKnown();
         map[loc.x][loc.y].isDirt = true;
-        map[loc.x][loc.y].isPassable = false;
     }
 
     public static void pickUpCheese (MapLocation loc) {
@@ -203,7 +191,7 @@ public class Vision extends Globals {
     }
 
     public static boolean sensePassability (MapLocation loc) {
-        return map[loc.x][loc.y].isPassable;
+        return !map[loc.x][loc.y].isWall && !map[loc.x][loc.y].isDirt;
     }
 
     public static boolean isDirt (MapLocation loc) {
