@@ -106,9 +106,8 @@ public class King extends Globals {
     }
 
     public static void defendCats() throws GameActionException {
-        MapLocation catLoc = null, catAttack = null;
+        MapLocation catAttack = null;
         int distCat = 1000000;
-        for (RobotInfo robot: rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) catLoc = robot.getLocation();
 
         if (catLoc != null) {
             if (rc.isActionReady()) {

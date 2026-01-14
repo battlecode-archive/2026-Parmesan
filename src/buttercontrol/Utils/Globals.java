@@ -43,6 +43,7 @@ public class Globals {
     public static RobotInfo[] nearbyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static MapLocation[] kingPos = null;
+    public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
@@ -145,9 +146,13 @@ public class Globals {
             }
         }
 
+        catLoc = null;
+        for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL))
+            catLoc = ri.location;
+
+
+
         Vision.startTurn();
-
-
 
 
     }

@@ -312,12 +312,8 @@ public class Attack extends Globals {
 
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
-            for (RobotInfo nearbyRobot:nearbyRobots) if (nearbyRobot.getTeam() == Team.NEUTRAL) {
-                if (rc.canAttack(nearbyRobot.location)) {
-                    rc.attack(nearbyRobot.location);
-                    break;
-                }
-            }
+            if (rc.canAttack(catLoc))
+                rc.attack(catLoc);
         } else {
             for (RobotInfo nearbyRobot : enemyRobots) {
                 if (nearbyRobot.getType() == type) {

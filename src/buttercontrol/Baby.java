@@ -31,13 +31,6 @@ public class Baby extends Globals {
         } else {
             noCombat ++;
         }
-        MapLocation catLoc = null;
-        for (RobotInfo ri : rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, Team.NEUTRAL)) {
-            if (rc.getLocation().isWithinDistanceSquared(ri.location, ri.getType().visionConeRadiusSquared, ri.getDirection(), ri.getType().visionConeAngle)) {
-                catLoc = ri.location;
-                break;
-            }
-        }
 
         // check for emergency mode
         if (rc.readSharedArray(60) > 0 && rc.canBecomeRatKing()) {

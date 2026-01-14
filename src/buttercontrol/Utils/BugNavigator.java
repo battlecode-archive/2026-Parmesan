@@ -159,7 +159,7 @@ public class BugNavigator extends Globals {
         return (char) ((((myLocation.x << 6) | myLocation.y) << 4) | (direction.ordinal() << 1) | rotation);
     }
 
-    private static int distance1d(MapLocation a, MapLocation b) {
+    public static int distance1d(MapLocation a, MapLocation b) {
         return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
     }
 
@@ -177,7 +177,6 @@ public class BugNavigator extends Globals {
         if (rc.canMove(direction)) {
             if (canTurn && rc.canTurn()) {
                 buttercontrol.Utils.Vision.turn(direction);
-                Vision.lookAround();
             }
             rc.move(direction);
             Vision.lookAround();

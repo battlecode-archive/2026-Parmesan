@@ -59,7 +59,10 @@ public class Navigator extends Globals {
         }
 
         if (roundsSinceMovingCloserToTarget < 3) {
-            Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
+            Direction bellmanFordDirection =
+                    catLoc == null ?
+                            BellmanFordNavigator.getBestDirection(target) :
+                            BellmanFordNavigatorCat.getBestDirection(target);
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
