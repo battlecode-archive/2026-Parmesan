@@ -187,6 +187,42 @@ public class Globals {
         return new MapLocation(ml.x < mapWidth ? (ml.x >= 0 ? ml.x : 0) : mapWidth-1, ml.y < mapHeight ? (ml.y >= 0 ? ml.y : 0) : mapHeight-1);
     }
 
+    public static boolean isWithinVision (MapLocation robotLocation, Direction robotDirection, MapLocation location, int visionRadiusSquared) {
+        if (visionRadiusSquared != -1 && visionRadiusSquared < robotLocation.distanceSquaredTo(location))
+            return false;
+        location = new MapLocation(location.x- robotLocation.x, location.y- robotLocation.y);
+        if (robotDirection.getDirectionOrderNum() <= 4) {
+            if (robotDirection.getDirectionOrderNum() <= 2) {
+                if (robotDirection.getDirectionOrderNum() == 1) {
+                    // WEST
+                    return location.x <= location.y && location.y <= -location.x;
+                }
+                // NORTHWEST
+                return location.x <= 0 && location.y >= 0;
+            }
+            if (robotDirection.getDirectionOrderNum() == 3) {
+                // NORTH
+                return -location.y <= location.x && location.x <= location.y;
+            }
+            // NORTHEAST
+            return location.x >= 0 && location.y >= 0;
+        }
+        if (robotDirection.getDirectionOrderNum() <= 6) {
+            if (robotDirection.getDirectionOrderNum() == 5) {
+                // EAST
+                return -location.x <= location.y && location.y <= location.x;
+            }
+            // SOUTHEAST
+            return location.x >= 0 && location.y <= 0;
+        }
+        if (robotDirection.getDirectionOrderNum() == 7) {
+            // SOUTH
+            return location.y <= location.x && location.x <= -location.y;
+        }
+        // SOUTHWEST
+        return location.x <= 0 && location.y <= 0;
+    }
+
     public static MapLocation mapLocationAddNoise(MapLocation ml, int maxDist) {
         ml = ml.translate(rng.nextInt() % maxDist, rng.nextInt() % maxDist);
         return closestOnMap(ml);
