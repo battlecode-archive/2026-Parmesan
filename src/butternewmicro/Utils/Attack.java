@@ -24,7 +24,7 @@ public class Attack extends Globals {
 
     public static Direction newBestThrowingDirection(RobotInfo enemy) throws GameActionException {
         Direction best = null;
-        int score = 20;
+        int score = 15;
         System.out.println("kidnapped");
         for(Direction dir: Direction.allDirections()){
             if(dir == Direction.CENTER)
@@ -44,12 +44,12 @@ public class Attack extends Globals {
                 MapInfo info = rc.senseMapInfo(x);
                 if (!info.isPassable()) {
                     if (info.isWall()) {
-                        if (score <= min(enemy.health,(28-i*4))) {
+                        if (i!=0 && score <= min(enemy.health,(28-i*4))) {
                             score = min(enemy.health,(28-i*4));
                             best = dir;
                         }
                     } else if (info.isDirt()) {
-                        if (score <= min(enemy.health,(28-i*4))) {
+                        if (i!=0 && score <= min(enemy.health,(28-i*4))) {
                             score = min(enemy.health,(28-i*4));
                             best = dir;
                         }
@@ -57,13 +57,13 @@ public class Attack extends Globals {
                     break;
                 }else if(rc.isLocationOccupied(x)){
                     RobotInfo bot = rc.senseRobotAtLocation(x);
-                    if (bot.team == rc.getTeam() && score <= min(enemy.health,28-i*4) - min(bot.health,28-i*4)) {
+                    if (i!=0 && bot.team == rc.getTeam() && score <= min(enemy.health,28-i*4) - min(bot.health,28-i*4)) {
                         score = min(enemy.health,28-i*4) - min(bot.health,28-i*4);
                         best = dir;
-                    } else if (bot.team == rc.getTeam().opponent() && score <= min(enemy.health,28-i*4) + min(bot.health,28-i*4)) {
+                    } else if (i!=0 && bot.team == rc.getTeam().opponent() && score <= min(enemy.health,28-i*4) + min(bot.health,28-i*4)) {
                         score = min(enemy.health,28-i*4) + min(bot.health,28-i*4);
                         best = dir;
-                    }else if(bot.team==Team.NEUTRAL && score <= enemy.health) {
+                    }else if(i!=0 && bot.team==Team.NEUTRAL && score <= enemy.health) {
                         score = enemy.health;
                         best = dir;
                     }
@@ -81,7 +81,7 @@ public class Attack extends Globals {
         MapLocation x = pos;
         for(int i = 0; i<8; i++) {
             x = x.add(dir);
-            if(!rc.onTheMap(x)){
+            if(i!=0 && !rc.onTheMap(x)){
                 return 46-i*4;
             }
             if (!rc.canSenseLocation(x))
@@ -93,11 +93,11 @@ public class Attack extends Globals {
                 return 0;
             }else if(rc.isLocationOccupied(x)){
                 RobotInfo bot = rc.senseRobotAtLocation(x);
-                if (bot.team == rc.getTeam()) {
+                if (i!=0 && bot.team == rc.getTeam()) {
                     return min(enemy.health,46-i*4) - min(bot.health,46-i*4);
-                } else if (bot.team == rc.getTeam().opponent()) {
+                } else if (i!=0 && bot.team == rc.getTeam().opponent()) {
                     return min(enemy.health,46-i*4) + min(bot.health,46-i*4);
-                }else if(bot.team==Team.NEUTRAL ) {
+                }else if(i!=0 && bot.team==Team.NEUTRAL ) {
                     return enemy.health;
                 }
             }
@@ -207,8 +207,10 @@ public class Attack extends Globals {
             score -= 100;
         if(rc.canThrowRat())
             score += throwDamage(pos,dir,rc.getCarrying());
+        if(canPickUp(pos,closestEnemy))
+            score += 100;
         int denemy = pos.distanceSquaredTo(closestEnemy.location);
-        score+=denemy-8;
+        score-=abs(denemy-8);
         if(closestAlly!=null) {
             int dally = pos.distanceSquaredTo(closestAlly.location);
 
@@ -224,7 +226,7 @@ public class Attack extends Globals {
 
 
     public static void attack(RobotController rc) throws GameActionException {
-        if(enemyRobots.length==0 && threats.length==0)
+        if(closestEnemy==null||closestEnemy.location.distanceSquaredTo(rc.getLocation())>15)
             return;
         for(int i = 0; i<enemyRobots.length; i++){
             RobotInfo enemy = enemyRobots[i];
@@ -313,8 +315,8 @@ public class Attack extends Globals {
                 rc.throwRat();
             }
         }
-        if(rc.canPlaceRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())))){
-            rc.placeRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())));
+        if(rc.canPlaceRatTrap(closestEnemy.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())))){
+            rc.placeRatTrap(closestEnemy.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())));
         }
         if(rc.canAttack(closestEnemy.location))
             rc.attack(closestEnemy.location);
