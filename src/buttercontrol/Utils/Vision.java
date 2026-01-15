@@ -1,6 +1,5 @@
 package buttercontrol.Utils;
 
-import buttercontrol.Utils.*;
 import battlecode.common.*;
 
 public class Vision extends Globals {
