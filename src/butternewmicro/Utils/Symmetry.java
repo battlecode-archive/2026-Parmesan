@@ -1,9 +1,7 @@
-package microtester.Utils;
+package butternewmicro.Utils;
 
-import battlecode.common.GameActionException;
-import battlecode.common.MapInfo;
-import battlecode.common.MapLocation;
-import battlecode.common.Message;
+import battlecode.common.*;
+import butternewmicro.Utils.*;
 
 public class Symmetry extends Globals {
 

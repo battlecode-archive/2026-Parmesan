@@ -1,7 +1,6 @@
-package microtester.Utils;
-
+package butternewmicro.Utils;
+import butternewmicro.Utils.*;
 import battlecode.common.*;
-import microtester.Utils.*;
 
 public class Vision extends Globals {
     public static int[][] lastSeen;

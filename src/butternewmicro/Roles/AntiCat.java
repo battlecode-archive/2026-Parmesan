@@ -1,9 +1,9 @@
-package microtester1.Roles;
+package butternewmicro.Roles;
 
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import microtester1.Utils.*;
+import butternewmicro.Utils.*;
 
 public class AntiCat extends Globals {
     public static int lastTime = -1, inARow = 0;

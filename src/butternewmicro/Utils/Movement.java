@@ -1,4 +1,4 @@
-package microtester1.Utils;
+package butternewmicro.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;

@@ -1,4 +1,4 @@
-package microtester.Utils;
+package butternewmicro.Utils;
 
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;

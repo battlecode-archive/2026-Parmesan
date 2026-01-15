@@ -1,11 +1,12 @@
-package microtester;
+package butternewmicro;
 
 import battlecode.common.*;
-import microtester.Roles.Rush;
-import microtester.Utils.Attack;
-import microtester.Utils.Comms;
-import microtester.Utils.Globals;
-import microtester.Utils.Symmetry;
+import butternewmicro.Utils.Comms;
+import butternewmicro.Utils.Globals;
+import butternewmicro.Roles.Rush;
+import butternewmicro.Utils.Attack;
+import butternewmicro.Utils.Symmetry;
+import scala.Unit;
 
 public class King extends Globals {
 
@@ -60,7 +61,7 @@ public class King extends Globals {
     }
 
     public static void spawnIf() throws GameActionException {
-        if (rc.getRoundNum()<25 && (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10))) {
+        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10)) {
             if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
                 spawn();
         }

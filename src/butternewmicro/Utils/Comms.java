@@ -1,9 +1,15 @@
-package microtester.Utils;
+package butternewmicro.Utils;
 
-import battlecode.common.*;
-import buttercontrol.Utils.*;
+import butternewmicro.Utils.Globals;
+import battlecode.common.GameActionException;
+import battlecode.common.MapLocation;
+import battlecode.common.UnitType;
+import battlecode.common.RobotInfo;
+import battlecode.common.Direction;
+import battlecode.common.Message;
 
 import static battlecode.common.Direction.EAST;
+
 
 public class Comms extends Globals {
 

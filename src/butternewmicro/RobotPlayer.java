@@ -1,10 +1,15 @@
-package microtester;
+package butternewmicro;
 
+import butternewmicro.Baby;
+import butternewmicro.King;
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
-import microtester.Utils.Globals;
+import butternewmicro.Utils.Comms;
+import butternewmicro.Utils.Globals;
+import butternewmicro.Utils.Movement;
+import butternewmicro.Utils.Vision;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

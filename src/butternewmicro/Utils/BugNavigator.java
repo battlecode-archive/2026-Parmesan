@@ -1,4 +1,4 @@
-package microtester1.Utils;
+package butternewmicro.Utils;
 
 
 import battlecode.common.Direction;
@@ -13,7 +13,7 @@ public class BugNavigator extends Globals {
 
     private static boolean obstacleOnRight;
     private static MapLocation currentObstacle;
-    private static FastSet visitedStates;
+    private static butternewmicro.Utils.FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
@@ -53,7 +53,7 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
         }
 
-        if (currentObstacle != null && Vision.hasSeenLocation(currentObstacle) && Vision.sensePassability(currentObstacle)) {
+        if (currentObstacle != null && butternewmicro.Utils.Vision.hasSeenLocation(currentObstacle) && butternewmicro.Utils.Vision.sensePassability(currentObstacle)) {
             reset();
         }
 
@@ -90,7 +90,7 @@ public class BugNavigator extends Globals {
         Direction left = forward.rotateLeft();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(left);
-            if (Vision.hasSeenLocation(location) && Vision.sensePassability(location)) {
+            if (butternewmicro.Utils.Vision.hasSeenLocation(location) && butternewmicro.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -100,7 +100,7 @@ public class BugNavigator extends Globals {
         Direction right = forward.rotateRight();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(right);
-            if (Vision.hasSeenLocation(location) && Vision.sensePassability(location)) {
+            if (butternewmicro.Utils.Vision.hasSeenLocation(location) && butternewmicro.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -145,7 +145,7 @@ public class BugNavigator extends Globals {
                 return;
             }
 
-            if (Vision.hasSeenLocation(location) && !Vision.sensePassability(location)) {
+            if (butternewmicro.Utils.Vision.hasSeenLocation(location) && !butternewmicro.Utils.Vision.sensePassability(location)) {
                 currentObstacle = location;
             }
         }

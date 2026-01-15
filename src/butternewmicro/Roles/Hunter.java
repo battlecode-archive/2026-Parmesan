@@ -1,7 +1,7 @@
-package microtester.Roles;
+package butternewmicro.Roles;
 
 import battlecode.common.*;
-import microtester.Utils.*;
+import butternewmicro.Utils.*;
 
 public class Hunter extends Globals {
     // Cat attacking micro

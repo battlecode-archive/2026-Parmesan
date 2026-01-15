@@ -1,4 +1,4 @@
-package microtester.Utils;
+package butternewmicro.Utils;
 
 import battlecode.common.*;
 
@@ -48,6 +48,7 @@ public class Globals {
     public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
+    public static RobotInfo closestAlly;
     public static RobotInfo closestEnemyKing;
     public static int squeaksReadLastRound = 0;
     public static MapLocation locationLastRound = null;
@@ -64,7 +65,7 @@ public class Globals {
     public static int myId;
     public static Team myTeam;
     public static Team opponentTeam;
-
+    public static Threat[] threats;
     public static Direction[] allDirections = Direction.values();
     public static Direction[] adjacentDirections = {
             Direction.NORTH,
@@ -115,7 +116,7 @@ public class Globals {
 
         Comms.startTurn();
 
-//        alliesThrown = Comms.getAlliesThrown();
+        //alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
@@ -132,7 +133,7 @@ public class Globals {
             newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
 
         hasSqueaked = false;
-
+        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -152,6 +153,16 @@ public class Globals {
                 closestEnemy = info;
             }
         }
+        for(Threat t: Comms.readThreats()){
+            if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
+                closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
+            }
+        }
+
+        closestAlly = null;
+        for(RobotInfo ri: rc.senseNearbyRobots(-1, myTeam))
+            if (closestAlly == null || rc.getLocation().distanceSquaredTo(ri.location) < rc.getLocation().distanceSquaredTo(closestAlly.location))
+                closestAlly = ri;
 
         catLoc = null;
         for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL))
@@ -161,6 +172,11 @@ public class Globals {
 
         Vision.startTurn();
 
+        /*
+        if (rc.isBeingThrown() || rc.isBeingCarried())
+            Comms.beingThrown();
+
+         */
 
     }
 

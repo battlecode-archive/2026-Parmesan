@@ -1,7 +1,7 @@
-package microtester1.Roles;
+package butternewmicro.Roles;
 
 import battlecode.common.*;
-import microtester1.Utils.*;
+import butternewmicro.Utils.*;
 
 public class Miner extends Globals {
 

@@ -1,7 +1,9 @@
-package microtester1.Utils;
+package butternewmicro.Utils;
 
+import butternewmicro.Utils.Globals;
+import butternewmicro.Utils.Vision;
+import butternewmicro.Roles.Rush;
 import battlecode.common.*;
-import microtester1.Roles.Rush;
 
 import static java.lang.Math.abs;
 import static java.lang.Math.min;
@@ -207,8 +209,11 @@ public class Attack extends Globals {
             score += throwDamage(pos,dir,rc.getCarrying());
         int denemy = pos.distanceSquaredTo(closestEnemy.location);
         score+=denemy-8;
-        int dally = pos.distanceSquaredTo(closestAlly.location);
-        score-=abs(dally-6);
+        if(closestAlly!=null) {
+            int dally = pos.distanceSquaredTo(closestAlly.location);
+
+            score -= abs(dally - 6);
+        }
         if(Vision.isDangerous(pos))
             score -= 50;
         return score;
@@ -301,10 +306,12 @@ public class Attack extends Globals {
             if(rc.canCarryRat(enemy.location))
                 rc.carryRat(enemy.location);
         }
-        Direction thr = newBestThrowingDirection(rc.getCarrying());
-        if(thr!=null && rc.canTurn(thr) && rc.canThrowRat()){
-            rc.turn(thr);
-            rc.throwRat();
+        if(rc.canThrowRat()) {
+            Direction thr = newBestThrowingDirection(rc.getCarrying());
+            if (thr != null && rc.canTurn(thr)) {
+                rc.turn(thr);
+                rc.throwRat();
+            }
         }
         if(rc.canPlaceRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())))){
             rc.placeRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())));

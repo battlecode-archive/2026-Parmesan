@@ -1,12 +1,8 @@
-package microtester1;
+package butternewmicro;
 
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
-import microtester1.Roles.AntiCat;
-import microtester1.Roles.Hunter;
-import microtester1.Roles.Miner;
-import microtester1.Roles.Rush;
-import microtester1.Utils.*;
+import battlecode.common.*;
+import butternewmicro.Roles.*;
+import butternewmicro.Utils.*;
 
 public class Baby extends Globals {
 
@@ -42,8 +38,22 @@ public class Baby extends Globals {
         if (noCombat > pacifistRounds) {
             explorer = true;
         }
+
         Attack.attack(rc);
-        Rush.run(spawn);
+        if (false && Hunter.run()) {
+            // also do nothing
+        } else if (catLoc != null && AntiCat.run(catLoc)) {
+            // lmao do nothing here
+        } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
+            Miner.run();
+            if (Miner.returningToKing) hasSqueaked = true;
+        } else if (explorer && enemyRobots.length==0) {
+            if (rc.isMovementReady())
+                rc.setIndicatorString("EXPLORE");
+            Movement.explore();
+        } else {
+            Rush.run(spawn);
+        }
 
         // Inform nearby allies of enemy information
         Comms.squeakEnemies();
