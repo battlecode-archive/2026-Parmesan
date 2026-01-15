@@ -300,7 +300,7 @@ public class Attack extends Globals {
             rc.move(bestMove);
         }
         if(rc.canTurn(bestdir))
-            rc.turn(bestdir);
+            Vision.turn(bestdir);
         for(int i = 0; i<nearbyRobots.length; i++){
             RobotInfo enemy = nearbyRobots[i];
             if(rc.canCarryRat(enemy.location))
@@ -309,7 +309,7 @@ public class Attack extends Globals {
         if(rc.canThrowRat()) {
             Direction thr = newBestThrowingDirection(rc.getCarrying());
             if (thr != null && rc.canTurn(thr)) {
-                rc.turn(thr);
+                Vision.turn(thr);
                 rc.throwRat();
             }
         }
