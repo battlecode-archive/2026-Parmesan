@@ -185,8 +185,10 @@ public class King extends Globals {
             Comms.alertHunters(worstCat);
             System.out.println("Everyone go kill cat id " + worstCat.getID());
         } else if (roundsSince > 20) {
-            System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
-            rc.writeSharedArray(62, 0);
+            if (rc.readSharedArray(62) > 0) {
+                rc.writeSharedArray(62, 0);
+                System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
+            }
         }
         MapLocation catAttack = null;
         int distCat = 1000000;

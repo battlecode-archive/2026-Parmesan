@@ -60,6 +60,7 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
+
     public static Direction bestThrowingDirection() throws GameActionException {
         Direction best = null;
         int bestDis = Integer.MAX_VALUE;
@@ -187,6 +188,7 @@ public class Attack extends Globals {
                 }
             }
         }
+
         if(closestEnemyKing==null)
             return;
         for(Direction dir: Direction.cardinalDirections()){
@@ -289,10 +291,9 @@ public class Attack extends Globals {
             //can move
             return;
         }
-        prioritizeKing();
         lockIn();
         if(closestEnemy!=null){
-            if(closestEnemy.type != UnitType.RAT_KING && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese() > useTrapCheeseThreshold) {
+            if(rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese() > useTrapCheeseThreshold) {
                 rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                 if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
@@ -316,8 +317,11 @@ public class Attack extends Globals {
 
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
-            if (rc.canAttack(catLoc))
-                rc.attack(catLoc);
+            for (RobotInfo nearbyRobot : nearbyRobots) if (nearbyRobot.getType() == UnitType.CAT) {
+                Direction dir = rc.getLocation().directionTo(nearbyRobot.getLocation());
+                MapLocation attempt = rc.getLocation().add(dir);
+                if (rc.canSenseRobotAtLocation(attempt) && rc.canAttack(attempt)) rc.attack(attempt);
+            }
         } else {
             for (RobotInfo nearbyRobot : enemyRobots) {
                 if (nearbyRobot.getType() == type) {

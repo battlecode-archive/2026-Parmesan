@@ -95,12 +95,12 @@ public class Rush extends Globals {
         if (mode == 2) {
             // very urgent
             if (!kingFound) {
-                Navigator.moveTo(kingPos[0], false);
+                Navigator.moveTo(kingPos[0], true);
             }
         } else if (mode == 1) {
             // see which one is closer
             if (rc.getLocation().distanceSquaredTo(rush) > rc.getLocation().distanceSquaredTo(kingPos[0])) {
-                Navigator.moveTo(kingPos[0], false);
+                Navigator.moveTo(kingPos[0], true);
             }
         }
 
@@ -164,7 +164,7 @@ public class Rush extends Globals {
         }
         // no need to return, should be suicidal
         if (rush != null) {
-            if (kingFound) Navigator.moveTo(rush, false);
+            if (kingFound) Navigator.moveTo(rush, true);
             else if (approx != null) Navigator.moveTo(closestOnMap(approx), true);
             else {
                 Navigator.moveTo(rush, true);

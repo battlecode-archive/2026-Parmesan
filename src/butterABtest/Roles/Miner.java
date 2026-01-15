@@ -97,7 +97,13 @@ public class Miner extends Globals {
         }
         rc.setIndicatorString("miner: returning to king");
         if (rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
-            if (rc.canTurn()) rc.turn(rc.getLocation().directionTo(closestKing));
+            Direction dir = rc.getLocation().directionTo(closestKing);
+            if (rc.canTransferCheese(closestKing, rc.getRawCheese())){
+                rc.transferCheese(closestKing, rc.getRawCheese());
+                if (rc.canTurn()) Vision.turn(dir.opposite());
+                return;
+            }
+            if (rc.canTurn()) Vision.turn(dir);
             if (rc.canTransferCheese(closestKing, rc.getRawCheese()))
                 rc.transferCheese(closestKing, rc.getRawCheese());
             return;

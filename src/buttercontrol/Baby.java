@@ -7,7 +7,8 @@ import buttercontrol.Utils.*;
 public class Baby extends Globals {
 
     static MapLocation spawn = null;
-    static boolean explorer = false;
+    public static boolean explorer = false;
+    static boolean pacifist = false;
 //    public static int privateSym = 0;
     static int lastKnownHP = -1;
     static int noCombat = 0;
@@ -21,6 +22,15 @@ public class Baby extends Globals {
                 explorer = true;
             }
         }
+
+        // disintegration to disarm opponent
+        if (rc.isBeingCarried()) {
+            if (rc.getHealth() <= disintegrationHP) {
+                rc.disintegrate();
+                return;
+            }
+        }
+
         // update last known damage
         if (rc.getHealth() < lastKnownHP) {
             lastKnownHP = rc.getHealth();
@@ -36,7 +46,9 @@ public class Baby extends Globals {
         }
 
         if (noCombat > pacifistRounds) {
-            explorer = true;
+            pacifist = true;
+        } else {
+            pacifist = false;
         }
 
         Attack.attack(rc);
@@ -47,7 +59,7 @@ public class Baby extends Globals {
         } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
             Miner.run();
             if (Miner.returningToKing) hasSqueaked = true;
-        } else if (explorer && enemyRobots.length==0) {
+        } else if ((pacifist || explorer) && enemyRobots.length==0) {
             if (rc.isMovementReady())
                 rc.setIndicatorString("EXPLORE");
             Movement.explore();

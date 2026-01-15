@@ -6,6 +6,7 @@ import butterABtest.Utils.Globals;
 import butterABtest.Roles.Rush;
 import butterABtest.Utils.Attack;
 import butterABtest.Utils.Symmetry;
+import scala.Unit;
 
 public class King extends Globals {
 
@@ -145,7 +146,48 @@ public class King extends Globals {
             rc.move(dir);
     }
 
+    public static int[] catID = new int[20];
+    public static int[] lastSense = new int[20];
+
     public static void defendCats() throws GameActionException {
+        // If a cat repeatedly bothers us
+        int period = 2005;
+        RobotInfo worstCat = null;
+        for (RobotInfo bot:nearbyRobots) if (rc.getRoundNum()%4 == 0 && bot.getType() == UnitType.CAT) {
+            boolean newCat = true;
+            for (int i = 0; i < 20; i ++) if (catID[i] == bot.getID()){
+                newCat = false;
+                int diff = rc.getRoundNum() - lastSense[i];
+                lastSense[i] = rc.getRoundNum();
+                if (diff < period) {
+                    period = diff;
+                    worstCat = bot;
+                }
+                break;
+            }
+            if (newCat) {
+                for (int i = 0; i < 20; i ++) if (catID[i] == 0) {
+                    catID[i] = bot.getID();
+                    lastSense[i] = rc.getRoundNum();
+                    break;
+                }
+            }
+        }
+        int currentTarget = rc.readSharedArray(62);
+        // check when the current target was last seen
+        int roundsSince = 200;
+        for (int i = 0; i < 20; i ++) if (catID[i] == currentTarget) {
+            roundsSince = rc.getRoundNum() - lastSense[i];
+            break;
+        }
+        if (period < 20 && roundsSince > 20 && worstCat != null) {
+            // Update with another cat to hunt
+            Comms.alertHunters(worstCat);
+            System.out.println("Everyone go kill cat id " + worstCat.getID());
+        } else if (roundsSince > 20) {
+            System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
+            rc.writeSharedArray(62, 0);
+        }
         MapLocation catAttack = null;
         int distCat = 1000000;
 

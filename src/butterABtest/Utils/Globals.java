@@ -1,9 +1,9 @@
 package butterABtest.Utils;
 
-import butterABtest.Utils.Comms;
 import battlecode.common.*;
 
 import java.util.Random;
+import butterABtest.Utils.AdditionalClasses.*;
 
 public class Globals {
     public static RobotController rc;
@@ -46,10 +46,12 @@ public class Globals {
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
+    public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
     public static RobotInfo closestEnemyKing;
     public static int squeaksReadLastRound = 0;
+    public static MapLocation locationLastRound = null;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
@@ -60,10 +62,11 @@ public class Globals {
     public static int mapHeight;
     public static int spawnRound;
 
+    public static int internalRoundNum;
     public static int myId;
     public static Team myTeam;
     public static Team opponentTeam;
-
+    public static Threat[] threats;
     public static Direction[] allDirections = Direction.values();
     public static Direction[] adjacentDirections = {
             Direction.NORTH,
@@ -84,11 +87,14 @@ public class Globals {
 
         spawnRound = rc.getRoundNum();
 
+        internalRoundNum = rc.getRoundNum() - 1;
         myId = rc.getID();
         myTeam = rc.getTeam();
         opponentTeam = myTeam.opponent();
 
         kingPos = new MapLocation[5];
+
+        newestSqueaks = new Message[0];
 
         cantMove = false;
         cantTurn = false;
@@ -112,7 +118,7 @@ public class Globals {
 
         Comms.startTurn();
 
-
+        //alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
@@ -121,15 +127,25 @@ public class Globals {
         lastRound = rc.readSqueaks(rc.getRoundNum()-1);
         thisRound = rc.readSqueaks(rc.getRoundNum());
 
-        newestSqueaks = new Message[lastRound.length-squeaksReadLastRound+thisRound.length];
+        internalRoundNum += 1;
 
-        for (int i = squeaksReadLastRound; i < lastRound.length; i++)
-            newestSqueaks[i-squeaksReadLastRound] = lastRound[i];
-        for (int i = 0; i < thisRound.length; i++)
-            newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
+        if (rc.getRoundNum() != internalRoundNum) {
+            // oh no
+            newestSqueaks = new Message[thisRound.length];
+            for (int i = 0; i < thisRound.length; i++) newestSqueaks[i] = thisRound[i];
+            internalRoundNum = rc.getRoundNum();
+            System.out.println("bytecode limit exceeeeeeeeded :(");
+        } else {
+            newestSqueaks = new Message[lastRound.length - squeaksReadLastRound + thisRound.length];
+
+            for (int i = squeaksReadLastRound; i < lastRound.length; i++)
+                newestSqueaks[i - squeaksReadLastRound] = lastRound[i];
+            for (int i = 0; i < thisRound.length; i++)
+                newestSqueaks[i + lastRound.length - squeaksReadLastRound] = thisRound[i];
+        }
 
         hasSqueaked = false;
-
+        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -149,6 +165,11 @@ public class Globals {
                 closestEnemy = info;
             }
         }
+        for(Threat t: Comms.readThreats()){
+            if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
+                closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
+            }
+        }
 
         catLoc = null;
         for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL))
@@ -158,12 +179,19 @@ public class Globals {
 
         Vision.startTurn();
 
+        /*
+        if (rc.isBeingThrown() || rc.isBeingCarried())
+            Comms.beingThrown();
+
+         */
 
     }
 
-    public static void endTurn () {
+    public static void endTurn () throws GameActionException {
         // TODO: OPTIMISE THIS
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
+        locationLastRound = rc.getLocation();
+        Vision.endTurn();
     }
 
     public static void debugBytecode(String tag, int interval) {
@@ -252,4 +280,7 @@ public class Globals {
 
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
+
+
+
 }
