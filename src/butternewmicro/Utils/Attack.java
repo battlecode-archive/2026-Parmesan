@@ -24,7 +24,7 @@ public class Attack extends Globals {
 
     public static Direction newBestThrowingDirection(RobotInfo enemy) throws GameActionException {
         Direction best = null;
-        int score = 20;
+        int score = 15;
         System.out.println("kidnapped");
         for(Direction dir: Direction.allDirections()){
             if(dir == Direction.CENTER)
