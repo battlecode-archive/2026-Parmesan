@@ -1,7 +1,7 @@
 package microtester.Utils;
 
 import battlecode.common.*;
-import buttercontrol.Utils.Thrown;
+import buttercontrol.Utils.*;
 
 import static battlecode.common.Direction.EAST;
 
