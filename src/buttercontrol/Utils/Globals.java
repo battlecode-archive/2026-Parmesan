@@ -170,6 +170,8 @@ public class Globals {
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
         locationLastRound = rc.getLocation();
         Vision.endTurn();
+        if (rc.isBeingThrown() || rc.isBeingCarried())
+            Comms.beingThrown();
     }
 
     public static void debugBytecode(String tag, int interval) {
