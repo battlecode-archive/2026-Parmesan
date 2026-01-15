@@ -1,6 +1,6 @@
 package buttercontrol.Utils;
 
-import buttercontrol.Utils.Comms;
+import buttercontrol.Utils.*;
 import battlecode.common.*;
 
 import java.util.Random;
