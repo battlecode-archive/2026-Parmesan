@@ -207,8 +207,10 @@ public class Attack extends Globals {
             score -= 100;
         if(rc.canThrowRat())
             score += throwDamage(pos,dir,rc.getCarrying());
+        if(canPickUp(pos,closestEnemy))
+            score += 100;
         int denemy = pos.distanceSquaredTo(closestEnemy.location);
-        score+=denemy-8;
+        score-=abs(denemy-8);
         if(closestAlly!=null) {
             int dally = pos.distanceSquaredTo(closestAlly.location);
 
@@ -313,8 +315,8 @@ public class Attack extends Globals {
                 rc.throwRat();
             }
         }
-        if(rc.canPlaceRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())))){
-            rc.placeRatTrap(rc.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())));
+        if(rc.canPlaceRatTrap(closestEnemy.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())))){
+            rc.placeRatTrap(closestEnemy.getLocation().add(closestEnemy.location.directionTo(rc.getLocation())));
         }
         if(rc.canAttack(closestEnemy.location))
             rc.attack(closestEnemy.location);
