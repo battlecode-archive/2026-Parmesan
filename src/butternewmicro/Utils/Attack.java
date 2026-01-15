@@ -226,7 +226,7 @@ public class Attack extends Globals {
 
 
     public static void attack(RobotController rc) throws GameActionException {
-        if(closestEnemy.location.distanceSquaredTo(rc.getLocation())>15)
+        if(closestEnemy==null||closestEnemy.location.distanceSquaredTo(rc.getLocation())>15)
             return;
         for(int i = 0; i<enemyRobots.length; i++){
             RobotInfo enemy = enemyRobots[i];
