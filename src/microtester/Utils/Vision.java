@@ -107,6 +107,7 @@ public class Vision extends Globals {
     public static void startTurn () throws GameActionException {
         if (rc.getType() == UnitType.BABY_RAT)
             lookAround();
+        /*
         // TODO: optimise by detecting canDig nearby or canMove nearby
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
@@ -118,9 +119,12 @@ public class Vision extends Globals {
                 isDangerous[loc.x][loc.y] = true;
             }
         }
+
+         */
     }
 
     public static void endTurn () throws GameActionException {
+        /*
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
@@ -131,5 +135,7 @@ public class Vision extends Globals {
                 isDangerous[loc.x][loc.y] = false;
             }
         }
+
+         */
     }
 }
