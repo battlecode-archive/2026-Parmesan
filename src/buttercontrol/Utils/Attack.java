@@ -60,6 +60,7 @@ public class Attack extends Globals {
         Direction d2 = enemy.direction;
         return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
+
     public static Direction bestThrowingDirection() throws GameActionException {
         Direction best = null;
         int bestDis = Integer.MAX_VALUE;
@@ -187,6 +188,7 @@ public class Attack extends Globals {
                 }
             }
         }
+
         if(closestEnemyKing==null)
             return;
         for(Direction dir: Direction.cardinalDirections()){

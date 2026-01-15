@@ -146,7 +146,7 @@ public class Comms extends Globals {
             hasSqueaked = true;
         }
     }
-    Threat[] readThreats () throws GameActionException {
+    public static Threat[] readThreats () throws GameActionException {
         int sz = 0;
         for (Message m:newestSqueaks) if (m.getBytes() <= -1) {
             sz += 2;
