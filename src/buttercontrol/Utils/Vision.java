@@ -4,7 +4,8 @@ import battlecode.common.*;
 
 public class Vision extends Globals {
     public static int[][] lastSeen;
-    static MapKnown[][] map;
+    public static MapKnown[][] map;
+    public static boolean[][] isDangerous;
     public static RobotInfo[] enemies;
     public static MapLocation[] walls;
     public static int numWalls = 0;
@@ -14,7 +15,7 @@ public class Vision extends Globals {
     public static void lookAround () throws GameActionException {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
-            if (lastSeen[x][y] != rc.getRoundNum()&& (map[x][y] == null || !map[x][y].isWall)) {
+            if (lastSeen[x][y] != rc.getRoundNum() && (map[x][y] == null || !map[x][y].isWall)) {
                 lastSeen[x][y] = rc.getRoundNum();
                 if (map[x][y] == null) {
                     map[x][y] = new MapKnown(mi);
@@ -22,8 +23,6 @@ public class Vision extends Globals {
 //                    mines[numMines++] = mi.getMapLocation();
                 } else {
                     map[x][y].isDirt = mi.isDirt();
-                    map[x][y].isWall = mi.isWall();
-                    map[x][y].hasCheeseMine = mi.hasCheeseMine();
                 }
             }
         }
@@ -86,6 +85,10 @@ public class Vision extends Globals {
         return map[loc.x][loc.y].isWall;
     }
 
+    public static boolean isDangerous (MapLocation loc) {
+        return isDangerous[loc.x][loc.y];
+    }
+
     public static boolean isPassableWithDig (MapLocation loc) {
         return !map[loc.x][loc.y].isWall;
     }
@@ -95,6 +98,7 @@ public class Vision extends Globals {
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
+        isDangerous = new boolean[mapWidth][mapHeight];
         walls = new MapLocation[720];
         mines = new MapLocation[144];
     }
@@ -103,5 +107,28 @@ public class Vision extends Globals {
         if (rc.getType() == UnitType.BABY_RAT)
             lookAround();
         // TODO: optimise by detecting canDig nearby or canMove nearby
+        for (Thrown throwns: alliesThrown) {
+            MapLocation loc = throwns.loc.add(throwns.dir);
+            if (hasSeenLocation(loc)) {
+                isDangerous[loc.x][loc.y] = true;
+            }
+            loc = loc.add(throwns.dir);
+            if (hasSeenLocation(loc)) {
+                isDangerous[loc.x][loc.y] = true;
+            }
+        }
+    }
+
+    public static void endTurn () throws GameActionException {
+        for (Thrown throwns: alliesThrown) {
+            MapLocation loc = throwns.loc.add(throwns.dir);
+            if (hasSeenLocation(loc)) {
+                isDangerous[loc.x][loc.y] = false;
+            }
+            loc = loc.add(throwns.dir);
+            if (hasSeenLocation(loc)) {
+                isDangerous[loc.x][loc.y] = false;
+            }
+        }
     }
 }

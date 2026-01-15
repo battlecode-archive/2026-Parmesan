@@ -206,8 +206,10 @@ public class Comms extends Globals {
         for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15)
             sz++;
         Thrown[] ret = new Thrown[sz];
+        sz = 0;
         for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15) {
             // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #ASK DEVS
+            ret[sz++] = new Thrown(rc.getLocation(), rc.getDirection());
         }
         return ret;
     }

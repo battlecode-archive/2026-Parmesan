@@ -164,7 +164,7 @@ public class BugNavigator extends Globals {
     }
 
     private static boolean canMoveWithDig(Direction direction) {
-        return rc.canMove(direction) || rc.canRemoveDirt(rc.adjacentLocation(direction));
+        return (rc.canMove(direction) || rc.canRemoveDirt(rc.adjacentLocation(direction))) && !Vision.isDangerous(rc.adjacentLocation(direction));
     }
 
     private static void moveWithDig(Direction direction, boolean canTurn) throws GameActionException {

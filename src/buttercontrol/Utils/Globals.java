@@ -46,6 +46,7 @@ public class Globals {
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
+    public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
     public static RobotInfo closestEnemyKing;
@@ -91,6 +92,8 @@ public class Globals {
 
         kingPos = new MapLocation[5];
 
+        newestSqueaks = new Message[0];
+
         cantMove = false;
         cantTurn = false;
 
@@ -113,7 +116,7 @@ public class Globals {
 
         Comms.startTurn();
 
-
+        alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
@@ -162,10 +165,11 @@ public class Globals {
 
     }
 
-    public static void endTurn () {
+    public static void endTurn () throws GameActionException {
         // TODO: OPTIMISE THIS
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
         locationLastRound = rc.getLocation();
+        Vision.endTurn();
     }
 
     public static void debugBytecode(String tag, int interval) {
@@ -254,4 +258,7 @@ public class Globals {
 
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
+
+
+
 }

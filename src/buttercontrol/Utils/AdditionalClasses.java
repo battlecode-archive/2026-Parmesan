@@ -29,8 +29,8 @@ class MapKnown {
 }
 
 class Thrown {
-    public static MapLocation loc;
-    public static Direction dir;
+    MapLocation loc;
+    Direction dir;
     Thrown (MapLocation m, Direction d) {
         loc = m;
         dir = d;

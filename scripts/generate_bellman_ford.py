@@ -94,7 +94,7 @@ public class BellmanFordNavigator extends Globals {{
 
         content += f"""
         MapLocation location{id} = rc.adjacentLocation({data['direction_from_previous']});
-        boolean canVisit{id} = rc.canMove({direction(dx, dy)}) || rc.canRemoveDirt(location{id});
+        boolean canVisit{id} = (rc.canMove({direction(dx, dy)}) || rc.canRemoveDirt(location{id})) && !Vision.isDangerous(location{id});
         """.rstrip() + "\n"
 
     inner_ring_ids = [offsets[(dx, dy)]["id"] for dx, dy in offsets_by_distance if distance(dx, dy) <= 2]
