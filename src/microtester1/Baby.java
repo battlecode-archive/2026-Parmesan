@@ -42,7 +42,6 @@ public class Baby extends Globals {
         if (noCombat > pacifistRounds) {
             explorer = true;
         }
-
         Attack.attack(rc);
         Rush.run(spawn);
 
