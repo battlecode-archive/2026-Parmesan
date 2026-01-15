@@ -1,10 +1,14 @@
-package buttercontrol.Utils;
+package microtester.Utils;
 
-import battlecode.common.MapLocation;
+<<<<<<<< HEAD:src/buttercontrol/Utils/Thrown.java
+
+========
+>>>>>>>> origin/main:src/microtester/Utils/AdditionalClasses.java
 import battlecode.common.Direction;
+import battlecode.common.MapInfo;
+import battlecode.common.MapLocation;
 
-
-class Thrown {
+public class Thrown {
     MapLocation loc;
     Direction dir;
     Thrown (MapLocation m, Direction d) {
