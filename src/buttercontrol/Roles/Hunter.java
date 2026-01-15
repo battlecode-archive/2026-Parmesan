@@ -48,8 +48,8 @@ public class Hunter extends Globals {
         if (!override && better > 1) return false;
         if (cat != null && unknownRounds > 0 && rc.getLocation().isWithinDistanceSquared(cat, 4)) {
             Direction dir = rc.getDirection();
-            if (rc.canTurn(dir.rotateLeft().rotateLeft())) rc.turn(dir.rotateLeft().rotateLeft());
-            else if (rc.canTurn(dir.rotateRight().rotateRight())) rc.turn(dir.rotateRight().rotateRight());
+            if (rc.canTurn(dir.rotateLeft().rotateLeft())) Vision.turn(dir.rotateLeft().rotateLeft());
+            else if (rc.canTurn(dir.rotateRight().rotateRight())) Vision.turn(dir.rotateRight().rotateRight());
             unknownRounds += 1;
         }
         // Get at most 4 hunters
