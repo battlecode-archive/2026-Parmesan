@@ -33,7 +33,7 @@ public class Attack extends Globals {
             for(int i = 0; i<8; i++) {
                 x = x.add(dir);
                 if(!rc.onTheMap(x)){
-                    if(score<=(28-i*4)){
+                    if(i!=0 && score<=(28-i*4)){
                         score = 28-i*4;
                         best = dir;
                     }
@@ -88,7 +88,7 @@ public class Attack extends Globals {
                 return 0;
             MapInfo info = rc.senseMapInfo(x);
             if (!info.isPassable()) {
-                if (info.isWall() || info.isDirt())
+                if (i!=0 && (info.isWall() || info.isDirt()))
                     return 46-i*4;
                 return 0;
             }else if(rc.isLocationOccupied(x)){
