@@ -199,7 +199,9 @@ public class Comms extends Globals {
         return new MapLocation(-1, -1);
     }
     public static void beingThrown () {
-        rc.squeak(6 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+        if (!hasSqueaked)
+            rc.squeak(6 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+        hasSqueaked = true;
     }
     public static Thrown[] getAlliesThrown () {
         int sz = 0;
