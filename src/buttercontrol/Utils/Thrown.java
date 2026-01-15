@@ -1,6 +1,9 @@
-package buttercontrol.Utils;
+package microtester.Utils;
 
+<<<<<<<< HEAD:src/buttercontrol/Utils/Thrown.java
 
+========
+>>>>>>>> origin/main:src/microtester/Utils/AdditionalClasses.java
 import battlecode.common.Direction;
 import battlecode.common.MapInfo;
 import battlecode.common.MapLocation;

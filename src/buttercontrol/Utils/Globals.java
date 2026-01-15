@@ -65,7 +65,7 @@ public class Globals {
     public static int myId;
     public static Team myTeam;
     public static Team opponentTeam;
-
+    public static Threat[] threats;
     public static Direction[] allDirections = Direction.values();
     public static Direction[] adjacentDirections = {
             Direction.NORTH,
@@ -133,7 +133,7 @@ public class Globals {
             newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
 
         hasSqueaked = false;
-
+        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -151,6 +151,11 @@ public class Globals {
             }
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = info;
+            }
+        }
+        for(Threat t: Comms.readThreats()){
+            if(t.threat && (closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location))){
+                closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
             }
         }
 
