@@ -116,7 +116,7 @@ public class Globals {
 
         Comms.startTurn();
 
-        alliesThrown = Comms.getAlliesThrown();
+        //alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         nearbyRobots = rc.senseNearbyRobots();
@@ -162,8 +162,11 @@ public class Globals {
 
         Vision.startTurn();
 
+        /*
         if (rc.isBeingThrown() || rc.isBeingCarried())
             Comms.beingThrown();
+
+         */
 
     }
 
