@@ -198,21 +198,30 @@ public class Comms extends Globals {
         }
         return new MapLocation(-1, -1);
     }
-    public static void beingThrown () {
-        if (!hasSqueaked)
-            rc.squeak(6 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+
+    /*
+    public static void beingThrown () throws GameActionException {
+        if (!hasSqueaked){
+            if (rc.isBeingCarried()) {
+                rc.squeak(7 + rc.senseRobotAtLocation(rc.getLocation()).direction.getDirectionOrderNum());
+            } else
+                rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+
+        }
         hasSqueaked = true;
     }
     public static Thrown[] getAlliesThrown () {
         int sz = 0;
-        for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15)
+        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16)
             sz++;
         Thrown[] ret = new Thrown[sz];
         sz = 0;
-        for (Message msg: newestSqueaks) if (7 <= msg.getBytes() && msg.getBytes() < 15) {
-            // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #ASK DEVS
+        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16) {
+            // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #BUG REPORTS
             ret[sz++] = new Thrown(rc.getLocation(), rc.getDirection());
         }
         return ret;
     }
+
+     */
 }
