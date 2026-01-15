@@ -1,6 +1,7 @@
 package buttercontrol.Utils;
 import buttercontrol.Utils.*;
 import battlecode.common.*;
+import buttercontrol.Utils.AdditionalClasses.MapKnown;
 
 public class Vision extends Globals {
     public static int[][] lastSeen;

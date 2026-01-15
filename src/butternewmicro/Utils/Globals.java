@@ -62,6 +62,7 @@ public class Globals {
     public static int mapHeight;
     public static int spawnRound;
 
+    public static int internalRoundNum;
     public static int myId;
     public static Team myTeam;
     public static Team opponentTeam;
@@ -86,6 +87,7 @@ public class Globals {
 
         spawnRound = rc.getRoundNum();
 
+        internalRoundNum = rc.getRoundNum()-1;
         myId = rc.getID();
         myTeam = rc.getTeam();
         opponentTeam = myTeam.opponent();
@@ -125,12 +127,22 @@ public class Globals {
         lastRound = rc.readSqueaks(rc.getRoundNum()-1);
         thisRound = rc.readSqueaks(rc.getRoundNum());
 
-        newestSqueaks = new Message[lastRound.length-squeaksReadLastRound+thisRound.length];
+        internalRoundNum += 1;
 
-        for (int i = squeaksReadLastRound; i < lastRound.length; i++)
-            newestSqueaks[i-squeaksReadLastRound] = lastRound[i];
-        for (int i = 0; i < thisRound.length; i++)
-            newestSqueaks[i+lastRound.length-squeaksReadLastRound] = thisRound[i];
+        if (rc.getRoundNum() != internalRoundNum) {
+            // oh no
+            newestSqueaks = new Message[thisRound.length];
+            for (int i = 0; i < thisRound.length; i++) newestSqueaks[i] = thisRound[i];
+            internalRoundNum = rc.getRoundNum();
+            System.out.println("bytecode limit exceeeeeeeeded :(");
+        } else {
+            newestSqueaks = new Message[lastRound.length - squeaksReadLastRound + thisRound.length];
+
+            for (int i = squeaksReadLastRound; i < lastRound.length; i++)
+                newestSqueaks[i - squeaksReadLastRound] = lastRound[i];
+            for (int i = 0; i < thisRound.length; i++)
+                newestSqueaks[i + lastRound.length - squeaksReadLastRound] = thisRound[i];
+        }
 
         hasSqueaked = false;
         threats = Comms.readThreats();
