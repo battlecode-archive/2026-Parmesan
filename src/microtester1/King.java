@@ -1,0 +1,283 @@
+package microtester1;
+
+import battlecode.common.*;
+import microtester1.Roles.Rush;
+import microtester1.Utils.Attack;
+import microtester1.Utils.Comms;
+import microtester1.Utils.Globals;
+import microtester1.Utils.Symmetry;
+
+public class King extends Globals {
+
+    static int lastCatTrap = -5;
+    static int lastRatTrap = -5;
+
+    // SPAWNING ------------------------------------------------------------ //
+
+    public static void spawn() throws GameActionException {
+        MapLocation kingLoc = rc.getLocation();
+        MapLocation[] spawnPositionCandidates = new MapLocation[28];
+        int spdSize = 0;
+
+        // possible spawning locs
+        for (MapLocation cand: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 10)) {
+            if (rc.onTheMap(cand) && rc.canBuildRat(cand)) {
+                rc.setIndicatorDot(cand, 255, 255, 255);
+                spawnPositionCandidates[spdSize++] = cand;
+            }
+        }
+
+        if (spdSize > 0) {
+            // build facing centre
+            if (Rush.spawnLoc == null) Rush.spawnLoc = rc.getLocation();
+            MapLocation target = Rush.getNewRushLocation(), todo = null;
+            int bestDist = 1000000;
+
+            for (int i = 0; i < spdSize; i++) {
+                // value of building here
+                if (spawnPositionCandidates[i].distanceSquaredTo(target) < bestDist) {
+                    bestDist = spawnPositionCandidates[i].distanceSquaredTo(target);
+                    todo = spawnPositionCandidates[i];
+                }
+            }
+            rc.buildRat(todo);
+        }
+    }
+
+    public static int spawnAmountThreshold() {
+        // return safeCheeseReserve;
+
+        int res = rc.getCurrentRatCost() * (20 - (15*rc.getRoundNum()/2000));
+
+        // should it be dependent on map size?
+        // maybe smaller map = lower threshold -> rush
+
+        return res;
+    }
+
+    public static int insaneSpawnAmountThreshold() {
+        return rc.getCurrentRatCost() * 30;
+    }
+
+    public static void spawnIf() throws GameActionException {
+        if (rc.getRoundNum()<25 && (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10))) {
+            if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                spawn();
+        }
+    }
+
+    // SURVIVAL ------------------------------------------------------------ //
+
+    public static void moveSafety() throws GameActionException {
+        if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
+            // find the place with the minimum penalty
+
+        int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+
+        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+            Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
+            if (rc.canMove(dir)) {
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
+                score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
+            }
+        }
+
+        for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
+            int num = dir.getDirectionOrderNum();
+            for (RobotInfo robot : nearbyRobots) {
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+                penalty = penalty < 0 ? 0 : penalty;
+                if (robot.getType() == UnitType.BABY_RAT) {
+                    if (robot.getTeam() != rc.getTeam()) {
+                        score[num] += 100000 * penalty;
+                    } else {
+                        score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
+                    }
+                } else if (robot.getType() == UnitType.CAT) {
+                    score[num] += 1000000 * penalty; // cat super scary
+                }
+            }
+        }
+
+        String scores = "";
+        for (int i = 0; i < 9; i++) scores += " "+String.valueOf(score[i]);
+        rc.setIndicatorString(scores);
+
+        int best = 1000000000;
+        Direction dir = null;
+        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best) {
+            best = score[0];
+            dir = Direction.DIRECTION_ORDER[0];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best) {
+            best = score[1];
+            dir = Direction.DIRECTION_ORDER[1];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best) {
+            best = score[2];
+            dir = Direction.DIRECTION_ORDER[2];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best) {
+            best = score[3];
+            dir = Direction.DIRECTION_ORDER[3];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best) {
+            best = score[4];
+            dir = Direction.DIRECTION_ORDER[4];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best) {
+            best = score[5];
+            dir = Direction.DIRECTION_ORDER[5];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best) {
+            best = score[6];
+            dir = Direction.DIRECTION_ORDER[6];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best) {
+            best = score[7];
+            dir = Direction.DIRECTION_ORDER[7];
+        }
+        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best) {
+            best = score[8];
+            dir = Direction.DIRECTION_ORDER[8];
+        }
+        if (!Direction.CENTER.equals(dir))
+            rc.move(dir);
+    }
+
+    public static int[] catID = new int[20];
+    public static int[] lastSense = new int[20];
+
+    public static void defendCats() throws GameActionException {
+        // If a cat repeatedly bothers us
+        int period = 2005;
+        RobotInfo worstCat = null;
+        for (RobotInfo bot:nearbyRobots) if (rc.getRoundNum()%4 == 0 && bot.getType() == UnitType.CAT) {
+            boolean newCat = true;
+            for (int i = 0; i < 20; i ++) if (catID[i] == bot.getID()){
+                newCat = false;
+                int diff = rc.getRoundNum() - lastSense[i];
+                lastSense[i] = rc.getRoundNum();
+                if (diff < period) {
+                    period = diff;
+                    worstCat = bot;
+                }
+                break;
+            }
+            if (newCat) {
+                for (int i = 0; i < 20; i ++) if (catID[i] == 0) {
+                    catID[i] = bot.getID();
+                    lastSense[i] = rc.getRoundNum();
+                    break;
+                }
+            }
+        }
+        int currentTarget = rc.readSharedArray(62);
+        // check when the current target was last seen
+        int roundsSince = 200;
+        for (int i = 0; i < 20; i ++) if (catID[i] == currentTarget) {
+            roundsSince = rc.getRoundNum() - lastSense[i];
+            break;
+        }
+        if (period < 20 && roundsSince > 20 && worstCat != null) {
+            // Update with another cat to hunt
+            Comms.alertHunters(worstCat);
+            System.out.println("Everyone go kill cat id " + worstCat.getID());
+        } else if (roundsSince > 20) {
+            rc.writeSharedArray(62, 0);
+        }
+        MapLocation catAttack = null;
+        int distCat = 1000000;
+
+        if (catLoc != null) {
+            if (rc.isActionReady()) {
+                MapLocation attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc));
+                attempt = attempt.add(attempt.directionTo(catLoc));
+                if (rc.canPlaceDirt(attempt)) {
+                    rc.placeDirt(attempt);
+                } else {
+                    attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc)).add(rc.getLocation().directionTo(catLoc));
+                    if (rc.canPlaceDirt(attempt)) {
+                        rc.placeDirt(attempt);
+                    }
+                }
+                // only place cat traps if cat is too close AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+                for (MapLocation cand : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
+                    if (catLoc != null && rc.canPlaceCatTrap(cand)) {
+                        int dist = cand.distanceSquaredTo(catLoc);
+                        if (dist < distCat) {
+                            distCat = dist;
+                            catAttack = cand;
+                        }
+                    }
+                }
+            }
+        }
+        if (rc.getRoundNum() - lastCatTrap >= catSpacing && catAttack != null && rc.canPlaceCatTrap(catAttack)) {
+            rc.placeCatTrap(catAttack);
+            lastCatTrap = rc.getRoundNum();
+        }
+    }
+
+    public static void defendRats() throws GameActionException {
+        MapLocation bestTrap = null;
+        int sumDistance = 100000000;
+        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
+            int currDistance = 0;
+            for (RobotInfo robot: enemyRobots) {
+                currDistance += cand.distanceSquaredTo(robot.getLocation());
+            }
+            if (currDistance < sumDistance) {
+                sumDistance = currDistance;
+                bestTrap = cand;
+            }
+        }
+        if (enemyRobots.length >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
+            rc.placeRatTrap(bestTrap);
+            lastRatTrap = rc.getRoundNum();
+        }
+    }
+
+    public static void run() throws GameActionException {
+
+        // symmetry
+        Symmetry.updateSymmetryFromGlobal();
+        // if (rc.getRoundNum() != 1) Symmetry.updateNearbySymmetry(); // it's bytecode exceeding really bad :(
+        Symmetry.hearNearbySymmetrySqueaks();
+
+        // write to global
+        if (Comms.getSymmetry() != Symmetry.symm) {
+            Comms.updateSymmetry(Symmetry.symm);
+        }
+
+        moveSafety();
+
+        // collect cheese
+        for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
+            if (rc.canPickUpCheese(loc)) rc.pickUpCheese(loc);
+        }
+
+        defendCats();
+        defendRats();
+
+        spawnIf();
+
+        // try to attack baby -> cat -> king
+        if (!Attack.attackBaby()) {
+            if (!Attack.attackCat()) {
+                Attack.attackKing();
+            }
+        }
+
+        // send emergency signal
+        if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {
+            rc.writeSharedArray(60, 2);
+        }
+        else if (rc.getHealth() <= help1Health && enemyRobots.length >= help1Enemies) {
+            rc.writeSharedArray(60, 1);
+        }
+        else {
+            rc.writeSharedArray(60, 0);
+        }
+    }
+}
