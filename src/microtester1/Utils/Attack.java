@@ -219,6 +219,8 @@ public class Attack extends Globals {
 
 
     public static void attack(RobotController rc) throws GameActionException {
+        if(nearbyRobots.length==0 && threats.length==0)
+            return;
         for(int i = 0; i<nearbyRobots.length; i++){
             RobotInfo enemy = nearbyRobots[i];
             if(rc.canCarryRat(enemy.location))
