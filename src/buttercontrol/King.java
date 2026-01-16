@@ -342,7 +342,7 @@ public class King extends Globals {
             }
         }
 
-        tryDigDirt();
+        //tryDigDirt();
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {
