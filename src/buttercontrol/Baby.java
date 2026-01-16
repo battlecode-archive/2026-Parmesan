@@ -59,14 +59,17 @@ public class Baby extends Globals {
             Miner.run();
             if (Miner.returningToKing) hasSqueaked = true;
             rc.setIndicatorString("MINE");
+            Vision.turnJustBecause();
         } else if ((pacifist || explorer) && enemyRobots.length==0) {
             rc.setIndicatorString("EXPLORE");
             Movement.explore();
+            Vision.turnJustBecause();
         } else {
             rc.setIndicatorString("RUSH");
             Rush.run(spawn);
             if (explorer)
                 Movement.explore();
+            Vision.turnJustBecause();
         }
 
         if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {

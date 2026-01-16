@@ -54,6 +54,10 @@ public class Vision extends Globals {
         return d;
     }
 
+    public static void turnJustBecause () throws GameActionException {
+        if (rc.canTurn() && enemyRobots.length == 0) turn(bestTurn());
+    }
+
     public static void senseNearbyEnemies() throws GameActionException {
         enemies = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
     }
