@@ -38,11 +38,20 @@ public class Vision extends Globals {
     static boolean turnLeft = false;
 
     public static Direction bestTurn () throws GameActionException {
-
-        turnLeft = !turnLeft;
-        if (turnLeft) return rc.getDirection().rotateLeft().rotateLeft();
-        return rc.getDirection().rotateRight().rotateRight();
-
+        int sumX = rc.getLocation().x, sumY = rc.getLocation().y;
+        for (int i = 0; i < newestSqueaks.length; i++) {
+            sumX += newestSqueaks[i].getSource().x;
+            sumY += newestSqueaks[i].getSource().y;
+        }
+        sumX = (sumX + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+        sumY = (sumY + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+        Direction d = rc.getLocation().directionTo(new MapLocation(sumX, sumY)).opposite();
+        if (d.equals(Direction.CENTER)) {
+            turnLeft = !turnLeft;
+            if (turnLeft) return rc.getDirection().rotateLeft().rotateLeft();
+            return rc.getDirection().rotateRight().rotateRight();
+        }
+        return d;
     }
 
     public static void senseNearbyEnemies() throws GameActionException {
