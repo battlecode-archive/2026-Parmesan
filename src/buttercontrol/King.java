@@ -155,8 +155,8 @@ public class King extends Globals {
             boolean doMove = true;
             MapInfo mi[] = rc.senseNearbyMapInfos();
             for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
-            if (doMove && lastDir != null && rc.canMove(dir))
-                rc.move(dir);
+            if (doMove && lastDir != null && rc.canMove(lastDir))
+                rc.move(lastDir);
         }
     }
 
@@ -282,6 +282,12 @@ public class King extends Globals {
 
             for (int i = 0; i < nearbyLocations.length; i++) if (rc.canBuildRat(nearbyLocations[i])) {
                 int score = nearbyLocations[i].distanceSquaredTo(centroid);
+                for (int j = 0; j < enemyRobots.length; j++) {
+                    if (nearbyLocations[i].distanceSquaredTo(enemyRobots[j].location) <= 8) {
+                        score += 100000;
+                        break;
+                    }
+                }
                 if (score < bestScore) {
                     bestScore = score;
                     bestLocation = nearbyLocations[i];
