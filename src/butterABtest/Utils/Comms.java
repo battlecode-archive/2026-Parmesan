@@ -1,6 +1,7 @@
 package butterABtest.Utils;
 
 import butterABtest.Utils.Globals;
+import butterABtest.Utils.AdditionalClasses.*;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.UnitType;
@@ -146,14 +147,14 @@ public class Comms extends Globals {
             hasSqueaked = true;
         }
     }
-    Threat[] readThreats () throws GameActionException {
+    public static Threat[] readThreats () throws GameActionException {
         int sz = 0;
-        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+        for (Message m:newestSqueaks) if (m.getBytes() <= -1) {
             sz += 2;
         }
         Threat[] threats = new Threat[sz];
         int ptr = 0;
-        for (Message m:newestSqueaks) if (m.getBytes() < -1) {
+        for (Message m:newestSqueaks) if (m.getBytes() <= -1) {
             int msg = -m.getBytes();
             // strongest first
             Direction dir = decodeDir(msg & 0b111);
@@ -174,4 +175,54 @@ public class Comms extends Globals {
         }
         return threats;
     }
+    public static void alertHunters (RobotInfo cat) throws GameActionException {
+        if (cat.getType() != UnitType.CAT) return;
+        rc.writeSharedArray(62, cat.getID()%1024);
+    }
+    public static void updatePreyLoc (MapLocation loc) throws GameActionException {
+        int msg = (1 << 27) + (loc.x << 6) + loc.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
+    public static MapLocation getPreyLoc () throws GameActionException {
+        for (Message m:newestSqueaks) if (m.getBytes() > 0) {
+            int msg = m.getBytes();
+            if ((msg&(1 << 27)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                return new MapLocation(x, y);
+            }
+        }
+        return new MapLocation(-1, -1);
+    }
+
+    /*
+    public static void beingThrown () throws GameActionException {
+        if (!hasSqueaked){
+            if (rc.isBeingCarried()) {
+                rc.squeak(7 + rc.senseRobotAtLocation(rc.getLocation()).direction.getDirectionOrderNum());
+            } else
+                rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
+
+        }
+        hasSqueaked = true;
+    }
+    public static Thrown[] getAlliesThrown () {
+        int sz = 0;
+        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16)
+            sz++;
+        Thrown[] ret = new Thrown[sz];
+        sz = 0;
+        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16) {
+            // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #BUG REPORTS
+            ret[sz++] = new Thrown(rc.getLocation(), rc.getDirection());
+        }
+        return ret;
+    }
+
+     */
 }

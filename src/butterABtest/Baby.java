@@ -12,9 +12,6 @@ public class Baby extends Globals {
     static int lastKnownHP = -1;
     static int noCombat = 0;
     public static void run () throws GameActionException {
-        if(rc.getRoundNum()==22){
-            System.out.println("hi");
-        }
         // newborn
         if (spawn == null) {
             spawn = rc.getLocation();
@@ -43,7 +40,9 @@ public class Baby extends Globals {
         }
 
         Attack.attack(rc);
-        if (catLoc != null && AntiCat.run(catLoc)) {
+        if (false && Hunter.run()) {
+            // also do nothing
+        } else if (catLoc != null && AntiCat.run(catLoc)) {
             // lmao do nothing here
         } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
             Miner.run();

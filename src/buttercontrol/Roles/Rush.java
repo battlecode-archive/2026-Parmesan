@@ -2,19 +2,29 @@ package buttercontrol.Roles;
 
 import battlecode.common.*;
 import buttercontrol.Utils.*;
+import buttercontrol.Baby;
 
 public class Rush extends Globals {
 
     public static MapLocation spawnLoc = null;
     public static MapLocation rush = null;
     static MapLocation approx = null;
+    static int remainingSym = 0;
     static int guessedSym = 0;
+    static int[] susFactor = new int[5];
     static int turnsStuck = 0;
     static int bestDist;
     static int approxRound = 0;
     static boolean kingFound = false;
 
     public static MapLocation getNewRushLocation() throws GameActionException {
+
+//        // If all the symmetries have been tried
+//        if (remainingSym == 7) {
+//            Baby.explorer = true;
+//            guessedSym = 0;
+//            return new MapLocation(rng.nextInt(mapWidth), rng.nextInt(mapHeight));
+//        }
 
         int[] possibleSymmetries = Symmetry.getPossibleSymmetries();
         MapLocation[] possibleRushLocations = new MapLocation[6];
@@ -35,44 +45,10 @@ public class Rush extends Globals {
             }
         }
 
-//        int knownSym = Symmetry.symm;
-//        MapLocation[] todo = new MapLocation[6];
-//        int[] guesses = new int[6];
-//        int ptr = 0;
-//        if ((knownSym & 1) == 0) {
-//            // horizontal
-//            guesses[ptr] = 1;
-//            todo[ptr++] = new MapLocation(spawnLoc.x, mapHeight - 1 - spawnLoc.y);
-//        }
-//        if ((knownSym & 2) == 0) {
-//            // vertical
-//            guesses[ptr] = 2;
-//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, spawnLoc.y);
-//        }
-//        if ((knownSym & 4) == 0) {
-//            // rotational
-//            guesses[ptr] = 4;
-//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
-//            guesses[ptr] = 4;
-//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
-//            guesses[ptr] = 4;
-//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
-//            guesses[ptr] = 4;
-//            todo[ptr++] = new MapLocation(mapWidth - 1 - spawnLoc.x, mapHeight - 1 - spawnLoc.y);
-//        }
-
         int pray = rng.nextInt(prlSize);
         guessedSym = guesses[pray];
 
         return mapLocationAddNoise(possibleRushLocations[pray], 3);
-
-//        if (king) return todo[pray];
-//        if (triedSym) {
-//            MapLocation bruh = todo[pray];
-//            return closestOnMap(new MapLocation(bruh.x + rng.nextInt()%20, bruh.y + rng.nextInt()%20));
-//        }
-//        triedSym = true;
-//        return todo[pray];
     }
 
     public static void run (MapLocation spawn) throws GameActionException {
@@ -105,6 +81,7 @@ public class Rush extends Globals {
         }
 
         // guess symmetry
+//        remainingSym |= Symmetry.symm;
         if (kingFound) guessedSym = 0;
         if (guessedSym > 0) {
             if ((Symmetry.symm & guessedSym) > 0) {
@@ -116,8 +93,10 @@ public class Rush extends Globals {
             rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
-        if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2))) {
+        if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 4))) {
             turnsStuck = 0;
+//            susFactor[guessedSym] += 1;
+//            if (susFactor[guessedSym] > 3) remainingSym |= guessedSym;
             rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
@@ -126,6 +105,8 @@ public class Rush extends Globals {
         }
         if (!kingFound && (rc.getLocation().isWithinDistanceSquared(rush, 2) || turnsStuck > 19)) {
             turnsStuck = 0;
+//            susFactor[guessedSym] += 1;
+//            if (susFactor[guessedSym] > 3) remainingSym |= guessedSym;
             rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }

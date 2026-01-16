@@ -11,28 +11,28 @@ public class BellmanFordNavigatorCat extends Globals {
     int currentCatDist = rc.getLocation().distanceSquaredTo(catLoc);
 
         MapLocation location1 = rc.adjacentLocation(Direction.WEST);
-        boolean canVisit1 = rc.canMove(Direction.WEST) || rc.canRemoveDirt(location1);
+        boolean canVisit1 = (rc.canMove(Direction.WEST) || rc.canRemoveDirt(location1)) && !Vision.isDangerous(location1);
 
         MapLocation location2 = rc.adjacentLocation(Direction.EAST);
-        boolean canVisit2 = rc.canMove(Direction.EAST) || rc.canRemoveDirt(location2);
+        boolean canVisit2 = (rc.canMove(Direction.EAST) || rc.canRemoveDirt(location2)) && !Vision.isDangerous(location2);
 
         MapLocation location3 = rc.adjacentLocation(Direction.SOUTH);
-        boolean canVisit3 = rc.canMove(Direction.SOUTH) || rc.canRemoveDirt(location3);
+        boolean canVisit3 = (rc.canMove(Direction.SOUTH) || rc.canRemoveDirt(location3)) && !Vision.isDangerous(location3);
 
         MapLocation location4 = rc.adjacentLocation(Direction.NORTH);
-        boolean canVisit4 = rc.canMove(Direction.NORTH) || rc.canRemoveDirt(location4);
+        boolean canVisit4 = (rc.canMove(Direction.NORTH) || rc.canRemoveDirt(location4)) && !Vision.isDangerous(location4);
 
         MapLocation location5 = rc.adjacentLocation(Direction.SOUTHWEST);
-        boolean canVisit5 = rc.canMove(Direction.SOUTHWEST) || rc.canRemoveDirt(location5);
+        boolean canVisit5 = (rc.canMove(Direction.SOUTHWEST) || rc.canRemoveDirt(location5)) && !Vision.isDangerous(location5);
 
         MapLocation location6 = rc.adjacentLocation(Direction.NORTHWEST);
-        boolean canVisit6 = rc.canMove(Direction.NORTHWEST) || rc.canRemoveDirt(location6);
+        boolean canVisit6 = (rc.canMove(Direction.NORTHWEST) || rc.canRemoveDirt(location6)) && !Vision.isDangerous(location6);
 
         MapLocation location7 = rc.adjacentLocation(Direction.SOUTHEAST);
-        boolean canVisit7 = rc.canMove(Direction.SOUTHEAST) || rc.canRemoveDirt(location7);
+        boolean canVisit7 = (rc.canMove(Direction.SOUTHEAST) || rc.canRemoveDirt(location7)) && !Vision.isDangerous(location7);
 
         MapLocation location8 = rc.adjacentLocation(Direction.NORTHEAST);
-        boolean canVisit8 = rc.canMove(Direction.NORTHEAST) || rc.canRemoveDirt(location8);
+        boolean canVisit8 = (rc.canMove(Direction.NORTHEAST) || rc.canRemoveDirt(location8)) && !Vision.isDangerous(location8);
 
         if (canVisit1 && !canVisit2 && !canVisit3 && !canVisit4 && !canVisit5 && !canVisit6 && !canVisit7 && !canVisit8) {
             return Direction.WEST;
