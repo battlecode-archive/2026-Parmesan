@@ -69,6 +69,15 @@ public class Baby extends Globals {
                 Movement.explore();
         }
 
+        if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {
+            for (int i = 0; i < 9; i++) {
+                if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
+                    rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
+                    break;
+                }
+            }
+        }
+
         // Inform nearby allies of enemy information
         Comms.squeakEnemies();
 
