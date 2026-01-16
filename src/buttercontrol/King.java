@@ -262,6 +262,36 @@ public class King extends Globals {
                 if (rc.canPlaceRatTrap(weak.getLocation())) rc.placeRatTrap(weak.getLocation());
             }
         }
+
+        if (rc.senseNearbyRobots(-1, myTeam).length <= enemyRobots.length && enemyRobots.length > 0) {
+            int sumX = 0, sumY = 0;
+            for (int i = 0; i < enemyRobots.length; i++) {
+                sumX += enemyRobots[i].location.x;
+                sumY += enemyRobots[i].location.y;
+            }
+
+            sumX = (sumX + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+            sumY = (sumY + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+
+            int bestScore = 10000000;
+            MapLocation bestLocation = null;
+
+            MapLocation[] nearbyLocations = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+
+            MapLocation centroid = new MapLocation(sumX, sumY);
+
+            for (int i = 0; i < nearbyLocations.length; i++) if (rc.canBuildRat(nearbyLocations[i])) {
+                int score = nearbyLocations[i].distanceSquaredTo(centroid);
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestLocation = nearbyLocations[i];
+                }
+            }
+
+            if (bestLocation != null) rc.buildRat(bestLocation);
+
+        }
+
     }
 
     public static void tryDigDirt () throws GameActionException {
