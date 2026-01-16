@@ -55,7 +55,7 @@ public class Vision extends Globals {
     }
 
     public static void turnJustBecause () throws GameActionException {
-        if (rc.canTurn() && enemyRobots.length == 0) turn(bestTurn());
+        if (rc.canTurn() && enemyRobots.length == 0 && newestSqueaks.length == 0) turn(bestTurn());
     }
 
     public static void senseNearbyEnemies() throws GameActionException {
