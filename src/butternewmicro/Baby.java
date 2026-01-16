@@ -39,20 +39,21 @@ public class Baby extends Globals {
             explorer = true;
         }
 
-        Attack.attack(rc);
-        if (false && Hunter.run()) {
-            // also do nothing
-        } else if (catLoc != null && AntiCat.run(catLoc)) {
-            // lmao do nothing here
-        } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
-            Miner.run();
-            if (Miner.returningToKing) hasSqueaked = true;
-        } else if (explorer && enemyRobots.length==0) {
-            if (rc.isMovementReady())
-                rc.setIndicatorString("EXPLORE");
-            Movement.explore();
-        } else {
-            Rush.run(spawn);
+        if(!Attack.attack(rc)) {
+            if (false && Hunter.run()) {
+                // also do nothing
+            } else if (catLoc != null && AntiCat.run(catLoc)) {
+                // lmao do nothing here
+            } else if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
+                Miner.run();
+                if (Miner.returningToKing) hasSqueaked = true;
+            } else if (explorer && enemyRobots.length == 0) {
+                if (rc.isMovementReady())
+                    rc.setIndicatorString("EXPLORE");
+                Movement.explore();
+            } else {
+                Rush.run(spawn);
+            }
         }
 
         // Inform nearby allies of enemy information

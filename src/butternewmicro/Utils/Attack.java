@@ -205,15 +205,16 @@ public class Attack extends Globals {
         int score = 0;
         if(canGetKidnapped(pos,dir))
             score -= 100;
+        if(canPickUp(pos,closestEnemy)&&!rc.canThrowRat()) {
+            score += 200;
+            score += throwDamage(pos,dir,closestEnemy);
+        }
         if(rc.canThrowRat())
             score += throwDamage(pos,dir,rc.getCarrying());
-        if(canPickUp(pos,closestEnemy))
-            score += 100;
         int denemy = pos.distanceSquaredTo(closestEnemy.location);
         score-=abs(denemy-8);
         if(closestAlly!=null) {
             int dally = pos.distanceSquaredTo(closestAlly.location);
-
             score -= abs(dally - 6);
         }
         if(Vision.isDangerous(pos))
@@ -225,9 +226,9 @@ public class Attack extends Globals {
 
 
 
-    public static void attack(RobotController rc) throws GameActionException {
-        if(closestEnemy==null||closestEnemy.location.distanceSquaredTo(rc.getLocation())>15)
-            return;
+    public static boolean attack(RobotController rc) throws GameActionException {
+        if(closestEnemy==null)
+            return false;
         for(int i = 0; i<enemyRobots.length; i++){
             RobotInfo enemy = enemyRobots[i];
             if(rc.canCarryRat(enemy.location))
@@ -303,8 +304,8 @@ public class Attack extends Globals {
         }
         if(rc.canTurn(bestdir))
             Vision.turn(bestdir);
-        for(int i = 0; i<nearbyRobots.length; i++){
-            RobotInfo enemy = nearbyRobots[i];
+        for(int i = 0; i<enemyRobots.length; i++){
+            RobotInfo enemy = enemyRobots[i];
             if(rc.canCarryRat(enemy.location))
                 rc.carryRat(enemy.location);
         }
@@ -320,6 +321,7 @@ public class Attack extends Globals {
         }
         if(rc.canAttack(closestEnemy.location))
             rc.attack(closestEnemy.location);
+        return true;
     }
 
 
