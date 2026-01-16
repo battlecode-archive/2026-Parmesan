@@ -147,7 +147,7 @@ public class King extends Globals {
         }
         if (!Direction.CENTER.equals(dir)) {
             rc.move(dir);
-            if (enemyRobots.length == 0 || catLoc == null)
+            if (enemyRobots.length == 0 && catLoc == null)
                 lastDir = dir;
             else
                 lastDir = null;
