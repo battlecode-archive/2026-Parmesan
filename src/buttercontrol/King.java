@@ -238,21 +238,29 @@ public class King extends Globals {
     }
 
     public static void defendRats() throws GameActionException {
-        MapLocation bestTrap = null;
-        int sumDistance = 100000000;
-        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
-            int currDistance = 0;
-            for (RobotInfo robot: enemyRobots) {
-                currDistance += cand.distanceSquaredTo(robot.getLocation());
-            }
-            if (currDistance < sumDistance) {
-                sumDistance = currDistance;
-                bestTrap = cand;
+        // Only place traps underneath rats
+        int minHealth = 120;
+        RobotInfo weak = null;
+        for (RobotInfo bot:enemyRobots) if (rc.getLocation().distanceSquaredTo(bot.getLocation()) <= 8) {
+            if (bot.getHealth() < minHealth) {
+                minHealth = bot.getHealth();
+                weak = bot;
             }
         }
-        if (enemyRobots.length >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
-            rc.placeRatTrap(bestTrap);
-            lastRatTrap = rc.getRoundNum();
+        if (weak != null && rc.isActionReady()) {
+            if (minHealth < 15) {
+                // snipe
+                int cheeseBoost = 0;
+                if (minHealth == 11) cheeseBoost = 1;
+                else if (minHealth == 12) cheeseBoost = 2;
+                else if (minHealth == 13) cheeseBoost = 5;
+                else if (minHealth == 14) cheeseBoost = 10;
+                cheeseBoost = Math.min(cheeseBoost, rc.getGlobalCheese());
+                if (rc.canAttack(weak.getLocation(), cheeseBoost)) rc.attack(weak.getLocation(), cheeseBoost);
+            } else {
+                // trap them
+                if (rc.canPlaceRatTrap(weak.getLocation())) rc.placeRatTrap(weak.getLocation());
+            }
         }
     }
 
