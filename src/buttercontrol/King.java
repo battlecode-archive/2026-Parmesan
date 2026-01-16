@@ -194,11 +194,11 @@ public class King extends Globals {
             roundsSince = rc.getRoundNum() - lastSense[i];
             break;
         }
-        if (period < 20 && roundsSince > 20 && worstCat != null) {
+        if (rc.getRoundNum() > 200 && period < 80 && roundsSince > 80 && worstCat != null) {
             // Update with another cat to hunt
             Comms.alertHunters(worstCat);
             System.out.println("Everyone go kill cat id " + worstCat.getID());
-        } else if (roundsSince > 20) {
+        } else if (roundsSince > 80) {
             if (rc.readSharedArray(62) > 0) {
                 rc.writeSharedArray(62, 0);
                 System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
