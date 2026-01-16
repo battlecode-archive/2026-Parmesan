@@ -255,6 +255,17 @@ public class King extends Globals {
         }
     }
 
+    public static void tryDigDirt () throws GameActionException {
+        if (catLoc != null) return;
+        MapLocation[] mls = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+        for (int i = 0; i < mls.length; i++) {
+            if (rc.canRemoveDirt(mls[i])) {
+                rc.removeDirt(mls[i]);
+                break;
+            }
+        }
+    }
+
     public static void run() throws GameActionException {
 
         // symmetry
@@ -285,6 +296,8 @@ public class King extends Globals {
                 Attack.attackKing();
             }
         }
+
+        tryDigDirt();
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {
