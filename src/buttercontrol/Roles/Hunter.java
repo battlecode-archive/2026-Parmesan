@@ -15,22 +15,19 @@ public class Hunter extends Globals {
         unknownRounds += 1;
         for (RobotInfo bot : nearbyRobots)
             if (bot.getType() == UnitType.CAT) {
-                if (bot.getID() % 1024 == rc.readSharedArray(62)) {
-                    System.out.println("Target seen");
-                    cat = bot.getLocation();
-                    catDir = bot.getDirection();
-                    unknownRounds = 0;
-                    if (rng.nextInt(2) == 0) Comms.updatePreyLoc(cat);
-                    break;
-                }
+                System.out.println("Target seen");
+                cat = bot.getLocation();
+                catDir = bot.getDirection();
+                unknownRounds = 0;
+//                if (rng.nextInt(2) == 0) Comms.updatePreyLoc(cat);
             }
         // Get the latest information if possible
-        MapLocation possible = Comms.getPreyLoc();
-        if (unknownRounds > 0 && possible.x > -1 && rc.getLocation().distanceSquaredTo(possible) < 20) {
-            cat = possible;
-            if (unknownRounds > 2) catDir = Direction.CENTER;
-            unknownRounds = 2;
-        }
+//        MapLocation possible = Comms.getPreyLoc();
+//        if (unknownRounds > 0 && possible.x > -1 && rc.getLocation().distanceSquaredTo(possible) < 20) {
+//            cat = possible;
+//            if (unknownRounds > 2) catDir = Direction.CENTER;
+//            unknownRounds = 2;
+//        }
         if (cat == null || unknownRounds > 3 || (rc.getRawCheese() == 0 && rc.getGlobalCheese() < safeCheeseReserve))
             return;
         // Try place cat trap
