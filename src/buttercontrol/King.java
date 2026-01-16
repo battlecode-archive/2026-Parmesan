@@ -69,6 +69,8 @@ public class King extends Globals {
 
     // SURVIVAL ------------------------------------------------------------ //
 
+    static Direction lastDir = null;
+
     public static void moveSafety() throws GameActionException {
         if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
             // find the place with the minimum penalty
@@ -142,8 +144,19 @@ public class King extends Globals {
             best = score[8];
             dir = Direction.DIRECTION_ORDER[8];
         }
-        if (!Direction.CENTER.equals(dir))
+        if (!Direction.CENTER.equals(dir)) {
             rc.move(dir);
+            if (enemyRobots.length == 0 || catLoc == null)
+                lastDir = dir;
+            else
+                lastDir = null;
+        }  else {
+            boolean doMove = true;
+            MapInfo mi[] = rc.senseNearbyMapInfos();
+            for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
+            if (doMove && lastDir != null && rc.canMove(dir))
+                rc.move(dir);
+        }
     }
 
     public static int[] catID = new int[20];
