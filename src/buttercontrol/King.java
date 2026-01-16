@@ -57,7 +57,8 @@ public class King extends Globals {
     }
 
     public static int insaneSpawnAmountThreshold() {
-        return rc.getCurrentRatCost() * 30;
+        int res = rc.getCurrentRatCost() * 30;
+        return res < doSpawnThreshold ? res : doSpawnThreshold;
     }
 
     public static void spawnIf() throws GameActionException {

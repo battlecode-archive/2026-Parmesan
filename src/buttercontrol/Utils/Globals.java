@@ -23,6 +23,7 @@ public class Globals {
     public static final int minNumberRats = 12;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
+    public static final int doSpawnThreshold = 2500;
     public static final int attackerNumber = 2;
     public static final int useTrapCheeseThreshold = 1000;
     public static final double secondBestMoveChance = 0.2;
