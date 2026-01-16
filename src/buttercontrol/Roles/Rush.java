@@ -4,6 +4,8 @@ import battlecode.common.*;
 import buttercontrol.Utils.*;
 import buttercontrol.Baby;
 
+import static java.lang.Integer.bitCount;
+
 public class Rush extends Globals {
 
     public static MapLocation spawnLoc = null;
@@ -97,6 +99,10 @@ public class Rush extends Globals {
             turnsStuck = 0;
 //            susFactor[guessedSym] += 1;
 //            if (susFactor[guessedSym] > 3) remainingSym |= guessedSym;
+            if (bitCount(Symmetry.symm) == 2) {
+                Baby.explorer = true;
+                return;
+            }
             rush = getNewRushLocation();
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }

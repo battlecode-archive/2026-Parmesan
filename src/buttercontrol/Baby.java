@@ -59,12 +59,15 @@ public class Baby extends Globals {
         } else if (Miner.shouldBeMiner() && enemyRobots.length==0) {
             Miner.run();
             if (Miner.returningToKing) hasSqueaked = true;
+            rc.setIndicatorString("MINE");
         } else if ((pacifist || explorer) && enemyRobots.length==0) {
-            if (rc.isMovementReady())
-                rc.setIndicatorString("EXPLORE");
+            rc.setIndicatorString("EXPLORE");
             Movement.explore();
         } else {
+            rc.setIndicatorString("RUSH");
             Rush.run(spawn);
+            if (explorer)
+                Movement.explore();
         }
 
         // Inform nearby allies of enemy information
