@@ -209,7 +209,7 @@ public class Attack extends Globals {
         }
     }
 
-    public static boolean attemptKidnap(RobotController rc) throws GameActionException{
+    public static boolean attemptKidnap() throws GameActionException{
         for(RobotInfo enemy: rc.senseNearbyRobots(-1,rc.getTeam().opponent())){
             if(enemy.type == UnitType.RAT_KING) continue;
             if(enemy.health<=10 && rc.canAttack(enemy.location)){
@@ -276,7 +276,27 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static void attack(RobotController rc) throws GameActionException {
+    
+    public static boolean retreat () throws GameActionException {
+        if (newestSqueaks.length < enemyRobots.length) {
+
+            rc.setIndicatorString("RETREAT");
+
+            dontTurn();
+            if (rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))) {
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                Vision.lookAround();
+            }
+
+            return true;
+        }
+        return false;
+    }
+    
+    public static void attack () throws GameActionException {
+
+        //if (retreat()) return;
+
         if(rc.canThrowRat()){
             Direction best = newBestThrowingDirection(rc.getCarrying());
             if(best!=null && rc.canTurn(best)){
@@ -287,7 +307,7 @@ public class Attack extends Globals {
                 rc.throwRat();
             }
         }
-        if(attemptKidnap(rc)){
+        if(attemptKidnap()){
             //can move
             return;
         }
@@ -333,11 +353,11 @@ public class Attack extends Globals {
             for (RobotInfo nearbyRobot : enemyRobots) {
                 if (nearbyRobot.getType() == type) {
                     // attack if can
-                    int boost = 1;
+                    int boost = 0;
                     if (type == UnitType.RAT_KING) {
                         boost = 0;
                     } else {
-                        if (nearbyRobot.getHealth() <= 10) boost = 0;
+                        if (nearbyRobot.getHealth() == 11) boost = 1;
                         else if (nearbyRobot.getHealth() == 12) boost = 2;
                     }
                     if (rc.getRawCheese() == 0 && rc.getGlobalCheese() < safeCheeseReserve/2) boost = 0;
