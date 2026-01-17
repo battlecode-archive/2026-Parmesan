@@ -18,8 +18,15 @@ public class Baby extends Globals {
             spawn = rc.getLocation();
             lastKnownHP = rc.getHealth();
 
-            if (rc.getID() % 2 == 0) {
-                explorer = true;
+            if (rc.getRoundNum() < 120) {
+                // arbitrary constant i chose just because
+                if (rc.getID() % 2 < 2) {
+                    explorer = true;
+                }
+            } else {
+                if (rc.getID() % 4 < 4) {
+                    explorer = true;
+                }
             }
         }
 
