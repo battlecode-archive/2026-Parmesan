@@ -1,7 +1,7 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
-import butterABtest.Utils.Globals;
-import butterABtest.Utils.AdditionalClasses.*;
+import ABtest.Utils.Globals;
+import ABtest.Utils.AdditionalClasses.*;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 import battlecode.common.UnitType;

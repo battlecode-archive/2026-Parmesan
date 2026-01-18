@@ -1,4 +1,4 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 
 import battlecode.common.Direction;
@@ -13,7 +13,7 @@ public class BugNavigator extends Globals {
 
     private static boolean obstacleOnRight;
     private static MapLocation currentObstacle;
-    private static butterABtest.Utils.FastSet visitedStates;
+    private static ABtest.Utils.FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
@@ -53,7 +53,7 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
         }
 
-        if (currentObstacle != null && butterABtest.Utils.Vision.hasSeenLocation(currentObstacle) && butterABtest.Utils.Vision.sensePassability(currentObstacle)) {
+        if (currentObstacle != null && ABtest.Utils.Vision.hasSeenLocation(currentObstacle) && ABtest.Utils.Vision.sensePassability(currentObstacle)) {
             reset();
         }
 
@@ -90,7 +90,7 @@ public class BugNavigator extends Globals {
         Direction left = forward.rotateLeft();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(left);
-            if (butterABtest.Utils.Vision.hasSeenLocation(location) && butterABtest.Utils.Vision.sensePassability(location)) {
+            if (ABtest.Utils.Vision.hasSeenLocation(location) && ABtest.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -100,7 +100,7 @@ public class BugNavigator extends Globals {
         Direction right = forward.rotateRight();
         for (int i = 8; --i >= 0; ) {
             MapLocation location = rc.adjacentLocation(right);
-            if (butterABtest.Utils.Vision.hasSeenLocation(location) && butterABtest.Utils.Vision.sensePassability(location)) {
+            if (ABtest.Utils.Vision.hasSeenLocation(location) && ABtest.Utils.Vision.sensePassability(location)) {
                 break;
             }
 
@@ -145,7 +145,7 @@ public class BugNavigator extends Globals {
                 return;
             }
 
-            if (butterABtest.Utils.Vision.hasSeenLocation(location) && !butterABtest.Utils.Vision.sensePassability(location)) {
+            if (ABtest.Utils.Vision.hasSeenLocation(location) && !ABtest.Utils.Vision.sensePassability(location)) {
                 currentObstacle = location;
             }
         }
@@ -171,12 +171,12 @@ public class BugNavigator extends Globals {
         MapLocation DigLocation = rc.adjacentLocation(direction);
         if (rc.canRemoveDirt(DigLocation)) {
             rc.removeDirt(DigLocation);
-            butterABtest.Utils.Vision.digDirt(DigLocation);
+            ABtest.Utils.Vision.digDirt(DigLocation);
         }
 
         if (rc.canMove(direction)) {
             if (canTurn && rc.canTurn()) {
-                butterABtest.Utils.Vision.turn(direction);
+                ABtest.Utils.Vision.turn(direction);
             }
             rc.move(direction);
             Vision.lookAround();

@@ -1,8 +1,8 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
-import butterABtest.Utils.Globals;
-import butterABtest.Utils.Vision;
-import butterABtest.Roles.Rush;
+import ABtest.Utils.Globals;
+import ABtest.Utils.Vision;
+import ABtest.Roles.Rush;
 import battlecode.common.*;
 
 import static java.lang.Math.min;
@@ -291,9 +291,10 @@ public class Attack extends Globals {
             //can move
             return;
         }
+        prioritizeKing();
         lockIn();
         if(closestEnemy!=null){
-            if(rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && rc.getGlobalCheese() > useTrapCheeseThreshold) {
+            if(!closestEnemy.getType().equals(UnitType.RAT_KING) && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && (rc.getGlobalCheese() > useTrapCheeseThreshold || rc.getRawCheese() > 10)) {
                 rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                 if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
@@ -318,9 +319,15 @@ public class Attack extends Globals {
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
             for (RobotInfo nearbyRobot : nearbyRobots) if (nearbyRobot.getType() == UnitType.CAT) {
-                Direction dir = rc.getLocation().directionTo(nearbyRobot.getLocation());
-                MapLocation attempt = rc.getLocation().add(dir);
-                if (rc.canSenseRobotAtLocation(attempt) && rc.canAttack(attempt)) rc.attack(attempt);
+                MapLocation cat = nearbyRobot.getLocation();
+                MapLocation m1 = new MapLocation(cat.x, cat.y);
+                MapLocation m2 = new MapLocation(cat.x + 1, cat.y);
+                MapLocation m3 = new MapLocation(cat.x, cat.y + 1);
+                MapLocation m4 = new MapLocation(cat.x + 1, cat.y + 1);
+                if (rc.canAttack(m1)) rc.attack(m1);
+                if (rc.canAttack(m2)) rc.attack(m2);
+                if (rc.canAttack(m3)) rc.attack(m3);
+                if (rc.canAttack(m4)) rc.attack(m4);
             }
         } else {
             for (RobotInfo nearbyRobot : enemyRobots) {
@@ -328,16 +335,18 @@ public class Attack extends Globals {
                     // attack if can
                     int boost = 1;
                     if (type == UnitType.RAT_KING) {
-                        if (rc.getAllCheese() >= 50) boost = 5;
-                    } else if (rc.getAllCheese() < safeCheeseReserve/2) boost = 0;
-                    else {
+                        boost = 0;
+                    } else {
                         if (nearbyRobot.getHealth() <= 10) boost = 0;
                         else if (nearbyRobot.getHealth() == 12) boost = 2;
-                        else if (nearbyRobot.getHealth() == 13) boost = 5;
                     }
+                    if (rc.getRawCheese() == 0 && rc.getGlobalCheese() < safeCheeseReserve/2) boost = 0;
                     for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
                         if (rc.canAttack(loc, boost)) {
-                            rc.setIndicatorString("Boost: " + boost);
+                            if (boost > 0) {
+                                rc.setIndicatorDot(rc.getLocation(), 255, 255, 0);
+                                System.out.println("Boosted attack!");
+                            }
                             rc.attack(loc, boost);
                             return true;
                         }

@@ -1,15 +1,15 @@
-package butterABtest;
+package ABtest;
 
-import butterABtest.Baby;
-import butterABtest.King;
+import ABtest.Baby;
+import ABtest.King;
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
-import butterABtest.Utils.Comms;
-import butterABtest.Utils.Globals;
-import butterABtest.Utils.Movement;
-import butterABtest.Utils.Vision;
+import ABtest.Utils.Comms;
+import ABtest.Utils.Globals;
+import ABtest.Utils.Movement;
+import ABtest.Utils.Vision;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

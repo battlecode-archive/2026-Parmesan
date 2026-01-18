@@ -1,4 +1,4 @@
-package butterABtest.Utils.AdditionalClasses;
+package ABtest.Utils.AdditionalClasses;
 
 import battlecode.common.Direction;
 import battlecode.common.MapLocation;

@@ -1,4 +1,4 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
@@ -63,11 +63,11 @@ public class Navigator extends Globals {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
                     rc.removeDirt(bellmanFordLocation);
-                    butterABtest.Utils.Vision.digDirt(bellmanFordLocation);
+                    ABtest.Utils.Vision.digDirt(bellmanFordLocation);
                 }
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
-                        butterABtest.Utils.Vision.turn(bellmanFordDirection);
+                        ABtest.Utils.Vision.turn(bellmanFordDirection);
                         //Vision.lookAround();
                     }
                     if (rc.canMove(bellmanFordDirection)) {
@@ -89,7 +89,7 @@ public class Navigator extends Globals {
             return;
         }
 
-        butterABtest.Utils.BugNavigator.moveTo(target, canTurn);
+        ABtest.Utils.BugNavigator.moveTo(target, canTurn);
     }
 
     public static void reset() {

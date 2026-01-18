@@ -1,7 +1,7 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 import battlecode.common.*;
-import butterABtest.Utils.*;
+import ABtest.Utils.*;
 
 public class Symmetry extends Globals {
 

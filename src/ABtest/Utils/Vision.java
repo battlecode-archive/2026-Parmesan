@@ -1,7 +1,7 @@
-package butterABtest.Utils;
-import butterABtest.Utils.*;
+package ABtest.Utils;
+import ABtest.Utils.*;
 import battlecode.common.*;
-import butterABtest.Utils.AdditionalClasses.MapKnown;
+import ABtest.Utils.AdditionalClasses.MapKnown;
 
 public class Vision extends Globals {
     public static int[][] lastSeen;
@@ -38,11 +38,24 @@ public class Vision extends Globals {
     static boolean turnLeft = false;
 
     public static Direction bestTurn () throws GameActionException {
+        int sumX = rc.getLocation().x, sumY = rc.getLocation().y;
+        for (int i = 0; i < newestSqueaks.length; i++) {
+            sumX += newestSqueaks[i].getSource().x;
+            sumY += newestSqueaks[i].getSource().y;
+        }
+        sumX = (sumX + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+        sumY = (sumY + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+        Direction d = rc.getLocation().directionTo(new MapLocation(sumX, sumY)).opposite();
+        if (d.equals(Direction.CENTER)) {
+            turnLeft = !turnLeft;
+            if (turnLeft) return rc.getDirection().rotateLeft().rotateLeft();
+            return rc.getDirection().rotateRight().rotateRight();
+        }
+        return d;
+    }
 
-        turnLeft = !turnLeft;
-        if (turnLeft) return rc.getDirection().rotateLeft().rotateLeft();
-        return rc.getDirection().rotateRight().rotateRight();
-
+    public static void turnJustBecause () throws GameActionException {
+        if (rc.canTurn() && enemyRobots.length == 0 && newestSqueaks.length == 0) turn(bestTurn());
     }
 
     public static void senseNearbyEnemies() throws GameActionException {

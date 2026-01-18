@@ -1,4 +1,4 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
@@ -20,13 +20,13 @@ public class Movement extends Globals {
 
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (butterABtest.Utils.Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (ABtest.Utils.Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
             turnsStuck = 0;
             bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
         }
 
-        butterABtest.Utils.Navigator.moveTo(targetLoc, true);
+        ABtest.Utils.Navigator.moveTo(targetLoc, true);
 
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {

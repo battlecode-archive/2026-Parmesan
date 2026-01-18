@@ -1,7 +1,9 @@
-package butterABtest.Roles;
+package ABtest.Roles;
 
 import battlecode.common.*;
-import butterABtest.Utils.*;
+import ABtest.Utils.*;
+
+import static java.lang.Integer.bitCount;
 
 public class Miner extends Globals {
 
@@ -229,7 +231,10 @@ public class Miner extends Globals {
             // if im at the mine, scan
             if (rc.getLocation().equals(mine)) {
                 if (rc.canTurn()) {
-                    Vision.turn(Vision.bestTurn());
+                    if (bitCount(rc.getID())%2 == 0)
+                        Vision.turn(rc.getDirection().rotateRight().rotateRight());
+                    else
+                        Vision.turn(rc.getDirection().rotateLeft().rotateLeft());
                 }
             }
             // otherwise move towards the mine

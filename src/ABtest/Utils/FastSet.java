@@ -1,4 +1,4 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 import battlecode.common.MapLocation;
 

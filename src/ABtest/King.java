@@ -1,11 +1,11 @@
-package butterABtest;
+package ABtest;
 
 import battlecode.common.*;
-import butterABtest.Utils.Comms;
-import butterABtest.Utils.Globals;
-import butterABtest.Roles.Rush;
-import butterABtest.Utils.Attack;
-import butterABtest.Utils.Symmetry;
+import ABtest.Utils.Comms;
+import ABtest.Utils.Globals;
+import ABtest.Roles.Rush;
+import ABtest.Utils.Attack;
+import ABtest.Utils.Symmetry;
 import scala.Unit;
 
 public class King extends Globals {
@@ -57,17 +57,20 @@ public class King extends Globals {
     }
 
     public static int insaneSpawnAmountThreshold() {
-        return rc.getCurrentRatCost() * 30;
+        int res = rc.getCurrentRatCost() * 30;
+        return res < doSpawnThreshold ? res : doSpawnThreshold;
     }
 
     public static void spawnIf() throws GameActionException {
-        if (rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10)) {
+        if ((rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10))) {
             if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
                 spawn();
         }
     }
 
     // SURVIVAL ------------------------------------------------------------ //
+
+    static Direction lastDir = null;
 
     public static void moveSafety() throws GameActionException {
         if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
@@ -142,8 +145,19 @@ public class King extends Globals {
             best = score[8];
             dir = Direction.DIRECTION_ORDER[8];
         }
-        if (!Direction.CENTER.equals(dir))
+        if (!Direction.CENTER.equals(dir)) {
             rc.move(dir);
+            if (enemyRobots.length == 0 && catLoc == null)
+                lastDir = dir;
+            else
+                lastDir = null;
+        }  else {
+            boolean doMove = true;
+            MapInfo mi[] = rc.senseNearbyMapInfos();
+            for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
+            if (doMove && lastDir != null && rc.canMove(lastDir))
+                rc.move(lastDir);
+        }
     }
 
     public static int[] catID = new int[20];
@@ -180,13 +194,15 @@ public class King extends Globals {
             roundsSince = rc.getRoundNum() - lastSense[i];
             break;
         }
-        if (period < 20 && roundsSince > 20 && worstCat != null) {
+        if (rc.getRoundNum() > 200 && period < 80 && roundsSince > 80 && worstCat != null) {
             // Update with another cat to hunt
             Comms.alertHunters(worstCat);
             System.out.println("Everyone go kill cat id " + worstCat.getID());
-        } else if (roundsSince > 20) {
-            System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
-            rc.writeSharedArray(62, 0);
+        } else if (roundsSince > 80) {
+            if (rc.readSharedArray(62) > 0) {
+                rc.writeSharedArray(62, 0);
+                System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
+            }
         }
         MapLocation catAttack = null;
         int distCat = 1000000;
@@ -222,21 +238,76 @@ public class King extends Globals {
     }
 
     public static void defendRats() throws GameActionException {
-        MapLocation bestTrap = null;
-        int sumDistance = 100000000;
-        for (MapLocation cand:rc.getAllLocationsWithinRadiusSquared(rc.getLocation(),8)) if (rc.canPlaceRatTrap(cand)) {
-            int currDistance = 0;
-            for (RobotInfo robot: enemyRobots) {
-                currDistance += cand.distanceSquaredTo(robot.getLocation());
-            }
-            if (currDistance < sumDistance) {
-                sumDistance = currDistance;
-                bestTrap = cand;
+        // Only place traps underneath rats
+        int minHealth = 120;
+        RobotInfo weak = null;
+        for (RobotInfo bot:enemyRobots) if (rc.getLocation().distanceSquaredTo(bot.getLocation()) <= 8) {
+            if (bot.getHealth() < minHealth) {
+                minHealth = bot.getHealth();
+                weak = bot;
             }
         }
-        if (enemyRobots.length >= 1 && rc.getRoundNum() - lastRatTrap >= ratSpacing && bestTrap != null && rc.canPlaceRatTrap(bestTrap)) {
-            rc.placeRatTrap(bestTrap);
-            lastRatTrap = rc.getRoundNum();
+        if (weak != null && rc.isActionReady()) {
+            if (minHealth < 15) {
+                // snipe
+                int cheeseBoost = 0;
+                if (minHealth == 11) cheeseBoost = 1;
+                else if (minHealth == 12) cheeseBoost = 2;
+                else if (minHealth == 13) cheeseBoost = 5;
+                else if (minHealth == 14) cheeseBoost = 10;
+                cheeseBoost = Math.min(cheeseBoost, rc.getGlobalCheese());
+                if (rc.canAttack(weak.getLocation(), cheeseBoost)) rc.attack(weak.getLocation(), cheeseBoost);
+            } else {
+                // trap them
+                if (rc.canPlaceRatTrap(weak.getLocation())) rc.placeRatTrap(weak.getLocation());
+            }
+        }
+
+        if (rc.senseNearbyRobots(-1, myTeam).length <= enemyRobots.length && enemyRobots.length > 0) {
+            int sumX = 0, sumY = 0;
+            for (int i = 0; i < enemyRobots.length; i++) {
+                sumX += enemyRobots[i].location.x;
+                sumY += enemyRobots[i].location.y;
+            }
+
+            sumX = (sumX + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+            sumY = (sumY + (newestSqueaks.length + 1) / 2) / (newestSqueaks.length + 1);
+
+            int bestScore = 10000000;
+            MapLocation bestLocation = null;
+
+            MapLocation[] nearbyLocations = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+
+            MapLocation centroid = new MapLocation(sumX, sumY);
+
+            for (int i = 0; i < nearbyLocations.length; i++) if (rc.canBuildRat(nearbyLocations[i])) {
+                int score = nearbyLocations[i].distanceSquaredTo(centroid);
+                for (int j = 0; j < enemyRobots.length; j++) {
+                    if (nearbyLocations[i].distanceSquaredTo(enemyRobots[j].location) <= 8) {
+                        score += 100000;
+                        break;
+                    }
+                }
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestLocation = nearbyLocations[i];
+                }
+            }
+
+            if (bestLocation != null) rc.buildRat(bestLocation);
+
+        }
+
+    }
+
+    public static void tryDigDirt () throws GameActionException {
+        if (catLoc != null) return;
+        MapLocation[] mls = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+        for (int i = 0; i < mls.length; i++) {
+            if (rc.canRemoveDirt(mls[i])) {
+                rc.removeDirt(mls[i]);
+                break;
+            }
         }
     }
 
@@ -270,6 +341,8 @@ public class King extends Globals {
                 Attack.attackKing();
             }
         }
+
+        //tryDigDirt();
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {

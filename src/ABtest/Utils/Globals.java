@@ -1,9 +1,9 @@
-package butterABtest.Utils;
+package ABtest.Utils;
 
 import battlecode.common.*;
 
 import java.util.Random;
-import butterABtest.Utils.AdditionalClasses.*;
+import ABtest.Utils.AdditionalClasses.*;
 
 public class Globals {
     public static RobotController rc;
@@ -23,9 +23,11 @@ public class Globals {
     public static final int minNumberRats = 12;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
+    public static final int doSpawnThreshold = 2500;
     public static final int attackerNumber = 2;
-    public static final int useTrapCheeseThreshold = 1000;
+    public static final int useTrapCheeseThreshold = 100;
     public static final double secondBestMoveChance = 0.2;
+    public static final int disintegrationHP = 10;
 
     public static Random rng;
     public static final Direction[] directions = {
@@ -134,7 +136,7 @@ public class Globals {
             newestSqueaks = new Message[thisRound.length];
             for (int i = 0; i < thisRound.length; i++) newestSqueaks[i] = thisRound[i];
             internalRoundNum = rc.getRoundNum();
-            System.out.println("bytecode limit exceeeeeeeeded :(");
+            if (rc.getRoundNum() > spawnRound+5) System.out.println("bytecode limit exceeeeeeeeded :(");
         } else {
             newestSqueaks = new Message[lastRound.length - squeaksReadLastRound + thisRound.length];
 
@@ -167,7 +169,7 @@ public class Globals {
         }
         for(Threat t: Comms.readThreats()){
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
-                closestEnemy = new RobotInfo(0, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
+                closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
             }
         }
 
