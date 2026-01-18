@@ -18,7 +18,7 @@ public class Globals {
     public static final int help1Enemies = 3;
     public static final int help2Health = 100;
     public static final int help2Enemies = 2;
-    public static final int endgame = 1950;
+    public static final int endgame = 1960;
     public static final int cheeseThreshold = 50;
     public static final int minNumberRats = 16;
     public static final int maxNumberRats = 16;
