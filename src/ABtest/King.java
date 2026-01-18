@@ -73,8 +73,8 @@ public class King extends Globals {
     static Direction lastDir = null;
 
     public static void moveSafety() throws GameActionException {
-        if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
-            // find the place with the minimum penalty
+        if (rc.getRoundNum() == spawnRound) return;
+        // find the place with the minimum penalty
 
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -146,7 +146,7 @@ public class King extends Globals {
             dir = Direction.DIRECTION_ORDER[8];
         }
         if (!Direction.CENTER.equals(dir)) {
-            rc.move(dir);
+            if (rc.canMove(dir)) rc.move(dir);
             if (enemyRobots.length == 0 && catLoc == null)
                 lastDir = dir;
             else
@@ -234,6 +234,15 @@ public class King extends Globals {
         if (rc.getRoundNum() - lastCatTrap >= catSpacing && catAttack != null && rc.canPlaceCatTrap(catAttack)) {
             rc.placeCatTrap(catAttack);
             lastCatTrap = rc.getRoundNum();
+        }
+    }
+
+
+    public static void tryAttack () throws GameActionException {
+        MapLocation[] close = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+        for (int i = 0; i < close.length; i++) if (rc.canAttack(close[i])) {
+            rc.attack(close[i]);
+            return;
         }
     }
 
@@ -343,6 +352,8 @@ public class King extends Globals {
         }
 
         //tryDigDirt();
+
+        tryAttack();
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {

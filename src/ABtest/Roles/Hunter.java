@@ -10,7 +10,20 @@ public class Hunter extends Globals {
     public static int unknownRounds = 0;
 
     public static void run () throws GameActionException {
-        if (rc.readSharedArray(62) == 0 || !rc.isCooperation()) return;
+
+        if (!rc.isCooperation()) {
+            if (catLoc != null) {
+                MapLocation target = rc.getLocation().add(rc.getLocation().directionTo(catLoc));
+                if (rc.canAttack(target)) {
+                    rc.attack(target);
+                }
+            }
+            return;
+        }
+
+
+
+        if (rc.readSharedArray(62) == 0) return;
         // Maintain cat position
         unknownRounds += 1;
         for (RobotInfo bot : nearbyRobots)
