@@ -300,6 +300,14 @@ public class King extends Globals {
 
     }
 
+    public static void tryAttack () throws GameActionException {
+        MapLocation[] close = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
+        for (int i = 0; i < close.length; i++) if (rc.canAttack(close[i])) {
+            rc.attack(close[i]);
+            return;
+        }
+    }
+
     public static void tryDigDirt () throws GameActionException {
         if (catLoc != null) return;
         MapLocation[] mls = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
@@ -343,6 +351,8 @@ public class King extends Globals {
         }
 
         //tryDigDirt();
+
+        tryAttack();
 
         // send emergency signal
         if (rc.getRoundNum() >= endgame || (rc.getHealth() <= help2Health && enemyRobots.length >= help2Enemies)) {
