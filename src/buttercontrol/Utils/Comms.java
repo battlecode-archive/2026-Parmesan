@@ -1,13 +1,8 @@
 package buttercontrol.Utils;
 
+import battlecode.common.*;
 import buttercontrol.Utils.Globals;
 import buttercontrol.Utils.AdditionalClasses.*;
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
-import battlecode.common.UnitType;
-import battlecode.common.RobotInfo;
-import battlecode.common.Direction;
-import battlecode.common.Message;
 
 import static battlecode.common.Direction.EAST;
 
@@ -92,7 +87,7 @@ public class Comms extends Globals {
     }
     public static void squeakEnemies () throws GameActionException {
         // ignore if no threats (trust anson 1v1 micro)
-        if (enemyRobots.length < 2 || hasSqueaked) return;
+        if (hasSqueaked) return;
         // evaluate all the threats based off some heuristic
         RobotInfo weakest = null, strongest = null;
         int wScore = 1000000, sScore = 0;
@@ -164,15 +159,20 @@ public class Comms extends Globals {
             msg = msg >> 6;
             x = (msg & 0b111111);
             msg = msg >> 6;
-            threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+            if(!rc.canSenseLocation(new MapLocation(x, y)))
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+            rc.setIndicatorDot(new MapLocation(x,y), 0, 0, 255);
             // weakest second
             dir = decodeDir(msg & 0b111);
             msg = msg >> 3;
             y = (msg & 0b111111);
             msg = msg >> 6;
             x = (msg & 0b111111);
-            threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+            if(!rc.canSenseLocation(new MapLocation(x, y)))
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+            rc.setIndicatorDot(new MapLocation(x,y), 0, 0, 255);
         }
+        rc.setIndicatorString(String.valueOf(threats.length));
         return threats;
     }
     public static void alertHunters (RobotInfo cat) throws GameActionException {

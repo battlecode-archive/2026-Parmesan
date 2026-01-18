@@ -10,6 +10,7 @@ import static java.lang.Math.min;
 
 public class Attack extends Globals {
     static Direction lock = null;
+    static int holdingRounds = 0;
     public static Boolean trapType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
         if (rc.getRawCheese() < 5) return false;
@@ -332,6 +333,39 @@ public class Attack extends Globals {
         }
     }
 
+    public static void desperateThrow() throws GameActionException{
+
+    }
+    public static void gunner() throws GameActionException{
+        holdingRounds++;
+        if(holdingRounds==5){
+            desperateThrow();
+            holdingRounds = 0;
+        }
+        //move to frontline/ move in to throw
+
+    }
+
+    public static boolean willGetKidnapped(MapLocation loc, int ignoreID) throws GameActionException{
+        for(RobotInfo enemy: enemyRobots){
+            if(enemy.ID == ignoreID) continue;
+            if(enemy.location.distanceSquaredTo(loc)<=8){
+                if(enemy.health>rc.getHealth())
+                    return true;
+                Direction d1 = enemy.location.directionTo(loc);
+                Direction d2 = enemy.direction;
+                if((d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    public static void newAttack() throws GameActionException{
+        if(holdingRounds!=0)
+            gunner();
+
+    }
 
     public static Boolean attackType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
