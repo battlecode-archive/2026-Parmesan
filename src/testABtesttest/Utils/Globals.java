@@ -137,7 +137,7 @@ public class Globals {
             for (int i = 0; i < thisRound.length; i++) newestSqueaks[i] = thisRound[i];
             internalRoundNum = rc.getRoundNum();
             if (rc.getRoundNum() > spawnRound+5) System.out.println("bytecode limit exceeeeeeeeded :(");
-        } else {
+        } else if (lastRound.length >= squeaksReadLastRound) {
             newestSqueaks = new Message[lastRound.length - squeaksReadLastRound + thisRound.length];
 
             for (int i = squeaksReadLastRound; i < lastRound.length; i++)
