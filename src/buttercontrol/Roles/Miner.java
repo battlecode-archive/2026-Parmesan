@@ -100,14 +100,15 @@ public class Miner extends Globals {
         rc.setIndicatorString("miner: returning to king");
         if (rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
             Direction dir = rc.getLocation().directionTo(closestKing);
-            if (rc.canTransferCheese(closestKing, rc.getRawCheese())){
-                rc.transferCheese(closestKing, rc.getRawCheese());
+            MapLocation location = closestKing.add(closestKing.directionTo(rc.getLocation()));
+            if (rc.canTransferCheese(location, rc.getRawCheese())){
+                rc.transferCheese(location, rc.getRawCheese());
                 if (rc.canTurn()) Vision.turn(dir.opposite());
                 return;
             }
             if (rc.canTurn()) Vision.turn(dir);
-            if (rc.canTransferCheese(closestKing, rc.getRawCheese()))
-                rc.transferCheese(closestKing, rc.getRawCheese());
+            if (rc.canTransferCheese(location, rc.getRawCheese()))
+                rc.transferCheese(location, rc.getRawCheese());
             return;
         }
         Navigator.moveTo(closestKing, true);
