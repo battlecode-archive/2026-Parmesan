@@ -98,20 +98,21 @@ public class Miner extends Globals {
             return;
         }
         rc.setIndicatorString("miner: returning to king");
-        if (rc.getLocation().distanceSquaredTo(closestKing) <= 8) {
-            Direction dir = rc.getLocation().directionTo(closestKing);
-            MapLocation location = closestKing.add(closestKing.directionTo(rc.getLocation()));
-            if (rc.canTransferCheese(location, rc.getRawCheese())){
-                rc.transferCheese(location, rc.getRawCheese());
-                if (rc.canTurn()) Vision.turn(dir.opposite());
-                return;
-            }
-            if (rc.canTurn()) Vision.turn(dir);
-            if (rc.canTransferCheese(location, rc.getRawCheese()))
-                rc.transferCheese(location, rc.getRawCheese());
+        Direction dir = rc.getLocation().directionTo(closestKing);
+        MapLocation location = closestKing.add(closestKing.directionTo(rc.getLocation()));
+        if (rc.canTransferCheese(location, rc.getRawCheese())){
+            rc.transferCheese(location, rc.getRawCheese());
+            if (rc.canTurn()) Vision.turn(dir.opposite());
+            return;
+        }
+        if (rc.canTurn()) Vision.turn(dir);
+        if (rc.canTransferCheese(location, rc.getRawCheese())) {
+            rc.transferCheese(location, rc.getRawCheese());
             return;
         }
         Navigator.moveTo(closestKing, true);
+
+        location = closestKing.add(closestKing.directionTo(rc.getLocation()));
 
         if (!urgent) for (Direction d: adjacentDirections) {
             if (rc.canPickUpCheese(rc.getLocation().add(d))) {
@@ -119,9 +120,8 @@ public class Miner extends Globals {
             }
         }
 
-        MapLocation loc = closestKing;
-        if (rc.canTransferCheese(loc, rc.getRawCheese())) {
-            rc.transferCheese(loc, rc.getRawCheese());
+        if (rc.canTransferCheese(location, rc.getRawCheese())) {
+            rc.transferCheese(location, rc.getRawCheese());
             cheese = null;
             returningToKing = false;
         }
