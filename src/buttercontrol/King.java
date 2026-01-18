@@ -73,7 +73,7 @@ public class King extends Globals {
     static Direction lastDir = null;
 
     public static void moveSafety() throws GameActionException {
-        if (rc.getRoundNum() == spawnRound || !rc.isMovementReady()) return;
+        if (rc.getRoundNum() == spawnRound) return;
             // find the place with the minimum penalty
 
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -146,7 +146,7 @@ public class King extends Globals {
             dir = Direction.DIRECTION_ORDER[8];
         }
         if (!Direction.CENTER.equals(dir)) {
-            rc.move(dir);
+            if (rc.canMove(dir)) rc.move(dir);
             if (enemyRobots.length == 0 && catLoc == null)
                 lastDir = dir;
             else
