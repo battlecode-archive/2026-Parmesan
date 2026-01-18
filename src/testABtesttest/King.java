@@ -365,5 +365,8 @@ public class King extends Globals {
         else {
             rc.writeSharedArray(60, 0);
         }
+
+        Comms.squeakEnemies();
+
     }
 }
