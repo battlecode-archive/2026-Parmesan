@@ -274,7 +274,8 @@ public class Attack extends Globals {
         return false;
     }
 
-    public static void attack () throws GameActionException {
+    // return true if actually attacked
+    public static boolean attack () throws GameActionException {
 
         //if (retreat()) return;
 
@@ -283,7 +284,7 @@ public class Attack extends Globals {
         }
         if(attemptKidnap()){
             //can move
-            return;
+            return true;
         }
         prioritizeKing();
         lockIn();
@@ -303,7 +304,9 @@ public class Attack extends Globals {
                     Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 
             }
+            return true;
         }
+        return false;
     }
 
     public static int throwDamage(MapLocation pos, Direction dir, RobotInfo enemy) throws GameActionException {
