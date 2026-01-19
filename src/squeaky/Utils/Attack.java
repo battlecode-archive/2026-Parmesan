@@ -205,6 +205,10 @@ public class Attack extends Globals {
         }
         if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location))){
             rc.move(rc.getLocation().directionTo(closestEnemyKing.location));
+        }else if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location).rotateLeft())) {
+            rc.move(rc.getLocation().directionTo(closestEnemyKing.location).rotateLeft());
+        }else if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location).rotateRight())) {
+            rc.move(rc.getLocation().directionTo(closestEnemyKing.location).rotateRight());
         }
     }
 
@@ -293,6 +297,11 @@ public class Attack extends Globals {
                 rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                 if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft()))
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+                else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight()))
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
+
             }
             if(rc.canAttack(closestEnemy.location))
                 rc.attack(closestEnemy.location);
