@@ -147,7 +147,7 @@ public class Globals {
         }
 
         hasSqueaked = false;
-        threats = Comms.readThreats();
+//        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;

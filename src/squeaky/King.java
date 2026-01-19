@@ -71,6 +71,8 @@ public class King extends Globals {
     // SURVIVAL ------------------------------------------------------------ //
 
     static Direction lastDir = null;
+    public static MapLocation[] unsafe = new MapLocation[20];
+    public static int[] unsafeTime = new int[20];
 
     public static void moveSafety() throws GameActionException {
         if (rc.getRoundNum() == spawnRound) return;
@@ -88,6 +90,12 @@ public class King extends Globals {
 
         for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
             int num = dir.getDirectionOrderNum();
+            // cat wapoint
+//            for (int i = 0; i < 20; i ++) if (unsafe[i] != null && rc.getRoundNum() - unsafeTime[i] < 30) {
+//                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(unsafe[i]));
+//                score[num] += 100 * penalty;
+//            }
+            // robot
             for (RobotInfo robot : nearbyRobots) {
                 int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
                 penalty = penalty < 0 ? 0 : penalty;
@@ -160,50 +168,53 @@ public class King extends Globals {
         }
     }
 
-    public static int[] catID = new int[20];
-    public static int[] lastSense = new int[20];
+    public static int[] catID = new int[15];
+    public static int[] catRound = new int[15];
+    public static int pointer = 0;
 
     public static void defendCats() throws GameActionException {
-        // If a cat repeatedly bothers us
-        int period = 2005;
-        RobotInfo worstCat = null;
-        for (RobotInfo bot:nearbyRobots) if (rc.getRoundNum()%4 == 0 && bot.getType() == UnitType.CAT) {
-            boolean newCat = true;
-            for (int i = 0; i < 20; i ++) if (catID[i] == bot.getID()){
-                newCat = false;
-                int diff = rc.getRoundNum() - lastSense[i];
-                lastSense[i] = rc.getRoundNum();
-                if (diff < period) {
-                    period = diff;
-                    worstCat = bot;
-                }
-                break;
-            }
-            if (newCat) {
-                for (int i = 0; i < 20; i ++) if (catID[i] == 0) {
-                    catID[i] = bot.getID();
-                    lastSense[i] = rc.getRoundNum();
-                    break;
-                }
-            }
+        // List of the last 15 seen cats with (id, num)
+        for (RobotInfo cat:nearbyRobots) if (cat.getType().isCatType()) {
+            catID[pointer] = cat.getID();
+            catRound[pointer] = rc.getRoundNum();
+            pointer ++;
+            pointer %= 15;
         }
-        int currentTarget = rc.readSharedArray(62);
-        // check when the current target was last seen
-        int roundsSince = 200;
-        for (int i = 0; i < 20; i ++) if (catID[i] == currentTarget) {
-            roundsSince = rc.getRoundNum() - lastSense[i];
-            break;
-        }
-        if (rc.getRoundNum() > 200 && period < 80 && roundsSince > 80 && worstCat != null) {
-            // Update with another cat to hunt
-            Comms.alertHunters(worstCat);
-            System.out.println("Everyone go kill cat id " + worstCat.getID());
-        } else if (roundsSince > 80) {
-            if (rc.readSharedArray(62) > 0) {
-                rc.writeSharedArray(62, 0);
-                System.out.println("Every stop killing cat id " + rc.readSharedArray(62));
-            }
-        }
+        // Check if the current map location is already documented
+//        boolean canSkip = false;
+//        for (int j = 0; j < 20; j ++) if (unsafe[j] != null) {
+//            if (rc.getLocation().isWithinDistanceSquared(unsafe[j], 8)) {
+//                canSkip = true;
+//                break;
+//            }
+//        }
+//        // Check if any cats constantly bother us
+//        for (int i = 0; !canSkip && i < pointer; i ++) if (catID[i] > 0) {
+//            int ID = catID[i], annoying = 0;
+//            // check how many times we've seen it in past 30 rounds
+//            for (int j = 0; j < pointer; j ++) if (catID[j] == ID && rc.getRoundNum() - catRound[j] <= 20) {
+//                annoying ++;
+//            }
+//            if (annoying >= 4) {
+//                // current map location is dangerous
+//                MapLocation furthest = unsafe[0];
+//                int id = 0;
+//                for (int j = 1; j < 20; j ++) {
+//                    if (unsafe[j] == null || furthest == null || rc.getRoundNum() - unsafeTime[j] > 30) {
+//                        furthest = unsafe[j];
+//                        id = j;
+//                    } else {
+//                        if (rc.getLocation().distanceSquaredTo(unsafe[j]) > rc.getLocation().distanceSquaredTo(furthest)) {
+//                            furthest = unsafe[j];
+//                            id = j;
+//                        }
+//                    }
+//                }
+//                unsafe[id] = rc.getLocation();
+//            }
+//        }
+
+        // Cat defence
         MapLocation catAttack = null;
         int distCat = 1000000;
 

@@ -58,7 +58,8 @@ public class Rush extends Globals {
         spawnLoc = spawn;
 
         if (rc.canTurn()) {
-            for (RobotInfo ri : nearbyRobots) {
+            for (int i = 0; i < nearbyRobots.length; i ++) {
+                RobotInfo ri = nearbyRobots[i];
                 if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
                     kingFound = true;
                     Direction dir = rc.getLocation().directionTo(ri.location);

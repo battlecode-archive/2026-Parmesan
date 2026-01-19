@@ -51,7 +51,7 @@ public class Baby extends Globals {
             pacifist = false;
         }
 
-        Attack.attack(rc);
+        Attack.attack();
         if (enemyRobots.length == 0) Hunter.run();
         if (catLoc != null && AntiCat.run(catLoc)) {
             // lmao do nothing here
