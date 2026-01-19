@@ -52,9 +52,10 @@ public class Baby extends Globals {
         }
 
         boolean didAttack = Attack.attack();
-        if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
 
         if (!didAttack) {
+            if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
+
             if (catLoc != null && AntiCat.run(catLoc)) {
                 // lmao do nothing here
             } else if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
