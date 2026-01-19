@@ -181,6 +181,9 @@ public class Globals {
 
         Vision.startTurn();
 
+        //if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT))
+        //    Reachability.checkReachability();
+
         /*
         if (rc.isBeingThrown() || rc.isBeingCarried())
             Comms.beingThrown();
