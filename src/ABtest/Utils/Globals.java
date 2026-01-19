@@ -18,14 +18,14 @@ public class Globals {
     public static final int help1Enemies = 3;
     public static final int help2Health = 100;
     public static final int help2Enemies = 2;
-    public static final int endgame = 1950;
+    public static final int endgame = 1960;
     public static final int cheeseThreshold = 50;
-    public static final int minNumberRats = 12;
+    public static final int minNumberRats = 16;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
     public static final int doSpawnThreshold = 2500;
     public static final int attackerNumber = 2;
-    public static final int useTrapCheeseThreshold = 100;
+    public static final int useTrapCheeseThreshold = 1600;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
 
@@ -137,7 +137,7 @@ public class Globals {
             for (int i = 0; i < thisRound.length; i++) newestSqueaks[i] = thisRound[i];
             internalRoundNum = rc.getRoundNum();
             if (rc.getRoundNum() > spawnRound+5) System.out.println("bytecode limit exceeeeeeeeded :(");
-        } else {
+        } else if (lastRound.length >= squeaksReadLastRound) {
             newestSqueaks = new Message[lastRound.length - squeaksReadLastRound + thisRound.length];
 
             for (int i = squeaksReadLastRound; i < lastRound.length; i++)
@@ -147,7 +147,7 @@ public class Globals {
         }
 
         hasSqueaked = false;
-        threats = Comms.readThreats();
+//        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;

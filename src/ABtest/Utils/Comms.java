@@ -1,13 +1,8 @@
 package ABtest.Utils;
 
+import battlecode.common.*;
 import ABtest.Utils.Globals;
 import ABtest.Utils.AdditionalClasses.*;
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
-import battlecode.common.UnitType;
-import battlecode.common.RobotInfo;
-import battlecode.common.Direction;
-import battlecode.common.Message;
 
 import static battlecode.common.Direction.EAST;
 
@@ -92,7 +87,7 @@ public class Comms extends Globals {
     }
     public static void squeakEnemies () throws GameActionException {
         // ignore if no threats (trust anson 1v1 micro)
-        if (enemyRobots.length < 2 || hasSqueaked) return;
+        if ((enemyRobots.length < 2) || hasSqueaked || (rc.senseNearbyRobots(-1, Team.NEUTRAL).length > 0 && rc.getType().isRatKingType())) return;
         // evaluate all the threats based off some heuristic
         RobotInfo weakest = null, strongest = null;
         int wScore = 1000000, sScore = 0;
@@ -124,6 +119,8 @@ public class Comms extends Globals {
                 }
             }
         }
+
+
         // Communicate the weakest + strongest
         // encode weakest
         int msg = 0;

@@ -55,6 +55,7 @@ public class Navigator extends Globals {
         }
 
         if (roundsSinceMovingCloserToTarget < 3) {
+            rc.setIndicatorString("bellman");
             Direction bellmanFordDirection =
                     catLoc == null ?
                             BellmanFordNavigator.getBestDirection(target) :

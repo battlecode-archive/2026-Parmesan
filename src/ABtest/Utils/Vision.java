@@ -100,7 +100,8 @@ public class Vision extends Globals {
     }
 
     public static boolean isDangerous (MapLocation loc) {
-        return isDangerous[loc.x][loc.y];
+        return false;
+        //return isDangerous[loc.x][loc.y];
     }
 
     public static boolean isPassableWithDig (MapLocation loc) {
@@ -112,9 +113,11 @@ public class Vision extends Globals {
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
+        /*
         isDangerous = new boolean[mapWidth][mapHeight];
         walls = new MapLocation[720];
         mines = new MapLocation[144];
+         */
     }
 
     public static void startTurn () throws GameActionException {
