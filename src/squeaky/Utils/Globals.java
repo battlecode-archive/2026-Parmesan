@@ -2,6 +2,7 @@ package squeaky.Utils;
 
 import battlecode.common.*;
 
+import java.util.ArrayList;
 import java.util.Random;
 import squeaky.Utils.AdditionalClasses.*;
 
@@ -155,9 +156,25 @@ public class Globals {
                 closest = i;
         }
         closestKing = kingPos[closest];
+
+
+
+        Vision.startTurn();
+        Vision.lookAround();
+
+        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
+            Reachability.checkReachability(rc.getDirection());
+            for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
+                if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
+                    rc.setIndicatorDot(ml, 125, 125, 125);
+        }
+
+
         closestEnemy=null;
         closestEnemyKing = null;
+        ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
         for(RobotInfo info: enemyRobots){
+            if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
             if(info.type == UnitType.RAT_KING){
                 if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing.location)){
                     closestEnemyKing = info;
@@ -166,7 +183,11 @@ public class Globals {
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = info;
             }
+            reachableEnemies.add(info);
         }
+
+        enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
+
         for(Threat t: Comms.readThreats()){
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
@@ -179,14 +200,6 @@ public class Globals {
 
 
 
-        Vision.startTurn();
-
-        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
-            Reachability.checkReachability(rc.getDirection());
-            for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
-                if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
-                    rc.setIndicatorDot(ml, 125, 125, 125);
-        }
 
         /*
         if (rc.isBeingThrown() || rc.isBeingCarried())
