@@ -6,6 +6,14 @@ import java.util.ArrayList;
 
 public class Teamfight extends Globals {
 
+    public static final int[] cheeseToUse = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0
+            , 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 0, 0, 0, 0, 1, 2,
+            2, 2, 2, 2, 2, 2, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2,
+            2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+            , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            2, 2, 2, 2, 2, 2, 2, 2};
+
     ArrayList<Direction> getSafeDirections () throws GameActionException {
         ArrayList<Direction> safeDirections = new ArrayList<>();
         for (Direction attempt: Direction.DIRECTION_ORDER) {
@@ -28,7 +36,7 @@ public class Teamfight extends Globals {
                         if (loc.distanceSquaredTo(enemy.location) == 1) {
                             safe = false;
                             break;
-                        } else if (rc.getHealth() < enemy.health) {
+                        } else if (rc.getHealth() + (rc.isActionReady() ? cheeseToUse[enemy.health] : 0) < enemy.health) {
                             safe = false;
                             break;
                         }
