@@ -285,7 +285,7 @@ public class King extends Globals {
             }
         }
 
-        if (rc.senseNearbyRobots(-1, myTeam).length <= enemyRobots.length && enemyRobots.length > 0) {
+        if (allyRobots.length <= enemyRobots.length && enemyRobots.length > 0) {
             int sumX = 0, sumY = 0;
             for (int i = 0; i < enemyRobots.length; i++) {
                 sumX += enemyRobots[i].location.x;
