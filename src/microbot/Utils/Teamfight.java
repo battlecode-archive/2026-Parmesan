@@ -18,11 +18,17 @@ public class Teamfight extends Globals {
                 MapInfo mi = rc.senseMapInfo(loc);
                 if (mi.isDirt()) blockedByAllies = false;
             } else {
-                if (rc.can)
+                for (RobotInfo enemy: enemyRobots) {
+                    if (enemy.location.distanceSquaredTo(loc) <= 8) {
+
+                    }
+                }
             }
         }
 
         if (blockedByAllies) return false;
 
+
+        return false;
     }
 }
