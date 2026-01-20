@@ -2,7 +2,39 @@ package microbot.Utils;
 
 import battlecode.common.*;
 
+import java.util.ArrayList;
+
 public class Teamfight extends Globals {
+
+    ArrayList<Direction> getSafeDirections () throws GameActionException {
+        ArrayList<Direction> safeDirections = new ArrayList<>();
+        for (Direction attempt: Direction.DIRECTION_ORDER) {
+            boolean safe = true;
+            MapLocation loc = rc.getLocation().add(attempt);
+            boolean multiple = false;
+            for (RobotInfo enemy: enemyRobots) {
+                if (enemy.location.distanceSquaredTo(loc) <= 2) {
+                    MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
+                    MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
+                    if ((Vision.hasSeenLocation(left) && Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && Vision.isPassableWithDig(right))) {
+                        // it is safe
+                    } else {
+                        safe = false;
+                        break;
+                    }
+                } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
+                    if (rc.getHealth() < enemy.health || multiple) {
+                        safe = false;
+                        break;
+                    } else {
+                        multiple = true;
+                    }
+                }
+            }
+            if (safe) safeDirections.add(attempt);
+        }
+        return safeDirections;
+    }
 
     public static boolean teamfight() throws GameActionException {
         boolean blockedByAllies = true;
