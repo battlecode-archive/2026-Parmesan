@@ -289,11 +289,11 @@ public class Attack extends Globals {
         prioritizeKing();
         lockIn();
         if(closestEnemy!=null){
-            if(!closestEnemy.getType().equals(UnitType.RAT_KING) && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && (rc.getGlobalCheese() > useTrapCheeseThreshold || rc.getRawCheese() > 10)) {
+            /*if(!closestEnemy.getType().equals(UnitType.RAT_KING) && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && (rc.getGlobalCheese() > useTrapCheeseThreshold || rc.getRawCheese() > 10)) {
                 rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                 if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
-            }
+            }*/
             if(rc.canAttack(closestEnemy.location))
                 rc.attack(closestEnemy.location);
             if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location).equals(rc.getDirection()) ) {
@@ -381,8 +381,14 @@ public class Attack extends Globals {
             return;
         }
         if(!rc.canThrowRat()) {
-            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+            }
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+            }
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
             }
             return;
         }

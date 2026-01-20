@@ -180,7 +180,7 @@ public class Globals {
                     closestEnemyKing = info;
                 }
             }
-            if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
+            else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = info;
             }
             reachableEnemies.add(info);
