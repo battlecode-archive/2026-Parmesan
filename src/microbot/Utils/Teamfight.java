@@ -18,7 +18,7 @@ public class Teamfight extends Globals {
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
                     if ((Vision.hasSeenLocation(left) && Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && Vision.isPassableWithDig(right))) {
                         // it is safe
-                    } else {
+                    } else if (isWithinVision(enemy.location, enemy.direction, loc, enemy.getType().visionConeRadiusSquared)) {
                         safe = false;
                         break;
                     }
