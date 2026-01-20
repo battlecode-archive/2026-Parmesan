@@ -21,8 +21,14 @@ public class Teamfight extends Globals {
                     if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
                         multiple = true;
                     } else {
-                        safe = false;
-                        break;
+                        if (loc.distanceSquaredTo(enemy.location) == 1) {
+                            safe = false;
+                            break;
+                        } else if (rc.getHealth() < enemy.health) {
+                            safe = false;
+                            break;
+                        }
+                        multiple = true;
                     }
                 } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
                     if (rc.getHealth() < enemy.health || multiple) {
