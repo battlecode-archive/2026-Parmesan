@@ -88,8 +88,6 @@ public class King extends Globals {
             }
         }
 
-        boolean badRobot = false;
-
         for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
             int num = dir.getDirectionOrderNum();
             // cat wapoint
@@ -98,19 +96,20 @@ public class King extends Globals {
 //                score[num] += 100 * penalty;
 //            }
             // robot
-            for (RobotInfo robot : nearbyRobots) {
+            for (RobotInfo robot: allyRobots) {
                 int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
                 penalty = penalty < 0 ? 0 : penalty;
-                if (robot.getType() == UnitType.BABY_RAT) {
-                    if (robot.getTeam() != rc.getTeam()) {
-                        badRobot = true;
-                        score[num] += 100000 * penalty;
-                    } else {
-                        score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
-                    }
-                } else if (robot.getType() == UnitType.CAT) {
-                    score[num] += 1000000 * penalty; // cat super scary
-                }
+                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
+            }
+            for (RobotInfo robot: enemyRobots) {
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+                penalty = penalty < 0 ? 0 : penalty;
+                score[num] += 100000 * penalty;
+            }
+            for (RobotInfo robot: catRobots) {
+                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+                penalty = penalty < 0 ? 0 : penalty;
+                score[num] += 1000000 * penalty; // cat super scary
             }
         }
 
@@ -158,7 +157,7 @@ public class King extends Globals {
         }
         if (dir != null && !Direction.CENTER.equals(dir)) {
             if (rc.canMove(dir)) rc.move(dir);
-            if (!badRobot && catLoc == null)
+            if (enemyRobots.length == 0 && catLoc == null)
                 lastDir = dir;
             else
                 lastDir = null;
@@ -177,7 +176,7 @@ public class King extends Globals {
 
     public static void defendCats() throws GameActionException {
         // List of the last 15 seen cats with (id, num)
-        for (RobotInfo cat:nearbyRobots) if (cat.getType().isCatType()) {
+        for (RobotInfo cat: catRobots) {
             catID[pointer] = cat.getID();
             catRound[pointer] = rc.getRoundNum();
             pointer ++;

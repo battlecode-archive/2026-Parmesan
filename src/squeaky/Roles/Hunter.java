@@ -26,14 +26,13 @@ public class Hunter extends Globals {
         if (rc.readSharedArray(62) == 0) return;
         // Maintain cat position
         unknownRounds += 1;
-        for (RobotInfo bot : nearbyRobots)
-            if (bot.getType() == UnitType.CAT) {
-                System.out.println("Target seen");
-                cat = bot.getLocation();
-                catDir = bot.getDirection();
-                unknownRounds = 0;
-//                if (rng.nextInt(2) == 0) Comms.updatePreyLoc(cat);
-            }
+        if (catLoc != null) {
+            System.out.println("Target seen");
+            cat = catLoc;
+            catDir = rc.senseRobotAtLocation(cat).getDirection();
+            unknownRounds = 0;
+        }
+
         // Get the latest information if possible
 //        MapLocation possible = Comms.getPreyLoc();
 //        if (unknownRounds > 0 && possible.x > -1 && rc.getLocation().distanceSquaredTo(possible) < 20) {

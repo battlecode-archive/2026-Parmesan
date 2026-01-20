@@ -75,8 +75,8 @@ public class Attack extends Globals {
         // TS UNFINISHED /////////////////////////////////
 
         // find attackable robot of type
-        for (RobotInfo nearbyRobot : nearbyRobots) {
-            if (nearbyRobot.getTeam() != rc.getTeam() && nearbyRobot.getType() == type) {
+        for (RobotInfo nearbyRobot : enemyRobots) {
+            if (nearbyRobot.getType().equals(type)) {
                 // build a trap next to them if I can: CAT
                 if (type == UnitType.CAT) {
                     // loop through directions starting from a random one
@@ -355,7 +355,7 @@ public class Attack extends Globals {
             holdingRounds = 0;
             return;
         }
-        if(!rc.canThrowRat()) {
+        if(!rc.canThrowRat() && closestEnemy != null) {
             Direction dir = closestEnemy.location.directionTo(rc.getLocation());
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
@@ -451,12 +451,12 @@ public class Attack extends Globals {
     }
 
 
-    public static Boolean attackType(UnitType type) throws GameActionException {
+    public static boolean attackType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
 
         // find attackable robot of type
         if (type.equals(UnitType.CAT)) {
-            for (RobotInfo nearbyRobot : nearbyRobots) if (nearbyRobot.getType() == UnitType.CAT) {
+            for (RobotInfo nearbyRobot : catRobots) {
                 MapLocation cat = nearbyRobot.getLocation();
                 MapLocation m1 = new MapLocation(cat.x, cat.y);
                 MapLocation m2 = new MapLocation(cat.x + 1, cat.y);

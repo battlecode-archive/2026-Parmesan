@@ -44,8 +44,9 @@ public class Globals {
     };
 
     public static MapInfo[] surroundings = null;
-    public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] allyRobots = null;
     public static RobotInfo[] enemyRobots = null;
+    public static RobotInfo[] catRobots = null;
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
@@ -124,8 +125,9 @@ public class Globals {
         //alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
-        nearbyRobots = rc.senseNearbyRobots();
-        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+        allyRobots = rc.senseNearbyRobots(-1, myTeam);
+        enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+        catRobots = rc.senseNearbyRobots(-1,Team.NEUTRAL);
 
         lastRound = rc.readSqueaks(rc.getRoundNum()-1);
         thisRound = rc.readSqueaks(rc.getRoundNum());
@@ -161,12 +163,36 @@ public class Globals {
 
         Vision.startTurn();
         Vision.lookAround();
-
         if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
+
+            for (RobotInfo ri : allyRobots) {
+                if (ri.getType().equals(UnitType.BABY_RAT)) {
+                    Vision.map[ri.location.x][ri.location.y].isWall = true;
+                } else {
+                    for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
+                        Vision.map[ml.x][ml.y].isWall = true;
+                    }
+                }
+            }
+
+
             Reachability.checkReachability(rc.getDirection());
             //for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
             //    if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
             //        rc.setIndicatorDot(ml, 125, 125, 125);
+
+
+            for (RobotInfo ri : allyRobots) {
+                if (ri.getType().equals(UnitType.BABY_RAT)) {
+                    Vision.map[ri.location.x][ri.location.y].isWall = false;
+                } else {
+                    for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
+                        Vision.map[ml.x][ml.y].isWall = false;
+                    }
+                }
+            }
+
+
         }
 
 
@@ -195,7 +221,7 @@ public class Globals {
         }
 
         catLoc = null;
-        for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL)) {
+        for (RobotInfo ri: catRobots) {
             if (Vision.hasSeenLocation(ri.location) && !Vision.canReach(ri.location)) continue;
             catLoc = ri.location;
         }
