@@ -215,6 +215,7 @@ public class Globals {
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
         for(Threat t: Comms.readThreats()){
+            if (Vision.hasSeenLocation(t.loc) && !Vision.canReach(t.loc)) continue;
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
             }
