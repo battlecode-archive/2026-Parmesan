@@ -57,7 +57,7 @@ public class Attack extends Globals {
         if(rc.getHealth()>enemy.health) return true;
         Direction d1 = enemy.location.directionTo(pos);
         Direction d2 = enemy.direction;
-        return (d1.dx == d2.dx && d1.dy == -d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
+        return (d1.dx == d2.dx && d1.dy == -d2.dy && d1.dy != d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx && d1.dx != -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
     }
 
     public static Direction bestThrowingDirection() throws GameActionException {
