@@ -252,7 +252,7 @@ public class Attack extends Globals {
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
             if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
-        }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>8)
+        }else
             BugNavigator.moveTo(closestEnemy.location,true);
             /*
         else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
