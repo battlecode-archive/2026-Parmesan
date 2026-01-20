@@ -88,6 +88,8 @@ public class King extends Globals {
             }
         }
 
+        boolean badRobot = false;
+
         for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
             int num = dir.getDirectionOrderNum();
             // cat wapoint
@@ -101,6 +103,7 @@ public class King extends Globals {
                 penalty = penalty < 0 ? 0 : penalty;
                 if (robot.getType() == UnitType.BABY_RAT) {
                     if (robot.getTeam() != rc.getTeam()) {
+                        badRobot = true;
                         score[num] += 100000 * penalty;
                     } else {
                         score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
@@ -155,13 +158,13 @@ public class King extends Globals {
         }
         if (dir != null && !Direction.CENTER.equals(dir)) {
             if (rc.canMove(dir)) rc.move(dir);
-            if (enemyRobots.length == 0 && catLoc == null)
+            if (!badRobot && catLoc == null)
                 lastDir = dir;
             else
                 lastDir = null;
         }  else {
             boolean doMove = true;
-            MapInfo mi[] = rc.senseNearbyMapInfos();
+            MapInfo[] mi = rc.senseNearbyMapInfos();
             for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
             if (doMove && lastDir != null && rc.canMove(lastDir))
                 rc.move(lastDir);
