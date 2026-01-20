@@ -28,7 +28,7 @@ public class Attack extends Globals {
                 continue;
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
-                if (enemy.getType().equals(UnitType.RAT_KING)) continue;
+                if (enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
                 if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
                     continue;
                 if(enemy.location.distanceSquaredTo(loc)==2) {
@@ -232,7 +232,7 @@ public class Attack extends Globals {
     public static boolean attack () throws GameActionException {
         if(rc.getCarrying()!=null)
             gunner();
-        if(rc.isBeingCarried() && squeaksReadLastRound>=3 && rc.getHealth()<50){
+        if(rc.isBeingCarried() && squeaksReadLastRound>=2 && rc.getHealth()<50){
             rc.disintegrate();
         }
         ArrayList<Direction> safeDirections = getSafeDirections();
