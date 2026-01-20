@@ -24,7 +24,7 @@ public class Attack extends Globals {
         for (Direction attempt: Direction.DIRECTION_ORDER) {
             boolean safe = true;
             MapLocation loc = rc.getLocation().add(attempt);
-            if(!rc.canMove(attempt) && attempt!=Direction.CENTER)
+            if(!rc.canMove(attempt) && !rc.canRemoveDirt(loc) && attempt!=Direction.CENTER)
                 continue;
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
@@ -241,6 +241,9 @@ public class Attack extends Globals {
         for(Direction dir: safeDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
                 rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                MapLocation remove = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(remove))
+                    rc.removeDirt(remove);
                 if(rc.canMove(dir)) {
                     rc.move(dir);
                     if (rc.canCarryRat(closestEnemy.location))
@@ -255,6 +258,9 @@ public class Attack extends Globals {
                 }
             }
         }
+        MapLocation remove = rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location));
+        if (rc.canRemoveDirt(remove))
+            rc.removeDirt(remove);
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
             if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
@@ -282,8 +288,21 @@ public class Attack extends Globals {
             attacked = true;
         }
         for(Direction dir: safeDirections){
-            if(rc.canMove(dir))
+            if(rc.canMove(dir)) {
                 rc.move(dir);
+                break;
+            }
+        }
+        if (rc.isMovementReady()) {
+            for (Direction dir : safeDirections) {
+                remove = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(remove))
+                    rc.removeDirt(remove);
+                if (rc.canMove(dir)) {
+                    rc.move(dir);
+                    break;
+                }
+            }
         }
 
 
@@ -337,14 +356,29 @@ public class Attack extends Globals {
             return;
         }
         if(!rc.canThrowRat()) {
-            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
-                rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+            Direction dir = closestEnemy.location.directionTo(rc.getLocation());
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
+                MapLocation loc = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(loc))
+                    rc.removeDirt(loc);
+                if (rc.canMove(dir))
+                    rc.move(dir);
             }
-            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
-                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+            dir = dir.rotateLeft();
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
+                MapLocation loc = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(loc))
+                    rc.removeDirt(loc);
+                if (rc.canMove(dir))
+                    rc.move(dir);
             }
-            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
-                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
+            dir = dir.rotateRight().rotateRight();
+            if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
+                MapLocation loc = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(loc))
+                    rc.removeDirt(loc);
+                if (rc.canMove(dir))
+                    rc.move(dir);
             }
             return;
         }
@@ -353,13 +387,19 @@ public class Attack extends Globals {
         if(closestEnemy!=null){
             for(int i = 0; i<8; i++){
                 MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
-                if(x.isAdjacentTo(rc.getLocation()) && rc.canMove(rc.getLocation().directionTo(x)) && rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))){
-                    rc.move(rc.getLocation().directionTo(x));
-                    rc.turn(rc.getLocation().directionTo(closestEnemy.location));
-                    if(rc.canThrowRat()) {
-                        rc.throwRat();
-                        holdingRounds = 0;
-                        return;
+                if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))){
+                    Direction dir = rc.getLocation().directionTo(x);
+                    MapLocation loc = rc.getLocation().add(dir);
+                    if (rc.canRemoveDirt(loc))
+                        rc.removeDirt(loc);
+                    if (rc.canMove(dir)) {
+                        rc.move(dir);
+                        rc.turn(rc.getLocation().directionTo(closestEnemy.location));
+                        if (rc.canThrowRat()) {
+                            rc.throwRat();
+                            holdingRounds = 0;
+                            return;
+                        }
                     }
                 }
             }
