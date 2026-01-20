@@ -51,7 +51,7 @@ public class Baby extends Globals {
             pacifist = false;
         }
 
-        boolean didAttack = Attack.newAttack();
+        boolean didAttack = Attack.attack();
 
         if (!didAttack) {
             if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();

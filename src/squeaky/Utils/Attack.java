@@ -300,9 +300,21 @@ public class Attack extends Globals {
                 if(closestEnemy.type != UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(closestEnemy.location)<8 &&  rc.canMove(closestEnemy.location.directionTo(rc.getLocation())) && closestEnemy.direction==closestEnemy.location.directionTo(rc.getLocation())){
                     rc.move(closestEnemy.location.directionTo(rc.getLocation()));
                 }
-                if(rc.canTurn())
+                if(rc.canTurn()){
                     Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                }
 
+            }
+            if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>=9 || squeaksReadLastRound>=4){
+                if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
+                    rc.move(rc.getLocation().directionTo(closestEnemy.location));
+                }
+                if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())){
+                    rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+                }
+                if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight())){
+                    rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+                }
             }
             return true;
         }
@@ -415,7 +427,7 @@ public class Attack extends Globals {
             if(!rc.canMove(adjacentDirections[i]))
                 continue;
             if(canPickUp(rc.getLocation().add(adjacentDirections[i]),closestEnemy)){
-                if(willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())<=3){
+                if(willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())<=2){
                     rc.move(adjacentDirections[i]);
                     if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
                         rc.turn(rc.getLocation().directionTo(closestEnemy.location));
@@ -439,7 +451,7 @@ public class Attack extends Globals {
             else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight()))
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
         }
-        if(rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8)
+        if(rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15 && squeaksReadLastRound<2)
             dontMove();
 
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
