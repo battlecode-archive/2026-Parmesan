@@ -232,6 +232,9 @@ public class Attack extends Globals {
     public static boolean attack () throws GameActionException {
         if(rc.getCarrying()!=null)
             gunner();
+        if(rc.isBeingCarried() && squeaksReadLastRound>=3 && rc.getHealth()<50){
+            rc.disintegrate();
+        }
         ArrayList<Direction> safeDirections = getSafeDirections();
         boolean attacked = false;
         if(closestEnemy==null) return false;
