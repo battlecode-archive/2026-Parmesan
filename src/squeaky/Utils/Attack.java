@@ -102,6 +102,7 @@ public class Attack extends Globals {
         return trapType(UnitType.CAT);
     }
     public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
+        if(!rc.isActionReady()) return false;
         int d = pos.distanceSquaredTo(enemy.location);
         if(d>2) return false;
         if(rc.getHealth()>enemy.health) return true;
@@ -235,7 +236,7 @@ public class Attack extends Globals {
                     rc.move(dir);
                     if (rc.canCarryRat(closestEnemy.location))
                         rc.carryRat(closestEnemy.location);
-                    else if (canPickUp(rc.getLocation().add(dir),closestEnemy)&&rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
+                    else if (canPickUp(rc.getLocation(),closestEnemy)&&rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
                         rc.turn(rc.getLocation().directionTo(closestEnemy.location));
                         rc.carryRat(closestEnemy.location);
                         gunner();
