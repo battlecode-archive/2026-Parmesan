@@ -20,6 +20,8 @@ public class Attack extends Globals {
             MapLocation loc = rc.getLocation().add(attempt);
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
+                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,30))
+                    continue;
                 if (enemy.location.distanceSquaredTo(loc) <= 2) {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
@@ -103,6 +105,7 @@ public class Attack extends Globals {
     }
     public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
         if(!rc.isActionReady()) return false;
+        if(rc.getCarrying()!=null) return false;
         int d = pos.distanceSquaredTo(enemy.location);
         if(d>2) return false;
         if(rc.getHealth()>enemy.health) return true;
@@ -249,7 +252,7 @@ public class Attack extends Globals {
             if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
         }else
-            Navigator.moveTo(closestEnemy.location,true);
+            BugNavigator.moveTo(closestEnemy.location,true);
             /*
         else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
             rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
