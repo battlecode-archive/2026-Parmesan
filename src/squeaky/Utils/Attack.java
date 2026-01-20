@@ -378,7 +378,7 @@ public class Attack extends Globals {
                 }
             }
         }
-        if(!rc.canThrowRat() && closestEnemy != null) {
+        if(!rc.isActionReady() && closestEnemy != null) {
             Direction dir = closestEnemy.location.directionTo(rc.getLocation());
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
