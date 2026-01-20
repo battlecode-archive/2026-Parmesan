@@ -83,7 +83,7 @@ public class King extends Globals {
         for (MapInfo mi: rc.senseNearbyMapInfos()) {
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
             if (rc.canMove(dir)) {
-                int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
+                int penalty = 15 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
                 score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
             }
         }
@@ -99,7 +99,7 @@ public class King extends Globals {
             for (RobotInfo robot: allyRobots) {
                 int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
                 penalty = penalty < 0 ? 0 : penalty;
-                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 20;
+                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
             }
             for (RobotInfo robot: enemyRobots) {
                 int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
