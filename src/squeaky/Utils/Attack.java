@@ -400,38 +400,29 @@ public class Attack extends Globals {
         return no;
     }
 
-    public static void newAttack() throws GameActionException{
-        if(rc.getCarrying()!=null)
+    public static boolean newAttack() throws GameActionException{
+        if(rc.getCarrying()!=null) {
             gunner();
+            if(rc.getCarrying()==null)
+                return true;
+        }
+        prioritizeKing();
         int noAllies = newestSqueaks.length;
         int noEnemies = enemyRobots.length;
         if(closestEnemy==null)
-            return;
+            return false;
         for(int i = 0; i<8; i++){
             if(!rc.canMove(adjacentDirections[i]))
                 continue;
             if(canPickUp(rc.getLocation().add(adjacentDirections[i]),closestEnemy)){
-                if(noAllies>noEnemies){
-                    if(willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())<=3){
-                        rc.move(adjacentDirections[i]);
-                        if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
-                            rc.turn(rc.getLocation().directionTo(closestEnemy.location));
-                        if(rc.canCarryRat(closestEnemy.location)) {
-                            rc.carryRat(closestEnemy.location);
-                            gunner();
-                            return;
-                        }
-                    }
-                }else{
-                    if(willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())==0){
-                        rc.move(adjacentDirections[i]);
-                        if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
-                            rc.turn(rc.getLocation().directionTo(closestEnemy.location));
-                        if(rc.canCarryRat(closestEnemy.location)) {
-                            rc.carryRat(closestEnemy.location);
-                            gunner();
-                            return;
-                        }
+                if(willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())<=3){
+                    rc.move(adjacentDirections[i]);
+                    if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
+                        rc.turn(rc.getLocation().directionTo(closestEnemy.location));
+                    if(rc.canCarryRat(closestEnemy.location)) {
+                        rc.carryRat(closestEnemy.location);
+                        gunner();
+                        return true;
                     }
                 }
             }else if(noAllies>noEnemies && willGetKidnapped(rc.getLocation().add(adjacentDirections[i]),closestEnemy.getID())==1){
@@ -443,14 +434,18 @@ public class Attack extends Globals {
         if(willGetKidnapped(rc.getLocation(),-1)>0){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+            else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft()))
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+            else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight()))
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
         }
         if(rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8)
             dontMove();
 
-        if(rc.canTurn()) {
+        if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
             rc.turn(rc.getLocation().directionTo(closestEnemy.location));
         }
-
+        return false;
     }
 
     public static Boolean attackType(UnitType type) throws GameActionException {
