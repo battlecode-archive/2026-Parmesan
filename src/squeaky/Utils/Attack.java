@@ -241,7 +241,8 @@ public class Attack extends Globals {
                         rc.carryRat(closestEnemy.location);
                     else if (canPickUp(rc.getLocation(),closestEnemy)&&rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
                         rc.turn(rc.getLocation().directionTo(closestEnemy.location));
-                        rc.carryRat(closestEnemy.location);
+                        if(rc.canCarryRat(closestEnemy.location))
+                            rc.carryRat(closestEnemy.location);
                         gunner();
                         attacked = true;
                     }
@@ -251,7 +252,7 @@ public class Attack extends Globals {
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
             if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
-        }else
+        }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>8)
             BugNavigator.moveTo(closestEnemy.location,true);
             /*
         else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
