@@ -24,10 +24,24 @@ public class Attack extends Globals {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
                     if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
-                        // it is safe
-                    } else if (isWithinVision(enemy.location, enemy.direction, loc, enemy.getType().visionConeRadiusSquared) && rc.getHealth() < enemy.health) {
-                        safe = false;
-                        break;
+                        if (multiple) {
+                            safe = false;
+                            break;
+                        }
+                        multiple = true;
+                    } else {
+                        if (loc.distanceSquaredTo(enemy.location) == 1) {
+                            safe = false;
+                            break;
+                        } else if (rc.getHealth() < enemy.health) {
+                            safe = false;
+                            break;
+                        }
+                        if (multiple) {
+                            safe = false;
+                            break;
+                        }
+                        multiple = true;
                     }
                 } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
                     if (rc.getHealth() < enemy.health || multiple) {
@@ -191,7 +205,7 @@ public class Attack extends Globals {
     }
 
     public static int damageToCheese(int dam){
-        if(dam==10)
+        if(dam<=10)
             return 0;
         return (dam-11)*(dam-11)+1;
     }
@@ -200,6 +214,7 @@ public class Attack extends Globals {
         if(rc.getCarrying()!=null)
             gunner();
         ArrayList<Direction> safeDirections = getSafeDirections();
+        boolean attacked = false;
         if(closestEnemy==null) return false;
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
@@ -208,6 +223,11 @@ public class Attack extends Globals {
             }
         }
         //attempt kidnap
+        if(rc.canCarryRat(closestEnemy.location)) {
+            rc.carryRat(closestEnemy.location);
+            gunner();
+            attacked = true;
+        }
         for(Direction dir: safeDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
                 rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
@@ -219,34 +239,44 @@ public class Attack extends Globals {
                         rc.turn(rc.getLocation().directionTo(closestEnemy.location));
                         rc.carryRat(closestEnemy.location);
                         gunner();
-                        return true;
+                        attacked = true;
                     }
                 }
             }
         }
-        if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location)) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
-            rc.move(rc.getLocation().directionTo(closestEnemy.location));
+        if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
+            if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
+                rc.move(rc.getLocation().directionTo(closestEnemy.location));
+        }else
+            Navigator.moveTo(closestEnemy.location,true);
+            /*
         else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
             rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
         else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()))
-            rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+            rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());*/
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             rc.turn(rc.getLocation().directionTo(closestEnemy.location));
         if(rc.canAttack(closestEnemy.location)){
             if(closestEnemy.health-rc.getHealth()<=13){
-                if(rc.canAttack(closestEnemy.location,damageToCheese(closestEnemy.health-rc.getHealth())))
-                    rc.attack(closestEnemy.location,damageToCheese(closestEnemy.health-rc.getHealth()));
+                if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
+                    rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
+                else
+                    rc.attack(closestEnemy.location);
             }else{
                 if(rc.canAttack(closestEnemy.location,1))
                     rc.attack(closestEnemy.location,1);
                 else
                     rc.attack(closestEnemy.location);
             }
-            return true;
+            attacked = true;
+        }
+        for(Direction dir: safeDirections){
+            if(rc.canMove(dir))
+                rc.move(dir);
         }
 
 
-        return false;
+        return attacked;
     }
 
     public static int throwDamage(MapLocation pos, Direction dir, RobotInfo enemy) throws GameActionException {
