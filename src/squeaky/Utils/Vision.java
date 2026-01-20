@@ -99,7 +99,7 @@ public class Vision extends Globals {
         return map[loc.x][loc.y].isWall;
     }
 
-    //public static boolean canReach (MapLocation loc) { return map[loc.x][loc.y].isReachable; }
+    public static boolean canReach (MapLocation loc) { return map[loc.x][loc.y].isReachable; }
 
     public static boolean isDangerous (MapLocation loc) {
         return false;
