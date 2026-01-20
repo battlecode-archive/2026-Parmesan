@@ -29,6 +29,8 @@ public class Attack extends Globals {
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
                 if (enemy.getType().equals(UnitType.RAT_KING)) continue;
+                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,30))
+                    continue;
                 if (enemy.location.distanceSquaredTo(loc) <= 2) {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
