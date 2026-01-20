@@ -23,7 +23,7 @@ public class Teamfight extends Globals {
                     } else if (rc.getHealth() < enemy.health) {
                         safe = false;
                         break;
-                    }
+                    } else multiple = true;
                 } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
                     if (rc.getHealth() < enemy.health || multiple) {
                         safe = false;
