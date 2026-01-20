@@ -205,10 +205,6 @@ public class Attack extends Globals {
         }
         if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location))){
             rc.move(rc.getLocation().directionTo(closestEnemyKing.location));
-        }else if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location).rotateLeft())) {
-            rc.move(rc.getLocation().directionTo(closestEnemyKing.location).rotateLeft());
-        }else if(rc.canMove(rc.getLocation().directionTo(closestEnemyKing.location).rotateRight())) {
-            rc.move(rc.getLocation().directionTo(closestEnemyKing.location).rotateRight());
         }
     }
 
@@ -292,51 +288,25 @@ public class Attack extends Globals {
         }
         prioritizeKing();
         lockIn();
-        if (enemyRobots.length == 0) return false;
-        // Look through enemy robots
-        Attack.attackType(UnitType.BABY_RAT);
-        int best = -1000;
-        Direction todo = null;
-        for (Direction dir:directions) {
-            if (!rc.canMove(dir)) continue;
-            int score = 0;
-            MapLocation next = rc.getLocation().add(dir);
-            boolean bruh = willGetKidnapped(next, 0) > 0;
-            int d1 = 0, d2 = 0, d3 = 0;
-            for (RobotInfo enemy:enemyRobots) {
-                int dist = next.distanceSquaredTo(enemy.getLocation());
-                if (dist <= 8) d1 ++;
-                else if (dist <= 15) d2 ++;
-                else d3 ++;
+        if(closestEnemy!=null){
+            if(!closestEnemy.getType().equals(UnitType.RAT_KING) && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation()))) && (rc.getGlobalCheese() > useTrapCheeseThreshold || rc.getRawCheese() > 10)) {
+                rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation())))
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()));
             }
-            if (rc.isActionReady()) {
-                if (d1 == 1) score += 5;
-                else score += d1 * 3;
-                if (bruh) score += d2 * -2;
-                else if (d2 >= 2) score += 2*d2;
-                else score += 2;
-                score += d3 * 2;
-            } else {
-                if (bruh && d1 > 1) score += -d1 * 4;
-                else score += d1 * -3;
-                if (bruh) score += d2 * -2;
-                else if (d2 >= 2) score += d2;
-                else score += 3;
-                score += d3 * 2;
-            }
-            if (score > best) {
-                best = score;
-                todo = dir;
-            }
-        }
+            if(rc.canAttack(closestEnemy.location))
+                rc.attack(closestEnemy.location);
+            if(rc.canTurn() || rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location).equals(rc.getDirection()) ) {
+                if(closestEnemy.type != UnitType.RAT_KING && rc.getLocation().distanceSquaredTo(closestEnemy.location)<8 &&  rc.canMove(closestEnemy.location.directionTo(rc.getLocation())) && closestEnemy.direction==closestEnemy.location.directionTo(rc.getLocation())){
+                    rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                }
+                if(rc.canTurn())
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 
-        if (best == -1000) return false;
-        if (rc.canMove(todo)) rc.move(todo);
-        if (attemptKidnap()) {
+            }
             return true;
         }
-        Attack.attackType(UnitType.BABY_RAT);
-        return true;
+        return false;
     }
 
     public static int throwDamage(MapLocation pos, Direction dir, RobotInfo enemy) throws GameActionException {
@@ -388,25 +358,6 @@ public class Attack extends Globals {
                 rc.throwRat();
             holdingRounds = 0;
             return;
-        }
-        if (rc.isActionReady() && !rc.canThrowRat()) {
-            MapLocation poss = rc.getLocation().add(rc.getDirection());
-            if (rc.onTheMap(poss)) {
-                if (rc.canSenseRobotAtLocation(poss)) {
-                    RobotInfo bruh = rc.senseRobotAtLocation(poss);
-                    if (bruh.getTeam() == opponentTeam) {
-                        // step back and yeet
-                        if (rc.canMove(rc.getDirection().opposite())) {
-                            rc.move(rc.getDirection().opposite());
-                            if (rc.canThrowRat()) {
-                                rc.throwRat();
-                                holdingRounds = 0;
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
         }
         if(!rc.canThrowRat()) {
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8 && rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
