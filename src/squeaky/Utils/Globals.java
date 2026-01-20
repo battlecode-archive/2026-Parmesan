@@ -195,8 +195,10 @@ public class Globals {
         }
 
         catLoc = null;
-        for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL))
+        for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL)) {
+            if (Vision.hasSeenLocation(ri.location) && !Vision.canReach(ri.location)) continue;
             catLoc = ri.location;
+        }
 
 
 
