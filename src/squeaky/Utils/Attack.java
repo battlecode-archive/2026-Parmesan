@@ -11,17 +11,24 @@ import static java.lang.Math.min;
 public class Attack extends Globals {
     static int holdingRounds = 0;
 
-    static ArrayList<Direction> getSafeDirections () throws GameActionException {
+    public static final int[] cheeseToUse = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0
+            , 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 0, 0, 0, 0, 1, 2,
+            2, 2, 2, 2, 2, 2, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2,
+            2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+            , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            2, 2, 2, 2, 2, 2, 2, 2};
+
+    public static ArrayList<Direction> getSafeDirections () throws GameActionException {
         ArrayList<Direction> safeDirections = new ArrayList<>();
         for (Direction attempt: Direction.DIRECTION_ORDER) {
-            if(!rc.canMove(attempt)&&attempt!=Direction.CENTER)
-                continue;
             boolean safe = true;
             MapLocation loc = rc.getLocation().add(attempt);
+            if(!rc.canMove(attempt) && attempt!=Direction.CENTER)
+                continue;
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
-                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,30))
-                    continue;
+                if (enemy.getType().equals(UnitType.RAT_KING)) continue;
                 if (enemy.location.distanceSquaredTo(loc) <= 2) {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
@@ -35,7 +42,7 @@ public class Attack extends Globals {
                         if (loc.distanceSquaredTo(enemy.location) == 1) {
                             safe = false;
                             break;
-                        } else if (rc.getHealth() < enemy.health) {
+                        } else if (rc.getHealth() + (rc.isActionReady() ? cheeseToUse[enemy.health] : 0) < enemy.health) {
                             safe = false;
                             break;
                         }
@@ -54,10 +61,7 @@ public class Attack extends Globals {
                     }
                 }
             }
-            if (safe) {
-                safeDirections.add(attempt);
-                rc.setIndicatorDot(loc, 0, 0, 0);
-            }
+            if (safe) safeDirections.add(attempt);
         }
         return safeDirections;
     }
