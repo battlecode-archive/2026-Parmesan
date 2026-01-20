@@ -315,6 +315,15 @@ public class Attack extends Globals {
                 if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight())){
                     rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
                 }
+                if(rc.canRemoveDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)))){
+                    rc.removeDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)));
+                }
+                if(rc.canRemoveDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))){
+                    rc.removeDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()));
+                }
+                if(rc.canRemoveDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()))){
+                    rc.removeDirt(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()));
+                }
             }
             return true;
         }
