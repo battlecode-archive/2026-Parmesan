@@ -19,12 +19,20 @@ public class Teamfight extends Globals {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
                     if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
+                        if (multiple) {
+                            safe = false;
+                            break;
+                        }
                         multiple = true;
                     } else {
                         if (loc.distanceSquaredTo(enemy.location) == 1) {
                             safe = false;
                             break;
                         } else if (rc.getHealth() < enemy.health) {
+                            safe = false;
+                            break;
+                        }
+                        if (multiple) {
                             safe = false;
                             break;
                         }
