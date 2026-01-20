@@ -11,6 +11,8 @@ public class Teamfight extends Globals {
         for (Direction attempt: Direction.DIRECTION_ORDER) {
             boolean safe = true;
             MapLocation loc = rc.getLocation().add(attempt);
+            if(!rc.canMove(attempt) && attempt!=Direction.CENTER)
+                continue;
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
                 if (enemy.location.distanceSquaredTo(loc) <= 2) {

@@ -164,9 +164,9 @@ public class Globals {
 
         if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
             Reachability.checkReachability(rc.getDirection());
-            for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
-                if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
-                    rc.setIndicatorDot(ml, 125, 125, 125);
+            //for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
+            //    if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
+            //        rc.setIndicatorDot(ml, 125, 125, 125);
         }
 
 
