@@ -31,6 +31,8 @@ public class Attack extends Globals {
             for (RobotInfo enemy: enemyRobots) {
                 int dist = loc.distanceSquaredTo(enemy.location);
                 if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
+                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
+                    continue;
                 if (enemy.health <= 12) {
                     if (multiple) {
                         safe = false;
@@ -39,8 +41,6 @@ public class Attack extends Globals {
                     multiple = true;
                     continue;
                 }
-                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
-                    continue;
                 if(dist == 2) {
                     if (multiple) {
                         safe = false;
