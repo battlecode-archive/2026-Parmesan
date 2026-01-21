@@ -33,39 +33,41 @@ public class Attack extends Globals {
                 if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
                 if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
                     continue;
-                if (enemy.health <= 12) {
-                    if (multiple) {
-                        safe = false;
-                        break;
-                    }
-                    multiple = true;
-                    continue;
-                }
-                if(dist == 2) {
-                    if (multiple) {
-                        safe = false;
-                        break;
-                    }
-                    multiple = true;
-                } else if (dist == 1) {
-                    MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
-                    MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
-                    if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
+                if (dist <= 2) {
+                    if (enemy.health <= 12) {
                         if (multiple) {
                             safe = false;
                             break;
                         }
                         multiple = true;
-                    } else {
-                        if (dist == 1) {
-                            safe = false;
-                            break;
-                        }
+                        continue;
+                    }
+                    if (dist == 2) {
                         if (multiple) {
                             safe = false;
                             break;
                         }
                         multiple = true;
+                    } else if (dist == 1) {
+                        MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
+                        MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
+                        if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                        } else {
+                            if (dist == 1) {
+                                safe = false;
+                                break;
+                            }
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                        }
                     }
                 } else {
                     if (multiple) {
