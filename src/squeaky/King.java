@@ -82,13 +82,11 @@ public class King extends Globals {
 
         for (MapInfo mi: rc.senseNearbyMapInfos()) {
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
-            if (rc.canMove(dir)) {
-                int penalty = 15 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
-                score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
-            }
+            int penalty = 15 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
+            score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
         }
 
-        for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
+        for (Direction dir : Direction.DIRECTION_ORDER) {
             int num = dir.getDirectionOrderNum();
             // cat wapoint
 //            for (int i = 0; i < 20; i ++) if (unsafe[i] != null && rc.getRoundNum() - unsafeTime[i] < 30) {
