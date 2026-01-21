@@ -103,9 +103,29 @@ public class Attack extends Globals {
             }
         }
 
-        if (rc.canAttack(enemy.getLocation())) {
-            rc.attack(enemy.getLocation());
+        if (rc.canAttack(enemyLoc)) {
+            // check how much to attack with
+            if (rc.getHealth() > enemy.getHealth()) {
+                System.out.println("WHY DID I NOT PICK UP??");
+            }
+            int diff = enemy.getHealth() - rc.getHealth();
+            if (diff <= 11) {
+                rc.attack(enemy.getLocation(), 2);
+            } else if (diff == 12 || diff == 13) {
+                // we need a lot to come back
+                rc.attack(enemy.getLocation(), 5);
+            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady()) {
+                // place a trap and move backwards
+                rc.move(rc.getDirection().opposite());
+                rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+            } else {
+                rc.attack(enemyLoc);
+            }
             // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
+            // step back once in a while
+            if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
+                rc.move(rc.getDirection().opposite());
+            }
         }
         // never move towards them if you need to strafe
         MapLocation next = rc.getLocation().add(rc.getDirection());
@@ -123,6 +143,30 @@ public class Attack extends Globals {
         if (rc.canTurn()) {
             Direction dir = rc.getLocation().directionTo(enemyLoc);
             if (dir != rc.getDirection()) rc.turn(dir);
+        }
+        if (rc.canAttack(enemyLoc)) {
+            // check how much to attack with
+            if (rc.getHealth() > enemy.getHealth()) {
+                System.out.println("WHY DID I NOT PICK UP??");
+            }
+            int diff = enemy.getHealth() - rc.getHealth();
+            if (diff <= 11) {
+                rc.attack(enemy.getLocation(), 2);
+            } else if (diff == 12 || diff == 13) {
+                // we need a lot to come back
+                rc.attack(enemy.getLocation(), 5);
+            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady()) {
+                // place a trap and move backwards
+                rc.move(rc.getDirection().opposite());
+                rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+            } else {
+                rc.attack(enemyLoc);
+            }
+            // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
+            // step back once in a while
+            if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
+                rc.move(rc.getDirection().opposite());
+            }
         }
 
         return true;
