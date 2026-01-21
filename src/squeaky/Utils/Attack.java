@@ -10,7 +10,7 @@ import static java.lang.Math.min;
 
 public class Attack extends Globals {
     static int holdingRounds = 0;
-
+    static int roundsBeingHeld = 0;
     public static final int[] cheeseToUse = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0
             , 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 0, 0, 0, 0, 1, 2,
@@ -70,6 +70,28 @@ public class Attack extends Globals {
                 }
             }
             if (safe) {
+                safeDirections.add(attempt);
+                rc.setIndicatorDot(loc, 0, 0, 0);
+            }
+        }
+        return safeDirections;
+    }
+
+    public static ArrayList<Direction> getInvisDirections () throws GameActionException {
+        ArrayList<Direction> safeDirections = new ArrayList<>();
+        for (Direction attempt: Direction.DIRECTION_ORDER) {
+            boolean invis = true;
+            MapLocation loc = rc.getLocation().add(attempt);
+            if(!rc.canMove(attempt) && !rc.canRemoveDirt(loc))
+                continue;
+            for (RobotInfo enemy: enemyRobots) {
+                if (enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
+                if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
+                    continue;
+                invis = false;
+                break;
+            }
+            if (invis) {
                 safeDirections.add(attempt);
                 rc.setIndicatorDot(loc, 0, 0, 0);
             }
@@ -228,16 +250,38 @@ public class Attack extends Globals {
             return 0;
         return (dam-11)*(dam-11)+1;
     }
+    public static void catMicro() throws GameActionException {
+        for(RobotInfo cat:catRobots){
+            if(rc.isCooperation()) {
+                Vision.turn(rc.getLocation().directionTo(cat.location));
+                if (rc.canMoveForward())
+                    rc.moveForward();
+            }
+            if(rc.canAttack(cat.location)){
+                rc.attack(cat.location);
+            }
+        }
+
+    }
     // return true if actually attacked
     public static boolean attack () throws GameActionException {
         if(rc.getCarrying()!=null)
             gunner();
-        if(rc.isBeingCarried() && squeaksReadLastRound>=2 && rc.getHealth()<50){
+        if(rc.isBeingCarried())
+            roundsBeingHeld++;
+        else
+            roundsBeingHeld=0;
+        if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
             rc.disintegrate();
-        }
         ArrayList<Direction> safeDirections = getSafeDirections();
+        ArrayList<Direction> invisDirections = getInvisDirections();
         boolean attacked = false;
-        if(closestEnemy==null) return false;
+        if(closestEnemy==null) {
+            if(catRobots.length>0){
+                catMicro();
+            }
+            return false;
+        }
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
@@ -249,6 +293,27 @@ public class Attack extends Globals {
             rc.carryRat(closestEnemy.location);
             gunner();
             attacked = true;
+        }
+        for(Direction dir: invisDirections){
+            if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
+                rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                MapLocation remove = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(remove))
+                    rc.removeDirt(remove);
+                if(rc.canMove(dir)) {
+                    if(dir!=Direction.CENTER)
+                        rc.move(dir);
+                    if (rc.canCarryRat(closestEnemy.location))
+                        rc.carryRat(closestEnemy.location);
+                    else if (canPickUp(rc.getLocation(),closestEnemy)&&rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))) {
+                        Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                        if(rc.canCarryRat(closestEnemy.location))
+                            rc.carryRat(closestEnemy.location);
+                        gunner();
+                        attacked = true;
+                    }
+                }
+            }
         }
         for(Direction dir: safeDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
@@ -275,7 +340,13 @@ public class Attack extends Globals {
         if (rc.canRemoveDirt(remove))
             rc.removeDirt(remove);
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
-            if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
+            if(invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
+                rc.move(rc.getLocation().directionTo(closestEnemy.location));
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()))
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+            else if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
             else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
@@ -296,6 +367,17 @@ public class Attack extends Globals {
                     rc.attack(closestEnemy.location);
             }
             attacked = true;
+        }
+        if (rc.isMovementReady()) {
+            for (Direction dir : invisDirections) {
+                remove = rc.getLocation().add(dir);
+                if (rc.canRemoveDirt(remove))
+                    rc.removeDirt(remove);
+                if (rc.canMove(dir) && dir!=Direction.CENTER) {
+                    rc.move(dir);
+                    break;
+                }
+            }
         }
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
@@ -422,6 +504,30 @@ public class Attack extends Globals {
                             rc.throwRat();
                             holdingRounds = 0;
                             return;
+                        }
+                    }
+                }
+            }
+        }
+        if(!rc.isActionReady())
+            return;
+        for(MapInfo pos: rc.senseNearbyMapInfos(-1)){
+            if(pos.isWall()||pos.isDirt()){
+                for(int i = 0; i<8; i++){
+                    MapLocation x = pos.getMapLocation().add(adjacentDirections[i]).add(adjacentDirections[i]);
+                    if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(pos.getMapLocation()))){
+                        Direction dir = rc.getLocation().directionTo(x);
+                        MapLocation loc = rc.getLocation().add(dir);
+                        if (rc.canRemoveDirt(loc))
+                            rc.removeDirt(loc);
+                        if (rc.canMove(dir)) {
+                            rc.move(dir);
+                            Vision.turn(rc.getLocation().directionTo(pos.getMapLocation()));
+                            if (rc.canThrowRat()) {
+                                rc.throwRat();
+                                holdingRounds = 0;
+                                return;
+                            }
                         }
                     }
                 }
