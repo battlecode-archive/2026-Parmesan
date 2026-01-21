@@ -2,6 +2,7 @@ package microbot.Utils;
 
 import battlecode.common.*;
 import microbot.Roles.Rush;
+import microbot.Utils.Vision;
 
 import static java.lang.Math.min;
 
@@ -88,39 +89,37 @@ public class Attack extends Globals {
         // Try the dumb pickup sequence
         if (rc.canCarryRat(enemyLoc)) {
             rc.carryRat(enemyLoc);
-            gunner();
             if (enemyRobots.length == 1 && rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
             return true;
         }
 
         // If we have more HP, pick it up
-        if (rc.getHealth() > enemy.getHealth() && rc.isActionReady() && rc.isMovementReady()) {
+        if (rc.getHealth() > enemy.getHealth() && rc.isActionReady() && rc.isMovementReady() && rc.getCarrying() == null) {
             Direction dir = rc.getLocation().directionTo(enemy.getLocation());
             MapLocation dest = rc.getLocation().add(dir);
-            if (dest.isAdjacentTo(enemy.getLocation())) {
+            if (dest.isAdjacentTo(enemyLoc) && rc.canMove(dir) && dest != enemyLoc && rc.canSenseRobotAtLocation(enemyLoc)) {
                 rc.move(dir);
-                rc.carryRat(enemy.getLocation());
-                gunner();
+                rc.carryRat(enemyLoc);
                 return true;
             }
         }
 
         // Try move into blind spot + pick up combo
-        if (rc.isMovementReady() && rc.isTurningReady() && rc.isActionReady()) {
+        if (rc.isMovementReady() && rc.isTurningReady() && rc.isActionReady() && rc.getCarrying() == null) {
             for (MapLocation m:blindSpot(enemy)) if (rc.getLocation().isAdjacentTo(m)) {
                 // ez combo ggs
+                if (!rc.canMove(rc.getLocation().directionTo(m))) continue;
                 rc.move(rc.getLocation().directionTo(m));
                 if (!rc.canSenseRobot(enemy.ID)) rc.turn(rc.getLocation().directionTo(enemy.getLocation()));
                 if (rc.canSenseRobot(enemy.ID) && rc.canCarryRat(enemy.getLocation())) {
                     rc.carryRat(enemy.getLocation());
-                    gunner();
                     return true;
                 }
             }
         }
 
         // Move into their blind spot haha if they are strafing
-        if (rc.getRoundNum() - lastRound == 1) {
+        if (rc.getRoundNum() - lastRound == 1 && rc.getCarrying() == null) {
             // check for strafing conditions
             if (enemyLoc != lastKnown.getLocation() && enemy.getID() == lastKnown.getID() && rc.isMovementReady() && rc.isTurningReady()) {
                 // direction of movement
@@ -136,11 +135,11 @@ public class Attack extends Globals {
                     for (MapLocation attempt:new MapLocation[]{m1, m2, m3, m4}) if (rc.getLocation().isAdjacentTo(attempt)) {
                         Direction dirr = rc.getLocation().directionTo(attempt);
                         if (!isWithinVision(attempt, dirr, enemyLoc, 2)) continue;
+                        if (!rc.canMove(rc.getLocation().directionTo(attempt))) continue;
                         if (dirr != rc.getDirection()) rc.turn(dirr);
                         rc.move(rc.getLocation().directionTo(attempt));
                         if (rc.canCarryRat(enemyLoc)) {
                             rc.carryRat(enemyLoc);
-                            gunner();
                         } else {
                             System.out.println("did not work?!?! why did i not pick up");
                         }
@@ -149,8 +148,6 @@ public class Attack extends Globals {
             }
         }
 
-        lastRound = rc.getRoundNum();
-        lastKnown = enemy;
 
         if (rc.canAttack(enemyLoc)) {
             // check how much to attack with
@@ -165,15 +162,17 @@ public class Attack extends Globals {
                 rc.attack(enemy.getLocation(), 5);
             } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady()) {
                 // place a trap and move backwards
-                rc.move(rc.getDirection().opposite());
-                rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+                if (rc.canMove(rc.getDirection().opposite())) {
+                    rc.move(rc.getDirection().opposite());
+                    rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+                }
             } else {
                 rc.attack(enemyLoc);
             }
             // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
             // step back once in a while
             if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
-                rc.move(rc.getDirection().opposite());
+                if (rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
             }
         }
         // never move towards them if you need to strafe
@@ -191,7 +190,7 @@ public class Attack extends Globals {
         // Turn to face the enemy
         if (rc.canTurn()) {
             Direction dir = rc.getLocation().directionTo(enemyLoc);
-            if (dir != rc.getDirection()) rc.turn(dir);
+            if (dir != rc.getDirection() && dir != Direction.CENTER) rc.turn(dir);
         }
         if (rc.canAttack(enemyLoc)) {
             // check how much to attack with
@@ -204,7 +203,7 @@ public class Attack extends Globals {
             } else if (diff == 13) {
                 // we need a lot to come back
                 rc.attack(enemy.getLocation(), 5);
-            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady()) {
+            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady() && rc.canMove(rc.getDirection().opposite())) {
                 // place a trap and move backwards
                 rc.move(rc.getDirection().opposite());
                 rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
@@ -214,9 +213,16 @@ public class Attack extends Globals {
             // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
             // step back once in a while
             if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
-                rc.move(rc.getDirection().opposite());
+                if (rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
             }
         }
+
+        // ggs we won
+        if (rc.getCarrying() != null && rc.getCarrying().ID == enemy.ID) enemy = null;
+
+        if (enemy != null && rc.canSenseRobot(enemy.getID())) lastKnown = enemy;
+        else lastKnown = enemy;
+        if (lastKnown != null) lastRound = rc.getRoundNum();
 
         return true;
     }

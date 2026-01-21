@@ -336,8 +336,6 @@ public class King extends Globals {
 
     public static void run() throws GameActionException {
 
-        if (rc.getRoundNum() > 1) return;
-
         // symmetry
         Symmetry.updateSymmetryFromGlobal();
         // if (rc.getRoundNum() != 1) Symmetry.updateNearbySymmetry(); // it's bytecode exceeding really bad :(
