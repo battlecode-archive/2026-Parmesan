@@ -207,7 +207,7 @@ public class Globals {
 
 
         closestEnemy=null;
-        closestEnemyKing = Comms.getEnemyKing();
+        closestEnemyKing = null;
         ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
         for(RobotInfo info: enemyRobots){
             if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
@@ -221,6 +221,7 @@ public class Globals {
             }
             reachableEnemies.add(info);
         }
+        if (closestEnemyKing == null) closestEnemyKing = Comms.getEnemyKing();
 
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
