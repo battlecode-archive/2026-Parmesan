@@ -192,6 +192,28 @@ public class Comms extends Globals {
         return new MapLocation(-1, -1);
     }
 
+    public static void squeakEnemyKing (MapLocation loc) throws GameActionException {
+        int msg = (1 << 26) + (loc.x << 6) + loc.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
+
+    public static MapLocation getEnemyKing () throws GameActionException {
+        for (Message m:newestSqueaks) if (m.getBytes() > 0) {
+            int msg = m.getBytes();
+            if ((msg&(1 << 26)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                return new MapLocation(x, y);
+            }
+        }
+        return null;
+    }
+
     public static void squeakNewKing (MapLocation mine) throws GameActionException {
         int msg = (1 << 28) + (mine.x<<6) + mine.y;
         if (!hasSqueaked) {
