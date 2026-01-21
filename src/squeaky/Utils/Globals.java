@@ -162,7 +162,6 @@ public class Globals {
 
 
         Vision.startTurn();
-        Vision.lookAround();
         if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
 
             for (RobotInfo ri : allyRobots) {
