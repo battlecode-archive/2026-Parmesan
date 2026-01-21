@@ -29,6 +29,8 @@ public class Globals {
     public static final int useTrapCheeseThreshold = 1600;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
+    public final static int minerReturnThreshold = 80;
+    public final static int minerSecondaryReturnThreshold = 20;
 
     public static Random rng;
     public static final Direction[] directions = {

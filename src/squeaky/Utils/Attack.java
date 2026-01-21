@@ -273,6 +273,9 @@ public class Attack extends Globals {
             roundsBeingHeld=0;
         if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
             rc.disintegrate();
+
+        if (rc.getRawCheese() >= minerReturnThreshold) return false;
+
         ArrayList<Direction> safeDirections = getSafeDirections();
         ArrayList<Direction> invisDirections = getInvisDirections();
         boolean attacked = false;

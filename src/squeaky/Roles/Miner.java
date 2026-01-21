@@ -7,9 +7,6 @@ import static java.lang.Integer.bitCount;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 80;
-    final static int minerSecondaryReturnThreshold = 20;
-
     static final Direction[] mineDirections = {
             Direction.CENTER,
             Direction.NORTH,
@@ -129,6 +126,7 @@ public class Miner extends Globals {
 
     public static Boolean shouldBeMiner() throws GameActionException {
         if (rc.getRawCheese() == 0) returningToKing = false;
+        if (rc.getRawCheese() >= minerReturnThreshold) returningToKing = true;
         if (mine != null || cheese != null || returningToKing) return true;
         if (findMine()) return true;
         return false;
