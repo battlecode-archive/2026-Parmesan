@@ -217,6 +217,7 @@ public class King extends Globals {
 
         if (catLoc != null) {
             if (rc.isActionReady()) {
+                /*
                 MapLocation attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc));
                 attempt = attempt.add(attempt.directionTo(catLoc));
                 if (rc.canPlaceDirt(attempt)) {
@@ -227,6 +228,7 @@ public class King extends Globals {
                         rc.placeDirt(attempt);
                     }
                 }
+                 */
                 // only place cat traps if cat is too close AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
                 for (MapLocation cand : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
                     if (catLoc != null && rc.canPlaceCatTrap(cand)) {
