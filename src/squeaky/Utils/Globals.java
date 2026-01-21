@@ -29,6 +29,8 @@ public class Globals {
     public static final int useTrapCheeseThreshold = 1600;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
+    public final static int minerReturnThreshold = 80;
+    public final static int minerSecondaryReturnThreshold = 20;
 
     public static Random rng;
     public static final Direction[] directions = {
@@ -162,7 +164,6 @@ public class Globals {
 
 
         Vision.startTurn();
-        Vision.lookAround();
         if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
 
             for (RobotInfo ri : allyRobots) {
@@ -215,6 +216,7 @@ public class Globals {
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
         for(Threat t: Comms.readThreats()){
+            rc.setIndicatorDot(t.loc, 255, 0, 0);
             if (Vision.hasSeenLocation(t.loc) && !Vision.canReach(t.loc)) continue;
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
