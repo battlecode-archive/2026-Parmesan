@@ -57,7 +57,7 @@ public class Attack extends Globals {
                         }
                         multiple = true;
                     } else {
-                        if (loc.distanceSquaredTo(enemy.location) == 1) {
+                        if (dist == 1) {
                             safe = false;
                             break;
                         }
