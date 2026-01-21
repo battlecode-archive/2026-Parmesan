@@ -25,20 +25,21 @@ public class Attack extends Globals {
         for (Direction attempt: Direction.DIRECTION_ORDER) {
             boolean safe = true;
             MapLocation loc = rc.getLocation().add(attempt);
-            if(!rc.canMove(attempt) && !rc.canRemoveDirt(loc) && attempt!=Direction.CENTER)
+            if((!rc.canMove(attempt) && !rc.canRemoveDirt(loc)) && !attempt.equals(Direction.CENTER))
                 continue;
             boolean multiple = false;
             for (RobotInfo enemy: enemyRobots) {
-                if (enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
+                int dist = loc.distanceSquaredTo(enemy.location);
+                if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
                 if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
                     continue;
-                if(enemy.location.distanceSquaredTo(loc)==2) {
+                if(dist == 2) {
                     if (multiple) {
                         safe = false;
                         break;
                     }
                     multiple = true;
-                } else if (enemy.location.distanceSquaredTo(loc) <= 2) {
+                } else if (dist == 1) {
                     MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
                     MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
                     if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
@@ -51,9 +52,6 @@ public class Attack extends Globals {
                         if (loc.distanceSquaredTo(enemy.location) == 1) {
                             safe = false;
                             break;
-                        } else if (rc.getHealth() + (rc.isActionReady() ? cheeseToUse[enemy.health] : 0) < enemy.health) {
-                            safe = false;
-                            break;
                         }
                         if (multiple) {
                             safe = false;
@@ -61,7 +59,7 @@ public class Attack extends Globals {
                         }
                         multiple = true;
                     }
-                } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
+                } else {
                     if (multiple) {
                         safe = false;
                         break;
@@ -484,8 +482,10 @@ public class Attack extends Globals {
     }
     // return true if actually attacked
     public static boolean attack () throws GameActionException {
-        if(rc.getCarrying()!=null)
+        if(rc.getCarrying()!=null) {
+            if (rc.getCarrying().getTeam().equals(myTeam)) return false;
             gunner();
+        }
         if(rc.isBeingCarried())
             roundsBeingHeld++;
         else
