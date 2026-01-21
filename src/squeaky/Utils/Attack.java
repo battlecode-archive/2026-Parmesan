@@ -503,7 +503,7 @@ public class Attack extends Globals {
 
         if (rc.getRawCheese() >= minerReturnThreshold) return false;
 
-        if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
+        //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
 
         ArrayList<Direction> safeDirections = getSafeDirections();
         ArrayList<Direction> invisDirections = getInvisDirections();
