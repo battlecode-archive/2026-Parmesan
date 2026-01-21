@@ -406,9 +406,10 @@ public class King extends Globals {
         defendCats();
         defendRats();
 
-
-        needNewKing();
-        spawnNewKing();
+        if (rc.getRoundNum() <= 1200) {
+            needNewKing();
+            spawnNewKing();
+        } else Comms.clearNewKing();
 
         spawnIf();
 
