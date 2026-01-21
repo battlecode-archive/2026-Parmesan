@@ -687,9 +687,9 @@ public class Attack extends Globals {
             return;
         }
         if(rc.canThrowRat() && closestEnemyKing!=null){
-            if(rc.getLocation().distanceSquaredTo(closestEnemyKing.location)<=15){
+            if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
-                    Vision.turn(rc.getLocation().directionTo(closestEnemyKing.location));
+                    Vision.turn(rc.getLocation().directionTo(closestEnemyKing));
                     rc.throwRat();
                 }
             }

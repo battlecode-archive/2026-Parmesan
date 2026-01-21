@@ -63,7 +63,7 @@ public class Globals {
     public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
-    public static RobotInfo closestEnemyKing;
+    public static MapLocation closestEnemyKing;
     public static int squeaksReadLastRound = 0;
     public static MapLocation locationLastRound = null;
 
@@ -207,13 +207,13 @@ public class Globals {
 
 
         closestEnemy=null;
-        closestEnemyKing = null;
+        closestEnemyKing = Comms.getEnemyKing();
         ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
         for(RobotInfo info: enemyRobots){
             if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
-            if(info.type == UnitType.RAT_KING){
-                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing.location)){
-                    closestEnemyKing = info;
+            if(info.type.equals(UnitType.RAT_KING)) {
+                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing)){
+                    closestEnemyKing = info.location;
                 }
             }
             else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
@@ -254,6 +254,7 @@ public class Globals {
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
         locationLastRound = rc.getLocation();
         Vision.endTurn();
+        if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
     }
 
     public static void debugBytecode(String tag, int interval) {
