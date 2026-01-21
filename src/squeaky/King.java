@@ -98,17 +98,14 @@ public class King extends Globals {
             // robot
             for (RobotInfo robot: allyRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                penalty = penalty < 0 ? 0 : penalty;
                 score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
             }
             for (RobotInfo robot: enemyRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                penalty = penalty < 0 ? 0 : penalty;
                 score[num] += 100000 * penalty;
             }
             for (RobotInfo robot: catRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                penalty = penalty < 0 ? 0 : penalty;
                 score[num] += 1000000 * penalty; // cat super scary
             }
         }
