@@ -35,6 +35,7 @@ public class Globals {
     public final static int minerReturnThreshold = 80;
     public final static int maxCheese = 200;
     public final static int minerSecondaryReturnThreshold = 20;
+    public final static int secondaryReturnDistance = 200;
     public final static int newKingCheeseThreshold = 200;
     public final static int newKingSquaresThreshold = 5;
     public final static int newKingSpawnThreshold = 1000;
