@@ -98,7 +98,7 @@ public class Attack extends Globals {
         }
         return safeDirections;
     }
-    public static Boolean trapType(UnitType type) throws GameActionException {
+    public static boolean trapType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
         if (rc.getRawCheese() < 5) return false;
         if (rc.getGlobalCheese() - 5 < trapGlobalCheeseThreshold) return false;
@@ -131,13 +131,13 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static Boolean trapKing() throws GameActionException {
+    public static boolean trapKing() throws GameActionException {
         return trapType(UnitType.RAT_KING);
     }
-    public static Boolean trapBaby() throws GameActionException {
+    public static boolean trapBaby() throws GameActionException {
         return trapType(UnitType.BABY_RAT);
     }
-    public static Boolean trapCat() throws GameActionException {
+    public static boolean trapCat() throws GameActionException {
         return trapType(UnitType.CAT);
     }
     public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
@@ -631,13 +631,13 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static Boolean attackKing() throws GameActionException {
+    public static boolean attackKing() throws GameActionException {
         return attackType(UnitType.RAT_KING);
     }
-    public static Boolean attackBaby() throws GameActionException {
+    public static boolean attackBaby() throws GameActionException {
         return attackType(UnitType.BABY_RAT);
     }
-    public static Boolean attackCat() throws GameActionException {
+    public static boolean attackCat() throws GameActionException {
         return attackType(UnitType.CAT);
     }
 

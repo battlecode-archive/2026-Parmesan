@@ -4,6 +4,9 @@ import battlecode.common.*;
 
 import java.util.ArrayList;
 import java.util.Random;
+
+import squeaky.Baby;
+import squeaky.Roles.Multiking;
 import squeaky.Utils.AdditionalClasses.*;
 
 public class Globals {
@@ -30,7 +33,12 @@ public class Globals {
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
     public final static int minerReturnThreshold = 80;
+    public final static int maxCheese = 200;
     public final static int minerSecondaryReturnThreshold = 20;
+    public final static int newKingCheeseThreshold = 400;
+    public final static int newKingSquaresThreshold = 6;
+    public final static int newKingSpawnThreshold = 1000;
+    public final static int botsForNewKing = 12;
 
     public static Random rng;
     public static final Direction[] directions = {
@@ -109,7 +117,8 @@ public class Globals {
 
         symmetry = Comms.getSymmetry();
 
-
+        if (rc.getType().equals(UnitType.BABY_RAT))
+            Baby.isNewKing = Multiking.isMultiking();
 
         Vision.init();
         Comms.init();

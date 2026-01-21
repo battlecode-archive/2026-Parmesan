@@ -6,6 +6,8 @@ import squeaky.Utils.*;
 
 public class Baby extends Globals {
 
+    public static boolean isNewKing = false;
+
     static MapLocation spawn = null;
     public static boolean explorer = false;
     static boolean pacifist = false;
@@ -54,33 +56,40 @@ public class Baby extends Globals {
         boolean didAttack = Attack.attack();
 
         if (!didAttack) {
-            if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
-
-            if (catLoc != null && AntiCat.run(catLoc)) {
-                // lmao do nothing here
-            } else if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
-                Miner.run();
-                if (Miner.returningToKing) hasSqueaked = true;
-                rc.setIndicatorString("MINE");
-                Vision.turnJustBecause();
-            } else if ((pacifist || explorer) && enemyRobots.length == 0) {
-                rc.setIndicatorString("EXPLORE");
-                Movement.explore();
-                Vision.turnJustBecause();
+            if (isNewKing) {
+                Multiking.run();
             } else {
-                rc.setIndicatorString("RUSH");
-                Rush.run(spawn);
-                if (explorer)
+
+                if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
+
+                if (catLoc != null && AntiCat.run(catLoc)) {
+                    // lmao do nothing here
+                } else if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
+                    Miner.run();
+                    if (Miner.returningToKing) hasSqueaked = true;
+                    rc.setIndicatorString("MINE");
+                    Vision.turnJustBecause();
+                } else if ((pacifist || explorer) && enemyRobots.length == 0) {
+                    rc.setIndicatorString("EXPLORE");
                     Movement.explore();
-                Vision.turnJustBecause();
+                    Vision.turnJustBecause();
+                } else {
+                    rc.setIndicatorString("RUSH");
+                    Rush.run(spawn);
+                    if (explorer)
+                        Movement.explore();
+                    Vision.turnJustBecause();
+                }
             }
         }
 
         if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {
-            for (int i = 0; i < 9; i++) {
-                if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
-                    rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
-                    break;
+            if (rc.getRawCheese() < maxCheese) {
+                for (int i = 0; i < 9; i++) {
+                    if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
+                        rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
+                        break;
+                    }
                 }
             }
         }

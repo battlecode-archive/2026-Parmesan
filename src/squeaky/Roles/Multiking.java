@@ -1,0 +1,30 @@
+package squeaky.Roles;
+
+import battlecode.common.*;
+import squeaky.Baby;
+import squeaky.King;
+import squeaky.Utils.*;
+
+public class Multiking extends Globals {
+    public static MapLocation newKingPos = null;
+    public static boolean isMultiking () throws GameActionException {
+        newKingPos = Comms.needNewKing();
+        return Comms.getNumberBots() <= botsForNewKing && newKingPos != null;
+    }
+    public static void run () throws GameActionException {
+        for (MapLocation ml: kingPos) {
+            if (ml == null) break;
+            if (ml.distanceSquaredTo(newKingPos) <= 13) {
+                Baby.isNewKing = false;
+                return;
+            }
+        }
+        rc.setIndicatorString(newKingPos.toString());
+        Navigator.moveTo(newKingPos, true);
+        if (rc.getLocation().distanceSquaredTo(newKingPos) <= 8 && rc.canBecomeRatKing()) {
+            rc.becomeRatKing();
+            King.run();
+            return;
+        }
+    }
+}

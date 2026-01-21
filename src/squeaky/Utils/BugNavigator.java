@@ -171,12 +171,12 @@ public class BugNavigator extends Globals {
         MapLocation DigLocation = rc.adjacentLocation(direction);
         if (rc.canRemoveDirt(DigLocation)) {
             rc.removeDirt(DigLocation);
-            squeaky.Utils.Vision.digDirt(DigLocation);
+            Vision.digDirt(DigLocation);
         }
 
         if (rc.canMove(direction)) {
             if (canTurn && rc.canTurn()) {
-                squeaky.Utils.Vision.turn(direction);
+                Vision.turn(direction);
             }
             rc.move(direction);
             Vision.lookAround();

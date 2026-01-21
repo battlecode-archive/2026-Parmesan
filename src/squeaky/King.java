@@ -330,7 +330,61 @@ public class King extends Globals {
         }
     }
 
+    public static MapLocation newKingPos = null;
+
+    public static void needNewKing() throws GameActionException {
+        newKingPos = Comms.needNewKing();
+        if (newKingPos != null) {
+            for (MapLocation ml : kingPos) {
+                if (ml != null && ml.distanceSquaredTo(newKingPos) <= 13) {
+                    newKingPos = null;
+                    Comms.clearNewKing();
+                    break;
+                }
+            }
+        }
+        if (newKingPos != null) return;
+        MapLocation ml = Comms.checkForNewKings();
+        if (ml == null) return;
+        if (newKingPos == null) newKingPos = ml;
+        System.out.println("RECIEVED!!!");
+        for (MapLocation loc: kingPos) {
+            if (loc != null && loc.distanceSquaredTo(newKingPos) <= 13) {
+                newKingPos = null;
+                return;
+            }
+        }
+        Comms.encodeNewKingPos(newKingPos);
+    }
+
+    public static void spawnNewKing () throws  GameActionException {
+        if (newKingPos == null) return;
+        int num = Comms.getNumberBots();
+        if (num < botsForNewKing) {
+            if (rc.getGlobalCheese()-rc.getCurrentRatCost() > newKingSpawnThreshold) {
+                int best = 1000000;
+                MapLocation ml = null;
+                for (MapLocation loc: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
+                    int dist = loc.distanceSquaredTo(newKingPos);
+                    if (rc.canBuildRat(loc) && dist < best) {
+                        best = dist;
+                        ml = loc;
+                    }
+                }
+                if (ml != null) {
+                    System.out.println("SPWANED!");
+                    rc.buildRat(ml);
+                    Comms.incNewKingBotCount(num);
+                }
+            }
+        } else Comms.incNewKingBotCount(num);
+    }
+
     public static void run() throws GameActionException {
+
+        if (rc.getRoundNum() == spawnRound) {
+            Comms.clearNewKing();
+        }
 
         // symmetry
         Symmetry.updateSymmetryFromGlobal();
@@ -346,11 +400,15 @@ public class King extends Globals {
 
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
-            if (rc.canPickUpCheese(loc)) rc.pickUpCheese(loc);
+            if (rc.canPickUpCheese(loc) && rc.getRawCheese() < maxCheese) rc.pickUpCheese(loc);
         }
 
         defendCats();
         defendRats();
+
+
+        needNewKing();
+        spawnNewKing();
 
         spawnIf();
 
@@ -377,6 +435,8 @@ public class King extends Globals {
         }
 
         Comms.squeakEnemies();
+
+        if (newKingPos != null) rc.setIndicatorString(newKingPos.toString());
 
     }
 }
