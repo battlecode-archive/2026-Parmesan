@@ -355,14 +355,14 @@ public class Attack extends Globals {
         }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>8)
             BugNavigator.moveTo(closestEnemy.location,true);
         if(rc.canAttack(closestEnemy.location)){
-            if(closestEnemy.health-rc.getHealth()<=13){
+            if(closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
                 if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
                     rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
                 else
                     rc.attack(closestEnemy.location);
             }else{
-                if(rc.canAttack(closestEnemy.location,1))
-                    rc.attack(closestEnemy.location,1);
+                if(rc.canAttack(closestEnemy.location,2))
+                    rc.attack(closestEnemy.location,2);
                 else
                     rc.attack(closestEnemy.location);
             }
@@ -390,7 +390,7 @@ public class Attack extends Globals {
                 }
             }
         }
-        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
+        /*if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
@@ -398,7 +398,7 @@ public class Attack extends Globals {
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
             }
-        }
+        }*/
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 
