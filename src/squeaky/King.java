@@ -1,11 +1,8 @@
 package squeaky;
 
 import battlecode.common.*;
-import squeaky.Utils.Comms;
-import squeaky.Utils.Globals;
+import squeaky.Utils.*;
 import squeaky.Roles.Rush;
-import squeaky.Utils.Attack;
-import squeaky.Utils.Symmetry;
 import scala.Unit;
 
 public class King extends Globals {
@@ -80,9 +77,18 @@ public class King extends Globals {
 
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+        boolean[] disabled = {false, false, false, false, false, false, false, false, false};
+
+        for (MapInfo mi: surroundings) {
+
+            if (mi.isWall() && BugNavigator.distance1d(rc.getLocation(), mi.getMapLocation()) == 3) {
+                for (int i = 0; i < 9; i++) if (!disabled[i] && BugNavigator.distance1d(rc.getLocation().add(Direction.DIRECTION_ORDER[i]), mi.getMapLocation()) == 2)
+                    disabled[i] = true;
+                continue;
+            }
+
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
-            int penalty = 15 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
+            int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
             score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
         }
 
@@ -96,15 +102,15 @@ public class King extends Globals {
             // robot
             for (RobotInfo robot: allyRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
+                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 2;
             }
             for (RobotInfo robot: enemyRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] += 100000 * penalty;
+                score[num] += 200000 * penalty;
             }
             for (RobotInfo robot: catRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] += 1000000 * penalty; // cat super scary
+                score[num] += 2000000 * penalty; // cat super scary
             }
         }
 
@@ -114,39 +120,39 @@ public class King extends Globals {
 
         int best = 1000000000;
         Direction dir = null;
-        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best && !disabled[0]) {
             best = score[0];
             dir = Direction.DIRECTION_ORDER[0];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best && !disabled[1]) {
             best = score[1];
             dir = Direction.DIRECTION_ORDER[1];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best && !disabled[2]) {
             best = score[2];
             dir = Direction.DIRECTION_ORDER[2];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best && !disabled[3]) {
             best = score[3];
             dir = Direction.DIRECTION_ORDER[3];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best && !disabled[4]) {
             best = score[4];
             dir = Direction.DIRECTION_ORDER[4];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best && !disabled[5]) {
             best = score[5];
             dir = Direction.DIRECTION_ORDER[5];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best && !disabled[6]) {
             best = score[6];
             dir = Direction.DIRECTION_ORDER[6];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best && !disabled[7]) {
             best = score[7];
             dir = Direction.DIRECTION_ORDER[7];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best && !disabled[8]) {
             best = score[8];
             dir = Direction.DIRECTION_ORDER[8];
         }
@@ -160,7 +166,7 @@ public class King extends Globals {
             boolean doMove = true;
             MapInfo[] mi = rc.senseNearbyMapInfos();
             for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
-            if (doMove && lastDir != null && rc.canMove(lastDir))
+            if (doMove && lastDir != null && rc.canMove(lastDir) && !disabled[lastDir.getDirectionOrderNum()])
                 rc.move(lastDir);
         }
     }
@@ -249,6 +255,7 @@ public class King extends Globals {
 
 
     public static void tryAttack () throws GameActionException {
+        if (!rc.isActionReady()) return;
         MapLocation[] close = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
         for (int i = 0; i < close.length; i++) if (rc.canAttack(close[i])) {
             rc.attack(close[i]);
@@ -420,7 +427,7 @@ public class King extends Globals {
             }
         }
 
-        //tryDigDirt();
+        tryDigDirt();
 
         tryAttack();
 
