@@ -12,7 +12,6 @@ public class Navigator extends Globals {
     private static int roundsSinceMovingCloserToTarget;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
-        if (!rc.isMovementReady() || cantMove) return;
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 
@@ -44,17 +43,19 @@ public class Navigator extends Globals {
             return;
         }
         */
-
-        int distanceToTarget = myLocation.distanceSquaredTo(target);
-        if (distanceToTarget < minDistanceToTarget) {
-            minDistanceToTarget = distanceToTarget;
-            closestPositionToTarget = myLocation;
-            roundsSinceMovingCloserToTarget = 0;
-        } else {
-            roundsSinceMovingCloserToTarget++;
+        if (!cantMove && rc.isActionReady()) {
+            int distanceToTarget = myLocation.distanceSquaredTo(target);
+            if (distanceToTarget < minDistanceToTarget) {
+                minDistanceToTarget = distanceToTarget;
+                closestPositionToTarget = myLocation;
+                roundsSinceMovingCloserToTarget = 0;
+            } else {
+                roundsSinceMovingCloserToTarget++;
+            }
         }
 
         if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0) {
+            if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
             Direction bellmanFordDirection =
                     catLoc == null ?
@@ -86,11 +87,7 @@ public class Navigator extends Globals {
             //Logger.log("bf n/a");
         }
 
-        if (!rc.isMovementReady()) {
-            return;
-        }
-
-        squeaky.Utils.BugNavigator.moveTo(target, canTurn);
+        BugNavigator.moveTo(target, canTurn);
     }
 
     public static void reset() {

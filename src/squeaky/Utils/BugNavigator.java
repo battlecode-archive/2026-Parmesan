@@ -16,7 +16,6 @@ public class BugNavigator extends Globals {
     private static squeaky.Utils.FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
-        if (!rc.isMovementReady()) return;
         if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
             reset();
             closestPositionToTarget = rc.getLocation();
@@ -30,6 +29,8 @@ public class BugNavigator extends Globals {
             } else
                 minDistanceToTarget = closestDist;
         }
+
+        if (!rc.isMovementReady()) return;
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {
