@@ -54,7 +54,7 @@ public class Navigator extends Globals {
             roundsSinceMovingCloserToTarget++;
         }
 
-        if (roundsSinceMovingCloserToTarget < 3) {
+        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0) {
             rc.setIndicatorString("bellman");
             Direction bellmanFordDirection =
                     catLoc == null ?
