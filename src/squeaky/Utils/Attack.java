@@ -398,7 +398,7 @@ public class Attack extends Globals {
                 }
             }
         }
-        /*if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
+        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
@@ -406,7 +406,7 @@ public class Attack extends Globals {
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
             }
-        }*/
+        }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 
