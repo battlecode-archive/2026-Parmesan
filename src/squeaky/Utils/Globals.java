@@ -190,7 +190,7 @@ public class Globals {
                     Vision.map[ri.location.x][ri.location.y].isWall = true;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        Vision.map[ml.x][ml.y].isWall = true;
+                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = true;
                     }
                 }
             }
@@ -207,7 +207,7 @@ public class Globals {
                     Vision.map[ri.location.x][ri.location.y].isWall = false;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        Vision.map[ml.x][ml.y].isWall = false;
+                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = false;
                     }
                 }
             }
