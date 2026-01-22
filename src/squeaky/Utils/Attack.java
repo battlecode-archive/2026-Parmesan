@@ -71,6 +71,10 @@ public class Attack extends Globals {
                         }
                     }
                 } else {
+                    if (enemy.health > rc.getHealth()) {
+                        safe = false;
+                        break;
+                    }
                     if (multiple) {
                         safe = false;
                         break;

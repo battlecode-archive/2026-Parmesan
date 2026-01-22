@@ -38,8 +38,8 @@ public class Globals {
     public final static int secondaryReturnDistance = 200;
     public final static int newKingCheeseThreshold = 200;
     public final static int newKingSquaresThreshold = 5;
-    public final static int newKingSpawnThreshold = 1000;
-    public final static int botsForNewKing = 12;
+    public final static int newKingSpawnThreshold = 1200;
+    public final static int botsForNewKing = 9;
     public final static int giveUpNewKing = 25;
     public final static int closeToKing = 100;
 
