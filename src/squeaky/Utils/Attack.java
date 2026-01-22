@@ -793,21 +793,18 @@ public class Attack extends Globals {
         }
         if(!rc.isActionReady())
             return;
-        for(MapInfo pos: rc.senseNearbyMapInfos(-1)){
-            if(pos.isWall()||pos.isDirt()){
-                for(int i = 0; i<8; i++){
-                    MapLocation x = pos.getMapLocation().add(adjacentDirections[i]).add(adjacentDirections[i]);
-                    if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(pos.getMapLocation()))){
-                        Direction dir = rc.getLocation().directionTo(x);
-                        MapLocation loc = rc.getLocation().add(dir);
-                        if (rc.canMove(dir)) {
-                            rc.move(dir);
-                            Vision.turn(rc.getLocation().directionTo(pos.getMapLocation()));
-                            if (rc.canThrowRat()) {
-                                rc.throwRat();
-                                holdingRounds = 0;
-                                return;
-                            }
+        for(int i = 0; i<9; i++){
+            for(int j = 0; j<8; j++){
+                MapLocation x = rc.getLocation().add(directions[i]).add(adjacentDirections[j]).add(adjacentDirections[j]);
+                if(Vision.hasSeenLocation(x) && Vision.isWall(x)||Vision.isDirt(x)){
+                    if(directions[i]==Direction.CENTER||rc.canMove(directions[i])){
+                        if(directions[i]!=Direction.CENTER)
+                            rc.move(directions[i]);
+                        Vision.turn(adjacentDirections[j]);
+                        if(rc.canThrowRat()) {
+                            rc.throwRat();
+                            holdingRounds = 0;
+                            return;
                         }
                     }
                 }
