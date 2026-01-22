@@ -556,9 +556,6 @@ public class Attack extends Globals {
         for(Direction dir: invisDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
                 rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
-                MapLocation remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
                 if(rc.canMove(dir)) {
                     if(dir!=Direction.CENTER)
                         rc.move(dir);
@@ -577,9 +574,6 @@ public class Attack extends Globals {
         for(Direction dir: safeDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
                 rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
-                MapLocation remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
                 if(rc.canMove(dir)) {
                     if(dir!=Direction.CENTER)
                         rc.move(dir);
@@ -595,9 +589,6 @@ public class Attack extends Globals {
                 }
             }
         }
-        MapLocation remove = rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location));
-        if (rc.canRemoveDirt(remove))
-            rc.removeDirt(remove);
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
             if(invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
@@ -635,9 +626,6 @@ public class Attack extends Globals {
         }
         if (rc.isMovementReady()) {
             for (Direction dir : invisDirections) {
-                remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
                 if (rc.canMove(dir) && dir!=Direction.CENTER && rc.getLocation().distanceSquaredTo(closestEnemy.location)>=rc.getLocation().add(dir).distanceSquaredTo(closestEnemy.location)) {
                     rc.move(dir);
                     break;
@@ -646,9 +634,6 @@ public class Attack extends Globals {
         }
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
-                remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
                 if (rc.canMove(dir)) {
                     if(dir==Direction.CENTER)
                         break;
@@ -731,24 +716,18 @@ public class Attack extends Globals {
             Direction dir = closestEnemy.location.directionTo(rc.getLocation());
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
             dir = dir.rotateLeft();
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
             dir = dir.rotateRight().rotateRight();
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
@@ -762,8 +741,6 @@ public class Attack extends Globals {
                 if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))){
                     Direction dir = rc.getLocation().directionTo(x);
                     MapLocation loc = rc.getLocation().add(dir);
-                    if (rc.canRemoveDirt(loc))
-                        rc.removeDirt(loc);
                     if (rc.canMove(dir)) {
                         rc.move(dir);
                         Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
@@ -785,8 +762,6 @@ public class Attack extends Globals {
                     if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(pos.getMapLocation()))){
                         Direction dir = rc.getLocation().directionTo(x);
                         MapLocation loc = rc.getLocation().add(dir);
-                        if (rc.canRemoveDirt(loc))
-                            rc.removeDirt(loc);
                         if (rc.canMove(dir)) {
                             rc.move(dir);
                             Vision.turn(rc.getLocation().directionTo(pos.getMapLocation()));
