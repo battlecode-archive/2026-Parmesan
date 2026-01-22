@@ -42,6 +42,10 @@ public class Attack extends Globals {
                 if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
                     continue;
                 if (dist <= 2) {
+                    if (enemy.carryingRobot != null) {
+                        safe = false;
+                        break;
+                    }
                     if (enemy.health <= 12) {
                         if (multiple) {
                             safe = false;
@@ -71,6 +75,10 @@ public class Attack extends Globals {
                         }
                     }
                 } else {
+                    if (dist != 5 && enemy.carryingRobot != null) {
+                        safe = false;
+                        break;
+                    }
                     if (enemy.health > rc.getHealth()) {
                         safe = false;
                         break;
