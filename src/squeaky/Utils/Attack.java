@@ -107,6 +107,10 @@ public class Attack extends Globals {
         return safeDirections;
     }
 
+    public static boolean canUseTrap () {
+        return rc.getRawCheese() >= 20 || rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute;
+    }
+
     public static RobotInfo enemy = null;
     public static int unknown = 0;
 
