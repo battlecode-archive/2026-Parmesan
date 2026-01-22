@@ -555,7 +555,7 @@ public class Attack extends Globals {
         }
         for(Direction dir: invisDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
-                rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                 if(rc.canMove(dir)) {
                     if(dir!=Direction.CENTER)
                         rc.move(dir);
@@ -708,7 +708,7 @@ public class Attack extends Globals {
             if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
                     Vision.turn(rc.getLocation().directionTo(closestEnemyKing));
-                    rc.throwRat();
+                    if (rc.canThrowRat()) rc.throwRat();
                 }
             }
         }
