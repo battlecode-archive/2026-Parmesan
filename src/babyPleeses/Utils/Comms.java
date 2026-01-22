@@ -8,6 +8,7 @@ public class Comms extends Globals {
 
     /* SQUEAKING FLAG BITS
 
+    -x  attack micro
     27  mine location
     28
     29

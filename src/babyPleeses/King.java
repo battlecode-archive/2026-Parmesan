@@ -4,6 +4,10 @@ import babyPleeses.Roles.*;
 import babyPleeses.Utils.*;
 import battlecode.common.*;
 
+import java.util.ArrayList;
+
+import static babyPleeses.Utils.Comms.getNumKings;
+
 public class King extends Globals {
 
     static int lastCatTrap = -5;
@@ -76,6 +80,8 @@ public class King extends Globals {
 
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
+        ArrayList<MapLocation> mines = new ArrayList<>();
+
         boolean[] disabled = {false, false, false, false, false, false, false, false, false};
 
         for (MapInfo mi: surroundings) {
@@ -89,6 +95,8 @@ public class King extends Globals {
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
             int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
             score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
+
+            if (mi.hasCheeseMine()) mines.add(mi.getMapLocation());
         }
 
         for (Direction dir : Direction.DIRECTION_ORDER) {
@@ -110,6 +118,11 @@ public class King extends Globals {
             for (RobotInfo robot: catRobots) {
                 int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
                 score[num] += 2000000 * penalty; // cat super scary
+            }
+            for (MapLocation ml: mines) {
+                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(ml));
+                penalty = penalty > 40 ? 50 : penalty;
+                score[num] -= 2000 * penalty;
             }
         }
 
@@ -383,7 +396,11 @@ public class King extends Globals {
                     Comms.incNewKingBotCount(num);
                 }
             }
-        } else Comms.incNewKingBotCount(num);
+        } else {
+            Comms.incNewKingBotCount(num);
+            newKingPos = null;
+            Comms.clearNewKing();
+        }
     }
 
     public static void run() throws GameActionException {
@@ -412,7 +429,7 @@ public class King extends Globals {
         defendCats();
         defendRats();
 
-        if (rc.getRoundNum() <= 1200) {
+        if (rc.getRoundNum() <= 1200 || getNumKings() == 1) {
             needNewKing();
             spawnNewKing();
         } else Comms.clearNewKing();

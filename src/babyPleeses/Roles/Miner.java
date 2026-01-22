@@ -28,12 +28,12 @@ public class Miner extends Globals {
     // TODO they will go into combat and return to king less (look at map rift, rows, ruins...)
     // TODO possible solution? when a king spawns, set some immediately to explorer / rush (spawn comms), rather than going through all known mines
 
-    // TODO what to do when enemy while has cheese, while returning
+    // TODO what to do when enemy seen while has cheese or while returning
 
-    // TODO vairable cheese pickup
+    // TODO variable cheese pickup (new balance changes)
     // TODO variable cheese choosing (dist, dist to king, amount)
 
-    // TODO for faraway mines, recursive squeak locations? (a lot of times we get there but never make it back because of enemies or cats
+    // TODO for faraway mines, recursive squeak locations? (a lot of times we get there but never make it back because of enemies or cats)
 
     public static MapLocation[] mines = new MapLocation[144];
     public static FastSet minesSeen = new FastSet();
@@ -41,6 +41,7 @@ public class Miner extends Globals {
     public static int minesPointer = 0;
 
     // TODO using symmetry we can find more mine locations, but we need to consider whether it is safe to so for that mine
+    // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
     public static void addMineLocation(MapLocation loc) throws GameActionException {
         if (minesSize == 144 || minesSeen.contains(loc)) return;
         minesSeen.add(loc);
@@ -54,7 +55,7 @@ public class Miner extends Globals {
         for (Message msg : newestSqueaks) {
             int bytes = msg.getBytes();
             if (bytes >= 0 && (bytes & (1 << 26)) != 0) {
-                bytes &= ~(1 << 26);
+                bytes &= 0b111111111111;
                 addMineLocation(new MapLocation(bytes >> 6, bytes & 63));
             }
         }
@@ -68,15 +69,9 @@ public class Miner extends Globals {
         }
     }
 
-    // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
-    public static void addNearbyMines() throws GameActionException {
-        for (MapInfo map : surroundings) {
-            if (map.hasCheeseMine()) {
-                addMineLocation(map.getMapLocation());
-                if (mine == null) mine = map.getMapLocation(); // DOES THIS BREAK IT????
-            }
-        }
-    }
+
+    public static MapLocation newKing = null;
+    public static int totalCheese = 0, nonEmpty = 0;
 
     // TODOne skip some randomly? -> so that we explore more
     // TODO make the amount skipped based on the number of mines? idk if that will be better
@@ -112,15 +107,17 @@ public class Miner extends Globals {
                 if (loc == null) loc = getNextMineLocation();
                 if (loc == null) break;
 
-                debug("king shared mine loc: (" + loc.x + ", " + loc.y + ")", 20);
-
                 rc.writeSharedArray(i, loc.x);
                 rc.writeSharedArray(i + 1, loc.y);
             }
         }
         else {
-            if (mine == null || hasSqueaked) return;
-            rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
+            if (hasSqueaked) return;
+            if (newKing != null) {
+                rc.squeak(((newKing.x << 6) + newKing.y) | (1 << 26) | (1 << 28));
+            } else if (mine != null) {
+                rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
+            }
         }
     }
 
@@ -139,22 +136,37 @@ public class Miner extends Globals {
 
     // TODO: consider more than just distance to self? eg best way to pick up multiple, or if another rat is closer
     // TODO: [map: testTube], include cheese you can't reach but give up if you don't get there after some time? otherwise parts of mines are unused
-    public static MapLocation nearestCheese() throws GameActionException {
-        MapLocation res = null;
+    public static MapLocation findNearbyCheeseAndStoreMines() throws GameActionException {
+        MapLocation cheeseRes = null;
+        MapLocation potential = null;
         int minDist = 99999999;
         for (MapInfo map : surroundings) {
             MapLocation loc = map.getMapLocation();
+
+            if (map.hasCheeseMine()) {
+                addMineLocation(loc);
+                if (mine == null) mine = loc; // DOES THIS BREAK IT????
+                // should make a new king here
+                potential = loc;
+            }
+
             if (!Vision.canReach(loc)) continue;
 
             if (map.getCheeseAmount() > 0) {
                 int newDist = rc.getLocation().distanceSquaredTo(loc);
                 if (newDist < minDist) {
-                    res = loc;
+                    cheeseRes = loc;
                     minDist = newDist;
                 }
+                totalCheese += map.getCheeseAmount();
+                nonEmpty++;
             }
         }
-        return res;
+        if (nonEmpty >= newKingSquaresThreshold && totalCheese >= newKingCheeseThreshold && potential != null) {
+            newKing = potential;
+            System.out.println("NEED NEW KING");
+        }
+        return cheeseRes;
     }
 
     public static void returnToKing(boolean urgent) throws GameActionException {
@@ -181,6 +193,10 @@ public class Miner extends Globals {
             rc.transferCheese(loc, rc.getRawCheese());
             shareMineLocations();
             returningToKing = false;
+            if (newKing != null) {
+                Comms.squeakNewKing(newKing);
+                newKing = null;
+            }
             mine = getNextMineLocation();
             if (rc.canTurn()) Vision.turn(dirToKing.opposite());
             return;
@@ -231,9 +247,6 @@ public class Miner extends Globals {
             Vision.turn(Vision.bestTurn());
             surroundings = rc.senseNearbyMapInfos(); // TODO check this, and also resense after moving
         }
-
-        // look for cheese
-        cheese = nearestCheese();
         return true;
     }
 
@@ -246,11 +259,11 @@ public class Miner extends Globals {
 
         if (!rc.canPickUpCheese(cheese)) {
             Navigator.moveTo(cheese, true);
+            surroundings = rc.senseNearbyMapInfos();
         }
 
         if (rc.canPickUpCheese(cheese)) {
             rc.pickUpCheese(cheese);
-            surroundings = rc.senseNearbyMapInfos();
             cheese = null;
 
             // check to return if i have a lot of cheese
@@ -260,37 +273,31 @@ public class Miner extends Globals {
                 return true;
             }
 
-            cheese = nearestCheese();
-
-            if (cheese != null) {
-                return pickUpCheese();
-            }
             return false;
         }
         return true;
     }
 
     public static boolean run() throws GameActionException {
-
-        if (internalRoundNum % 20 == 0) {
-            String out = "my mines: ";
-            for (int i = 0; i < minesSize; i++) {
-                if (i != 0) out += ", ";
-                out += "(" + mines[i].x + ", " + mines[i].y + ")";
-            }
-            System.out.println(out);
-        }
-
         if (cheese != null) rc.setIndicatorLine(rc.getLocation(), cheese, 255, 255, 0);
-
         // return to king
         if (returningToKing) {
             returnToKing(false);
             return true;
         }
 
-        cheese = nearestCheese();
-        addNearbyMines();
+        MapLocation needSacrifice = Comms.getSacrifices();
+        if (needSacrifice != null) {
+            BugNavigator.moveTo(needSacrifice, true);
+            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
+                rc.becomeRatKing();
+            return true;
+        }
+
+        totalCheese = 0;
+        nonEmpty = 0;
+
+        cheese = findNearbyCheeseAndStoreMines();
         listenForMineLocations();
 
         if (cheese == null && mine == null) return false;

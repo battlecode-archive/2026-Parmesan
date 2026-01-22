@@ -219,6 +219,8 @@ public class Miner extends Globals {
         MapLocation needSacrifice = Comms.getSacrifices();
         if (needSacrifice != null) {
             BugNavigator.moveTo(needSacrifice, true);
+            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
+                rc.becomeRatKing();
             return;
         }
 
