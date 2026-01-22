@@ -23,6 +23,8 @@ public class Baby extends Globals {
             if (rc.getID() % 2 < 1 || rc.getRoundNum() >= midgame) {
                 explorer = true;
             }
+
+            isNewKing = Multiking.isMultiking();
         }
 
         // disintegration to disarm opponent
@@ -56,23 +58,25 @@ public class Baby extends Globals {
         boolean didAttack = Attack.attack();
 
         if (!didAttack) {
-            if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
-
-            if (catLoc != null && AntiCat.run(catLoc)) {
-                // lmao do nothing here
-            } else if (Miner.run()) {
-                if (Miner.returningToKing) hasSqueaked = true;
-                Vision.turnJustBecause();
-            } else if ((pacifist || explorer) && enemyRobots.length == 0) {
-                rc.setIndicatorString("EXPLORE");
-                Movement.explore();
-                Vision.turnJustBecause();
+            if (isNewKing) {
+                Multiking.run();
             } else {
-                rc.setIndicatorString("RUSH");
-                Rush.run(spawn);
-                if (explorer)
+                if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
+
+                if (Miner.run()) {
+                    if (Miner.returningToKing) hasSqueaked = true;
+                    Vision.turnJustBecause();
+                } else if ((pacifist || explorer) && enemyRobots.length == 0) {
+                    rc.setIndicatorString("EXPLORE");
                     Movement.explore();
-                Vision.turnJustBecause();
+                    Vision.turnJustBecause();
+                } else {
+                    rc.setIndicatorString("RUSH");
+                    Rush.run(spawn);
+                    if (explorer)
+                        Movement.explore();
+                    Vision.turnJustBecause();
+                }
             }
         }
 

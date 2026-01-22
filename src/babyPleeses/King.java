@@ -4,6 +4,8 @@ import babyPleeses.Roles.*;
 import babyPleeses.Utils.*;
 import battlecode.common.*;
 
+import static babyPleeses.Utils.Comms.getNumKings;
+
 public class King extends Globals {
 
     static int lastCatTrap = -5;
@@ -412,7 +414,7 @@ public class King extends Globals {
         defendCats();
         defendRats();
 
-        if (rc.getRoundNum() <= 1200) {
+        if (rc.getRoundNum() <= 1200 || getNumKings() == 1) {
             needNewKing();
             spawnNewKing();
         } else Comms.clearNewKing();

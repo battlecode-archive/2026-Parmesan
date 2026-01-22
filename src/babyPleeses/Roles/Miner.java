@@ -55,7 +55,7 @@ public class Miner extends Globals {
         for (Message msg : newestSqueaks) {
             int bytes = msg.getBytes();
             if (bytes >= 0 && (bytes & (1 << 26)) != 0) {
-                bytes &= ~(1 << 26);
+                bytes &= 0b111111111111;
                 addMineLocation(new MapLocation(bytes >> 6, bytes & 63));
             }
         }
@@ -112,8 +112,12 @@ public class Miner extends Globals {
             }
         }
         else {
-            if (mine == null || hasSqueaked) return;
-            rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
+            if (hasSqueaked) return;
+            if (newKing != null) {
+                rc.squeak(((newKing.x << 6) + newKing.y) | (1 << 26) | (1 << 28));
+            } else if (mine != null) {
+                rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
+            }
         }
     }
 
