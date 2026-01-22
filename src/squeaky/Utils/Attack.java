@@ -564,6 +564,8 @@ public class Attack extends Globals {
             }
             return false;
         }
+        //ensure kill
+
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
@@ -575,6 +577,27 @@ public class Attack extends Globals {
             rc.carryRat(closestEnemy.location);
             gunner();
             attacked = true;
+        }
+        if(rc.isActionReady()) {
+            for (RobotInfo enemy : enemyRobots) {
+                if (enemy.health <= 14 && enemy.location.distanceSquaredTo(rc.getLocation()) <= 8) {
+                    for (Direction dir : safeDirections) {
+                        if (rc.getLocation().add(dir).isAdjacentTo(enemy.location)) {
+                            if (rc.canMove(dir) || dir == Direction.CENTER) {
+                                if (dir != Direction.CENTER)
+                                    rc.move(dir);
+                                if(!rc.canSenseLocation(enemy.location) && rc.canTurn()){
+                                    Vision.turn(rc.getLocation().directionTo(enemy.location));
+                                }
+                                rc.attack(enemy.location,damageToCheese(enemy.health));
+                                attacked = true;
+                                break;
+
+                            }
+                        }
+                    }
+                }
+            }
         }
         for(Direction dir: invisDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
