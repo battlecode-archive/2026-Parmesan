@@ -691,7 +691,7 @@ public class Attack extends Globals {
         }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-
+        scratch(closestEnemy.location);
 
         return true;
     }
