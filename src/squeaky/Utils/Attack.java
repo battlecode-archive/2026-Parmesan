@@ -29,6 +29,7 @@ public class Attack extends Globals {
             if((!rc.canMove(attempt) && !rc.canRemoveDirt(loc)) && !attempt.equals(Direction.CENTER))
                 continue;
             boolean multiple = false;
+            boolean oneshot = false;
             for (Thrown uhoh: alliesThrown) {
                 if (!uhoh.isSafe(loc)) {
                     safe = false;
@@ -55,11 +56,15 @@ public class Attack extends Globals {
                         break;
                     }
                     if (enemy.health <= 12) {
-                        if (multiple) {
-                            safe = false;
-                            break;
+                        if (oneshot) {
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                            continue;
                         }
-                        multiple = true;
+                        oneshot = true;
                         continue;
                     }
                     if (dist == 2) {
