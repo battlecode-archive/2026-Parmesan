@@ -56,16 +56,16 @@ public class Attack extends Globals {
                         break;
                     }
                     if (enemy.health <= 12) {
-                        //if (oneshot) {
+                        if (oneshot) {
                             if (multiple) {
                                 safe = false;
                                 break;
                             }
                             multiple = true;
                             continue;
-                        //}
-                        //oneshot = true;
-                        //continue;
+                        }
+                        oneshot = true;
+                        continue;
                     }
                     if (dist == 2) {
                         if (multiple) {
