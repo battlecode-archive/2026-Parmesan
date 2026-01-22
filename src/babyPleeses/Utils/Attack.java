@@ -1,9 +1,8 @@
 package babyPleeses.Utils;
 
-import battlecode.common.*;
-import babyPleeses.Roles.Miner;
 import babyPleeses.Roles.Rush;
 import babyPleeses.Utils.AdditionalClasses.Thrown;
+import battlecode.common.*;
 
 import java.util.ArrayList;
 
@@ -108,7 +107,7 @@ public class Attack extends Globals {
     }
 
     public static boolean canUseTrap () {
-        return rc.getRawCheese() >= 20 || rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute;
+        return rc.getRawCheese() >= 20 || (rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute && rc.getCurrentRatCost()>50);
     }
 
     public static RobotInfo enemy = null;
@@ -551,7 +550,7 @@ public class Attack extends Globals {
         if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
             rc.disintegrate();
 
-        if (rc.getRawCheese() >= minerReturnThreshold) return false;
+        //if (rc.getRawCheese() >= minerReturnThreshold) return false;
 
         //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
 
@@ -641,16 +640,22 @@ public class Attack extends Globals {
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
                 if (rc.canMove(dir)) {
-                    scratch(closestEnemy.location);
+                    if(!canUseTrap()){
+                        scratch(closestEnemy.location);
+                    }
                     if(dir==Direction.CENTER)
                         break;
                     rc.move(dir);
+                    if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                        rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                        System.out.println("TRAP PLACED");
+                    }
                     scratch(closestEnemy.location);
                     break;
                 }
             }
         }
-        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
+        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
                 if(!canUseTrap()){
                     scratch(closestEnemy.location);
@@ -658,7 +663,9 @@ public class Attack extends Globals {
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
                 if(!canUseTrap()){
                     scratch(closestEnemy.location);
@@ -666,7 +673,9 @@ public class Attack extends Globals {
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
                 if(!canUseTrap()){
                     scratch(closestEnemy.location);
@@ -674,12 +683,14 @@ public class Attack extends Globals {
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             }
         }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-
+        scratch(closestEnemy.location);
 
         return true;
     }
