@@ -30,7 +30,7 @@ public class Globals {
     public static final int minCheese = 110;
     public static final int doSpawnThreshold = 2500;
     public static final int attackerNumber = 2;
-    public static final int useTrapCheeseThreshold = 1400;
+    public static final int useTrapCheeseThreshold = 500;
     public static final int globalCheeseTrapSubstitute = 40;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
