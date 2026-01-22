@@ -134,6 +134,7 @@ public class Miner extends Globals {
     // TODO: [map: testTube], include cheese you can't reach but give up if you don't get there after some time? otherwise parts of mines are unused
     public static MapLocation findNearbyCheeseAndStoreMines() throws GameActionException {
         MapLocation cheeseRes = null;
+        MapLocation potential = null;
         int minDist = 99999999;
         for (MapInfo map : surroundings) {
             MapLocation loc = map.getMapLocation();
@@ -142,9 +143,7 @@ public class Miner extends Globals {
                 addMineLocation(loc);
                 if (mine == null) mine = loc; // DOES THIS BREAK IT????
                 // should make a new king here
-                if (totalCheese >= newKingCheeseThreshold && nonEmpty >= newKingSquaresThreshold) {
-                    newKing = mine;
-                }
+                potential = loc;
             }
 
             if (!Vision.canReach(loc)) continue;
@@ -158,6 +157,10 @@ public class Miner extends Globals {
                 totalCheese += map.getCheeseAmount();
                 nonEmpty++;
             }
+        }
+        if (nonEmpty >= newKingSquaresThreshold && totalCheese >= newKingCheeseThreshold && potential != null) {
+            newKing = potential;
+            System.out.println("NEED NEW KING");
         }
         return cheeseRes;
     }
