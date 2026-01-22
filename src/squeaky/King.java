@@ -74,6 +74,7 @@ public class King extends Globals {
     public static int[] unsafeTime = new int[20];
 
     public static void moveSafety() throws GameActionException {
+        System.out.println(Clock.getBytecodeNum());
         if (rc.getRoundNum() == spawnRound) return;
         // find the place with the minimum penalty
 
@@ -98,6 +99,14 @@ public class King extends Globals {
             if (mi.hasCheeseMine()) mines.add(mi.getMapLocation());
         }
 
+        ArrayList<RobotInfo> hasCheese = new ArrayList<>();
+
+        for (RobotInfo ri: allyRobots) {
+            if (ri.getRawCheeseAmount() > 0) {
+                hasCheese.add(ri);
+            }
+        }
+
         for (Direction dir : Direction.DIRECTION_ORDER) {
             int num = dir.getDirectionOrderNum();
             // cat wapoint
@@ -106,20 +115,21 @@ public class King extends Globals {
 //                score[num] += 100 * penalty;
 //            }
             // robot
-            for (RobotInfo robot: allyRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+            MapLocation loc = rc.getLocation().add(dir);
+            for (RobotInfo robot: hasCheese) {
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
                 score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 2;
             }
             for (RobotInfo robot: enemyRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
                 score[num] += 200000 * penalty;
             }
             for (RobotInfo robot: catRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
                 score[num] += 2000000 * penalty; // cat super scary
             }
             for (MapLocation ml: mines) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(ml));
+                int penalty = 50 - (loc.distanceSquaredTo(ml));
                 penalty = penalty > 40 ? 50 : penalty;
                 score[num] -= 2000 * penalty;
             }
@@ -180,6 +190,7 @@ public class King extends Globals {
             if (doMove && lastDir != null && rc.canMove(lastDir) && !disabled[lastDir.getDirectionOrderNum()])
                 rc.move(lastDir);
         }
+        System.out.println(Clock.getBytecodeNum());
     }
 
     public static int[] catID = new int[15];
@@ -419,6 +430,8 @@ public class King extends Globals {
         }
 
         moveSafety();
+
+        if (Clock.getBytecodeNum() > 12000) return;
 
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
