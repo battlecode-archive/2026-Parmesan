@@ -219,6 +219,7 @@ public class Miner extends Globals {
         MapLocation needSacrifice = Comms.getSacrifices();
         if (needSacrifice != null) {
             BugNavigator.moveTo(needSacrifice, true);
+            return;
         }
 
         // pick up cheese
