@@ -137,7 +137,7 @@ public class Globals {
 
         Comms.startTurn();
 
-        //alliesThrown = Comms.getAlliesThrown();
+        alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         allyRobots = rc.senseNearbyRobots(-1, myTeam);

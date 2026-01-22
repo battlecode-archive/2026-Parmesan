@@ -3,6 +3,7 @@ package squeaky.Utils;
 import battlecode.common.*;
 import squeaky.Roles.Miner;
 import squeaky.Roles.Rush;
+import squeaky.Utils.AdditionalClasses.Thrown;
 
 import java.util.ArrayList;
 
@@ -28,6 +29,13 @@ public class Attack extends Globals {
             if((!rc.canMove(attempt) && !rc.canRemoveDirt(loc)) && !attempt.equals(Direction.CENTER))
                 continue;
             boolean multiple = false;
+            for (Thrown uhoh: alliesThrown) {
+                if (!uhoh.isSafe(loc)) {
+                    safe = false;
+                    break;
+                }
+            }
+            if (!safe) continue;
             for (RobotInfo enemy: enemyRobots) {
                 int dist = loc.distanceSquaredTo(enemy.location);
                 if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
