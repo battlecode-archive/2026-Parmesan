@@ -824,7 +824,7 @@ public class Attack extends Globals {
         for(int i = 0; i<9; i++){
             for(int j = 0; j<8; j++){
                 MapLocation x = rc.getLocation().add(directions[i]).add(adjacentDirections[j]).add(adjacentDirections[j]);
-                if(Vision.hasSeenLocation(x) && Vision.isWall(x)||Vision.isDirt(x)||(!rc.onTheMap(x) && rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))){
+                if((Vision.hasSeenLocation(x) && (Vision.isWall(x)||Vision.isDirt(x)))||(!rc.onTheMap(x) && rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))){
                     if(directions[i]==Direction.CENTER||rc.canMove(directions[i])){
                         if(directions[i]!=Direction.CENTER)
                             rc.move(directions[i]);
