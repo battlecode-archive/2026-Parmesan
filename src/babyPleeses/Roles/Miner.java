@@ -1,0 +1,311 @@
+package babyPleeses.Roles;
+
+import babyPleeses.Utils.*;
+import battlecode.common.*;
+
+public class Miner extends Globals {
+
+    final static int minerFlatReturnThreshold = 25;
+    final static int rawCheeseMaximum = 250;
+
+    final static Direction[] mineDirections = {
+            Direction.CENTER,
+            Direction.NORTH,
+            Direction.NORTHEAST,
+            Direction.EAST,
+            Direction.SOUTHEAST,
+            Direction.SOUTH,
+            Direction.SOUTHWEST,
+            Direction.WEST,
+            Direction.NORTHWEST
+    };
+
+    // MINE MANAGEMENT ----------------------------------------------------- //
+
+    // TODO moving king based on mine locations?
+
+    // TODO mid to late game, get's stuck in its own "bubble", struggles to explore especially if the enemy has taken area, because then
+    // TODO they will go into combat and return to king less (look at map rift, rows, ruins...)
+    // TODO possible solution? when a king spawns, set some immediately to explorer / rush (spawn comms), rather than going through all known mines
+
+    // TODO what to do when enemy while has cheese, while returning
+
+    // TODO vairable cheese pickup
+    // TODO variable cheese choosing (dist, dist to king, amount)
+
+    // TODO for faraway mines, recursive squeak locations? (a lot of times we get there but never make it back because of enemies or cats
+
+    public static MapLocation[] mines = new MapLocation[144];
+    public static FastSet minesSeen = new FastSet();
+    public static int minesSize = 0;
+    public static int minesPointer = 0;
+
+    // TODO using symmetry we can find more mine locations, but we need to consider whether it is safe to so for that mine
+    public static void addMineLocation(MapLocation loc) throws GameActionException {
+        if (minesSize == 144 || minesSeen.contains(loc)) return;
+        minesSeen.add(loc);
+        mines[minesSize++] = loc;
+
+        if (rc.getType() == UnitType.RAT_KING) System.out.println("new mine loc (king): " + loc.x + ", " + loc.y);
+    }
+
+    // TODO listen in a random order? idk if that helps
+    public static void listenForMineLocations() throws GameActionException {
+        for (Message msg : newestSqueaks) {
+            int bytes = msg.getBytes();
+            if (bytes >= 0 && (bytes & (1 << 26)) != 0) {
+                bytes &= ~(1 << 26);
+                addMineLocation(new MapLocation(bytes >> 6, bytes & 63));
+            }
+        }
+
+        for (int i = 10; i < 20; i += 2) {
+            int x = rc.readSharedArray(i);
+            int y = rc.readSharedArray(i + 1);
+            if (x + y > 0) {
+                addMineLocation(new MapLocation(x, y));
+            }
+        }
+    }
+
+    // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
+    public static void addNearbyMines() throws GameActionException {
+        for (MapInfo map : surroundings) {
+            if (map.hasCheeseMine()) {
+                addMineLocation(map.getMapLocation());
+                if (mine == null) mine = map.getMapLocation(); // DOES THIS BREAK IT????
+            }
+        }
+    }
+
+    // TODOne skip some randomly? -> so that we explore more
+    // TODO make the amount skipped based on the number of mines? idk if that will be better
+    // TODO swap random two indices (less than pointer) for better spreading
+    public static MapLocation getNextMineLocation() throws GameActionException {
+        if (minesPointer >= minesSize) {
+            minesPointer = 0;
+            return null;
+        }
+
+        if (minesPointer >= 2) {
+            int a = rng.nextInt(minesPointer);
+            int b = rng.nextInt(minesPointer - 1);
+            if (b >= a) b += 1;
+
+            MapLocation tmp = mines[a];
+            mines[a] = mines[b];
+            mines[b] = tmp;
+        }
+
+        int resIdx = minesPointer;
+        minesPointer += rng.nextInt(3) + 1;
+        return mines[resIdx];
+    }
+
+    // TODO make sure this stuff actually works!!! idk if it does
+    // TODO for king, make sure has enough bytecode before every write, otherwise just dont
+    // TODO multiple kings? only first king should write
+    public static void shareMineLocations() throws GameActionException {
+        if (rc.getType() == UnitType.RAT_KING) {
+            for (int i = 10; i < 20; i += 2) {
+                MapLocation loc = getNextMineLocation();
+                if (loc == null) loc = getNextMineLocation();
+                if (loc == null) break;
+
+                debug("king shared mine loc: (" + loc.x + ", " + loc.y + ")", 20);
+
+                rc.writeSharedArray(i, loc.x);
+                rc.writeSharedArray(i + 1, loc.y);
+            }
+        }
+        else {
+            if (mine == null || hasSqueaked) return;
+            rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
+        }
+    }
+
+    // MINING -------------------------------------------------------------- //
+
+    static MapLocation mine = null;
+    static MapLocation cheese = null;
+    public static Boolean returningToKing = false;
+
+    // TODO: return threshold based on distance to team king and distance to enemy king:
+    // if "behind" team king, threshold increase as distance to king increases
+    // otherwise, fixed at 20?
+    public static int returnThreshold() throws GameActionException {
+        return Math.min(rc.getGlobalCheese(), minerFlatReturnThreshold);
+    }
+
+    // TODO: consider more than just distance to self? eg best way to pick up multiple, or if another rat is closer
+    // TODO: [map: testTube], include cheese you can't reach but give up if you don't get there after some time? otherwise parts of mines are unused
+    public static MapLocation nearestCheese() throws GameActionException {
+        MapLocation res = null;
+        int minDist = 99999999;
+        for (MapInfo map : surroundings) {
+            MapLocation loc = map.getMapLocation();
+            if (!Vision.canReach(loc)) continue;
+
+            if (map.getCheeseAmount() > 0) {
+                int newDist = rc.getLocation().distanceSquaredTo(loc);
+                if (newDist < minDist) {
+                    res = loc;
+                    minDist = newDist;
+                }
+            }
+        }
+        return res;
+    }
+
+    public static void returnToKing(boolean urgent) throws GameActionException {
+        rc.setIndicatorString("miner: returning to king");
+
+        if (rc.getRawCheese() == 0) {
+            returningToKing = false;
+            return;
+        }
+
+        Direction dirToKing = rc.getLocation().directionTo(closestKing);
+        MapLocation loc = closestKing.add(closestKing.directionTo(rc.getLocation()));
+
+        if (!rc.canTransferCheese(loc, rc.getRawCheese())) {
+            if (rc.canTurn()) Vision.turn(dirToKing);
+        }
+
+        if (!rc.canTransferCheese(loc, rc.getRawCheese())) {
+            Navigator.moveTo(closestKing, true);
+            loc = closestKing.add(closestKing.directionTo(rc.getLocation()));
+        }
+
+        if (rc.canTransferCheese(loc, rc.getRawCheese())) {
+            rc.transferCheese(loc, rc.getRawCheese());
+            shareMineLocations();
+            returningToKing = false;
+            mine = getNextMineLocation();
+            if (rc.canTurn()) Vision.turn(dirToKing.opposite());
+            return;
+        }
+
+        if (!urgent && rc.getRawCheese() <= rawCheeseMaximum) for (Direction d: adjacentDirections) {
+            if (rc.canPickUpCheese(rc.getLocation().add(d))) {
+                rc.pickUpCheese(rc.getLocation().add(d));
+            }
+        }
+    }
+
+    public static Boolean shouldLeaveMine(MapLocation loc) throws GameActionException {
+        for (Direction dir : mineDirections) {
+            // if its your current location, then you own the mine :)
+            if (loc.add(dir).equals(rc.getLocation())) return false;
+            if (rc.canSenseRobotAtLocation(loc.add(dir))) return true;
+        }
+        return false;
+    }
+
+    // TODO: WHY TF ARE THEY CLUMPING MINES BRUH
+    // TODO: give up on a mine if it takes too long? (like explore)
+    public static boolean lookForCheese() throws GameActionException {
+        // try to place a trap at (+1, +1) and (-1, -1)
+        // if (rc.canPlaceRatTrap(mine.add(Direction.NORTHEAST))) rc.placeRatTrap(mine.add(Direction.NORTHEAST));
+        // if (rc.canPlaceRatTrap(mine.add(Direction.SOUTHWEST))) rc.placeRatTrap(mine.add(Direction.SOUTHWEST));
+
+        // if im at the mine, go to the next mine
+        if (shouldLeaveMine(mine)) {
+            mine = getNextMineLocation();
+            if (mine == null) return false;
+        }
+
+        // move towards mine
+        if (!(rc.getLocation().equals(mine))) {
+            Navigator.moveTo(mine, Math.max(Math.abs(mine.x-rc.getLocation().x), Math.abs(mine.y-rc.getLocation().y)) > 2);
+        }
+
+        // if the current mine is occupied, go to the next mine
+        if (shouldLeaveMine(mine)) {
+            mine = getNextMineLocation();
+            if (mine != null && rc.canTurn()) Vision.turn(rc.getLocation().directionTo(mine));
+        }
+
+        // if im at the mine, spin
+        if (rc.getLocation().equals(mine)) {
+            Vision.turn(Vision.bestTurn());
+            surroundings = rc.senseNearbyMapInfos(); // TODO check this, and also resense after moving
+        }
+
+        // look for cheese
+        cheese = nearestCheese();
+        return true;
+    }
+
+    public static boolean pickUpCheese() throws GameActionException {
+        // check that the cheese is still there
+        if (rc.canSenseLocation(cheese) && rc.senseMapInfo(cheese).getCheeseAmount() == 0) {
+            cheese = null;
+            return false;
+        }
+
+        if (!rc.canPickUpCheese(cheese)) {
+            Navigator.moveTo(cheese, true);
+        }
+
+        if (rc.canPickUpCheese(cheese)) {
+            rc.pickUpCheese(cheese);
+            surroundings = rc.senseNearbyMapInfos();
+            cheese = null;
+
+            // check to return if i have a lot of cheese
+            if (rc.getRawCheese() >= returnThreshold()) {
+                returningToKing = true;
+                returnToKing(false);
+                return true;
+            }
+
+            cheese = nearestCheese();
+
+            if (cheese != null) {
+                return pickUpCheese();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean run() throws GameActionException {
+
+        if (internalRoundNum % 20 == 0) {
+            String out = "my mines: ";
+            for (int i = 0; i < minesSize; i++) {
+                if (i != 0) out += ", ";
+                out += "(" + mines[i].x + ", " + mines[i].y + ")";
+            }
+            System.out.println(out);
+        }
+
+        if (cheese != null) rc.setIndicatorLine(rc.getLocation(), cheese, 255, 255, 0);
+
+        // return to king
+        if (returningToKing) {
+            returnToKing(false);
+            return true;
+        }
+
+        cheese = nearestCheese();
+        addNearbyMines();
+        listenForMineLocations();
+
+        if (cheese == null && mine == null) return false;
+
+        // pick up cheese
+        if (cheese == null) {
+            if (!lookForCheese()) return false;
+        }
+
+        if (cheese != null && pickUpCheese()) {
+            rc.setIndicatorString("miner: picking up cheese");
+        }
+        else {
+            rc.setIndicatorString("miner: searching between mines");
+        }
+        return true;
+    }
+}
