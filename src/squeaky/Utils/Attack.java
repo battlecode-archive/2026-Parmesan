@@ -641,10 +641,16 @@ public class Attack extends Globals {
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
                 if (rc.canMove(dir)) {
-                    scratch(closestEnemy.location);
+                    if(!canUseTrap()){
+                        scratch(closestEnemy.location);
+                    }
                     if(dir==Direction.CENTER)
                         break;
                     rc.move(dir);
+                    if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                        rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                        System.out.println("TRAP PLACED");
+                    }
                     scratch(closestEnemy.location);
                     break;
                 }
@@ -660,6 +666,7 @@ public class Attack extends Globals {
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                     System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
                 if(!canUseTrap()){
                     scratch(closestEnemy.location);
@@ -669,6 +676,7 @@ public class Attack extends Globals {
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                     System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
                 if(!canUseTrap()){
                     scratch(closestEnemy.location);
@@ -678,6 +686,7 @@ public class Attack extends Globals {
                     rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
                     System.out.println("TRAP PLACED");
                 }
+                scratch(closestEnemy.location);
             }
         }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
