@@ -25,7 +25,7 @@ public class Globals {
     public static final int endgame = 1960;
     public static final int midgame = 300;
     public static final int cheeseThreshold = 50;
-    public static final int minNumberRats = 12;
+    public static final int minNumberRats = 16;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
     public static final int doSpawnThreshold = 2500;
