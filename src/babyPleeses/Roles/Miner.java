@@ -28,12 +28,12 @@ public class Miner extends Globals {
     // TODO they will go into combat and return to king less (look at map rift, rows, ruins...)
     // TODO possible solution? when a king spawns, set some immediately to explorer / rush (spawn comms), rather than going through all known mines
 
-    // TODO what to do when enemy while has cheese, while returning
+    // TODO what to do when enemy seen while has cheese or while returning
 
-    // TODO vairable cheese pickup
+    // TODO variable cheese pickup (new balance changes)
     // TODO variable cheese choosing (dist, dist to king, amount)
 
-    // TODO for faraway mines, recursive squeak locations? (a lot of times we get there but never make it back because of enemies or cats
+    // TODO for faraway mines, recursive squeak locations? (a lot of times we get there but never make it back because of enemies or cats)
 
     public static MapLocation[] mines = new MapLocation[144];
     public static FastSet minesSeen = new FastSet();
@@ -111,8 +111,6 @@ public class Miner extends Globals {
                 MapLocation loc = getNextMineLocation();
                 if (loc == null) loc = getNextMineLocation();
                 if (loc == null) break;
-
-                debug("king shared mine loc: (" + loc.x + ", " + loc.y + ")", 20);
 
                 rc.writeSharedArray(i, loc.x);
                 rc.writeSharedArray(i + 1, loc.y);
@@ -246,11 +244,11 @@ public class Miner extends Globals {
 
         if (!rc.canPickUpCheese(cheese)) {
             Navigator.moveTo(cheese, true);
+            surroundings = rc.senseNearbyMapInfos();
         }
 
         if (rc.canPickUpCheese(cheese)) {
             rc.pickUpCheese(cheese);
-            surroundings = rc.senseNearbyMapInfos();
             cheese = null;
 
             // check to return if i have a lot of cheese
@@ -260,27 +258,12 @@ public class Miner extends Globals {
                 return true;
             }
 
-            cheese = nearestCheese();
-
-            if (cheese != null) {
-                return pickUpCheese();
-            }
             return false;
         }
         return true;
     }
 
     public static boolean run() throws GameActionException {
-
-        if (internalRoundNum % 20 == 0) {
-            String out = "my mines: ";
-            for (int i = 0; i < minesSize; i++) {
-                if (i != 0) out += ", ";
-                out += "(" + mines[i].x + ", " + mines[i].y + ")";
-            }
-            System.out.println(out);
-        }
-
         if (cheese != null) rc.setIndicatorLine(rc.getLocation(), cheese, 255, 255, 0);
 
         // return to king
