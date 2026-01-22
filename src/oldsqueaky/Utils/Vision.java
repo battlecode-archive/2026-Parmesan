@@ -1,7 +1,8 @@
 package oldsqueaky.Utils;
-import oldsqueaky.Utils.*;
+
 import battlecode.common.*;
 import oldsqueaky.Utils.AdditionalClasses.MapKnown;
+import oldsqueaky.Utils.AdditionalClasses.Thrown;
 
 public class Vision extends Globals {
     public static int[][] lastSeen;
@@ -115,8 +116,8 @@ public class Vision extends Globals {
     public static void init () {
         lastSeen = new int[mapWidth][mapHeight];
         map = new MapKnown[mapWidth][mapHeight];
-        /*
         isDangerous = new boolean[mapWidth][mapHeight];
+        /*
         walls = new MapLocation[720];
         mines = new MapLocation[144];
          */
@@ -125,7 +126,6 @@ public class Vision extends Globals {
     public static void startTurn () throws GameActionException {
         if (rc.getType() == UnitType.BABY_RAT)
             lookAround();
-        /*
         // TODO: optimise by detecting canDig nearby or canMove nearby
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
@@ -137,12 +137,9 @@ public class Vision extends Globals {
                 isDangerous[loc.x][loc.y] = true;
             }
         }
-
-         */
     }
 
     public static void endTurn () throws GameActionException {
-        /*
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
@@ -153,7 +150,5 @@ public class Vision extends Globals {
                 isDangerous[loc.x][loc.y] = false;
             }
         }
-
-         */
     }
 }

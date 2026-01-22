@@ -4,9 +4,6 @@ package oldsqueaky.Utils;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import oldsqueaky.Utils.FastSet;
-import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Vision;
 
 public class BugNavigator extends Globals {
     private static MapLocation currentTarget;
@@ -16,7 +13,7 @@ public class BugNavigator extends Globals {
 
     private static boolean obstacleOnRight;
     private static MapLocation currentObstacle;
-    private static oldsqueaky.Utils.FastSet visitedStates;
+    private static FastSet visitedStates;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
         if (currentTarget == null || currentTarget.distanceSquaredTo(target) > 2) {
@@ -24,7 +21,6 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
             minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
         } else if (!target.equals(currentTarget)) {
-            rc.setIndicatorString("YAYYY");
             int curDist = distance1d(rc.getLocation(), target);
             int closestDist = distance1d(closestPositionToTarget, target);
             if (curDist < closestDist) {
@@ -33,6 +29,8 @@ public class BugNavigator extends Globals {
             } else
                 minDistanceToTarget = closestDist;
         }
+
+        if (!rc.isMovementReady()) return;
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {

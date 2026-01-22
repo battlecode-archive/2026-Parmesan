@@ -1,12 +1,10 @@
 package oldsqueaky;
 
 import battlecode.common.*;
-import oldsqueaky.Utils.Comms;
-import oldsqueaky.Utils.Globals;
 import oldsqueaky.Roles.Rush;
-import oldsqueaky.Utils.Attack;
-import oldsqueaky.Utils.Symmetry;
-import scala.Unit;
+import oldsqueaky.Utils.*;
+
+import java.util.ArrayList;
 
 public class King extends Globals {
 
@@ -57,7 +55,7 @@ public class King extends Globals {
     }
 
     public static int insaneSpawnAmountThreshold() {
-        int res = rc.getCurrentRatCost() * 40;
+        int res = rc.getCurrentRatCost() * (40 - (15*rc.getRoundNum()/2000));
         return res < doSpawnThreshold ? res : doSpawnThreshold;
     }
 
@@ -75,20 +73,40 @@ public class King extends Globals {
     public static int[] unsafeTime = new int[20];
 
     public static void moveSafety() throws GameActionException {
+        System.out.println(Clock.getBytecodeNum());
         if (rc.getRoundNum() == spawnRound) return;
         // find the place with the minimum penalty
 
         int[] score = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-        for (MapInfo mi: rc.senseNearbyMapInfos()) {
+        ArrayList<MapLocation> mines = new ArrayList<>();
+
+        boolean[] disabled = {false, false, false, false, false, false, false, false, false};
+
+        for (MapInfo mi: surroundings) {
+
+            if (mi.isWall() && BugNavigator.distance1d(rc.getLocation(), mi.getMapLocation()) == 3) {
+                for (int i = 0; i < 9; i++) if (!disabled[i] && BugNavigator.distance1d(rc.getLocation().add(Direction.DIRECTION_ORDER[i]), mi.getMapLocation()) == 2)
+                    disabled[i] = true;
+                continue;
+            }
+
             Direction dir = rc.getLocation().directionTo(mi.getMapLocation());
-            if (rc.canMove(dir)) {
-                int penalty = 15 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
-                score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
+            int penalty = 30 - (rc.getLocation().add(dir).distanceSquaredTo(mi.getMapLocation()));
+            score[rc.getLocation().directionTo(mi.getMapLocation()).getDirectionOrderNum()] -= penalty < 0 ? 0 : penalty * mi.getCheeseAmount();
+
+            if (mi.hasCheeseMine()) mines.add(mi.getMapLocation());
+        }
+
+        ArrayList<RobotInfo> hasCheese = new ArrayList<>();
+
+        for (RobotInfo ri: allyRobots) {
+            if (ri.getRawCheeseAmount() > 0) {
+                hasCheese.add(ri);
             }
         }
 
-        for (Direction dir : Direction.DIRECTION_ORDER) if (rc.canMove(dir)) {
+        for (Direction dir : Direction.DIRECTION_ORDER) {
             int num = dir.getDirectionOrderNum();
             // cat wapoint
 //            for (int i = 0; i < 20; i ++) if (unsafe[i] != null && rc.getRoundNum() - unsafeTime[i] < 30) {
@@ -96,17 +114,23 @@ public class King extends Globals {
 //                score[num] += 100 * penalty;
 //            }
             // robot
-            for (RobotInfo robot: allyRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty;
+            MapLocation loc = rc.getLocation().add(dir);
+            for (RobotInfo robot: hasCheese) {
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
+                score[num] -= (/*20 +*/ robot.getRawCheeseAmount()) * penalty * 2;
             }
             for (RobotInfo robot: enemyRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] += 100000 * penalty;
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
+                score[num] += 200000 * penalty;
             }
             for (RobotInfo robot: catRobots) {
-                int penalty = 50 - (rc.getLocation().add(dir).distanceSquaredTo(robot.getLocation()));
-                score[num] += 1000000 * penalty; // cat super scary
+                int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
+                score[num] += 2000000 * penalty; // cat super scary
+            }
+            for (MapLocation ml: mines) {
+                int penalty = 50 - (loc.distanceSquaredTo(ml));
+                penalty = penalty > 40 ? 50 : penalty;
+                score[num] -= 2000 * penalty;
             }
         }
 
@@ -116,39 +140,39 @@ public class King extends Globals {
 
         int best = 1000000000;
         Direction dir = null;
-        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[0]) && score[0] < best && !disabled[0]) {
             best = score[0];
             dir = Direction.DIRECTION_ORDER[0];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[1]) && score[1] < best && !disabled[1]) {
             best = score[1];
             dir = Direction.DIRECTION_ORDER[1];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[2]) && score[2] < best && !disabled[2]) {
             best = score[2];
             dir = Direction.DIRECTION_ORDER[2];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[3]) && score[3] < best && !disabled[3]) {
             best = score[3];
             dir = Direction.DIRECTION_ORDER[3];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[4]) && score[4] < best && !disabled[4]) {
             best = score[4];
             dir = Direction.DIRECTION_ORDER[4];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[5]) && score[5] < best && !disabled[5]) {
             best = score[5];
             dir = Direction.DIRECTION_ORDER[5];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[6]) && score[6] < best && !disabled[6]) {
             best = score[6];
             dir = Direction.DIRECTION_ORDER[6];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[7]) && score[7] < best && !disabled[7]) {
             best = score[7];
             dir = Direction.DIRECTION_ORDER[7];
         }
-        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best) {
+        if (rc.canMove(Direction.DIRECTION_ORDER[8]) && score[8] < best && !disabled[8]) {
             best = score[8];
             dir = Direction.DIRECTION_ORDER[8];
         }
@@ -162,9 +186,10 @@ public class King extends Globals {
             boolean doMove = true;
             MapInfo[] mi = rc.senseNearbyMapInfos();
             for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
-            if (doMove && lastDir != null && rc.canMove(lastDir))
+            if (doMove && lastDir != null && rc.canMove(lastDir) && !disabled[lastDir.getDirectionOrderNum()])
                 rc.move(lastDir);
         }
+        System.out.println(Clock.getBytecodeNum());
     }
 
     public static int[] catID = new int[15];
@@ -219,6 +244,7 @@ public class King extends Globals {
 
         if (catLoc != null) {
             if (rc.isActionReady()) {
+                /*
                 MapLocation attempt = rc.getLocation().add(rc.getLocation().directionTo(catLoc));
                 attempt = attempt.add(attempt.directionTo(catLoc));
                 if (rc.canPlaceDirt(attempt)) {
@@ -229,6 +255,7 @@ public class King extends Globals {
                         rc.placeDirt(attempt);
                     }
                 }
+                 */
                 // only place cat traps if cat is too close AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
                 for (MapLocation cand : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
                     if (catLoc != null && rc.canPlaceCatTrap(cand)) {
@@ -249,6 +276,7 @@ public class King extends Globals {
 
 
     public static void tryAttack () throws GameActionException {
+        if (!rc.isActionReady()) return;
         MapLocation[] close = rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8);
         for (int i = 0; i < close.length; i++) if (rc.canAttack(close[i])) {
             rc.attack(close[i]);
@@ -330,7 +358,65 @@ public class King extends Globals {
         }
     }
 
+    public static MapLocation newKingPos = null;
+
+    public static void needNewKing() throws GameActionException {
+        newKingPos = Comms.needNewKing();
+        if (newKingPos != null) {
+            for (MapLocation ml : kingPos) {
+                if (ml != null && ml.distanceSquaredTo(newKingPos) <= closeToKing) {
+                    newKingPos = null;
+                    Comms.clearNewKing();
+                    break;
+                }
+            }
+        }
+        if (newKingPos != null) return;
+        MapLocation ml = Comms.checkForNewKings();
+        if (ml == null) return;
+        if (newKingPos == null) newKingPos = ml;
+        System.out.println("RECIEVED!!!");
+        for (MapLocation loc: kingPos) {
+            if (loc != null && loc.distanceSquaredTo(newKingPos) <= closeToKing) {
+                newKingPos = null;
+                return;
+            }
+        }
+        Comms.encodeNewKingPos(newKingPos);
+    }
+
+    public static void spawnNewKing () throws  GameActionException {
+        if (newKingPos == null) return;
+        int num = Comms.getNumberBots();
+        if (num < botsForNewKing) {
+            if (rc.getGlobalCheese()-rc.getCurrentRatCost() > newKingSpawnThreshold) {
+                int best = 1000000;
+                MapLocation ml = null;
+                for (MapLocation loc: rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
+                    int dist = loc.distanceSquaredTo(newKingPos);
+                    if (rc.canBuildRat(loc) && dist < best) {
+                        best = dist;
+                        ml = loc;
+                    }
+                }
+                if (ml != null) {
+                    System.out.println("SPWANED!");
+                    rc.buildRat(ml);
+                    Comms.incNewKingBotCount(num);
+                }
+            }
+        } else {
+            Comms.incNewKingBotCount(num);
+            newKingPos = null;
+            Comms.clearNewKing();
+        }
+    }
+
     public static void run() throws GameActionException {
+
+        if (rc.getRoundNum() == spawnRound) {
+            Comms.clearNewKing();
+        }
 
         // symmetry
         Symmetry.updateSymmetryFromGlobal();
@@ -344,13 +430,20 @@ public class King extends Globals {
 
         moveSafety();
 
+        if (Clock.getBytecodeNum() > 12000) return;
+
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
-            if (rc.canPickUpCheese(loc)) rc.pickUpCheese(loc);
+            if (rc.canPickUpCheese(loc) && rc.getRawCheese() < maxCheese) rc.pickUpCheese(loc);
         }
 
         defendCats();
         defendRats();
+
+        if (rc.getRoundNum() <= 1200) {
+            needNewKing();
+            spawnNewKing();
+        } else Comms.clearNewKing();
 
         spawnIf();
 
@@ -361,7 +454,7 @@ public class King extends Globals {
             }
         }
 
-        //tryDigDirt();
+        tryDigDirt();
 
         tryAttack();
 
@@ -377,6 +470,8 @@ public class King extends Globals {
         }
 
         Comms.squeakEnemies();
+
+        if (newKingPos != null) rc.setIndicatorString(newKingPos.toString());
 
     }
 }

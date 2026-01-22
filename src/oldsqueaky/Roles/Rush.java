@@ -1,8 +1,8 @@
 package oldsqueaky.Roles;
 
 import battlecode.common.*;
-import oldsqueaky.Utils.*;
 import oldsqueaky.Baby;
+import oldsqueaky.Utils.*;
 
 import static java.lang.Integer.bitCount;
 

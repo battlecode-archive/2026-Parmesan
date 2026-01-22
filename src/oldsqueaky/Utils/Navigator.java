@@ -3,9 +3,6 @@ package oldsqueaky.Utils;
 import battlecode.common.Direction;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import oldsqueaky.Utils.*;
-import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Vision;
 
 public class Navigator extends Globals {
     private static MapLocation currentTarget;
@@ -15,7 +12,6 @@ public class Navigator extends Globals {
     private static int roundsSinceMovingCloserToTarget;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
-        if (!rc.isMovementReady() || cantMove) return;
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 
@@ -47,18 +43,21 @@ public class Navigator extends Globals {
             return;
         }
         */
-
-        int distanceToTarget = myLocation.distanceSquaredTo(target);
-        if (distanceToTarget < minDistanceToTarget) {
-            minDistanceToTarget = distanceToTarget;
-            closestPositionToTarget = myLocation;
-            roundsSinceMovingCloserToTarget = 0;
-        } else {
-            roundsSinceMovingCloserToTarget++;
+        if (!cantMove && rc.isActionReady()) {
+            int distanceToTarget = myLocation.distanceSquaredTo(target);
+            if (distanceToTarget < minDistanceToTarget) {
+                minDistanceToTarget = distanceToTarget;
+                closestPositionToTarget = myLocation;
+                roundsSinceMovingCloserToTarget = 0;
+            } else {
+                roundsSinceMovingCloserToTarget++;
+            }
         }
 
-        if (roundsSinceMovingCloserToTarget < 3) {
+        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0) {
+            if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
+            if (closestEnemy != null) rc.setIndicatorString(closestEnemy.toString());
             Direction bellmanFordDirection =
                     catLoc == null ?
                             BellmanFordNavigator.getBestDirection(target) :
@@ -87,10 +86,6 @@ public class Navigator extends Globals {
             }
         } else {
             //Logger.log("bf n/a");
-        }
-
-        if (!rc.isMovementReady()) {
-            return;
         }
 
         BugNavigator.moveTo(target, canTurn);

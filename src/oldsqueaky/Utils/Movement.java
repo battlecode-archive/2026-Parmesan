@@ -2,9 +2,6 @@ package oldsqueaky.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Navigator;
-import oldsqueaky.Utils.Vision;
 
 import java.util.ArrayList;
 

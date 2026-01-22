@@ -619,12 +619,27 @@ public class Attack extends Globals {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
             else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
-            else if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)),closestEnemy.location)%2==1)
+            else if(safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)),closestEnemy.location)%2==0) {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
-            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()),closestEnemy.location)%2==1)
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+            }
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()),closestEnemy.location)%2==0) {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
-            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()),closestEnemy.location)%2==1)
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+            }
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()),closestEnemy.location)%2==0) {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+            }
         }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>15)
             BugNavigator.moveTo(closestEnemy.location,true);
 
@@ -793,23 +808,14 @@ public class Attack extends Globals {
         }
         if(!rc.isActionReady())
             return;
-        for(MapInfo pos: rc.senseNearbyMapInfos(-1)){
-            if(pos.isWall()||pos.isDirt()){
-                for(int i = 0; i<8; i++){
-                    MapLocation x = pos.getMapLocation().add(adjacentDirections[i]).add(adjacentDirections[i]);
-                    if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(pos.getMapLocation()))){
-                        Direction dir = rc.getLocation().directionTo(x);
-                        MapLocation loc = rc.getLocation().add(dir);
-                        if (rc.canMove(dir)) {
-                            rc.move(dir);
-                            Vision.turn(rc.getLocation().directionTo(pos.getMapLocation()));
-                            if (rc.canThrowRat()) {
-                                rc.throwRat();
-                                holdingRounds = 0;
-                                return;
-                            }
-                        }
-                    }
+        for(int j = 0; j<8; j++) {
+            MapLocation x = rc.getLocation().add(adjacentDirections[j]).add(adjacentDirections[j]);
+            if ((Vision.hasSeenLocation(x) && (Vision.isWall(x) || Vision.isDirt(x))) || (!rc.onTheMap(x) && rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+                Vision.turn(adjacentDirections[j]);
+                if (rc.canThrowRat()) {
+                    rc.throwRat();
+                    holdingRounds = 0;
+                    return;
                 }
             }
         }

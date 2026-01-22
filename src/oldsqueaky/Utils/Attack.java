@@ -2,9 +2,7 @@ package oldsqueaky.Utils;
 
 import battlecode.common.*;
 import oldsqueaky.Roles.Rush;
-import oldsqueaky.Utils.BugNavigator;
-import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Vision;
+import oldsqueaky.Utils.AdditionalClasses.Thrown;
 
 import java.util.ArrayList;
 
@@ -27,44 +25,72 @@ public class Attack extends Globals {
         for (Direction attempt: Direction.DIRECTION_ORDER) {
             boolean safe = true;
             MapLocation loc = rc.getLocation().add(attempt);
-            if(!rc.canMove(attempt) && !rc.canRemoveDirt(loc) && attempt!=Direction.CENTER)
+            if((!rc.canMove(attempt) && !rc.canRemoveDirt(loc)) && !attempt.equals(Direction.CENTER))
                 continue;
             boolean multiple = false;
+            for (Thrown uhoh: alliesThrown) {
+                if (!uhoh.isSafe(loc)) {
+                    safe = false;
+                    break;
+                }
+            }
+            if (!safe) continue;
             for (RobotInfo enemy: enemyRobots) {
-                if (enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
+                int dist = loc.distanceSquaredTo(enemy.location);
+                if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
                 if(!Vision.isWithinVision(enemy.location,enemy.direction,loc,enemy.getType().visionConeRadiusSquared))
                     continue;
-                if(enemy.location.distanceSquaredTo(loc)==2) {
-                    if (multiple) {
+                if (dist <= 2) {
+                    if (enemy.carryingRobot != null) {
+                        if (rc.isActionReady() && (rc.getHealth() > enemy.health || !isWithinVision(enemy.location, enemy.direction, loc, enemy.type.visionConeRadiusSquared))) {
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                            continue;
+                        }
                         safe = false;
                         break;
                     }
-                    multiple = true;
-                } else if (enemy.location.distanceSquaredTo(loc) <= 2) {
-                    MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
-                    MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
-                    if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
+                    if (enemy.health <= 12) {
                         if (multiple) {
                             safe = false;
                             break;
                         }
                         multiple = true;
-                    } else {
-                        if (loc.distanceSquaredTo(enemy.location) == 1) {
-                            safe = false;
-                            break;
-                        } else if (rc.getHealth() + (rc.isActionReady() ? cheeseToUse[enemy.health] : 0) < enemy.health) {
-                            safe = false;
-                            break;
-                        }
-                        if (multiple) {
-                            safe = false;
-                            break;
-                        }
-                        multiple = true;
+                        continue;
                     }
-                } else if (enemy.location.distanceSquaredTo(loc) <= 8) {
-                    if (rc.getHealth() <= enemy.health || multiple) {
+                    if (dist == 2) {
+                        if (multiple) {
+                            safe = false;
+                            break;
+                        }
+                        multiple = true;
+                    } else if (dist == 1) {
+                        MapLocation left = loc.add(loc.directionTo(enemy.location).rotateLeft().rotateLeft());
+                        MapLocation right = loc.add(loc.directionTo(enemy.location).rotateRight().rotateRight());
+                        if ((Vision.hasSeenLocation(left) && !Vision.isPassableWithDig(left)) && (Vision.hasSeenLocation(right) && !Vision.isPassableWithDig(right))) {
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                        } else {
+                            safe = false;
+                            break;
+                        }
+                    }
+                } else {
+                    if (dist != 5 && enemy.carryingRobot != null) {
+                        safe = false;
+                        break;
+                    }
+                    if (enemy.health > rc.getHealth()) {
+                        safe = false;
+                        break;
+                    }
+                    if (multiple) {
                         safe = false;
                         break;
                     } else {
@@ -78,6 +104,225 @@ public class Attack extends Globals {
             }
         }
         return safeDirections;
+    }
+
+    public static boolean canUseTrap () {
+        return rc.getRawCheese() >= 20 || (rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute && rc.getCurrentRatCost()>50);
+    }
+
+    public static RobotInfo enemy = null;
+    public static int unknown = 0;
+
+    public static MapLocation[] blindSpot (RobotInfo bad) {
+        MapLocation m = bad.getLocation();
+        MapLocation m1 = new MapLocation(m.x-1, m.y+1);
+        MapLocation m2 = new MapLocation(m.x, m.y+1);
+        MapLocation m3 = new MapLocation(m.x+1, m.y+1);
+        MapLocation m4 = new MapLocation(m.x-1, m.y);
+        MapLocation m5 = new MapLocation(m.x+1, m.y);
+        MapLocation m6 = new MapLocation(m.x-1, m.y-1);
+        MapLocation m7 = new MapLocation(m.x, m.y-1);
+        MapLocation m8 = new MapLocation(m.x+1, m.y-1);
+        return switch (bad.getDirection()) {
+            case NORTH -> new MapLocation[]{m4, m5, m6, m7, m8};
+            case NORTHEAST -> new MapLocation[]{m1, m4, m6, m7, m8};
+            case EAST -> new MapLocation[]{m1, m2, m4, m6, m7};
+            case SOUTHEAST -> new MapLocation[]{m1, m2, m3, m4, m6};
+            case SOUTH -> new MapLocation[]{m1, m2, m3, m4, m5};
+            case SOUTHWEST -> new MapLocation[]{m1, m2, m3, m5, m8};
+            case WEST -> new MapLocation[]{m2, m3, m5, m7, m8};
+            case NORTHWEST -> new MapLocation[]{m3, m5, m6, m7, m8};
+            default -> new MapLocation[]{};
+        };
+    }
+
+    public static RobotInfo lastKnown = null;
+    public static int lastRound = 0;
+
+    public static boolean onevone () throws GameActionException {
+        if(rc.getCarrying()!=null)
+            gunner();
+        if(rc.isBeingCarried())
+            roundsBeingHeld++;
+        else
+            roundsBeingHeld = 0;
+        if (roundsBeingHeld > 2) rc.disintegrate();
+        if (enemy == null || unknown > 1) {
+            // 1v1 the closest bot
+            RobotInfo closest = null;
+            for (RobotInfo bot:enemyRobots) if (bot.getLocation() != rc.getLocation()){
+                if (closest == null || rc.getLocation().distanceSquaredTo(closest.getLocation()) > rc.getLocation().distanceSquaredTo(bot.getLocation())) {
+                    closest = bot;
+                }
+            }
+            if (closest != null || unknown > 1) enemy = closest;
+        }
+        if (enemy == null) return false;
+
+        // Fun part: try to 1v1 someone now
+        if (!rc.canSenseRobot(enemy.ID)) {
+            // cannot sense (NOT GOOD)
+            // turn towards it's last known direction
+            Direction dir = rc.getLocation().directionTo(enemy.getLocation());
+            if (dir != rc.getDirection()) {
+                if (rc.canTurn(dir)) rc.turn(dir);
+            } else {
+                // either turn left or right
+                Direction d = rc.getDirection();
+                if (rc.canTurn()) {
+                    if (rng.nextInt(2) == 0) rc.turn(d.rotateRight().rotateRight());
+                    else rc.turn(d.rotateLeft().rotateLeft());
+                }
+            }
+        }
+        if (!rc.canSenseRobot(enemy.ID)) {
+            unknown ++;
+            if (rc.canMoveForward()) rc.moveForward();
+            if (unknown >= 3) enemy = null;
+            return true;
+        }
+        enemy = rc.senseRobot(enemy.ID);
+        MapLocation enemyLoc = enemy.getLocation();
+
+        // Try the dumb pickup sequence
+        if (rc.canCarryRat(enemyLoc)) {
+            rc.carryRat(enemyLoc);
+            if (enemyRobots.length == 1 && rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
+            return true;
+        }
+
+        // If we have more HP, pick it up
+        if (rc.getHealth() > enemy.getHealth() && rc.isActionReady() && rc.isMovementReady() && rc.getCarrying() == null) {
+            Direction dir = rc.getLocation().directionTo(enemy.getLocation());
+            MapLocation dest = rc.getLocation().add(dir);
+            if (dest.isAdjacentTo(enemyLoc) && rc.canMove(dir) && dest != enemyLoc && rc.canSenseRobotAtLocation(enemyLoc)) {
+                rc.move(dir);
+                rc.carryRat(enemyLoc);
+                return true;
+            }
+        }
+
+        // Try move into blind spot + pick up combo
+        if (rc.isMovementReady() && rc.isTurningReady() && rc.isActionReady() && rc.getCarrying() == null) {
+            for (MapLocation m:blindSpot(enemy)) if (rc.getLocation().isAdjacentTo(m)) {
+                // ez combo ggs
+                if (!rc.canMove(rc.getLocation().directionTo(m))) continue;
+                rc.move(rc.getLocation().directionTo(m));
+                if (!rc.canSenseRobot(enemy.ID)) rc.turn(rc.getLocation().directionTo(enemy.getLocation()));
+                if (rc.canSenseRobot(enemy.ID) && rc.canCarryRat(enemy.getLocation())) {
+                    rc.carryRat(enemy.getLocation());
+                    return true;
+                }
+            }
+        }
+
+        // Move into their blind spot haha if they are strafing
+        if (rc.getRoundNum() - lastRound == 1 && rc.getCarrying() == null) {
+            // check for strafing conditions
+            if (enemyLoc != lastKnown.getLocation() && enemy.getID() == lastKnown.getID() && rc.isMovementReady() && rc.isTurningReady()) {
+                // direction of movement
+                Direction dir = lastKnown.getLocation().directionTo(enemyLoc);
+                if (dir != enemy.getDirection() && dir != lastKnown.getDirection()) {
+                    rc.setIndicatorString("THEY STRAFED!!");
+                    // they strafed ggs ez W
+                    // if we face them front on we just win
+                    MapLocation m1 = new MapLocation(enemyLoc.x, enemyLoc.y+1);
+                    MapLocation m2 = new MapLocation(enemyLoc.x, enemyLoc.y-1);
+                    MapLocation m3 = new MapLocation(enemyLoc.x+1, enemyLoc.y);
+                    MapLocation m4 = new MapLocation(enemyLoc.x-1, enemyLoc.y);
+                    for (MapLocation attempt:new MapLocation[]{m1, m2, m3, m4}) if (rc.getLocation().isAdjacentTo(attempt)) {
+                        Direction dirr = rc.getLocation().directionTo(attempt);
+                        if (!isWithinVision(attempt, dirr, enemyLoc, 2)) continue;
+                        if (!rc.canMove(rc.getLocation().directionTo(attempt))) continue;
+                        if (dirr != rc.getDirection()) rc.turn(dirr);
+                        rc.move(rc.getLocation().directionTo(attempt));
+                        if (rc.canCarryRat(enemyLoc)) {
+                            rc.carryRat(enemyLoc);
+                        } else {
+                            System.out.println("did not work?!?! why did i not pick up");
+                        }
+                    }
+                }
+            }
+        }
+
+
+        if (rc.canAttack(enemyLoc)) {
+            // check how much to attack with
+            if (rc.getHealth() > enemy.getHealth()) {
+                System.out.println("WHY DID I NOT PICK UP??");
+            }
+            int diff = enemy.getHealth() - rc.getHealth();
+            if (diff <= 11) {
+                rc.attack(enemy.getLocation(), 2);
+            } else if (diff == 12 || diff == 13) {
+                // we need a lot to come back
+                rc.attack(enemy.getLocation(), 5);
+            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady()) {
+                // place a trap and move backwards
+                if (rc.canMove(rc.getDirection().opposite())) {
+                    rc.move(rc.getDirection().opposite());
+                    rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+                }
+            } else {
+                rc.attack(enemyLoc);
+            }
+            // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
+            // step back once in a while
+            if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
+                if (rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
+            }
+        }
+        // never move towards them if you need to strafe
+        MapLocation next = rc.getLocation().add(rc.getDirection());
+        if (next.distanceSquaredTo(enemyLoc) >= 2 && rc.getLocation().distanceSquaredTo(enemyLoc) > next.distanceSquaredTo(enemyLoc)) {
+            // moves us closer
+            if (rc.canMoveForward()) rc.moveForward();
+        } else if (rc.getLocation().distanceSquaredTo(enemyLoc) >= 9 && rc.isMovementReady()) {
+            // turn and move closer
+            Direction dir = rc.getLocation().directionTo(enemyLoc);
+            if (rc.canTurn()) rc.turn(dir);
+            if (rc.canMoveForward()) rc.moveForward();
+        }
+
+        // Turn to face the enemy
+        if (rc.canTurn()) {
+            Direction dir = rc.getLocation().directionTo(enemyLoc);
+            if (dir != rc.getDirection() && dir != Direction.CENTER) rc.turn(dir);
+        }
+        if (rc.canAttack(enemyLoc)) {
+            // check how much to attack with
+            if (rc.getHealth() > enemy.getHealth()) {
+                System.out.println("WHY DID I NOT PICK UP??");
+            }
+            int diff = enemy.getHealth() - rc.getHealth();
+            if (diff <= 12) {
+                rc.attack(enemy.getLocation(), 2);
+            } else if (diff == 13) {
+                // we need a lot to come back
+                rc.attack(enemy.getLocation(), 5);
+            } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady() && rc.canMove(rc.getDirection().opposite())) {
+                // place a trap and move backwards
+                rc.move(rc.getDirection().opposite());
+                rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+            } else {
+                rc.attack(enemyLoc);
+            }
+            // NEVER BACK DOWN (strafing is nearly a guaranteed loss)
+            // step back once in a while
+            if (rc.isMovementReady() && rng.nextInt(3) == 0 && rc.getLocation().distanceSquaredTo(enemyLoc) == 2) {
+                if (rc.canMove(rc.getDirection().opposite())) rc.move(rc.getDirection().opposite());
+            }
+        }
+
+        // ggs we won
+        if (rc.getCarrying() != null && rc.getCarrying().ID == enemy.ID) enemy = null;
+
+        if (enemy != null && rc.canSenseRobot(enemy.getID())) lastKnown = enemy;
+        else lastKnown = enemy;
+        if (lastKnown != null) lastRound = rc.getRoundNum();
+
+        return true;
     }
 
     public static ArrayList<Direction> getInvisDirections () throws GameActionException {
@@ -101,7 +346,7 @@ public class Attack extends Globals {
         }
         return safeDirections;
     }
-    public static Boolean trapType(UnitType type) throws GameActionException {
+    public static boolean trapType(UnitType type) throws GameActionException {
         if (!rc.isActionReady()) return false;
         if (rc.getRawCheese() < 5) return false;
         if (rc.getGlobalCheese() - 5 < trapGlobalCheeseThreshold) return false;
@@ -134,13 +379,13 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static Boolean trapKing() throws GameActionException {
+    public static boolean trapKing() throws GameActionException {
         return trapType(UnitType.RAT_KING);
     }
-    public static Boolean trapBaby() throws GameActionException {
+    public static boolean trapBaby() throws GameActionException {
         return trapType(UnitType.BABY_RAT);
     }
-    public static Boolean trapCat() throws GameActionException {
+    public static boolean trapCat() throws GameActionException {
         return trapType(UnitType.CAT);
     }
     public static boolean canPickUp(MapLocation pos, RobotInfo enemy){
@@ -266,10 +511,38 @@ public class Attack extends Globals {
         }
 
     }
+    public static boolean scratch(MapLocation loc) throws GameActionException {
+        if(rc.canAttack(closestEnemy.location)){
+            if (closestEnemy.health <= 12) {
+                //TODO: ANSON CHECK THIS (TRY TO 1 SHOT THEM)
+                if (rc.canAttack(closestEnemy.location, cheeseToUse[closestEnemy.health])) {
+                    rc.attack(closestEnemy.location, cheeseToUse[closestEnemy.health]);
+                } else
+                    rc.attack(closestEnemy.location);
+            } else if (closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
+                if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
+                    rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
+                else
+                    rc.attack(closestEnemy.location);
+            }else{
+                if(rc.canAttack(closestEnemy.location,2))
+                    rc.attack(closestEnemy.location,2);
+                else
+                    rc.attack(closestEnemy.location);
+            }
+            return true;
+        }
+        return false;
+    }
+    public static int steps(MapLocation start, MapLocation end) {
+        return Math.max(Math.abs(start.x - end.x), Math.abs(start.y - end.y));
+    }
     // return true if actually attacked
     public static boolean attack () throws GameActionException {
-        if(rc.getCarrying()!=null)
+        if(rc.getCarrying()!=null) {
+            if (rc.getCarrying().getTeam().equals(myTeam)) return false;
             gunner();
+        }
         if(rc.isBeingCarried())
             roundsBeingHeld++;
         else
@@ -277,7 +550,9 @@ public class Attack extends Globals {
         if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
             rc.disintegrate();
 
-        if (rc.getRawCheese() >= minerReturnThreshold) return false;
+        //if (rc.getRawCheese() >= minerReturnThreshold) return false;
+
+        //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
 
         ArrayList<Direction> safeDirections = getSafeDirections();
         ArrayList<Direction> invisDirections = getInvisDirections();
@@ -302,10 +577,7 @@ public class Attack extends Globals {
         }
         for(Direction dir: invisDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
-                rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
-                MapLocation remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
+                //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                 if(rc.canMove(dir)) {
                     if(dir!=Direction.CENTER)
                         rc.move(dir);
@@ -323,10 +595,7 @@ public class Attack extends Globals {
         }
         for(Direction dir: safeDirections){
             if(canPickUp(rc.getLocation().add(dir),closestEnemy)){
-                rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
-                MapLocation remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
+                //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                 if(rc.canMove(dir)) {
                     if(dir!=Direction.CENTER)
                         rc.move(dir);
@@ -342,9 +611,6 @@ public class Attack extends Globals {
                 }
             }
         }
-        MapLocation remove = rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location));
-        if (rc.canRemoveDirt(remove))
-            rc.removeDirt(remove);
         if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
             if(invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location)))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
@@ -358,58 +624,75 @@ public class Attack extends Globals {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
             else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()))
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
-        }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>8)
+        }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>15)
             BugNavigator.moveTo(closestEnemy.location,true);
-        if(rc.canAttack(closestEnemy.location)){
-            if(closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
-                if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
-                    rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
-                else
-                    rc.attack(closestEnemy.location);
-            }else{
-                if(rc.canAttack(closestEnemy.location,2))
-                    rc.attack(closestEnemy.location,2);
-                else
-                    rc.attack(closestEnemy.location);
-            }
-            attacked = true;
-        }
+
         if (rc.isMovementReady()) {
             for (Direction dir : invisDirections) {
-                remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
-                if (rc.canMove(dir) && dir!=Direction.CENTER) {
+                if (rc.canMove(dir) && dir!=Direction.CENTER && 15>=rc.getLocation().add(dir).distanceSquaredTo(closestEnemy.location)) {
+                    scratch(closestEnemy.location);
                     rc.move(dir);
+                    scratch(closestEnemy.location);
                     break;
                 }
             }
         }
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
-                remove = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(remove))
-                    rc.removeDirt(remove);
-                if (rc.canMove(dir) && dir!=Direction.CENTER) {
+                if (rc.canMove(dir)) {
+                    if(!canUseTrap()){
+                        scratch(closestEnemy.location);
+                    }
+                    if(dir==Direction.CENTER)
+                        break;
                     rc.move(dir);
+                    if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                        rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                        System.out.println("TRAP PLACED");
+                    }
+                    scratch(closestEnemy.location);
                     break;
                 }
             }
         }
-        /*if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
+        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+                scratch(closestEnemy.location);
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    System.out.println("TRAP PLACED");
+                }
+                scratch(closestEnemy.location);
             }
-        }*/
+        }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+        scratch(closestEnemy.location);
 
-
-        return attacked;
+        return true;
     }
 
     public static int throwDamage(MapLocation pos, Direction dir, RobotInfo enemy) throws GameActionException {
@@ -459,10 +742,10 @@ public class Attack extends Globals {
             return;
         }
         if(rc.canThrowRat() && closestEnemyKing!=null){
-            if(rc.getLocation().distanceSquaredTo(closestEnemyKing.location)<=15){
+            if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
-                    Vision.turn(rc.getLocation().directionTo(closestEnemyKing.location));
-                    rc.throwRat();
+                    Vision.turn(rc.getLocation().directionTo(closestEnemyKing));
+                    if (rc.canThrowRat()) rc.throwRat();
                 }
             }
         }
@@ -470,24 +753,18 @@ public class Attack extends Globals {
             Direction dir = closestEnemy.location.directionTo(rc.getLocation());
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
             dir = dir.rotateLeft();
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
             dir = dir.rotateRight().rotateRight();
             if(closestEnemy!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=15){
                 MapLocation loc = rc.getLocation().add(dir);
-                if (rc.canRemoveDirt(loc))
-                    rc.removeDirt(loc);
                 if (rc.canMove(dir))
                     rc.move(dir);
             }
@@ -501,8 +778,6 @@ public class Attack extends Globals {
                 if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))){
                     Direction dir = rc.getLocation().directionTo(x);
                     MapLocation loc = rc.getLocation().add(dir);
-                    if (rc.canRemoveDirt(loc))
-                        rc.removeDirt(loc);
                     if (rc.canMove(dir)) {
                         rc.move(dir);
                         Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
@@ -524,8 +799,6 @@ public class Attack extends Globals {
                     if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(pos.getMapLocation()))){
                         Direction dir = rc.getLocation().directionTo(x);
                         MapLocation loc = rc.getLocation().add(dir);
-                        if (rc.canRemoveDirt(loc))
-                            rc.removeDirt(loc);
                         if (rc.canMove(dir)) {
                             rc.move(dir);
                             Vision.turn(rc.getLocation().directionTo(pos.getMapLocation()));
@@ -629,13 +902,13 @@ public class Attack extends Globals {
         }
         return false;
     }
-    public static Boolean attackKing() throws GameActionException {
+    public static boolean attackKing() throws GameActionException {
         return attackType(UnitType.RAT_KING);
     }
-    public static Boolean attackBaby() throws GameActionException {
+    public static boolean attackBaby() throws GameActionException {
         return attackType(UnitType.BABY_RAT);
     }
-    public static Boolean attackCat() throws GameActionException {
+    public static boolean attackCat() throws GameActionException {
         return attackType(UnitType.CAT);
     }
 

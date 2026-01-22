@@ -4,8 +4,8 @@ import battlecode.common.Direction;
 import battlecode.common.MapLocation;
 
 public class Thrown {
-    MapLocation loc;
-    Direction dir;
+    public MapLocation loc;
+    public Direction dir;
     public Thrown (MapLocation m, Direction d) {
         loc = m;
         dir = d;

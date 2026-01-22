@@ -1,7 +1,9 @@
 package oldsqueaky.Roles;
 
-import battlecode.common.*;
-import oldsqueaky.Utils.*;
+import battlecode.common.Direction;
+import battlecode.common.GameActionException;
+import battlecode.common.MapLocation;
+import oldsqueaky.Utils.Globals;
 
 public class Hunter extends Globals {
     // Cat attacking micro

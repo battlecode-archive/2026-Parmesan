@@ -1,9 +1,9 @@
 package oldsqueaky.Utils;
 
-import battlecode.common.*;
-import oldsqueaky.Utils.*;
-import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Vision;
+import battlecode.common.GameActionException;
+import battlecode.common.MapInfo;
+import battlecode.common.MapLocation;
+import battlecode.common.Message;
 
 public class Symmetry extends Globals {
 
@@ -13,7 +13,7 @@ public class Symmetry extends Globals {
 
     public static int symm = 0; // 0: possible, 1: impossible
 
-    public static Boolean isSymmetryPossible(int s) throws GameActionException {
+    public static boolean isSymmetryPossible(int s) throws GameActionException {
         return (symm & s) != 0;
     }
 
@@ -61,8 +61,8 @@ public class Symmetry extends Globals {
         for (MapInfo map : surroundings) {
             MapLocation loc = map.getMapLocation();
 
-            Boolean mine = map.hasCheeseMine();
-            Boolean wall = map.isWall();
+            boolean mine = map.hasCheeseMine();
+            boolean wall = map.isWall();
 
             if (!mine && !wall) continue; // save bytecode by only checking if the current cell is special
 

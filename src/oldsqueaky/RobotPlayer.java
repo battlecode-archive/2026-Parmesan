@@ -1,15 +1,10 @@
 package oldsqueaky;
 
-import oldsqueaky.Baby;
-import oldsqueaky.King;
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
-import oldsqueaky.Utils.Comms;
 import oldsqueaky.Utils.Globals;
-import oldsqueaky.Utils.Movement;
-import oldsqueaky.Utils.Vision;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {
