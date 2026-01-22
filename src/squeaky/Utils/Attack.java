@@ -616,7 +616,7 @@ public class Attack extends Globals {
                     rc.attack(closestEnemy.location, cheeseToUse[closestEnemy.health]);
                 } else
                     rc.attack(closestEnemy.location);
-            } if(closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
+            } else if (closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
                 if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
                     rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
                 else
