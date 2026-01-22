@@ -62,22 +62,14 @@ public class Baby extends Globals {
 
                 if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
 
-                if (catLoc != null && AntiCat.run(catLoc)) {
-                    // lmao do nothing here
-                } else if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
+                if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
                     Miner.run();
                     if (Miner.returningToKing) hasSqueaked = true;
                     rc.setIndicatorString("MINE");
                     Vision.turnJustBecause();
-                } else if ((pacifist || explorer) && enemyRobots.length == 0) {
+                } else {
                     rc.setIndicatorString("EXPLORE");
                     Movement.explore();
-                    Vision.turnJustBecause();
-                } else {
-                    rc.setIndicatorString("RUSH");
-                    Rush.run(spawn);
-                    if (explorer)
-                        Movement.explore();
                     Vision.turnJustBecause();
                 }
             }
@@ -90,6 +82,15 @@ public class Baby extends Globals {
                         rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
                         break;
                     }
+                }
+            }
+        }
+
+        if (enemyRobots.length == 0 && closestEnemy == null) {
+            for (Direction direction: Direction.DIRECTION_ORDER) {
+                if (rc.canAttack(rc.getLocation().add(direction))) {
+                    rc.attack(rc.getLocation().add(direction));
+                    break;
                 }
             }
         }
