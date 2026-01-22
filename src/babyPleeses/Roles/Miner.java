@@ -186,6 +186,10 @@ public class Miner extends Globals {
             rc.transferCheese(loc, rc.getRawCheese());
             shareMineLocations();
             returningToKing = false;
+            if (newKing != null) {
+                Comms.squeakNewKing(newKing);
+                newKing = null;
+            }
             mine = getNextMineLocation();
             if (rc.canTurn()) Vision.turn(dirToKing.opposite());
             return;
