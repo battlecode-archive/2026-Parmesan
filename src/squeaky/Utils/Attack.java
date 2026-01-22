@@ -590,7 +590,13 @@ public class Attack extends Globals {
         }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>15)
             BugNavigator.moveTo(closestEnemy.location,true);
         if(rc.canAttack(closestEnemy.location)){
-            if(closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
+            if (closestEnemy.health <= 12) {
+                //TODO: ANSON CHECK THIS (TRY TO 1 SHOT THEM)
+                if (rc.canAttack(closestEnemy.location, cheeseToUse[closestEnemy.health])) {
+                    rc.attack(closestEnemy.location, cheeseToUse[closestEnemy.health]);
+                } else
+                    rc.attack(closestEnemy.location);
+            } if(closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
                 if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
                     rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
                 else
