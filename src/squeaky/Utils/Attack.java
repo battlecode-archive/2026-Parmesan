@@ -512,6 +512,29 @@ public class Attack extends Globals {
         }
 
     }
+    public static boolean scratch(MapLocation loc) throws GameActionException {
+        if(rc.canAttack(closestEnemy.location)){
+            if (closestEnemy.health <= 12) {
+                //TODO: ANSON CHECK THIS (TRY TO 1 SHOT THEM)
+                if (rc.canAttack(closestEnemy.location, cheeseToUse[closestEnemy.health])) {
+                    rc.attack(closestEnemy.location, cheeseToUse[closestEnemy.health]);
+                } else
+                    rc.attack(closestEnemy.location);
+            } else if (closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
+                if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
+                    rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
+                else
+                    rc.attack(closestEnemy.location);
+            }else{
+                if(rc.canAttack(closestEnemy.location,2))
+                    rc.attack(closestEnemy.location,2);
+                else
+                    rc.attack(closestEnemy.location);
+            }
+            return true;
+        }
+        return false;
+    }
     public static int steps(MapLocation start, MapLocation end) {
         return Math.max(Math.abs(start.x - end.x), Math.abs(start.y - end.y));
     }
@@ -604,30 +627,13 @@ public class Attack extends Globals {
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
         }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>15)
             BugNavigator.moveTo(closestEnemy.location,true);
-        if(rc.canAttack(closestEnemy.location)){
-            if (closestEnemy.health <= 12) {
-                //TODO: ANSON CHECK THIS (TRY TO 1 SHOT THEM)
-                if (rc.canAttack(closestEnemy.location, cheeseToUse[closestEnemy.health])) {
-                    rc.attack(closestEnemy.location, cheeseToUse[closestEnemy.health]);
-                } else
-                    rc.attack(closestEnemy.location);
-            } else if (closestEnemy.health>rc.getHealth() && closestEnemy.health-rc.getHealth()<=13){
-                if(rc.canAttack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth()))))
-                    rc.attack(closestEnemy.location,min(2,damageToCheese(closestEnemy.health-rc.getHealth())));
-                else
-                    rc.attack(closestEnemy.location);
-            }else{
-                if(rc.canAttack(closestEnemy.location,2))
-                    rc.attack(closestEnemy.location,2);
-                else
-                    rc.attack(closestEnemy.location);
-            }
-            attacked = true;
-        }
+
         if (rc.isMovementReady()) {
             for (Direction dir : invisDirections) {
-                if (rc.canMove(dir) && dir!=Direction.CENTER && rc.getLocation().distanceSquaredTo(closestEnemy.location)>=rc.getLocation().add(dir).distanceSquaredTo(closestEnemy.location)) {
+                if (rc.canMove(dir) && dir!=Direction.CENTER && 15>=rc.getLocation().add(dir).distanceSquaredTo(closestEnemy.location)) {
+                    scratch(closestEnemy.location);
                     rc.move(dir);
+                    scratch(closestEnemy.location);
                     break;
                 }
             }
@@ -635,20 +641,40 @@ public class Attack extends Globals {
         if (rc.isMovementReady()) {
             for (Direction dir : safeDirections) {
                 if (rc.canMove(dir)) {
+                    scratch(closestEnemy.location);
                     if(dir==Direction.CENTER)
                         break;
                     rc.move(dir);
+                    scratch(closestEnemy.location);
                     break;
                 }
             }
         }
         if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().isAdjacentTo(closestEnemy.location)){
             if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                }
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                }
             } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
+                if(!canUseTrap()){
+                    scratch(closestEnemy.location);
+                }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
+                if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
+                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                }
             }
         }
         if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
