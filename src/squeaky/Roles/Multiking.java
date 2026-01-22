@@ -15,7 +15,7 @@ public class Multiking extends Globals {
     public static void run () throws GameActionException {
         for (MapLocation ml: kingPos) {
             if (ml == null) break;
-            if (ml.distanceSquaredTo(newKingPos) <= 13) {
+            if (ml.distanceSquaredTo(newKingPos) <= closeToKing) {
                 Baby.isNewKing = false;
                 return;
             }
@@ -24,6 +24,7 @@ public class Multiking extends Globals {
         Navigator.moveTo(newKingPos, true);
         if (rc.getLocation().distanceSquaredTo(newKingPos) <= 8) {
             roundsCircled++;
+            Comms.squeakForSacrifices(newKingPos);
         }
         if (rc.getLocation().distanceSquaredTo(newKingPos) <= 8 && rc.canBecomeRatKing()) {
             rc.becomeRatKing();

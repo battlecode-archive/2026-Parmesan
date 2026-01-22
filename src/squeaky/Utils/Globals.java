@@ -41,6 +41,7 @@ public class Globals {
     public final static int newKingSpawnThreshold = 1000;
     public final static int botsForNewKing = 12;
     public final static int giveUpNewKing = 25;
+    public final static int closeToKing = 100;
 
     public static Random rng;
     public static final Direction[] directions = {

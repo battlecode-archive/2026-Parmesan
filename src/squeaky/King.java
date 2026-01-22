@@ -343,7 +343,7 @@ public class King extends Globals {
         newKingPos = Comms.needNewKing();
         if (newKingPos != null) {
             for (MapLocation ml : kingPos) {
-                if (ml != null && ml.distanceSquaredTo(newKingPos) <= 13) {
+                if (ml != null && ml.distanceSquaredTo(newKingPos) <= closeToKing) {
                     newKingPos = null;
                     Comms.clearNewKing();
                     break;
@@ -356,7 +356,7 @@ public class King extends Globals {
         if (newKingPos == null) newKingPos = ml;
         System.out.println("RECIEVED!!!");
         for (MapLocation loc: kingPos) {
-            if (loc != null && loc.distanceSquaredTo(newKingPos) <= 13) {
+            if (loc != null && loc.distanceSquaredTo(newKingPos) <= closeToKing) {
                 newKingPos = null;
                 return;
             }

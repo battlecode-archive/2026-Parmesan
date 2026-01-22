@@ -170,7 +170,7 @@ public class Miner extends Globals {
             MapLocation newMine = needNewKing();
             if (newMine != null) {
                 for (MapLocation ml : kingPos)
-                    if (ml != null && ml.distanceSquaredTo(newMine) <= 13) mightNeedKing = false;
+                    if (ml != null && ml.distanceSquaredTo(newMine) <= closeToKing) mightNeedKing = false;
                 if (mightNeedKing) {
                     System.out.println("NEED NEW KING!!!");
                     newKing = newMine;
@@ -214,6 +214,11 @@ public class Miner extends Globals {
                 returnToKing(true);
                 if (returningToKing) return;
             }
+        }
+
+        MapLocation needSacrifice = Comms.getSacrifices();
+        if (needSacrifice != null) {
+            BugNavigator.moveTo(needSacrifice, true);
         }
 
         // pick up cheese
