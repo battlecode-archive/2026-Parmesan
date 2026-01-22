@@ -74,7 +74,6 @@ public class King extends Globals {
     public static int[] unsafeTime = new int[20];
 
     public static void moveSafety() throws GameActionException {
-        System.out.println(Clock.getBytecodeNum());
         if (rc.getRoundNum() == spawnRound) return;
         // find the place with the minimum penalty
 
@@ -190,7 +189,6 @@ public class King extends Globals {
             if (doMove && lastDir != null && rc.canMove(lastDir) && !disabled[lastDir.getDirectionOrderNum()])
                 rc.move(lastDir);
         }
-        System.out.println(Clock.getBytecodeNum());
     }
 
     public static int[] catID = new int[15];

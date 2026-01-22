@@ -11,6 +11,7 @@ public class Baby extends Globals {
     static MapLocation spawn = null;
     public static boolean explorer = false;
     static boolean pacifist = false;
+    static int roundsBeingHeld = 0;
 //    public static int privateSym = 0;
     static int lastKnownHP = -1;
     static int noCombat = 0;
@@ -26,12 +27,12 @@ public class Baby extends Globals {
         }
 
         // disintegration to disarm opponent
-        if (rc.isBeingCarried()) {
-            if (rc.getHealth() <= disintegrationHP) {
-                rc.disintegrate();
-                return;
-            }
-        }
+        if(rc.isBeingCarried())
+            roundsBeingHeld++;
+        else
+            roundsBeingHeld=0;
+        if(roundsBeingHeld == 2 && squeaksReadLastRound >= 2 && rc.getHealth() < 50)
+            rc.disintegrate();
 
         // update last known damage
         if (rc.getHealth() < lastKnownHP) {

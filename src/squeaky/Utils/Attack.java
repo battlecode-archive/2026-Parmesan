@@ -12,7 +12,6 @@ import static java.lang.Math.min;
 
 public class Attack extends Globals {
     static int holdingRounds = 0;
-    static int roundsBeingHeld = 0;
     public static final int[] cheeseToUse = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0
             , 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 0, 0, 0, 0, 1, 2,
@@ -143,11 +142,6 @@ public class Attack extends Globals {
     public static boolean onevone () throws GameActionException {
         if(rc.getCarrying()!=null)
             gunner();
-        if(rc.isBeingCarried())
-            roundsBeingHeld++;
-        else
-            roundsBeingHeld = 0;
-        if (roundsBeingHeld > 2) rc.disintegrate();
         if (enemy == null || unknown > 1) {
             // 1v1 the closest bot
             RobotInfo closest = null;
@@ -544,12 +538,6 @@ public class Attack extends Globals {
             if (rc.getCarrying().getTeam().equals(myTeam)) return false;
             gunner();
         }
-        if(rc.isBeingCarried())
-            roundsBeingHeld++;
-        else
-            roundsBeingHeld=0;
-        if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
-            rc.disintegrate();
 
         //if (rc.getRawCheese() >= minerReturnThreshold) return false;
 
