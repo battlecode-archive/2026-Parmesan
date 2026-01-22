@@ -68,12 +68,19 @@ public class Miner extends Globals {
         }
     }
 
+
+    public static MapLocation newKing = null;
+    public static int totalCheese = 0, nonEmpty = 0;
+
+
     // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
     public static void addNearbyMines() throws GameActionException {
         for (MapInfo map : surroundings) {
             if (map.hasCheeseMine()) {
                 addMineLocation(map.getMapLocation());
                 if (mine == null) mine = map.getMapLocation(); // DOES THIS BREAK IT????
+                if (totalCheese >= newKingCheeseThreshold && nonEmpty >= newKingSquaresThreshold)
+                    newKing = mine;
             }
         }
     }
@@ -150,6 +157,8 @@ public class Miner extends Globals {
                     res = loc;
                     minDist = newDist;
                 }
+                totalCheese += map.getCheeseAmount();
+                nonEmpty++;
             }
         }
         return res;
@@ -265,12 +274,20 @@ public class Miner extends Globals {
 
     public static boolean run() throws GameActionException {
         if (cheese != null) rc.setIndicatorLine(rc.getLocation(), cheese, 255, 255, 0);
-
         // return to king
         if (returningToKing) {
             returnToKing(false);
             return true;
         }
+
+        MapLocation needSacrifice = Comms.getSacrifices();
+        if (needSacrifice != null) {
+            BugNavigator.moveTo(needSacrifice, true);
+            return true;
+        }
+
+        totalCheese = 0;
+        nonEmpty = 0;
 
         cheese = nearestCheese();
         addNearbyMines();
