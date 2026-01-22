@@ -551,7 +551,7 @@ public class Attack extends Globals {
         if(roundsBeingHeld==2 && squeaksReadLastRound>=2 && rc.getHealth()<50)
             rc.disintegrate();
 
-        if (rc.getRawCheese() >= minerReturnThreshold) return false;
+        //if (rc.getRawCheese() >= minerReturnThreshold) return false;
 
         //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
 
