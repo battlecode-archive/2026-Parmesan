@@ -402,7 +402,7 @@ public class Attack extends Globals {
         if(rc.getHealth()>enemy.health) return true;
         Direction d1 = enemy.location.directionTo(pos);
         Direction d2 = enemy.direction;
-        return (d1.dx == d2.dx && d1.dy == -d2.dy && d1.dy != d2.dy) || (d1.dy == d2.dy && d1.dx == -d2.dx && d1.dx != -d2.dx) || (d1.dx != d2.dx && d1.dy != d2.dy);
+        return d1.dx*d2.dx+d1.dy*d2.dy<=0;
     }
 
     public static Direction bestThrowingDirection() throws GameActionException {
@@ -576,6 +576,9 @@ public class Attack extends Globals {
             if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
                 helping = ally;
             }
+        }
+        if(rc.getRawCheese()>cheeseThreshold && helping!=null && rc.getLocation().distanceSquaredTo(closestEnemy.location)>15){
+            return false;
         }
         //attempt kidnap
         if(rc.canCarryRat(closestEnemy.location)) {
