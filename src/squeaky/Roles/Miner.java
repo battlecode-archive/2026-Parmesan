@@ -221,6 +221,7 @@ public class Miner extends Globals {
             BugNavigator.moveTo(needSacrifice, true);
             if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
                 rc.becomeRatKing();
+            Comms.squeakForSacrifices(needSacrifice);
             return;
         }
 
