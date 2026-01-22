@@ -384,7 +384,11 @@ public class King extends Globals {
                     Comms.incNewKingBotCount(num);
                 }
             }
-        } else Comms.incNewKingBotCount(num);
+        } else {
+            Comms.incNewKingBotCount(num);
+            newKingPos = null;
+            Comms.clearNewKing();
+        }
     }
 
     public static void run() throws GameActionException {
