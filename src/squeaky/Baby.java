@@ -95,6 +95,10 @@ public class Baby extends Globals {
             }
         }
 
+        MapLocation transferLoc = closestKing.add(closestKing.directionTo(rc.getLocation()));
+        if (rc.canTransferCheese(transferLoc, rc.getRawCheese()))
+            rc.transferCheese(transferLoc, rc.getRawCheese());
+
         // Inform nearby allies of enemy information
         Comms.squeakEnemies();
 
