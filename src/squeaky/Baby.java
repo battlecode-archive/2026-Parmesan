@@ -20,7 +20,7 @@ public class Baby extends Globals {
             spawn = rc.getLocation();
             lastKnownHP = rc.getHealth();
 
-            if (rc.getID() % 2 < 1) {
+            if (rc.getID() % 2 < 1 || rc.getRoundNum() >= midgame) {
                 explorer = true;
             }
         }
