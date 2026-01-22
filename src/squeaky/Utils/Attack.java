@@ -43,6 +43,14 @@ public class Attack extends Globals {
                     continue;
                 if (dist <= 2) {
                     if (enemy.carryingRobot != null) {
+                        if (rc.isActionReady() && (rc.getHealth() > enemy.health || !isWithinVision(enemy.location, enemy.direction, loc, enemy.type.visionConeRadiusSquared))) {
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
+                            continue;
+                        }
                         safe = false;
                         break;
                     }
