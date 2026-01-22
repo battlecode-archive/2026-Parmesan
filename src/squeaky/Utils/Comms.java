@@ -82,7 +82,7 @@ public class Comms extends Globals {
     }
     public static void squeakEnemies () throws GameActionException {
         // ignore if no threats (trust anson 1v1 micro)
-        if ((enemyRobots.length < 2) || hasSqueaked || (catRobots.length > 0 && rc.getType().isRatKingType())) return;
+        if ((enemyRobots.length < 1) || hasSqueaked || (catRobots.length > 0 && rc.getType().isRatKingType())) return;
         // evaluate all the threats based off some heuristic
         RobotInfo weakest = null, strongest = null;
         int wScore = 1000000, sScore = 0;
