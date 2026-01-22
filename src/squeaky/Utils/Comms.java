@@ -258,14 +258,10 @@ public class Comms extends Globals {
         return x > 0 ? new MapLocation(x-1, y-1) : null;
     }
 
-    /*
+
     public static void beingThrown () throws GameActionException {
         if (!hasSqueaked){
-            if (rc.isBeingCarried()) {
-                rc.squeak(7 + rc.senseRobotAtLocation(rc.getLocation()).direction.getDirectionOrderNum());
-            } else
-                rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
-
+            rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
         }
         hasSqueaked = true;
     }
@@ -281,6 +277,4 @@ public class Comms extends Globals {
         }
         return ret;
     }
-
-     */
 }

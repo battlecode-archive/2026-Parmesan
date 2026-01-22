@@ -71,6 +71,7 @@ public class Globals {
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
+    public static boolean enemiesLastRound = false;
     public static boolean cantTurn;
     public static boolean cantMove;
 
@@ -111,6 +112,7 @@ public class Globals {
         kingPos = new MapLocation[5];
 
         newestSqueaks = new Message[0];
+        alliesThrown = new Thrown[0];
 
         cantMove = false;
         cantTurn = false;
@@ -163,7 +165,7 @@ public class Globals {
         }
 
         hasSqueaked = false;
-//        threats = Comms.readThreats();
+        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -171,6 +173,9 @@ public class Globals {
                 closest = i;
         }
         closestKing = kingPos[closest];
+
+        if (rc.isBeingThrown())
+            Comms.beingThrown();
 
 
 
@@ -242,14 +247,6 @@ public class Globals {
         }
 
 
-
-
-        /*
-        if (rc.isBeingThrown() || rc.isBeingCarried())
-            Comms.beingThrown();
-
-         */
-
     }
 
     public static void endTurn () throws GameActionException {
@@ -258,6 +255,7 @@ public class Globals {
         locationLastRound = rc.getLocation();
         Vision.endTurn();
         if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
+        enemiesLastRound = enemyRobots.length > 0;
     }
 
     public static void debugBytecode(String tag, int interval) {
