@@ -7,6 +7,7 @@ public class Miner extends Globals {
 
     final static int minerFlatReturnThreshold = 25;
     final static int rawCheeseMaximum = 250;
+    final static int minerNumMines = 3;
 
     final static Direction[] mineDirections = {
             Direction.CENTER,
@@ -45,10 +46,15 @@ public class Miner extends Globals {
 
     // TODO using symmetry we can find more mine locations, but we need to consider whether it is safe to so for that mine
     // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
-    public static void addMineLocation(MapLocation loc) throws GameActionException {
+    public static void addMineLocation(MapLocation loc, boolean takeMine) throws GameActionException {
         if (minesSize == 144 || minesSeen.contains(loc)) return;
         minesSeen.add(loc);
         mines[minesSize++] = loc;
+
+        if (mine == null && takeMine) {
+            mine = loc;
+            mineIndex = minesSize - 1;
+        }
 
         if (rc.getType() == UnitType.RAT_KING) System.out.println("new mine loc (king): " + loc.x + ", " + loc.y);
     }
@@ -59,7 +65,7 @@ public class Miner extends Globals {
             int bytes = msg.getBytes();
             if (bytes >= 0 && (bytes & (1 << 26)) != 0) {
                 bytes &= 0b111111111111;
-                addMineLocation(new MapLocation(bytes >> 6, bytes & 63));
+                addMineLocation(new MapLocation(bytes >> 6, bytes & 63), false);
             }
         }
 
@@ -67,7 +73,7 @@ public class Miner extends Globals {
             int x = rc.readSharedArray(i);
             int y = rc.readSharedArray(i + 1);
             if (x + y > 0) {
-                addMineLocation(new MapLocation(x, y));
+                addMineLocation(new MapLocation(x, y), false);
             }
         }
     }
@@ -90,7 +96,7 @@ public class Miner extends Globals {
         }
 
         mineIndex = minesPointer;
-        minesPointer += rng.nextInt(3) + 1;
+        minesPointer += rng.nextInt(Math.max(1, minesSize)) + 1;
         return mines[mineIndex];
     }
 
@@ -143,8 +149,7 @@ public class Miner extends Globals {
             MapLocation loc = map.getMapLocation();
 
             if (map.hasCheeseMine()) {
-                addMineLocation(loc);
-                if (mine == null) mine = loc; // DOES THIS BREAK IT????
+                addMineLocation(loc, true);
                 // should make a new king here
                 potential = loc;
             }
@@ -245,8 +250,8 @@ public class Miner extends Globals {
 
         // if im at the mine, spin
         if (rc.getLocation().equals(mine)) {
-            Vision.turn(Vision.bestTurn());
-            surroundings = rc.senseNearbyMapInfos(); // TODO check this, and also resense after moving
+            if (myId % 2 == 0) Vision.turn(rc.getDirection().rotateLeft().rotateLeft());
+            else Vision.turn(rc.getDirection().rotateRight().rotateRight());
         }
         return true;
     }
@@ -300,8 +305,8 @@ public class Miner extends Globals {
         totalCheese = 0;
         nonEmpty = 0;
 
-        cheese = findNearbyCheeseAndStoreMines();
         listenForMineLocations();
+        cheese = findNearbyCheeseAndStoreMines();
 
         if (cheese == null && mine == null) return false;
 
