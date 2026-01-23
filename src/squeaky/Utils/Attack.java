@@ -608,8 +608,9 @@ public class Attack extends Globals {
             if(closestEnemy==null) return false;
             attacked = true;
         }
-        for(Direction dir: invisDirections){
-            for(RobotInfo enemy: enemyRobots) {
+        for(RobotInfo enemy: enemyRobots) {
+            if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
+            for(Direction dir: invisDirections){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
                     //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
@@ -655,8 +656,9 @@ public class Attack extends Globals {
                 }
             }
         }
-        for(Direction dir: safeDirections){
-            for(RobotInfo enemy: enemyRobots) {
+        for(RobotInfo enemy: enemyRobots) {
+            if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
+            for(Direction dir: safeDirections){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
                     //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
