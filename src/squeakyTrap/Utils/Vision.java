@@ -25,7 +25,7 @@ public class Vision extends Globals {
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
 
-            if (((hasSeen[x]>>y)&1) == 0 || (((isWall[x]>>y)&1) == 0 && ((hasCheeseMine[x]>>y)&1) == 0)) {
+            if (((hasSeen[x]>>y)&1) == 0 || ((isWall[x]>>y)&1) == 0) {
                 hasSeen[x] |= 1L << y;
                 if (mi.isWall()) isWall[x] |= 1L << y;
                 if (mi.hasCheeseMine()) hasCheeseMine[x] |= 1L << y;
