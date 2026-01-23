@@ -107,7 +107,7 @@ public class Attack extends Globals {
     }
 
     public static boolean canUseTrap () {
-        return rc.getRawCheese() >= 20 || (rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute && rc.getCurrentRatCost()>50);
+        return (rc.getRawCheese() >= 20 || (rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute && rc.getCurrentRatCost()>50)) && enemyRobots.length>=2;
     }
 
     public static RobotInfo enemy = null;
