@@ -5,7 +5,7 @@ import battlecode.common.*;
 
 public class Miner extends Globals {
 
-    final static int minerFlatReturnThreshold = 25;
+    final static int minerFlatReturnThreshold = 20;
     final static int rawCheeseMaximum = 250;
     final static int minerNumMines = 3;
 
