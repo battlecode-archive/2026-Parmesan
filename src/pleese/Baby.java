@@ -59,6 +59,11 @@ public class Baby extends Globals {
             boolean didAttack = Attack.attack();
 
             if (!didAttack) {
+
+                for (RobotInfo cat: catRobots) {
+                    CatsAreWalls.pretend(cat.location);
+                }
+
                 if (isNewKing) {
                     Multiking.run();
                 } else {
@@ -74,6 +79,11 @@ public class Baby extends Globals {
                         Vision.turnJustBecause();
                     }
                 }
+
+                for (RobotInfo cat: catRobots) {
+                    CatsAreWalls.unpretend(cat.location);
+                }
+
             }
 
             if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {

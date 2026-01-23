@@ -54,14 +54,11 @@ public class Navigator extends Globals {
             }
         }
 
-        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0) {
+        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0 && rc.getCarrying() == null) {
             if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
             if (closestEnemy != null) rc.setIndicatorString(closestEnemy.toString());
-            Direction bellmanFordDirection =
-                    catLoc == null ?
-                            BellmanFordNavigator.getBestDirection(target) :
-                            BellmanFordNavigatorCat.getBestDirection(target);
+            Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
