@@ -604,7 +604,6 @@ public class Attack extends Globals {
                     closestEnemy = info;
                 }
             }
-            gunner();
             if(closestEnemy==null) return false;
             attacked = true;
         }
@@ -631,7 +630,6 @@ public class Attack extends Globals {
                                     closestEnemy = info;
                                 }
                             }
-                            gunner();
                             if (closestEnemy == null) return false;
                         } else if (canPickUp(rc.getLocation(), enemy) && rc.canTurn(rc.getLocation().directionTo(enemy.location))) {
                             Vision.turn(rc.getLocation().directionTo(enemy.location));
@@ -646,7 +644,6 @@ public class Attack extends Globals {
                                     }
                                 }
                             }
-                            gunner();
                             if (closestEnemy == null) return false;
                             attacked = true;
                         }
@@ -679,7 +676,6 @@ public class Attack extends Globals {
                                     closestEnemy = info;
                                 }
                             }
-                            gunner();
                             if (closestEnemy == null) return false;
                         } else if (canPickUp(rc.getLocation(), enemy) && rc.canTurn(rc.getLocation().directionTo(enemy.location))) {
                             Vision.turn(rc.getLocation().directionTo(enemy.location));
@@ -693,7 +689,6 @@ public class Attack extends Globals {
                                         closestEnemy = info;
                                     }
                                 }
-                                gunner();
                                 if (closestEnemy == null) return false;
                             }
                             attacked = true;
@@ -915,7 +910,7 @@ public class Attack extends Globals {
                 }
             }
         }
-        if(holdingRounds==9 || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
+        if(holdingRounds==8 || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
             //desperateThrow();
             Direction d = newBestThrowingDirection(rc.getCarrying());
             if(d!=null && rc.canTurn(d))
