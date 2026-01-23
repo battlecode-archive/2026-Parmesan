@@ -219,7 +219,7 @@ public class Miner extends Globals {
 
         if (!urgent && rc.getRawCheese() <= rawCheeseMaximum) for (Direction d: adjacentDirections) {
             if (rc.canPickUpCheese(rc.getLocation().add(d))) {
-                rc.pickUpCheese(rc.getLocation().add(d));
+                pickUpCheese(rc.getLocation().add(d));
             }
         }
     }
@@ -276,7 +276,7 @@ public class Miner extends Globals {
         }
 
         if (rc.canPickUpCheese(cheese)) {
-            rc.pickUpCheese(cheese);
+            pickUpCheese(cheese);
             cheese = null;
 
             // check to return if i have a lot of cheese

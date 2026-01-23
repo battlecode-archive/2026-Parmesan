@@ -433,7 +433,7 @@ public class King extends Globals {
 
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
-            if (rc.canPickUpCheese(loc) && rc.getRawCheese() < maxCheese) rc.pickUpCheese(loc);
+            if (rc.canPickUpCheese(loc) && rc.getRawCheese() < maxCheese) pickUpCheese(loc);
         }
 
         defendCats();

@@ -346,6 +346,12 @@ public class Globals {
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
 
-
+    public static void pickUpCheese (MapLocation ml) throws GameActionException {
+        int x = rc.senseMapInfo(ml).getCheeseAmount();
+        if (x+rc.getRawCheese() > maxCheese)
+            rc.pickUpCheese(ml, maxCheese-rc.getRawCheese());
+        else
+            rc.pickUpCheese(ml);
+    }
 
 }

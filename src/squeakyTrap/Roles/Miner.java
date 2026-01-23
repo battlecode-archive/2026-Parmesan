@@ -138,7 +138,7 @@ public class Miner extends Globals {
 
         if (!urgent) for (Direction d: adjacentDirections) {
             if (rc.canPickUpCheese(rc.getLocation().add(d)) && rc.getRawCheese() < maxCheese) {
-                rc.pickUpCheese(rc.getLocation().add(d));
+                pickUpCheese(rc.getLocation().add(d));
             }
         }
 
@@ -241,7 +241,7 @@ public class Miner extends Globals {
                 Navigator.moveTo(cheese, true);
 
                 if (rc.canPickUpCheese(cheese)) {
-                    if (rc.getRawCheese() < maxCheese) rc.pickUpCheese(cheese);
+                    if (rc.getRawCheese() < maxCheese) pickUpCheese(cheese);
 
                     cheese = null;
 

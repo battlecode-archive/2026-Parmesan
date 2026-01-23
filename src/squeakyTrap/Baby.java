@@ -82,7 +82,7 @@ public class Baby extends Globals {
                 if (rc.getRawCheese() < maxCheese) {
                     for (int i = 0; i < 9; i++) {
                         if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
-                            rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
+                            pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
                             break;
                         }
                     }
