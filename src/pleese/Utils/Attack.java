@@ -1,7 +1,6 @@
 package pleese.Utils;
 
 import battlecode.common.*;
-import pleese.Roles.Miner;
 import pleese.Roles.Rush;
 import pleese.Utils.AdditionalClasses.Thrown;
 
