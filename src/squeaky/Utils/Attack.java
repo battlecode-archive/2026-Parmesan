@@ -820,7 +820,8 @@ public class Attack extends Globals {
     }
     public static void gunner() throws GameActionException{
         holdingRounds++;
-        if(rc.getCarrying()==null){
+        ArrayList<Direction> safeDirs = getSafeDirections();
+        if(rc.getCarrying()==null || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
             holdingRounds=0;
             return;
         }
@@ -845,7 +846,7 @@ public class Attack extends Globals {
             }
         }
         if(!rc.isActionReady() && closestEnemy != null) {
-            for(Direction dir: getSafeDirections()){
+            for(Direction dir: safeDirs){
                 if(dir==Direction.CENTER)
                     break;
                 if(rc.canMove(dir)){
