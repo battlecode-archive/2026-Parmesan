@@ -40,6 +40,9 @@ public class Miner extends Globals {
     public static int minesSize = 0;
     public static int minesPointer = 0;
 
+    public static MapLocation newKing = null;
+    public static int totalCheese = 0, nonEmpty = 0;
+
     // TODO using symmetry we can find more mine locations, but we need to consider whether it is safe to so for that mine
     // TODO think more about how adding more mines eg. when exploring should impact the current mine and upto (it's definitely super sus atm)
     public static void addMineLocation(MapLocation loc) throws GameActionException {
@@ -69,13 +72,7 @@ public class Miner extends Globals {
         }
     }
 
-
-    public static MapLocation newKing = null;
-    public static int totalCheese = 0, nonEmpty = 0;
-
-    // TODOne skip some randomly? -> so that we explore more
     // TODO make the amount skipped based on the number of mines? idk if that will be better
-    // TODO swap random two indices (less than pointer) for better spreading
     public static MapLocation getNextMineLocation() throws GameActionException {
         if (minesPointer >= minesSize) {
             minesPointer = 0;
@@ -92,12 +89,11 @@ public class Miner extends Globals {
             mines[b] = tmp;
         }
 
-        int resIdx = minesPointer;
+        mineIndex = minesPointer;
         minesPointer += rng.nextInt(3) + 1;
-        return mines[resIdx];
+        return mines[mineIndex];
     }
 
-    // TODO make sure this stuff actually works!!! idk if it does
     // TODO for king, make sure has enough bytecode before every write, otherwise just dont
     // TODO multiple kings? only first king should write
     public static void shareMineLocations() throws GameActionException {
@@ -115,7 +111,9 @@ public class Miner extends Globals {
             if (hasSqueaked) return;
             if (newKing != null) {
                 rc.squeak(((newKing.x << 6) + newKing.y) | (1 << 26) | (1 << 28));
-            } else if (mine != null) {
+                newKing = null;
+            }
+            else if (mine != null) {
                 rc.squeak(((mine.x << 6) + mine.y) | (1 << 26));
             }
         }
@@ -124,6 +122,7 @@ public class Miner extends Globals {
     // MINING -------------------------------------------------------------- //
 
     static MapLocation mine = null;
+    static int mineIndex = -1;
     static MapLocation cheese = null;
     public static Boolean returningToKing = false;
 
@@ -193,10 +192,13 @@ public class Miner extends Globals {
             rc.transferCheese(loc, rc.getRawCheese());
             shareMineLocations();
             returningToKing = false;
-            if (newKing != null) {
-                Comms.squeakNewKing(newKing);
-                newKing = null;
+
+            if (mine != null) {
+                // set current mine to mine[0]
+                mines[mineIndex] = mines[0];
+                mines[0] = mine;
             }
+
             mine = getNextMineLocation();
             if (rc.canTurn()) Vision.turn(dirToKing.opposite());
             return;
@@ -218,7 +220,6 @@ public class Miner extends Globals {
         return false;
     }
 
-    // TODO: WHY TF ARE THEY CLUMPING MINES BRUH
     // TODO: give up on a mine if it takes too long? (like explore)
     public static boolean lookForCheese() throws GameActionException {
         // try to place a trap at (+1, +1) and (-1, -1)
@@ -277,6 +278,8 @@ public class Miner extends Globals {
         }
         return true;
     }
+
+    // RUN ----------------------------------------------------------------- //
 
     public static boolean run() throws GameActionException {
         if (cheese != null) rc.setIndicatorLine(rc.getLocation(), cheese, 255, 255, 0);

@@ -10,7 +10,7 @@ public class Comms extends Globals {
 
     -x  attack micro
     27  mine location
-    28
+    28  new king
     29
 
 
