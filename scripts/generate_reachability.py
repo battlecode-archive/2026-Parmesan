@@ -191,8 +191,12 @@ def generate_quarter_reachability(quarter: str) -> str:
 
     for id in all_ids:
         content += f"""
-        if (steppable{id})
-            Vision.map[location{id}.x][location{id}.y].isReachable = canVisit{id};
+        if (steppable{id}) {{
+            if (canVisit{id})
+                Vision.isReachable[location{id}.x] |= 1L<<location{id}.y;
+            else
+                Vision.isReachable[location{id}.x] &= ~(1L<<location{id}.y);
+        }}
         """
 
     return content

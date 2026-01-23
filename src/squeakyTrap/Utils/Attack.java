@@ -824,22 +824,12 @@ public class Attack extends Globals {
     }
     public static void gunner() throws GameActionException{
         holdingRounds++;
+        ArrayList<Direction> safeDirs = getSafeDirections();
         if(rc.getCarrying()==null){
             holdingRounds=0;
             return;
         }
         rc.setIndicatorString("gunner");
-
-        if(holdingRounds==9){
-            //desperateThrow();
-            Direction d = newBestThrowingDirection(rc.getCarrying());
-            if(d!=null && rc.canTurn(d))
-                Vision.turn(d);
-            if(rc.canThrowRat())
-                rc.throwRat();
-            holdingRounds = 0;
-            return;
-        }
         if(rc.canThrowRat() && closestEnemyKing!=null){
             if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
@@ -849,7 +839,7 @@ public class Attack extends Globals {
             }
         }
         if(!rc.isActionReady() && closestEnemy != null) {
-            for(Direction dir: getSafeDirections()){
+            for(Direction dir: safeDirs){
                 if(dir==Direction.CENTER)
                     break;
                 if(rc.canMove(dir)){
@@ -891,6 +881,15 @@ public class Attack extends Globals {
                     return;
                 }
             }
+        }
+        if(holdingRounds==9 || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
+            //desperateThrow();
+            Direction d = newBestThrowingDirection(rc.getCarrying());
+            if(d!=null && rc.canTurn(d))
+                Vision.turn(d);
+            if(rc.canThrowRat())
+                rc.throwRat();
+            holdingRounds = 0;
         }
     }
     public static int indexOf(Direction[] arr, Direction dir){

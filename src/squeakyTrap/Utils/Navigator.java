@@ -71,11 +71,9 @@ public class Navigator extends Globals {
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
                         squeakyTrap.Utils.Vision.turn(bellmanFordDirection);
-                        //Vision.lookAround();
                     }
                     if (rc.canMove(bellmanFordDirection)) {
                         rc.move(bellmanFordDirection);
-                        Vision.lookAround();
                     }
                 }
 

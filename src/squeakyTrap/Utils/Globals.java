@@ -183,14 +183,14 @@ public class Globals {
 
 
         Vision.startTurn();
-        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
+        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT) && enemyRobots.length > 0) {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    Vision.map[ri.location.x][ri.location.y].isWall = true;
+                    Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = true;
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                     }
                 }
             }
@@ -204,10 +204,10 @@ public class Globals {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    Vision.map[ri.location.x][ri.location.y].isWall = false;
+                    Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = false;
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                     }
                 }
             }
