@@ -54,7 +54,7 @@ public class Navigator extends Globals {
             }
         }
 
-        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0) {
+        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0 && rc.getCarrying() == null) {
             if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
             if (closestEnemy != null) rc.setIndicatorString(closestEnemy.toString());

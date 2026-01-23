@@ -62,6 +62,7 @@ public class Globals {
     public static RobotInfo[] allyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static RobotInfo[] catRobots = null;
+    public static RobotInfo[] catsLastTurn = new RobotInfo[0];
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
@@ -256,6 +257,7 @@ public class Globals {
         locationLastRound = rc.getLocation();
         Vision.endTurn();
         if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
+        catsLastTurn = catRobots;
         enemiesLastRound = enemyRobots.length > 0;
     }
 

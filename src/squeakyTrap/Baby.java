@@ -59,6 +59,28 @@ public class Baby extends Globals {
             boolean didAttack = Attack.attack();
 
             if (!didAttack) {
+                /*
+                TODO CAT EVASION
+                // evade cats
+                FastSet fst = new FastSet();
+                for (RobotInfo cat: catRobots) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.pretend(cat.location);
+                    }
+                }
+                for (RobotInfo cat: catsLastTurn) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.pretend(cat.location);
+                    }
+                }
+
+                 */
+
+
                 if (isNewKing) {
                     Multiking.run();
                 } else {
@@ -76,6 +98,28 @@ public class Baby extends Globals {
                         Vision.turnJustBecause();
                     }
                 }
+
+                /*
+                // unevade cats
+                fst = new FastSet();
+                for (RobotInfo cat: catRobots) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.unpretend(cat.location);
+                    }
+                }
+                for (RobotInfo cat: catsLastTurn) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.unpretend(cat.location);
+                    }
+                }
+
+                 */
+
+
             }
 
             if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {
