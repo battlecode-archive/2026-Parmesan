@@ -40,6 +40,7 @@ public class King extends Globals {
                     todo = spawnPositionCandidates[i];
                 }
             }
+            if (rc.canTurn()) rc.turn(rc.getLocation().directionTo(todo));
             rc.buildRat(todo);
         }
     }
@@ -340,7 +341,10 @@ public class King extends Globals {
                 }
             }
 
-            if (bestLocation != null) rc.buildRat(bestLocation);
+            if (bestLocation != null) {
+                if (rc.canTurn()) rc.turn(rc.getLocation().directionTo(bestLocation));
+                rc.buildRat(bestLocation);
+            }
 
         }
 
@@ -400,6 +404,7 @@ public class King extends Globals {
                 }
                 if (ml != null) {
                     System.out.println("SPWANED!");
+                    if (rc.canTurn()) rc.turn(rc.getLocation().directionTo(ml));
                     rc.buildRat(ml);
                     Comms.incNewKingBotCount(num);
                 }
