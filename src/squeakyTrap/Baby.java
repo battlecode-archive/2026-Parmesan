@@ -35,7 +35,7 @@ public class Baby extends Globals {
             rc.disintegrate();
 
         // update last known damage
-        if (rc.getHealth() < lastKnownHP) {
+        if (rc.getHealth() < lastKnownHP || rc.isBeingCarried() || rc.isBeingThrown()) {
             lastKnownHP = rc.getHealth();
             noCombat = 0;
         } else {
@@ -54,51 +54,55 @@ public class Baby extends Globals {
             pacifist = false;
         }
 
-        boolean didAttack = Attack.attack();
+        if (!rc.isBeingThrown() && !rc.isBeingCarried()) {
 
-        if (!didAttack) {
-            if (isNewKing) {
-                Multiking.run();
-            } else {
+            boolean didAttack = Attack.attack();
 
-                if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
-
-                if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
-                    Miner.run();
-                    if (Miner.returningToKing) hasSqueaked = true;
-                    rc.setIndicatorString("MINE");
-                    Vision.turnJustBecause();
+            if (!didAttack) {
+                if (isNewKing) {
+                    Multiking.run();
                 } else {
-                    rc.setIndicatorString("EXPLORE");
-                    Movement.explore();
-                    Vision.turnJustBecause();
+
+                    if (enemyRobots.length == 0 && closestEnemy == null) Hunter.run();
+
+                    if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
+                        Miner.run();
+                        if (Miner.returningToKing) hasSqueaked = true;
+                        rc.setIndicatorString("MINE");
+                        Vision.turnJustBecause();
+                    } else {
+                        rc.setIndicatorString("EXPLORE");
+                        Movement.explore();
+                        Vision.turnJustBecause();
+                    }
                 }
             }
-        }
 
-        if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {
-            if (rc.getRawCheese() < maxCheese) {
-                for (int i = 0; i < 9; i++) {
-                    if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
-                        rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
+            if (closestEnemy == null || rc.getLocation().distanceSquaredTo(closestEnemy.location) > 8) {
+                if (rc.getRawCheese() < maxCheese) {
+                    for (int i = 0; i < 9; i++) {
+                        if (rc.canPickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]))) {
+                            rc.pickUpCheese(rc.getLocation().add(Direction.DIRECTION_ORDER[i]));
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (enemyRobots.length == 0 && closestEnemy == null) {
+                for (Direction direction : Direction.DIRECTION_ORDER) {
+                    if (rc.canAttack(rc.getLocation().add(direction))) {
+                        rc.attack(rc.getLocation().add(direction));
                         break;
                     }
                 }
             }
-        }
 
-        if (enemyRobots.length == 0 && closestEnemy == null) {
-            for (Direction direction: Direction.DIRECTION_ORDER) {
-                if (rc.canAttack(rc.getLocation().add(direction))) {
-                    rc.attack(rc.getLocation().add(direction));
-                    break;
-                }
-            }
-        }
+            MapLocation transferLoc = closestKing.add(closestKing.directionTo(rc.getLocation()));
+            if (rc.canTransferCheese(transferLoc, rc.getRawCheese()))
+                rc.transferCheese(transferLoc, rc.getRawCheese());
 
-        MapLocation transferLoc = closestKing.add(closestKing.directionTo(rc.getLocation()));
-        if (rc.canTransferCheese(transferLoc, rc.getRawCheese()))
-            rc.transferCheese(transferLoc, rc.getRawCheese());
+        }
 
         // Inform nearby allies of enemy information
         Comms.squeakEnemies();
