@@ -1,10 +1,9 @@
 package squeakynewecon;
 
-import squeakynewecon.Roles.*;
 import battlecode.common.*;
-import squeakynewecon.Utils.*;
+import squeakynewecon.Roles.Miner;
 import squeakynewecon.Roles.Rush;
-import scala.Unit;
+import squeakynewecon.Utils.*;
 
 import java.util.ArrayList;
 
@@ -472,7 +471,6 @@ public class King extends Globals {
         // mines
         Miner.listenForMineLocations();
         Miner.shareMineLocations();
-
 
         Comms.squeakEnemies();
 
