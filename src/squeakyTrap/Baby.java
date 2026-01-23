@@ -59,7 +59,9 @@ public class Baby extends Globals {
             boolean didAttack = Attack.attack();
 
             if (!didAttack) {
+
                 /*
+
                 TODO CAT EVASION
                 // evade cats
                 FastSet fst = new FastSet();
@@ -79,6 +81,7 @@ public class Baby extends Globals {
                 }
 
                  */
+
 
 
                 if (isNewKing) {
