@@ -648,6 +648,8 @@ public class Attack extends Globals {
                         attacked = true;
                     }
                 }
+                if(rc.getCarrying()==null)
+                    System.out.println("CARRYING NULL");
             }
         }
         for(Direction dir: safeDirections){
@@ -691,6 +693,8 @@ public class Attack extends Globals {
                         attacked = true;
                     }
                 }
+                if(rc.getCarrying()==null)
+                    System.out.println("CARRYING NULL");
             }
         }
         if(closestEnemy==null) return false;

@@ -110,6 +110,29 @@ public class Attack extends Globals {
         return rc.getRawCheese() >= 20 || (rc.getGlobalCheese() >= useTrapCheeseThreshold - rc.getRawCheese() * globalCheeseTrapSubstitute && rc.getCurrentRatCost()>50);
     }
 
+    public static void trapMicro () throws GameActionException {
+        if (!canUseTrap() || newestSqueaks.length >= enemyRobots.length + 1) return;
+        // ok we are in danger, we want to place traps
+        // (don't waste traps) only place adjacent to enemy
+        MapLocation bestTrap = null;
+        int score = 0;
+        for (Direction dir:directions) if (rc.canPlaceRatTrap(rc.getLocation().add(dir))) {
+            MapLocation cand = rc.getLocation().add(dir);
+            int sscore = 0;
+            for (Direction dir2:directions) if (rc.canSenseRobotAtLocation(cand.add(dir2))) {
+                RobotInfo poss = rc.senseRobotAtLocation(cand.add(dir2));
+                if (poss.getTeam() == opponentTeam) {
+                    if (poss.getHealth() > 50) sscore += 3;
+                    else sscore += 2;
+                }
+            }
+            if (sscore > score) {
+                score = sscore;
+                bestTrap = cand;
+            }
+        }
+        if (bestTrap != null && rc.canPlaceRatTrap(bestTrap)) rc.placeRatTrap(bestTrap);
+    }
     public static RobotInfo enemy = null;
     public static int unknown = 0;
 
@@ -257,7 +280,7 @@ public class Attack extends Globals {
                 // place a trap and move backwards
                 if (rc.canMove(rc.getDirection().opposite())) {
                     rc.move(rc.getDirection().opposite());
-                    rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+                    trapMicro();
                 }
             } else {
                 rc.attack(enemyLoc);
@@ -299,7 +322,7 @@ public class Attack extends Globals {
             } else if (diff > 30 && rc.isActionReady() && rc.isMovementReady() && rc.canMove(rc.getDirection().opposite())) {
                 // place a trap and move backwards
                 rc.move(rc.getDirection().opposite());
-                rc.placeRatTrap(rc.getLocation().add(rc.getDirection()));
+                trapMicro();
             } else {
                 rc.attack(enemyLoc);
             }
@@ -358,7 +381,7 @@ public class Attack extends Globals {
                     for (int i = 0; i < 8; i++) {
                         MapLocation adjLoc = nearbyRobot.getLocation().add(directions[(st + i) % 8]);
                         if (rc.canPlaceCatTrap(adjLoc)) {
-                            rc.placeCatTrap(adjLoc);
+                            trapMicro();
                             return true;
                         }
                     }
@@ -366,7 +389,7 @@ public class Attack extends Globals {
                 // build a trap next to them if I can: RAT
                 else {
                     if (rc.canPlaceRatTrap(nearbyRobot.getLocation())) {
-                        rc.placeRatTrap(nearbyRobot.getLocation());
+                        trapMicro();
                         return true;
                     }
                 }
@@ -690,7 +713,7 @@ public class Attack extends Globals {
                 }
                 rc.move(rc.getLocation().directionTo(closestEnemy.location));
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
             }
@@ -700,7 +723,7 @@ public class Attack extends Globals {
                 }
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
             }
@@ -710,7 +733,7 @@ public class Attack extends Globals {
                 }
                 rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
             }
@@ -737,7 +760,7 @@ public class Attack extends Globals {
                         break;
                     rc.move(dir);
                     if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                        rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                        trapMicro();
                         System.out.println("TRAP PLACED");
                     }
                     scratch(closestEnemy.location);
@@ -753,7 +776,7 @@ public class Attack extends Globals {
                 }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()));
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
                 scratch(closestEnemy.location);
@@ -764,7 +787,7 @@ public class Attack extends Globals {
                 }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
                 scratch(closestEnemy.location);
@@ -775,7 +798,7 @@ public class Attack extends Globals {
                 }
                 rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
                 if(canUseTrap() && rc.canPlaceRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())))){
-                    rc.placeRatTrap(closestEnemy.location.add(closestEnemy.location.directionTo(rc.getLocation())));
+                    trapMicro();
                     System.out.println("TRAP PLACED");
                 }
                 scratch(closestEnemy.location);
@@ -820,23 +843,12 @@ public class Attack extends Globals {
     }
     public static void gunner() throws GameActionException{
         holdingRounds++;
-        ArrayList<Direction> safeDirs = getSafeDirections();
-        if(rc.getCarrying()==null || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
+        if(rc.getCarrying()==null){
             holdingRounds=0;
             return;
         }
+        ArrayList<Direction> safeDirs = getSafeDirections();
         rc.setIndicatorString("gunner");
-
-        if(holdingRounds==9){
-            //desperateThrow();
-            Direction d = newBestThrowingDirection(rc.getCarrying());
-            if(d!=null && rc.canTurn(d))
-                Vision.turn(d);
-            if(rc.canThrowRat())
-                rc.throwRat();
-            holdingRounds = 0;
-            return;
-        }
         if(rc.canThrowRat() && closestEnemyKing!=null){
             if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
@@ -888,6 +900,15 @@ public class Attack extends Globals {
                     return;
                 }
             }
+        }
+        if(holdingRounds==9 || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
+            //desperateThrow();
+            Direction d = newBestThrowingDirection(rc.getCarrying());
+            if(d!=null && rc.canTurn(d))
+                Vision.turn(d);
+            if(rc.canThrowRat())
+                rc.throwRat();
+            holdingRounds = 0;
         }
     }
     public static int indexOf(Direction[] arr, Direction dir){
