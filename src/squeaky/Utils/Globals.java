@@ -25,7 +25,7 @@ public class Globals {
     public static final int endgame = 1960;
     public static final int midgame = 300;
     public static final int cheeseThreshold = 50;
-    public static final int minNumberRats = 16;
+    public static final int minNumberRats = 12;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
     public static final int doSpawnThreshold = 2500;
@@ -190,7 +190,7 @@ public class Globals {
                     Vision.map[ri.location.x][ri.location.y].isWall = true;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        Vision.map[ml.x][ml.y].isWall = true;
+                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = true;
                     }
                 }
             }
@@ -207,7 +207,7 @@ public class Globals {
                     Vision.map[ri.location.x][ri.location.y].isWall = false;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        Vision.map[ml.x][ml.y].isWall = false;
+                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = false;
                     }
                 }
             }
