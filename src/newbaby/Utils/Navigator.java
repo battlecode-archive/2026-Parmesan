@@ -12,7 +12,6 @@ public class Navigator extends Globals {
     private static int roundsSinceMovingCloserToTarget;
 
     public static void moveTo(MapLocation target, boolean canTurn) throws GameActionException {
-        if (!rc.isMovementReady() || cantMove) return;
         MapLocation myLocation = rc.getLocation();
         rc.setIndicatorLine(rc.getLocation(), target, 255, 0, 0);
 
@@ -44,22 +43,24 @@ public class Navigator extends Globals {
             return;
         }
         */
-
-        int distanceToTarget = myLocation.distanceSquaredTo(target);
-        if (distanceToTarget < minDistanceToTarget) {
-            minDistanceToTarget = distanceToTarget;
-            closestPositionToTarget = myLocation;
-            roundsSinceMovingCloserToTarget = 0;
-        } else {
-            roundsSinceMovingCloserToTarget++;
+        if (!cantMove && rc.isActionReady()) {
+            int distanceToTarget = myLocation.distanceSquaredTo(target);
+            if (distanceToTarget < minDistanceToTarget) {
+                minDistanceToTarget = distanceToTarget;
+                closestPositionToTarget = myLocation;
+                roundsSinceMovingCloserToTarget = 0;
+            } else {
+                roundsSinceMovingCloserToTarget++;
+            }
         }
 
-        if (roundsSinceMovingCloserToTarget < 3) {
+        if (roundsSinceMovingCloserToTarget < 3 && enemyRobots.length == 0 && closestEnemy == null && newestSqueaks.length == 0 && rc.getCarrying() == null) {
+            if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
-            Direction bellmanFordDirection =
-                    catLoc == null ?
-                            BellmanFordNavigator.getBestDirection(target) :
-                            BellmanFordNavigatorCat.getBestDirection(target);
+            if (closestEnemy != null) rc.setIndicatorString(closestEnemy.toString());
+            Direction bellmanFordDirection = catLoc != null ?
+                    BellmanFordNavigatorCat.getBestDirection(target) :
+                    BellmanFordNavigator.getBestDirection(target);
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
@@ -69,11 +70,9 @@ public class Navigator extends Globals {
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
                         Vision.turn(bellmanFordDirection);
-                        //Vision.lookAround();
                     }
                     if (rc.canMove(bellmanFordDirection)) {
                         rc.move(bellmanFordDirection);
-                        Vision.lookAround();
                     }
                 }
 
@@ -84,10 +83,6 @@ public class Navigator extends Globals {
             }
         } else {
             //Logger.log("bf n/a");
-        }
-
-        if (!rc.isMovementReady()) {
-            return;
         }
 
         BugNavigator.moveTo(target, canTurn);

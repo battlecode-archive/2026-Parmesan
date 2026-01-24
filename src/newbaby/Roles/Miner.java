@@ -7,9 +7,6 @@ import static java.lang.Integer.bitCount;
 
 public class Miner extends Globals {
 
-    final static int minerReturnThreshold = 80;
-    final static int minerSecondaryReturnThreshold = 20;
-
     static final Direction[] mineDirections = {
             Direction.CENTER,
             Direction.NORTH,
@@ -26,13 +23,27 @@ public class Miner extends Globals {
 
     static MapLocation mine = null;
     static MapLocation cheese = null;
-    public static Boolean returningToKing = false;
+    public static boolean returningToKing = false;
+    public static MapLocation newKing = null;
 
-    public static Boolean amOccupyingMine(MapLocation loc) {
+    public static MapLocation needNewKing () {
+        MapLocation hasMine = null;
+        int totalCheese = 0, cheeseSquares = 0;
+        for (MapInfo mi: surroundings) {
+            if (mi.hasCheeseMine()) hasMine = mi.getMapLocation();
+            totalCheese += mi.getCheeseAmount();
+            cheeseSquares += mi.getCheeseAmount() > 0 ? 1 : 0;
+        }
+        if (totalCheese >= newKingCheeseThreshold && cheeseSquares >= newKingSquaresThreshold)
+            return hasMine;
+        return null;
+    }
+    
+    public static boolean amOccupyingMine(MapLocation loc) {
         return rc.getLocation().isAdjacentTo(loc);
     }
 
-    public static Boolean mineIsOccupied(MapLocation loc) throws GameActionException {
+    public static boolean mineIsOccupied(MapLocation loc) throws GameActionException {
         for (Direction dir : mineDirections) {
             // tile in the 3x3 around the cheese mine
 
@@ -50,7 +61,7 @@ public class Miner extends Globals {
     }
 
     // returns true if a vacant cheese mine is found
-    public static Boolean findMine() throws GameActionException {
+    public static boolean findMine() throws GameActionException {
         for (MapInfo info : surroundings) {
             if (info.hasCheeseMine()) {
                 MapLocation loc = info.getMapLocation();
@@ -64,7 +75,7 @@ public class Miner extends Globals {
     }
 
     // finds a cheese to go and pickup
-    public static Boolean findCheese() throws GameActionException {
+    public static boolean findCheese() throws GameActionException {
         for (MapInfo info : surroundings) {
             if (info.getCheeseAmount() > 0) {
                 cheese = info.getMapLocation();
@@ -74,7 +85,7 @@ public class Miner extends Globals {
         return false;
     }
 
-    public static Boolean checkMineVacancy() throws GameActionException {
+    public static boolean checkMineVacancy() throws GameActionException {
         if (mineIsOccupied(mine)) {
             // return to king if i have a respectable amount of cheese
             if (rc.getRawCheese() >= minerSecondaryReturnThreshold || rc.getRawCheese() >= rc.getGlobalCheese()) {
@@ -102,12 +113,20 @@ public class Miner extends Globals {
         MapLocation location = closestKing.add(closestKing.directionTo(rc.getLocation()));
         if (rc.canTransferCheese(location, rc.getRawCheese())){
             rc.transferCheese(location, rc.getRawCheese());
+            if (newKing != null) {
+                Comms.squeakNewKing(newKing);
+                newKing = null;
+            }
             if (rc.canTurn()) Vision.turn(dir.opposite());
             return;
         }
         if (rc.canTurn()) Vision.turn(dir);
         if (rc.canTransferCheese(location, rc.getRawCheese())) {
             rc.transferCheese(location, rc.getRawCheese());
+            if (newKing != null) {
+                Comms.squeakNewKing(newKing);
+                newKing = null;
+            }
             return;
         }
         Navigator.moveTo(closestKing, true);
@@ -115,20 +134,25 @@ public class Miner extends Globals {
         location = closestKing.add(closestKing.directionTo(rc.getLocation()));
 
         if (!urgent) for (Direction d: adjacentDirections) {
-            if (rc.canPickUpCheese(rc.getLocation().add(d))) {
-                rc.pickUpCheese(rc.getLocation().add(d));
+            if (rc.canPickUpCheese(rc.getLocation().add(d)) && rc.getRawCheese() < maxCheese) {
+                pickUpCheese(rc.getLocation().add(d));
             }
         }
 
         if (rc.canTransferCheese(location, rc.getRawCheese())) {
             rc.transferCheese(location, rc.getRawCheese());
+            if (newKing != null) {
+                Comms.squeakNewKing(newKing);
+                newKing = null;
+            }
             cheese = null;
             returningToKing = false;
         }
     }
 
-    public static Boolean shouldBeMiner() throws GameActionException {
+    public static boolean shouldBeMiner() throws GameActionException {
         if (rc.getRawCheese() == 0) returningToKing = false;
+        if (rc.getRawCheese() >= minerReturnThreshold || (rc.getRawCheese() >= minerSecondaryReturnThreshold && rc.getLocation().distanceSquaredTo(closestKing) <= secondaryReturnDistance)) returningToKing = true;
         if (mine != null || cheese != null || returningToKing) return true;
         if (findMine()) return true;
         return false;
@@ -137,6 +161,19 @@ public class Miner extends Globals {
     static int knownSym = 0;
 
     public static void run() throws GameActionException {
+
+        if (newKing == null) {
+            boolean mightNeedKing = true;
+            MapLocation newMine = needNewKing();
+            if (newMine != null) {
+                for (MapLocation ml : kingPos)
+                    if (ml != null && ml.distanceSquaredTo(newMine) <= closeToKing) mightNeedKing = false;
+                if (mightNeedKing) {
+                    System.out.println("NEED NEW KING!!!");
+                    newKing = newMine;
+                }
+            }
+        }
 
         if (cheese != null) {
             rc.setIndicatorLine(rc.getLocation(), cheese, 0, 255, 0);
@@ -176,6 +213,15 @@ public class Miner extends Globals {
             }
         }
 
+        MapLocation needSacrifice = Comms.getSacrifices();
+        if (needSacrifice != null) {
+            BugNavigator.moveTo(needSacrifice, true);
+            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
+                rc.becomeRatKing();
+            Comms.squeakForSacrifices(needSacrifice);
+            return;
+        }
+
         // pick up cheese
         if (cheese != null) {
             if (mine != null && !checkMineVacancy()) return;
@@ -192,7 +238,7 @@ public class Miner extends Globals {
                 Navigator.moveTo(cheese, true);
 
                 if (rc.canPickUpCheese(cheese)) {
-                    rc.pickUpCheese(cheese);
+                    if (rc.getRawCheese() < maxCheese) pickUpCheese(cheese);
 
                     cheese = null;
 

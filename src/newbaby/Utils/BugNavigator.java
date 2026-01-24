@@ -21,7 +21,6 @@ public class BugNavigator extends Globals {
             closestPositionToTarget = rc.getLocation();
             minDistanceToTarget = rc.getLocation().distanceSquaredTo(target);
         } else if (!target.equals(currentTarget)) {
-            rc.setIndicatorString("YAYYY");
             int curDist = distance1d(rc.getLocation(), target);
             int closestDist = distance1d(closestPositionToTarget, target);
             if (curDist < closestDist) {
@@ -30,6 +29,8 @@ public class BugNavigator extends Globals {
             } else
                 minDistanceToTarget = closestDist;
         }
+
+        if (!rc.isMovementReady()) return;
 
         boolean hasOptions = false;
         for (int i = adjacentDirections.length; --i >= 0; ) {
@@ -179,7 +180,6 @@ public class BugNavigator extends Globals {
                 Vision.turn(direction);
             }
             rc.move(direction);
-            Vision.lookAround();
         }
 
         //Logger.log("bug " + direction);

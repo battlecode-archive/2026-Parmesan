@@ -58,9 +58,9 @@ public class Rush extends Globals {
         spawnLoc = spawn;
 
         if (rc.canTurn()) {
-            for (int i = 0; i < nearbyRobots.length; i ++) {
-                RobotInfo ri = nearbyRobots[i];
-                if (ri.getTeam() == opponentTeam && ri.getType() == UnitType.RAT_KING) {
+            for (int i = 0; i < enemyRobots.length; i ++) {
+                RobotInfo ri = enemyRobots[i];
+                if (ri.getType().equals(UnitType.RAT_KING)) {
                     kingFound = true;
                     Direction dir = rc.getLocation().directionTo(ri.location);
                     Vision.turn(dir);
@@ -118,14 +118,11 @@ public class Rush extends Globals {
             bestDist = rc.getLocation().distanceSquaredTo(rush);
         }
         // if it can see the enemy king, direct it towards it
-        for (RobotInfo robot : nearbyRobots)
-            if (robot.getTeam() != rc.getTeam()) {
-                if (robot.getType() == UnitType.RAT_KING) {
-                    rush = robot.getLocation();
-                    kingFound = true;
-                    break;
-                }
-            }
+        for (RobotInfo robot : enemyRobots) if (robot.getType() == UnitType.RAT_KING) {
+            rush = robot.getLocation();
+            kingFound = true;
+            break;
+        }
         // read the squeaks
         for (Message message : rc.readSqueaks(-1)) {
             int m = message.getBytes();
