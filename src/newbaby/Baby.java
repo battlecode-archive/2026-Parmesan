@@ -61,7 +61,7 @@ public class Baby extends Globals {
 
         if (!rc.isBeingThrown() && !rc.isBeingCarried()) {
 
-            boolean didAttack = Attack.newAttack();
+            boolean didAttack = Attack.attack();
 
             if (!didAttack) {
 

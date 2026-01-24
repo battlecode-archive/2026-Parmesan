@@ -603,7 +603,7 @@ public class Attack extends Globals {
         return true;
     }
     // return true if actually attacked
-    public static boolean attack () throws GameActionException {
+    public static boolean holdLine() throws GameActionException {
         ArrayList<Direction> safeDirections = getSafeDirections();
         ArrayList<Direction> invisDirections = getInvisDirections();
         RobotInfo helping = null;
@@ -1006,7 +1006,7 @@ public static boolean moveIn() throws GameActionException {
 
         return true;
     }
-    public static boolean newAttack() throws GameActionException{
+    public static boolean attack() throws GameActionException{
         if(rc.getCarrying()!=null) {
             if (rc.getCarrying().getTeam().equals(myTeam)) return false;
             gunner();
@@ -1022,11 +1022,11 @@ public static boolean moveIn() throws GameActionException {
             return false;
         }
         if(closestEnemy.health-rc.getHealth()>13 || squeaksReadLastRound+2<enemyRobots.length){
-            attack();
+            holdLine();
         }else if(squeaksReadLastRound>=enemyRobots.length){
             moveIn();
         }else{
-            attack();
+            holdLine();
         }
         if(rc.isActionReady()){
             for(int i =0; i<8; i++){

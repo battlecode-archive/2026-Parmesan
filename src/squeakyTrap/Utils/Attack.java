@@ -572,25 +572,43 @@ public class Attack extends Globals {
     }
 
     // return true if actually attacked
-    public static boolean attack () throws GameActionException {
-        if(rc.getCarrying()!=null) {
-            if (rc.getCarrying().getTeam().equals(myTeam)) return false;
-            gunner();
+    public static boolean retreat() throws GameActionException {
+
+        if(rc.canCarryRat(closestEnemy.location)) {
+            rc.carryRat(closestEnemy.location);
+            enemyRobots = rc.senseNearbyRobots(-1,opponentTeam);
+            closestEnemy = null;
+            for(RobotInfo info: enemyRobots){
+                if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health<closestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))){
+                    closestEnemy = info;
+                }
+            }
+            if(closestEnemy==null) return false;
         }
-
-        //if (rc.getRawCheese() >= minerReturnThreshold) return false;
-
-        //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
-
+        trapMicro();
+        scratch();
+        int minDis = 1000;
+        Direction bestDir = Direction.CENTER;
+        for(int i = 0; i<8; i++) {
+            if(!rc.canMove(adjacentDirections[i]))continue;
+            int minD = 1000;
+            for (RobotInfo enemy : enemyRobots) {
+                minD = min(minD,rc.getLocation().add(adjacentDirections[i]).distanceSquaredTo(enemy.location));
+            }
+            if(minD<minDis){
+                minDis = minD;
+                bestDir = adjacentDirections[i];
+            }
+        }
+        if(bestDir!=Direction.CENTER && rc.canMove(bestDir))rc.move(bestDir);
+        scratch();
+        return true;
+    }
+    // return true if actually attacked
+    public static boolean holdLine() throws GameActionException {
         ArrayList<Direction> safeDirections = getSafeDirections();
         ArrayList<Direction> invisDirections = getInvisDirections();
-        boolean attacked = false;
-        if(closestEnemy==null) {
-            if(catRobots.length>0){
-                catMicro();
-            }
-            return false;
-        }
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
@@ -609,7 +627,6 @@ public class Attack extends Globals {
                 }
             }
             if(closestEnemy==null) return false;
-            attacked = true;
         }
         for(RobotInfo enemy: enemyRobots) {
             if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
@@ -649,7 +666,6 @@ public class Attack extends Globals {
                                 }
                             }
                             if (closestEnemy == null) return false;
-                            attacked = true;
                         }
                     }
                     if (rc.getCarrying() == null)
@@ -695,7 +711,6 @@ public class Attack extends Globals {
                                 }
                                 if (closestEnemy == null) return false;
                             }
-                            attacked = true;
                         }
                     }
                     if (rc.getCarrying() == null)
@@ -797,6 +812,232 @@ public class Attack extends Globals {
             Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
         scratch();
 
+        return true;
+    }
+public static boolean moveIn() throws GameActionException {
+        ArrayList<Direction> invisDirections = getInvisDirections();
+        RobotInfo helping = null;
+        for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
+            if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
+                helping = ally;
+            }
+        }
+        //attempt kidnap
+        if(rc.canCarryRat(closestEnemy.location)) {
+            rc.carryRat(closestEnemy.location);
+            enemyRobots = rc.senseNearbyRobots(-1,opponentTeam);
+            closestEnemy = null;
+            for(RobotInfo info: enemyRobots){
+                if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health<closestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))){
+                    closestEnemy = info;
+                }
+            }
+            if(closestEnemy==null) return false;
+        }
+        for(RobotInfo enemy: enemyRobots) {
+            if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
+            for(Direction dir: invisDirections){
+                if(canPickUp(rc.getLocation().add(dir),enemy)) {
+                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
+
+                    } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
+                        Vision.turn(dir);
+                    }
+                    if (rc.canMove(dir)) {
+                        if (dir != Direction.CENTER)
+                            rc.move(dir);
+                        if (rc.canCarryRat(enemy.location)) {
+                            rc.carryRat(enemy.location);
+                            enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+                            closestEnemy = null;
+                            for (RobotInfo info : enemyRobots) {
+                                if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                                else if (closestEnemy == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health < closestEnemy.health && rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))) {
+                                    closestEnemy = info;
+                                }
+                            }
+                            if (closestEnemy == null) return false;
+                        } else if (canPickUp(rc.getLocation(), enemy) && rc.canTurn(rc.getLocation().directionTo(enemy.location))) {
+                            Vision.turn(rc.getLocation().directionTo(enemy.location));
+                            if (rc.canCarryRat(enemy.location)) {
+                                rc.carryRat(enemy.location);
+                                enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+                                closestEnemy = null;
+                                for (RobotInfo info : enemyRobots) {
+                                    if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                                    else if (closestEnemy == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health < closestEnemy.health && rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))) {
+                                        closestEnemy = info;
+                                    }
+                                }
+                            }
+                            if (closestEnemy == null) return false;
+                        }
+                    }
+                    if (rc.getCarrying() == null)
+                        System.out.println("CARRYING NULL");
+                }
+            }
+        }
+        for(RobotInfo enemy: enemyRobots) {
+            if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
+            for(Direction dir: Direction.allDirections()){
+                if(canPickUp(rc.getLocation().add(dir),enemy)) {
+                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
+
+                    } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
+                        Vision.turn(dir);
+                    }
+                    if (rc.canMove(dir)) {
+                        if (dir != Direction.CENTER)
+                            rc.move(dir);
+                        if (rc.canCarryRat(enemy.location)) {
+                            rc.carryRat(enemy.location);
+                            enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+                            closestEnemy = null;
+                            for (RobotInfo info : enemyRobots) {
+                                if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                                else if (closestEnemy == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health < closestEnemy.health && rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))) {
+                                    closestEnemy = info;
+                                }
+                            }
+                            if (closestEnemy == null) return false;
+                        } else if (canPickUp(rc.getLocation(), enemy) && rc.canTurn(rc.getLocation().directionTo(enemy.location))) {
+                            Vision.turn(rc.getLocation().directionTo(enemy.location));
+                            if (rc.canCarryRat(enemy.location)) {
+                                rc.carryRat(enemy.location);
+                                enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+                                closestEnemy = null;
+                                for (RobotInfo info : enemyRobots) {
+                                    if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+                                    else if (closestEnemy == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health < closestEnemy.health && rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))) {
+                                        closestEnemy = info;
+                                    }
+                                }
+                                if (closestEnemy == null) return false;
+                            }
+                        }
+                    }
+                    if (rc.getCarrying() == null)
+                        System.out.println("CARRYING NULL");
+                }
+            }
+        }
+        if(closestEnemy==null) return false;
+        scratch();
+        if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))){
+            if(invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location))) {
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location));
+            }else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())) {
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+            } else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight())){
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+            }else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location))) {
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location));
+            }
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight())) {
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+            }
+            else if(rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())) {
+                if(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location)==rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()){
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+                }
+                rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+            }
+        }else if(rc.getLocation().distanceSquaredTo(closestEnemy.location)>15)
+            BugNavigator.moveTo(closestEnemy.location,true);
+
+        //if (canUseTrap()) trapMicro();
+        scratch();
+        if (rc.isMovementReady()) {
+            for (Direction dir : invisDirections) {
+                if (rc.canMove(dir) && dir!=Direction.CENTER && 15>=rc.getLocation().add(dir).distanceSquaredTo(closestEnemy.location)) {
+                    scratch();
+                    rc.move(dir);
+                    scratch();
+                    break;
+                }
+            }
+        }
+        scratch();
+        if(rc.isMovementReady()&&rc.getHealth()<closestEnemy.health && rc.getLocation().distanceSquaredTo(closestEnemy.location)<=8){
+            if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()))){
+                if(!canUseTrap()){
+                    scratch();
+                    if(closestEnemy==null) return false;
+                }
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()));
+                scratch();
+            } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft())){
+                if(!canUseTrap()){
+                    scratch();
+                    if(closestEnemy==null) return false;
+                }
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateLeft());
+                scratch();
+            } else if(rc.canMove(closestEnemy.location.directionTo(rc.getLocation()).rotateRight())){
+                if(!canUseTrap()){
+                    scratch();
+                    if(closestEnemy==null) return false;
+                }
+                rc.move(closestEnemy.location.directionTo(rc.getLocation()).rotateRight());
+                scratch();
+                if(closestEnemy==null) return false;
+            }
+        }
+        if(closestEnemy==null) return false;
+        if(rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
+            Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+        scratch();
+
+        return true;
+    }
+    public static boolean attack() throws GameActionException{
+        if(rc.getCarrying()!=null) {
+            if (rc.getCarrying().getTeam().equals(myTeam)) return false;
+            gunner();
+        }
+
+        //if (rc.getRawCheese() >= minerReturnThreshold) return false;
+
+        //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
+        if(closestEnemy==null) {
+            if(catRobots.length>0){
+                catMicro();
+            }
+            return false;
+        }
+        if(closestEnemy.health-rc.getHealth()>13 || squeaksReadLastRound+2<enemyRobots.length){
+            holdLine();
+        }else if(squeaksReadLastRound>=enemyRobots.length){
+            moveIn();
+        }else{
+            holdLine();
+        }
+        if(rc.isActionReady()){
+            for(int i =0; i<8; i++){
+                if(rc.canAttack(rc.getLocation().add(adjacentDirections[i]))){
+                    rc.attack(rc.getLocation().add(adjacentDirections[i]));
+                }
+            }
+        }
         return true;
     }
 
