@@ -179,7 +179,7 @@ public class Miner extends Globals {
 
             if (mine == null && myId % 2 == 0) continue;
 
-            int cheeseAmount = map.getCheeseAmount() - 1;
+            int cheeseAmount = map.getCheeseAmount();
             if (cheeseAmount > 0) {
                 double newScore = (double)rc.getLocation().distanceSquaredTo(loc) * (double)(rawCheeseMaximum - rc.getRawCheese()) / (double)(cheeseAmount);
                 if (newScore < bestScore) {
@@ -291,7 +291,7 @@ public class Miner extends Globals {
 
     public static boolean pickUpCheese() throws GameActionException {
         // check that the cheese is still there
-        if (rc.canSenseLocation(cheese) && rc.senseMapInfo(cheese).getCheeseAmount() <= 1) {
+        if (rc.canSenseLocation(cheese) && rc.senseMapInfo(cheese).getCheeseAmount() == 0) {
             cheese = null;
             return false;
         }

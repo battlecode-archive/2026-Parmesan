@@ -7,14 +7,13 @@ import pleese.Utils.*;
 public class Baby extends Globals {
 
     public static boolean isNewKing = false;
-
     static MapLocation spawn = null;
     public static boolean explorer = false;
     static boolean pacifist = false;
     static int roundsBeingHeld = 0;
-//    public static int privateSym = 0;
     static int lastKnownHP = -1;
     static int noCombat = 0;
+
     public static void run () throws GameActionException {
         // newborn
         if (spawn == null) {
@@ -56,13 +55,35 @@ public class Baby extends Globals {
 
         if (!rc.isBeingThrown() && !rc.isBeingCarried()) {
 
+            if (Miner.returningToKing && enemyRobots.length == 0) {
+                Miner.run();
+                return;
+            }
+
             boolean didAttack = Attack.attack();
 
             if (!didAttack) {
 
+
+                // evade cats
+                FastSet fst = new FastSet();
                 for (RobotInfo cat: catRobots) {
-                    CatsAreWalls.pretend(cat.location);
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.pretend(cat.location, cat.direction);
+                    }
                 }
+                for (RobotInfo cat: catsLastTurn) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.pretend(cat.location, cat.direction);
+                        CatsAreWalls.pretend(cat.location.add(cat.direction), cat.direction);
+                    }
+                }
+
+
 
                 if (isNewKing) {
                     Multiking.run();
@@ -80,9 +101,24 @@ public class Baby extends Globals {
                     }
                 }
 
+                // unevade cats
+                fst = new FastSet();
                 for (RobotInfo cat: catRobots) {
-                    CatsAreWalls.unpretend(cat.location);
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.unpretend(cat.location, cat.direction);
+                    }
                 }
+                for (RobotInfo cat: catsLastTurn) {
+                    MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
+                    if (!fst.contains(fakeID)) {
+                        fst.add(fakeID);
+                        CatsAreWalls.unpretend(cat.location, cat.direction);
+                        CatsAreWalls.unpretend(cat.location.add(cat.direction), cat.direction);
+                    }
+                }
+
 
             }
 

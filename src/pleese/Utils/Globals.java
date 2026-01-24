@@ -62,6 +62,7 @@ public class Globals {
     public static RobotInfo[] allyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static RobotInfo[] catRobots = null;
+    public static RobotInfo[] catsLastTurn = new RobotInfo[0];
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
@@ -256,6 +257,7 @@ public class Globals {
         locationLastRound = rc.getLocation();
         Vision.endTurn();
         if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
+        catsLastTurn = catRobots;
         enemiesLastRound = enemyRobots.length > 0;
     }
 
@@ -347,8 +349,8 @@ public class Globals {
     public static void dontMove() { cantMove = false;}
 
     public static void pickUpCheese(MapLocation ml) throws GameActionException {
-        int x = rc.senseMapInfo(ml).getCheeseAmount() - 1;
-        rc.pickUpCheese(ml, Math.max(0, Math.min(x, maxCheese - rc.getRawCheese())));
+        int x = rc.senseMapInfo(ml).getCheeseAmount();
+        rc.pickUpCheese(ml, Math.min(x, maxCheese - rc.getRawCheese()));
     }
 
 }
