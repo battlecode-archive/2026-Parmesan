@@ -1,7 +1,9 @@
 package squeaky.Utils;
 
-import battlecode.common.*;
-import squeaky.Utils.*;
+import battlecode.common.GameActionException;
+import battlecode.common.MapInfo;
+import battlecode.common.MapLocation;
+import battlecode.common.Message;
 
 public class Symmetry extends Globals {
 
@@ -76,12 +78,12 @@ public class Symmetry extends Globals {
     }
 
     public static void updateSymmetryFromGlobal() throws GameActionException {
-        int globalSymm = rc.readSharedArray(10);
+        int globalSymm = Comms.getSymmetry();
         symm |= globalSymm;
     }
 
     public static void commSymmetryToNearby() throws GameActionException {
-        int globalSymm = rc.readSharedArray(10);
+        int globalSymm = Comms.getSymmetry();
 
         // only if is within hearing distance of king
         if (rc.getLocation().isWithinDistanceSquared(kingPos[0], 16)) {
