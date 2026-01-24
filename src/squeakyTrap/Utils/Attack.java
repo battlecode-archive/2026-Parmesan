@@ -857,7 +857,7 @@ public class Attack extends Globals {
         }
         rc.setIndicatorString("can shoot");
         //TODO move to frontline/ move in to throw
-        if(closestEnemy!=null && rc.canTurn()){
+        if(closestEnemy!=null){
             MapLocation x = closestEnemy.location;
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
@@ -875,7 +875,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.EAST);
             x = x.add(Direction.EAST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -889,7 +889,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -903,7 +903,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -917,7 +917,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -931,7 +931,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -945,7 +945,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -959,7 +959,7 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
