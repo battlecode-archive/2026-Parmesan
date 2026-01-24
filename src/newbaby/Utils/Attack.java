@@ -1028,6 +1028,13 @@ public static boolean moveIn() throws GameActionException {
         }else{
             attack();
         }
+        if(rc.isActionReady()){
+            for(int i =0; i<8; i++){
+                if(rc.canAttack(rc.getLocation().add(adjacentDirections[i]))){
+                    rc.attack(rc.getLocation().add(adjacentDirections[i]));
+                }
+            }
+        }
         return true;
     }
 
@@ -1091,7 +1098,7 @@ public static boolean moveIn() throws GameActionException {
         if(closestEnemy!=null){
             for(int i = 0; i<8; i++){
                 MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
-                if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
+                if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn(rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location))||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
                     Direction dir = rc.getLocation().directionTo(x);
                     MapLocation loc = rc.getLocation().add(dir);
                     if (rc.canMove(dir) || dir == Direction.CENTER) {
