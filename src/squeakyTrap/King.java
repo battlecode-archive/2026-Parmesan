@@ -420,7 +420,6 @@ public class King extends Globals {
 
         if (rc.getRoundNum() == spawnRound) {
             Comms.clearNewKing();
-            lastDir = rc.getLocation().directionTo(new MapLocation(mapWidth/2, mapHeight/2));
         }
 
         // symmetry
