@@ -1098,28 +1098,11 @@ public static boolean moveIn() throws GameActionException {
         }
         rc.setIndicatorString("can shoot");
         //TODO move to frontline/ move in to throw
-        if(closestEnemy!=null && rc.canTurn()){
-            for(int i = 0; i<8; i++){
-                MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
-                if(x.isAdjacentTo(rc.getLocation())){
-                    Direction dir = rc.getLocation().directionTo(x);
-                    if (rc.canMove(dir)) {
-                        rc.move(dir);
-                        Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-                        if (rc.canThrowRat()) {
-                            rc.throwRat();
-                            holdingRounds = 0;
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-        if(closestEnemy!=null && rc.canTurn()){
+        if(closestEnemy!=null){
             MapLocation x = closestEnemy.location;
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.SOUTH))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1133,7 +1116,7 @@ public static boolean moveIn() throws GameActionException {
             }
             x = x.add(Direction.SOUTHEAST);
             x = x.add(Direction.SOUTHEAST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.WEST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1147,7 +1130,7 @@ public static boolean moveIn() throws GameActionException {
             }
             x = x.add(Direction.SOUTHWEST);
             x = x.add(Direction.SOUTHWEST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.NORTH))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1161,7 +1144,7 @@ public static boolean moveIn() throws GameActionException {
             }
             x = x.add(Direction.NORTHWEST);
             x = x.add(Direction.NORTHWEST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.EAST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1175,7 +1158,7 @@ public static boolean moveIn() throws GameActionException {
             }
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.SOUTHEAST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1191,7 +1174,7 @@ public static boolean moveIn() throws GameActionException {
             x = x.add(Direction.EAST);
             x = x.add(Direction.EAST);
             x = x.add(Direction.EAST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.SOUTHWEST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1207,7 +1190,7 @@ public static boolean moveIn() throws GameActionException {
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.NORTHWEST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -1223,7 +1206,7 @@ public static boolean moveIn() throws GameActionException {
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
-            if(x.isAdjacentTo(rc.getLocation())){
+            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn() || rc.getDirection().equals(Direction.NORTHEAST))){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
