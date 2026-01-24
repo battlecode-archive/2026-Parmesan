@@ -3,12 +3,12 @@ package squeakyTrap.Utils;
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
 
-import java.util.ArrayList;
-
 public class Movement extends Globals {
 
     static MapLocation targetLoc = null;
-    static ArrayList<MapLocation> explorePoints = new ArrayList<>();
+    static MapLocation[] explorePoints;
+    static int epSize = 0;
+    static int quadrant;
     static int turnsStuck = 0;
     static int bestDist;
 
@@ -18,15 +18,20 @@ public class Movement extends Globals {
         }
     }
 
+    public static void setNextExplorePoint() throws GameActionException {
+        quadrant = (quadrant + rng.nextInt(3) + 1) % 4;
+        targetLoc = explorePoints[rng.nextInt(epSize / 4) * 4 + quadrant];
+        turnsStuck = 0;
+        bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
+    }
+
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (squeakyTrap.Utils.Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
-            targetLoc = explorePoints.get(rng.nextInt(explorePoints.size()));
-            turnsStuck = 0;
-            bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+            setNextExplorePoint();
         }
 
-        squeakyTrap.Utils.Navigator.moveTo(targetLoc, true);
+        Navigator.moveTo(targetLoc, true);
 
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {
@@ -36,19 +41,17 @@ public class Movement extends Globals {
     }
 
     public static void init() {
+        explorePoints = new MapLocation[144];
+
         for (int i = mapWidth / 15; i < mapWidth / 2; i += (i + 6) / 2) {
             for (int j = mapHeight / 15; j < mapHeight / 2; j += (j + 6) / 2) {
-                MapLocation locBL = new MapLocation(i, j);
-                MapLocation locBR = new MapLocation(mapWidth - i - 1, j);
-                MapLocation locTL = new MapLocation(i, mapHeight - j - 1);
-                MapLocation locTR = new MapLocation(mapWidth - i - 1, mapHeight - j - 1);
-
-                explorePoints.add(locBL);
-                explorePoints.add(locBR);
-                explorePoints.add(locTL);
-                explorePoints.add(locTR);
+                explorePoints[epSize++] = new MapLocation(i, j);
+                explorePoints[epSize++] = new MapLocation(mapWidth - i - 1, j);
+                explorePoints[epSize++] = new MapLocation(i, mapHeight - j - 1);
+                explorePoints[epSize++] = new MapLocation(mapWidth - i - 1, mapHeight - j - 1);
             }
         }
+        quadrant = rng.nextInt(4);
     }
 
     public static void exploreSafe() throws GameActionException {
