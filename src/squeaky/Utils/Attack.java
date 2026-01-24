@@ -829,7 +829,7 @@ public class Attack extends Globals {
 
         return true;
     }
-public static boolean moveIn() throws GameActionException {
+    public static boolean moveIn() throws GameActionException {
         int invisDirections = getInvisDirections();
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
