@@ -964,6 +964,7 @@ public static boolean moveIn() throws GameActionException {
             BugNavigator.moveTo(closestEnemy.location,true);
 
         //if (canUseTrap()) trapMicro();
+        trapMicro();
         scratch();
         if (rc.isMovementReady()) {
             for (Direction dir : invisDirections) {
