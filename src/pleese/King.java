@@ -1,9 +1,8 @@
 package pleese;
 
 import battlecode.common.*;
-import pleese.Utils.*;
 import pleese.Roles.Rush;
-import scala.Unit;
+import pleese.Utils.*;
 
 import java.util.ArrayList;
 
@@ -433,7 +432,7 @@ public class King extends Globals {
 
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
-            if (rc.canPickUpCheese(loc) && rc.getRawCheese() < maxCheese) pickUpCheese(loc);
+            if (rc.canPickUpCheese(loc)) rc.pickUpCheese(loc);
         }
 
         defendCats();

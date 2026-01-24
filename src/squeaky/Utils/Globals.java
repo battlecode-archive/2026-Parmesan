@@ -62,6 +62,7 @@ public class Globals {
     public static RobotInfo[] allyRobots = null;
     public static RobotInfo[] enemyRobots = null;
     public static RobotInfo[] catRobots = null;
+    public static RobotInfo[] catsLastTurn = new RobotInfo[0];
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
@@ -183,14 +184,14 @@ public class Globals {
 
 
         Vision.startTurn();
-        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
+        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT) && enemyRobots.length > 0) {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    Vision.map[ri.location.x][ri.location.y].isWall = true;
+                    Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = true;
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                     }
                 }
             }
@@ -204,10 +205,10 @@ public class Globals {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    Vision.map[ri.location.x][ri.location.y].isWall = false;
+                    Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (Vision.hasSeenLocation(ml)) Vision.map[ml.x][ml.y].isWall = false;
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                     }
                 }
             }
@@ -256,6 +257,7 @@ public class Globals {
         locationLastRound = rc.getLocation();
         Vision.endTurn();
         if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
+        catsLastTurn = catRobots;
         enemiesLastRound = enemyRobots.length > 0;
     }
 
@@ -346,6 +348,12 @@ public class Globals {
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
 
-
+    public static void pickUpCheese (MapLocation ml) throws GameActionException {
+        int x = rc.senseMapInfo(ml).getCheeseAmount();
+        if (x+rc.getRawCheese() > maxCheese)
+            rc.pickUpCheese(ml, maxCheese-rc.getRawCheese());
+        else
+            rc.pickUpCheese(ml);
+    }
 
 }

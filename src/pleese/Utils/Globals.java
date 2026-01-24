@@ -1,13 +1,13 @@
 package pleese.Utils;
 
 import battlecode.common.*;
+import pleese.Baby;
+import pleese.Roles.Multiking;
+import pleese.Utils.AdditionalClasses.Threat;
+import pleese.Utils.AdditionalClasses.Thrown;
 
 import java.util.ArrayList;
 import java.util.Random;
-
-import pleese.Baby;
-import pleese.Roles.Multiking;
-import pleese.Utils.AdditionalClasses.*;
 
 public class Globals {
     public static RobotController rc;
@@ -346,12 +346,9 @@ public class Globals {
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
 
-    public static void pickUpCheese (MapLocation ml) throws GameActionException {
-        int x = rc.senseMapInfo(ml).getCheeseAmount();
-        if (x+rc.getRawCheese() > maxCheese)
-            rc.pickUpCheese(ml, maxCheese-rc.getRawCheese());
-        else
-            rc.pickUpCheese(ml);
+    public static void pickUpCheese(MapLocation ml) throws GameActionException {
+        int x = rc.senseMapInfo(ml).getCheeseAmount() - 1;
+        rc.pickUpCheese(ml, Math.max(0, Math.min(x, maxCheese - rc.getRawCheese())));
     }
 
 }

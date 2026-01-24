@@ -1,13 +1,17 @@
 package squeaky.Utils;
-import squeaky.Utils.*;
 import battlecode.common.*;
-import squeaky.Utils.AdditionalClasses.MapKnown;
 import squeaky.Utils.AdditionalClasses.Thrown;
 
 public class Vision extends Globals {
-    public static int[][] lastSeen;
-    public static MapKnown[][] map;
-    public static boolean[][] isDangerous;
+
+    public static long[] hasSeen = new long[60];
+    public static long[] isWall = new long[60];
+    public static long[] isDirt = new long[60];
+    public static long[] hasCheeseMine = new long[60];
+    public static long[] isReachable = new long[60];
+
+    public static long[] isDangerous = new long[60];
+
     public static RobotInfo[] enemies;
     public static MapLocation[] walls;
     public static int numWalls = 0;
@@ -15,19 +19,23 @@ public class Vision extends Globals {
     public static int numMines = 0;
 
     public static void lookAround () throws GameActionException {
+
+        //System.out.println(Clock.getBytecodeNum());
+
         for (MapInfo mi : rc.senseNearbyMapInfos()) {
             int x = mi.getMapLocation().x, y = mi.getMapLocation().y;
-            if (lastSeen[x][y] != rc.getRoundNum() && (map[x][y] == null || !map[x][y].isWall)) {
-                lastSeen[x][y] = rc.getRoundNum();
-                if (map[x][y] == null) {
-                    map[x][y] = new MapKnown(mi);
-//                    walls[numWalls++] = mi.getMapLocation();
-//                    mines[numMines++] = mi.getMapLocation();
-                } else {
-                    map[x][y].isDirt = mi.isDirt();
-                }
+
+            if (((hasSeen[x]>>y)&1) == 0 || ((isWall[x]>>y)&1) == 0) {
+                hasSeen[x] |= 1L << y;
+                if (mi.isWall()) isWall[x] |= 1L << y;
+                if (mi.hasCheeseMine()) hasCheeseMine[x] |= 1L << y;
+                if (mi.isDirt()) isDirt[x] |= 1L << y;
+                else isDirt[x] &= ~(1L << y);
             }
         }
+
+        //System.out.println(Clock.getBytecodeNum());
+
     }
 
     public static void turn (Direction dir) throws GameActionException {
@@ -73,54 +81,50 @@ public class Vision extends Globals {
     }
 
     public static void digDirt (MapLocation loc) throws GameActionException {
-        if (map[loc.x][loc.y] == null)
-            map[loc.x][loc.y] = new MapKnown();
-        map[loc.x][loc.y].isDirt = false;
+        isDirt[loc.x] &= ~(1L<<loc.y);
     }
 
     public static void placeDirt (MapLocation loc) throws GameActionException {
-        if (map[loc.x][loc.y] == null)
-            map[loc.x][loc.y] = new MapKnown();
-        map[loc.x][loc.y].isDirt = true;
+        isDirt[loc.x] |= 1L<<loc.y;
     }
 
     public static boolean hasSeenLocation(MapLocation loc) {
-        return rc.onTheMap(loc) && map[loc.x][loc.y] != null;
+        return rc.onTheMap(loc) && ((hasSeen[loc.x]>>loc.y)&1) > 0;
+    }
+
+    public static boolean hasSeenLocationKnownToBeOnMap (MapLocation loc) {
+        return ((hasSeen[loc.x]>>loc.y)&1) > 0;
     }
 
     public static boolean sensePassability (MapLocation loc) {
-        return !map[loc.x][loc.y].isWall && !map[loc.x][loc.y].isDirt;
+        return ((isWall[loc.x]>>loc.y)&1) == 0 && ((isDirt[loc.x]>>loc.y)&1) == 0;
     }
 
     public static boolean isDirt (MapLocation loc) {
-        return map[loc.x][loc.y] != null && map[loc.x][loc.y].isDirt;
+        return ((hasSeen[loc.x]>>loc.y)&1) > 0 && ((isDirt[loc.x]>>loc.y)&1) > 0;
     }
 
     public static boolean isWall (MapLocation loc) {
-        return map[loc.x][loc.y].isWall;
+        return ((isWall[loc.x]>>loc.y)&1) > 0;
     }
 
-    public static boolean canReach (MapLocation loc) { return map[loc.x][loc.y].isReachable; }
+    public static boolean canReach (MapLocation loc) {
+        return ((isReachable[loc.x]>>loc.y)&1) > 0;
+    }
 
     public static boolean isDangerous (MapLocation loc) {
-        return false;
-        //return isDangerous[loc.x][loc.y];
+        return ((isDangerous[loc.x]>>loc.y)&1) > 0;
     }
 
     public static boolean isPassableWithDig (MapLocation loc) {
-        return !map[loc.x][loc.y].isWall;
+        return ((isWall[loc.x]>>loc.y)&1) == 0;
     }
 
-    public static boolean isMine (MapLocation loc) { return map[loc.x][loc.y].hasCheeseMine;}
+    public static boolean isMine (MapLocation loc) {
+        return ((hasCheeseMine[loc.x]>>loc.y)&1) > 0;
+    }
 
     public static void init () {
-        lastSeen = new int[mapWidth][mapHeight];
-        map = new MapKnown[mapWidth][mapHeight];
-        isDangerous = new boolean[mapWidth][mapHeight];
-        /*
-        walls = new MapLocation[720];
-        mines = new MapLocation[144];
-         */
     }
 
     public static void startTurn () throws GameActionException {
@@ -130,11 +134,11 @@ public class Vision extends Globals {
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
-                isDangerous[loc.x][loc.y] = true;
+                isDangerous[loc.x] |= (1L<<loc.y);
             }
             loc = loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
-                isDangerous[loc.x][loc.y] = true;
+                isDangerous[loc.x] |= (1L<<loc.y);
             }
         }
     }
@@ -143,11 +147,11 @@ public class Vision extends Globals {
         for (Thrown throwns: alliesThrown) {
             MapLocation loc = throwns.loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
-                isDangerous[loc.x][loc.y] = false;
+                isDangerous[loc.x] &= ~(1L<<loc.y);
             }
             loc = loc.add(throwns.dir);
             if (hasSeenLocation(loc)) {
-                isDangerous[loc.x][loc.y] = false;
+                isDangerous[loc.x] &= ~(1L<<loc.y);
             }
         }
     }

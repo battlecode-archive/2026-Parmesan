@@ -139,65 +139,145 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit13 || canVisit8));
 canVisit19 = canVisit19 || (steppable19 && (canVisit17 || canVisit12 || canVisit14 || canVisit10));
 canVisit20 = canVisit20 || (steppable20 && (canVisit18 || canVisit13 || canVisit11 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
     }
     
@@ -332,65 +412,145 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit13 || canVisit8));
 canVisit19 = canVisit19 || (steppable19 && (canVisit12 || canVisit17 || canVisit14 || canVisit10));
 canVisit20 = canVisit20 || (steppable20 && (canVisit13 || canVisit18 || canVisit11 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
     }
     
@@ -525,65 +685,145 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit13 || canVisit8));
 canVisit19 = canVisit19 || (steppable19 && (canVisit17 || canVisit12 || canVisit14 || canVisit10));
 canVisit20 = canVisit20 || (steppable20 && (canVisit18 || canVisit13 || canVisit11 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
     }
     
@@ -718,65 +958,145 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit13 || canVisit8));
 canVisit19 = canVisit19 || (steppable19 && (canVisit12 || canVisit17 || canVisit14 || canVisit10));
 canVisit20 = canVisit20 || (steppable20 && (canVisit13 || canVisit18 || canVisit11 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
     }
     
@@ -918,68 +1238,152 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit14 || canVisit11 || canVisit
 canVisit18 = canVisit18 || (steppable18 && (canVisit11 || canVisit17 || canVisit10 || canVisit15));
 canVisit21 = canVisit21 || (steppable21 && (canVisit20 || canVisit14 || canVisit13 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
-        if (steppable21)
-            Vision.map[location21.x][location21.y].isReachable = canVisit21;
+        if (steppable21) {
+            if (canVisit21)
+                Vision.isReachable[location21.x] |= 1L<<location21.y;
+            else
+                Vision.isReachable[location21.x] &= ~(1L<<location21.y);
+        }
         
     }
     
@@ -1121,68 +1525,152 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit14 || canVisit11 || canVisit
 canVisit18 = canVisit18 || (steppable18 && (canVisit11 || canVisit17 || canVisit15 || canVisit10));
 canVisit21 = canVisit21 || (steppable21 && (canVisit20 || canVisit14 || canVisit13 || canVisit15));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
-        if (steppable21)
-            Vision.map[location21.x][location21.y].isReachable = canVisit21;
+        if (steppable21) {
+            if (canVisit21)
+                Vision.isReachable[location21.x] |= 1L<<location21.y;
+            else
+                Vision.isReachable[location21.x] &= ~(1L<<location21.y);
+        }
         
     }
     
@@ -1324,68 +1812,152 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit14 || canVisit11 || canVisit
 canVisit18 = canVisit18 || (steppable18 && (canVisit11 || canVisit17 || canVisit10 || canVisit15));
 canVisit21 = canVisit21 || (steppable21 && (canVisit20 || canVisit14 || canVisit15 || canVisit13));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
-        if (steppable21)
-            Vision.map[location21.x][location21.y].isReachable = canVisit21;
+        if (steppable21) {
+            if (canVisit21)
+                Vision.isReachable[location21.x] |= 1L<<location21.y;
+            else
+                Vision.isReachable[location21.x] &= ~(1L<<location21.y);
+        }
         
     }
     
@@ -1527,68 +2099,152 @@ canVisit15 = canVisit15 || (steppable15 && (canVisit14 || canVisit11 || canVisit
 canVisit18 = canVisit18 || (steppable18 && (canVisit11 || canVisit17 || canVisit15 || canVisit10));
 canVisit21 = canVisit21 || (steppable21 && (canVisit20 || canVisit14 || canVisit15 || canVisit13));
 
-        if (steppable1)
-            Vision.map[location1.x][location1.y].isReachable = canVisit1;
+        if (steppable1) {
+            if (canVisit1)
+                Vision.isReachable[location1.x] |= 1L<<location1.y;
+            else
+                Vision.isReachable[location1.x] &= ~(1L<<location1.y);
+        }
         
-        if (steppable2)
-            Vision.map[location2.x][location2.y].isReachable = canVisit2;
+        if (steppable2) {
+            if (canVisit2)
+                Vision.isReachable[location2.x] |= 1L<<location2.y;
+            else
+                Vision.isReachable[location2.x] &= ~(1L<<location2.y);
+        }
         
-        if (steppable3)
-            Vision.map[location3.x][location3.y].isReachable = canVisit3;
+        if (steppable3) {
+            if (canVisit3)
+                Vision.isReachable[location3.x] |= 1L<<location3.y;
+            else
+                Vision.isReachable[location3.x] &= ~(1L<<location3.y);
+        }
         
-        if (steppable4)
-            Vision.map[location4.x][location4.y].isReachable = canVisit4;
+        if (steppable4) {
+            if (canVisit4)
+                Vision.isReachable[location4.x] |= 1L<<location4.y;
+            else
+                Vision.isReachable[location4.x] &= ~(1L<<location4.y);
+        }
         
-        if (steppable5)
-            Vision.map[location5.x][location5.y].isReachable = canVisit5;
+        if (steppable5) {
+            if (canVisit5)
+                Vision.isReachable[location5.x] |= 1L<<location5.y;
+            else
+                Vision.isReachable[location5.x] &= ~(1L<<location5.y);
+        }
         
-        if (steppable6)
-            Vision.map[location6.x][location6.y].isReachable = canVisit6;
+        if (steppable6) {
+            if (canVisit6)
+                Vision.isReachable[location6.x] |= 1L<<location6.y;
+            else
+                Vision.isReachable[location6.x] &= ~(1L<<location6.y);
+        }
         
-        if (steppable7)
-            Vision.map[location7.x][location7.y].isReachable = canVisit7;
+        if (steppable7) {
+            if (canVisit7)
+                Vision.isReachable[location7.x] |= 1L<<location7.y;
+            else
+                Vision.isReachable[location7.x] &= ~(1L<<location7.y);
+        }
         
-        if (steppable8)
-            Vision.map[location8.x][location8.y].isReachable = canVisit8;
+        if (steppable8) {
+            if (canVisit8)
+                Vision.isReachable[location8.x] |= 1L<<location8.y;
+            else
+                Vision.isReachable[location8.x] &= ~(1L<<location8.y);
+        }
         
-        if (steppable9)
-            Vision.map[location9.x][location9.y].isReachable = canVisit9;
+        if (steppable9) {
+            if (canVisit9)
+                Vision.isReachable[location9.x] |= 1L<<location9.y;
+            else
+                Vision.isReachable[location9.x] &= ~(1L<<location9.y);
+        }
         
-        if (steppable10)
-            Vision.map[location10.x][location10.y].isReachable = canVisit10;
+        if (steppable10) {
+            if (canVisit10)
+                Vision.isReachable[location10.x] |= 1L<<location10.y;
+            else
+                Vision.isReachable[location10.x] &= ~(1L<<location10.y);
+        }
         
-        if (steppable11)
-            Vision.map[location11.x][location11.y].isReachable = canVisit11;
+        if (steppable11) {
+            if (canVisit11)
+                Vision.isReachable[location11.x] |= 1L<<location11.y;
+            else
+                Vision.isReachable[location11.x] &= ~(1L<<location11.y);
+        }
         
-        if (steppable12)
-            Vision.map[location12.x][location12.y].isReachable = canVisit12;
+        if (steppable12) {
+            if (canVisit12)
+                Vision.isReachable[location12.x] |= 1L<<location12.y;
+            else
+                Vision.isReachable[location12.x] &= ~(1L<<location12.y);
+        }
         
-        if (steppable13)
-            Vision.map[location13.x][location13.y].isReachable = canVisit13;
+        if (steppable13) {
+            if (canVisit13)
+                Vision.isReachable[location13.x] |= 1L<<location13.y;
+            else
+                Vision.isReachable[location13.x] &= ~(1L<<location13.y);
+        }
         
-        if (steppable14)
-            Vision.map[location14.x][location14.y].isReachable = canVisit14;
+        if (steppable14) {
+            if (canVisit14)
+                Vision.isReachable[location14.x] |= 1L<<location14.y;
+            else
+                Vision.isReachable[location14.x] &= ~(1L<<location14.y);
+        }
         
-        if (steppable15)
-            Vision.map[location15.x][location15.y].isReachable = canVisit15;
+        if (steppable15) {
+            if (canVisit15)
+                Vision.isReachable[location15.x] |= 1L<<location15.y;
+            else
+                Vision.isReachable[location15.x] &= ~(1L<<location15.y);
+        }
         
-        if (steppable16)
-            Vision.map[location16.x][location16.y].isReachable = canVisit16;
+        if (steppable16) {
+            if (canVisit16)
+                Vision.isReachable[location16.x] |= 1L<<location16.y;
+            else
+                Vision.isReachable[location16.x] &= ~(1L<<location16.y);
+        }
         
-        if (steppable17)
-            Vision.map[location17.x][location17.y].isReachable = canVisit17;
+        if (steppable17) {
+            if (canVisit17)
+                Vision.isReachable[location17.x] |= 1L<<location17.y;
+            else
+                Vision.isReachable[location17.x] &= ~(1L<<location17.y);
+        }
         
-        if (steppable18)
-            Vision.map[location18.x][location18.y].isReachable = canVisit18;
+        if (steppable18) {
+            if (canVisit18)
+                Vision.isReachable[location18.x] |= 1L<<location18.y;
+            else
+                Vision.isReachable[location18.x] &= ~(1L<<location18.y);
+        }
         
-        if (steppable19)
-            Vision.map[location19.x][location19.y].isReachable = canVisit19;
+        if (steppable19) {
+            if (canVisit19)
+                Vision.isReachable[location19.x] |= 1L<<location19.y;
+            else
+                Vision.isReachable[location19.x] &= ~(1L<<location19.y);
+        }
         
-        if (steppable20)
-            Vision.map[location20.x][location20.y].isReachable = canVisit20;
+        if (steppable20) {
+            if (canVisit20)
+                Vision.isReachable[location20.x] |= 1L<<location20.y;
+            else
+                Vision.isReachable[location20.x] &= ~(1L<<location20.y);
+        }
         
-        if (steppable21)
-            Vision.map[location21.x][location21.y].isReachable = canVisit21;
+        if (steppable21) {
+            if (canVisit21)
+                Vision.isReachable[location21.x] |= 1L<<location21.y;
+            else
+                Vision.isReachable[location21.x] &= ~(1L<<location21.y);
+        }
         
     }
     
@@ -1597,38 +2253,38 @@ canVisit21 = canVisit21 || (steppable21 && (canVisit20 || canVisit14 || canVisit
     public static void checkReachability(Direction direction) throws GameActionException {
         switch (direction) {
 
-            case Direction.NORTH:
-                checkReachabilityN();
-                break;
-
-            case Direction.EAST:
-                checkReachabilityE();
-                break;
-
-            case Direction.SOUTH:
-                checkReachabilityS();
-                break;
-
-            case Direction.WEST:
-                checkReachabilityW();
-                break;
-
-            case Direction.NORTHEAST:
-                checkReachabilityNE();
-                break;
-
-            case Direction.SOUTHEAST:
-                checkReachabilitySE();
-                break;
-
-            case Direction.NORTHWEST:
-                checkReachabilityNW();
-                break;
-
-            case Direction.SOUTHWEST:
-                checkReachabilitySW();
-                break;
-
+        case Direction.NORTH:
+            checkReachabilityN();
+            break;
+        
+        case Direction.EAST:
+            checkReachabilityE();
+            break;
+        
+        case Direction.SOUTH:
+            checkReachabilityS();
+            break;
+        
+        case Direction.WEST:
+            checkReachabilityW();
+            break;
+        
+        case Direction.NORTHEAST:
+            checkReachabilityNE();
+            break;
+        
+        case Direction.SOUTHEAST:
+            checkReachabilitySE();
+            break;
+        
+        case Direction.NORTHWEST:
+            checkReachabilityNW();
+            break;
+        
+        case Direction.SOUTHWEST:
+            checkReachabilitySW();
+            break;
+        
             default:
                 throw new IllegalArgumentException("Invalid direction: " + direction);
         }

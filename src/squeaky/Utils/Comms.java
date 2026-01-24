@@ -156,16 +156,14 @@ public class Comms extends Globals {
             msg = msg >> 6;
             x = (msg & 0b111111);
             msg = msg >> 6;
-            if(!rc.canSenseLocation(new MapLocation(x,y)))
-                threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+            threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
             // weakest second
             dir = decodeDir(msg & 0b111);
             msg = msg >> 3;
             y = (msg & 0b111111);
             msg = msg >> 6;
             x = (msg & 0b111111);
-            if(!rc.canSenseLocation(new MapLocation(x,y)))
-                threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+            threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
         }
         return threats;
     }

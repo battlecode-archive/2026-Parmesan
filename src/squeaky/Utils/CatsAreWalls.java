@@ -1,4 +1,4 @@
-package squeakyTrap.Utils;
+package squeaky.Utils;
 
 import battlecode.common.Direction;
 import battlecode.common.MapLocation;

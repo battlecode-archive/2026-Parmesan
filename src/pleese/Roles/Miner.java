@@ -140,11 +140,24 @@ public class Miner extends Globals {
     static MapLocation cheese = null;
     public static Boolean returningToKing = false;
 
-    // TODO: return threshold based on distance to team king and distance to enemy king:
-    // if "behind" team king, threshold increase as distance to king increases
-    // otherwise, fixed at 20?
     public static int returnThreshold() throws GameActionException {
-        return Math.min(rc.getGlobalCheese(), minerFlatReturnThreshold);
+        int res = Math.min(rc.getGlobalCheese(), minerFlatReturnThreshold);
+
+        // return res;
+
+        if (closestEnemyKing == null) {
+            debug("no enemy king for calculating return threshold...", 10);
+            return res;
+        }
+
+        int distanceToAllyKing = rc.getLocation().distanceSquaredTo(closestKing);
+        int distanceToEnemyKing = rc.getLocation().distanceSquaredTo(closestEnemyKing);
+        int distanceBetweenKings = closestKing.distanceSquaredTo(closestEnemyKing);
+
+        if (distanceToAllyKing >= distanceToEnemyKing) return res;
+        if (distanceBetweenKings >= distanceToEnemyKing) return res;
+
+        return Math.max(minerFlatReturnThreshold, distanceToAllyKing / 5);
     }
 
     // TODO: consider more than just distance to self? eg best way to pick up multiple, or if another rat is closer
@@ -152,32 +165,38 @@ public class Miner extends Globals {
     public static MapLocation findNearbyCheeseAndStoreMines() throws GameActionException {
         MapLocation cheeseRes = null;
         MapLocation potential = null;
-        int minDist = 99999999;
+        double bestScore = 9999999;
+
         for (MapInfo map : surroundings) {
             MapLocation loc = map.getMapLocation();
 
             if (map.hasCheeseMine()) {
                 addMineLocation(loc, true);
-                // should make a new king here
                 potential = loc;
             }
 
-//            if (!Vision.canReach(loc)) continue;
+            // if (!Vision.canReach(loc)) continue;
 
-            if (map.getCheeseAmount() > 0) {
-                int newDist = rc.getLocation().distanceSquaredTo(loc);
-                if (newDist < minDist) {
+            if (mine == null && myId % 2 == 0) continue;
+
+            int cheeseAmount = map.getCheeseAmount() - 1;
+            if (cheeseAmount > 0) {
+                double newScore = (double)rc.getLocation().distanceSquaredTo(loc) * (double)(rawCheeseMaximum - rc.getRawCheese()) / (double)(cheeseAmount);
+                if (newScore < bestScore) {
                     cheeseRes = loc;
-                    minDist = newDist;
+                    bestScore = newScore;
                 }
-                totalCheese += map.getCheeseAmount();
+                totalCheese += cheeseAmount;
                 nonEmpty++;
             }
         }
+
+        // should make a new king here
         if (nonEmpty >= newKingSquaresThreshold && totalCheese >= newKingCheeseThreshold && potential != null) {
             newKing = potential;
-            System.out.println("NEED NEW KING");
+            System.out.println("calling for new king at: " + potential.x + ", " + potential.y);
         }
+
         return cheeseRes;
     }
 
@@ -224,11 +243,17 @@ public class Miner extends Globals {
         }
     }
 
-    public static Boolean shouldLeaveMine(MapLocation loc) throws GameActionException {
+    public static Boolean shouldLeaveMine(MapLocation mineLoc) throws GameActionException {
+        boolean seenSelf = false;
+
         for (Direction dir : mineDirections) {
+            MapLocation loc = mineLoc.add(dir);
             // if its your current location, then you own the mine :)
-            if (loc.add(dir).equals(rc.getLocation())) return false;
-            if (rc.canSenseRobotAtLocation(loc.add(dir))) return true;
+            if (loc.equals(rc.getLocation())) seenSelf = true;
+            if (rc.canSenseRobotAtLocation(loc)) {
+                if (!seenSelf) return true;
+                if (rc.senseRobotAtLocation(loc).getType().isRatKingType()) return true;
+            }
         }
         return false;
     }
@@ -266,7 +291,7 @@ public class Miner extends Globals {
 
     public static boolean pickUpCheese() throws GameActionException {
         // check that the cheese is still there
-        if (rc.canSenseLocation(cheese) && rc.senseMapInfo(cheese).getCheeseAmount() == 0) {
+        if (rc.canSenseLocation(cheese) && rc.senseMapInfo(cheese).getCheeseAmount() <= 1) {
             cheese = null;
             return false;
         }
