@@ -60,27 +60,24 @@ public class Baby extends Globals {
 
             if (!didAttack) {
 
-                /*
 
-                TODO CAT EVASION
                 // evade cats
                 FastSet fst = new FastSet();
                 for (RobotInfo cat: catRobots) {
                     MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
                     if (!fst.contains(fakeID)) {
                         fst.add(fakeID);
-                        CatsAreWalls.pretend(cat.location);
+                        CatsAreWalls.pretend(cat.location, cat.direction);
                     }
                 }
                 for (RobotInfo cat: catsLastTurn) {
                     MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
                     if (!fst.contains(fakeID)) {
                         fst.add(fakeID);
-                        CatsAreWalls.pretend(cat.location);
+                        CatsAreWalls.pretend(cat.location, cat.direction);
+                        CatsAreWalls.pretend(cat.location.add(cat.direction), cat.direction);
                     }
                 }
-
-                 */
 
 
 
@@ -102,25 +99,23 @@ public class Baby extends Globals {
                     }
                 }
 
-                /*
                 // unevade cats
                 fst = new FastSet();
                 for (RobotInfo cat: catRobots) {
                     MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
                     if (!fst.contains(fakeID)) {
                         fst.add(fakeID);
-                        CatsAreWalls.unpretend(cat.location);
+                        CatsAreWalls.unpretend(cat.location, cat.direction);
                     }
                 }
                 for (RobotInfo cat: catsLastTurn) {
                     MapLocation fakeID = new MapLocation(cat.getID()%64, (cat.getID()%4096)>>6);
                     if (!fst.contains(fakeID)) {
                         fst.add(fakeID);
-                        CatsAreWalls.unpretend(cat.location);
+                        CatsAreWalls.unpretend(cat.location, cat.direction);
+                        CatsAreWalls.unpretend(cat.location.add(cat.direction), cat.direction);
                     }
                 }
-
-                 */
 
 
             }

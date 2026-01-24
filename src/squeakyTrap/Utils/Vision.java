@@ -10,8 +10,6 @@ public class Vision extends Globals {
     public static long[] hasCheeseMine = new long[60];
     public static long[] isReachable = new long[60];
 
-    public static long[] hasCat = new long[60];
-
     public static long[] isDangerous = new long[60];
 
     public static RobotInfo[] enemies;
@@ -115,7 +113,7 @@ public class Vision extends Globals {
     }
 
     public static boolean isPassableWithDig (MapLocation loc) {
-        return ((isWall[loc.x]>>loc.y)&1) == 0 && ((hasCat[loc.x]>>loc.y)&1) == 0;
+        return ((isWall[loc.x]>>loc.y)&1) == 0;
     }
 
     public static boolean isMine (MapLocation loc) {
