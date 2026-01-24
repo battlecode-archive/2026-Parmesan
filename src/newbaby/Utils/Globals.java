@@ -1,6 +1,8 @@
 package newbaby.Utils;
 
 import battlecode.common.*;
+import newbaby.Baby;
+import newbaby.Roles.Multiking;
 import newbaby.Utils.AdditionalClasses.Threat;
 import newbaby.Utils.AdditionalClasses.Thrown;
 
@@ -21,15 +23,27 @@ public class Globals {
     public static final int help2Health = 100;
     public static final int help2Enemies = 2;
     public static final int endgame = 1960;
+    public static final int midgame = 300;
     public static final int cheeseThreshold = 50;
-    public static final int minNumberRats = 16;
+    public static final int minNumberRats = 12;
     public static final int maxNumberRats = 16;
     public static final int minCheese = 110;
     public static final int doSpawnThreshold = 2500;
     public static final int attackerNumber = 2;
-    public static final int useTrapCheeseThreshold = 1600;
+    public static final int useTrapCheeseThreshold = 500;
+    public static final int globalCheeseTrapSubstitute = 40;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
+    public final static int minerReturnThreshold = 80;
+    public final static int maxCheese = 200;
+    public final static int minerSecondaryReturnThreshold = 20;
+    public final static int secondaryReturnDistance = 200;
+    public final static int newKingCheeseThreshold = 200;
+    public final static int newKingSquaresThreshold = 5;
+    public final static int newKingSpawnThreshold = 1200;
+    public final static int botsForNewKing = 9;
+    public final static int giveUpNewKing = 25;
+    public final static int closeToKing = 100;
 
     public static Random rng;
     public static final Direction[] directions = {
@@ -45,20 +59,23 @@ public class Globals {
     };
 
     public static MapInfo[] surroundings = null;
-    public static RobotInfo[] nearbyRobots = null;
+    public static RobotInfo[] allyRobots = null;
     public static RobotInfo[] enemyRobots = null;
+    public static RobotInfo[] catRobots = null;
+    public static RobotInfo[] catsLastTurn = new RobotInfo[0];
     public static MapLocation[] kingPos = null;
     public static MapLocation catLoc = null;
     public static Message[] newestSqueaks = null;
     public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
-    public static RobotInfo closestEnemyKing;
+    public static MapLocation closestEnemyKing;
     public static int squeaksReadLastRound = 0;
     public static MapLocation locationLastRound = null;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
+    public static boolean enemiesLastRound = false;
     public static boolean cantTurn;
     public static boolean cantMove;
 
@@ -99,6 +116,7 @@ public class Globals {
         kingPos = new MapLocation[5];
 
         newestSqueaks = new Message[0];
+        alliesThrown = new Thrown[0];
 
         cantMove = false;
         cantTurn = false;
@@ -107,7 +125,8 @@ public class Globals {
 
         symmetry = Comms.getSymmetry();
 
-
+        if (rc.getType().equals(UnitType.BABY_RAT))
+            Baby.isNewKing = Multiking.isMultiking();
 
         Vision.init();
         Comms.init();
@@ -122,11 +141,12 @@ public class Globals {
 
         Comms.startTurn();
 
-        //alliesThrown = Comms.getAlliesThrown();
+        alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
-        nearbyRobots = rc.senseNearbyRobots();
-        enemyRobots = rc.senseNearbyRobots(rc.getType().visionConeRadiusSquared, opponentTeam);
+        allyRobots = rc.senseNearbyRobots(-1, myTeam);
+        enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
+        catRobots = rc.senseNearbyRobots(-1,Team.NEUTRAL);
 
         lastRound = rc.readSqueaks(rc.getRoundNum()-1);
         thisRound = rc.readSqueaks(rc.getRoundNum());
@@ -149,7 +169,7 @@ public class Globals {
         }
 
         hasSqueaked = false;
-//        threats = Comms.readThreats();
+        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -158,16 +178,40 @@ public class Globals {
         }
         closestKing = kingPos[closest];
 
+        if (rc.isBeingThrown())
+            Comms.beingThrown();
+
 
 
         Vision.startTurn();
-        Vision.lookAround();
+        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT) && enemyRobots.length > 0) {
 
-        if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT)) {
+            for (RobotInfo ri : allyRobots) {
+                if (ri.getType().equals(UnitType.BABY_RAT)) {
+                    Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
+                } else {
+                    for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
+                    }
+                }
+            }
+
+
             Reachability.checkReachability(rc.getDirection());
-            for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
-                if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
-                    rc.setIndicatorDot(ml, 125, 125, 125);
+            //for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), -1))
+            //    if (Vision.hasSeenLocation(ml) && Vision.canReach(ml))
+            //        rc.setIndicatorDot(ml, 125, 125, 125);
+
+
+            for (RobotInfo ri : allyRobots) {
+                if (ri.getType().equals(UnitType.BABY_RAT)) {
+                    Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
+                } else {
+                    for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
+                    }
+                }
+            }
         }
 
 
@@ -176,39 +220,34 @@ public class Globals {
         ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
         for(RobotInfo info: enemyRobots){
             if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
-            if(info.type == UnitType.RAT_KING){
-                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing.location)){
-                    closestEnemyKing = info;
+            if(info.type.equals(UnitType.RAT_KING)) {
+                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing)){
+                    closestEnemyKing = info.location;
                 }
             }
-            else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
+            else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health<closestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))){
                 closestEnemy = info;
             }
             reachableEnemies.add(info);
         }
+        if (closestEnemyKing == null) closestEnemyKing = Comms.getEnemyKing();
 
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
         for(Threat t: Comms.readThreats()){
+            rc.setIndicatorDot(t.loc, 255, 0, 0);
+            if (Vision.hasSeenLocation(t.loc) && !Vision.canReach(t.loc)) continue;
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
             }
         }
 
         catLoc = null;
-        for (RobotInfo ri: rc.senseNearbyRobots(-1, Team.NEUTRAL)) {
+        for (RobotInfo ri: catRobots) {
             if (Vision.hasSeenLocation(ri.location) && !Vision.canReach(ri.location)) continue;
             catLoc = ri.location;
         }
 
-
-
-
-        /*
-        if (rc.isBeingThrown() || rc.isBeingCarried())
-            Comms.beingThrown();
-
-         */
 
     }
 
@@ -217,6 +256,9 @@ public class Globals {
         squeaksReadLastRound = rc.readSqueaks(rc.getRoundNum()).length;
         locationLastRound = rc.getLocation();
         Vision.endTurn();
+        if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
+        catsLastTurn = catRobots;
+        enemiesLastRound = enemyRobots.length > 0;
     }
 
     public static void debugBytecode(String tag, int interval) {
@@ -306,6 +348,12 @@ public class Globals {
     public static void dontTurn() { cantTurn = false;}
     public static void dontMove() { cantMove = false;}
 
-
+    public static void pickUpCheese (MapLocation ml) throws GameActionException {
+        int x = rc.senseMapInfo(ml).getCheeseAmount();
+        if (x+rc.getRawCheese() > maxCheese)
+            rc.pickUpCheese(ml, maxCheese-rc.getRawCheese());
+        else
+            rc.pickUpCheese(ml);
+    }
 
 }

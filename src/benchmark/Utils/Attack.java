@@ -582,8 +582,6 @@ public class Attack extends Globals {
 
         //if (enemyRobots.length == 1 && enemyRobots[0].getType() != UnitType.RAT_KING && Miner.shouldBeMiner()) return onevone();
 
-        ArrayList<Direction> safeDirections = getSafeDirections();
-        ArrayList<Direction> invisDirections = getInvisDirections();
         boolean attacked = false;
         if(closestEnemy==null) {
             if(catRobots.length>0){
@@ -591,6 +589,8 @@ public class Attack extends Globals {
             }
             return false;
         }
+        ArrayList<Direction> safeDirections = getSafeDirections();
+        ArrayList<Direction> invisDirections = getInvisDirections();
         RobotInfo helping = null;
         for(RobotInfo ally: rc.senseNearbyRobots(-1,rc.getTeam())){
             if(ally.location.distanceSquaredTo(closestEnemy.location)<=rc.getLocation().distanceSquaredTo(closestEnemy.location) || (helping!=null && ally.location.distanceSquaredTo(closestEnemy.location)<=helping.location.distanceSquaredTo(closestEnemy.location))){
@@ -860,7 +860,7 @@ public class Attack extends Globals {
         if(closestEnemy!=null){
             for(int i = 0; i<8; i++){
                 MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
-                if(x.isAdjacentTo(rc.getLocation()) && rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))){
+                if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn(rc.getLocation().directionTo(closestEnemy.location))||rc.getLocation().directionTo(closestEnemy.location)==Direction.CENTER)){
                     Direction dir = rc.getLocation().directionTo(x);
                     MapLocation loc = rc.getLocation().add(dir);
                     if (rc.canMove(dir)) {

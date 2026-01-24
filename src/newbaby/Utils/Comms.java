@@ -2,6 +2,7 @@ package newbaby.Utils;
 
 import battlecode.common.*;
 import newbaby.Utils.AdditionalClasses.Threat;
+import newbaby.Utils.AdditionalClasses.Thrown;
 
 import static battlecode.common.Direction.EAST;
 
@@ -35,14 +36,13 @@ public class Comms extends Globals {
                     v &= 0b111111000;
             }
             rc.writeSharedArray(63, v);
-        } else {
-            int n = getNumKings();
-            for (int i = 0; i < n; i++) {
-                kingPos[i] = new MapLocation(rc.readSharedArray(2*i), rc.readSharedArray(2*i+1));
-            }
-            for (int i = n; i < 5; i++) {
-                kingPos[i] = null;
-            }
+        }
+        int n = getNumKings();
+        for (int i = 0; i < n; i++) {
+            kingPos[i] = new MapLocation(rc.readSharedArray(2*i), rc.readSharedArray(2*i+1));
+        }
+        for (int i = n; i < 5; i++) {
+            kingPos[i] = null;
         }
     }
     public static int getNumKings () throws GameActionException {
@@ -53,10 +53,6 @@ public class Comms extends Globals {
     }
     public static void updateSymmetry (int x) throws GameActionException {
         rc.writeSharedArray(10, x);
-    }
-    public static void squeakNonsense () throws GameActionException {
-        rc.squeak(520);
-        hasSqueaked = true;
     }
     private static int encodeDir (Direction dir) {
         return switch (dir) {
@@ -86,7 +82,7 @@ public class Comms extends Globals {
     }
     public static void squeakEnemies () throws GameActionException {
         // ignore if no threats (trust anson 1v1 micro)
-        if ((enemyRobots.length < 2) || hasSqueaked || (rc.senseNearbyRobots(-1, Team.NEUTRAL).length > 0 && rc.getType().isRatKingType())) return;
+        if ((enemyRobots.length < 1) || hasSqueaked || (catRobots.length > 0 && rc.getType().isRatKingType())) return;
         // evaluate all the threats based off some heuristic
         RobotInfo weakest = null, strongest = null;
         int wScore = 1000000, sScore = 0;
@@ -196,14 +192,76 @@ public class Comms extends Globals {
         return new MapLocation(-1, -1);
     }
 
-    /*
+    public static void squeakEnemyKing (MapLocation loc) throws GameActionException {
+        int msg = (1 << 25) + (loc.x << 6) + loc.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
+
+    public static MapLocation getEnemyKing () throws GameActionException {
+        for (Message m:newestSqueaks) if (m.getBytes() > 0) {
+            int msg = m.getBytes();
+            if ((msg&(1 << 25)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                return new MapLocation(x, y);
+            }
+        }
+        return null;
+    }
+
+    public static void squeakNewKing (MapLocation mine) throws GameActionException {
+        int msg = (1 << 28) + (mine.x<<6) + mine.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
+    public static MapLocation checkForNewKings () throws GameActionException {
+        for (Message m:newestSqueaks) if (m.getBytes() > 0) {
+            int msg = m.getBytes();
+            if ((msg&(1 << 28)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                return new MapLocation(x, y);
+            }
+        }
+        return null;
+    }
+
+    public static void encodeNewKingPos (MapLocation mine) throws GameActionException {
+        rc.writeSharedArray(57, 0);
+        rc.writeSharedArray(58, mine.x+1);
+        rc.writeSharedArray(59, mine.y+1);
+    }
+
+    public static void clearNewKing () throws GameActionException {
+        rc.writeSharedArray(58, 0);
+    }
+
+    public static int getNumberBots () throws GameActionException {
+        return rc.readSharedArray(57);
+    }
+
+    public static void incNewKingBotCount (int cur) throws GameActionException {
+        rc.writeSharedArray(57, Math.min(cur+1, 20));
+    }
+
+    public static MapLocation needNewKing () throws GameActionException {
+        int x = rc.readSharedArray(58), y = rc.readSharedArray(59);
+        return x > 0 ? new MapLocation(x-1, y-1) : null;
+    }
+
+
     public static void beingThrown () throws GameActionException {
         if (!hasSqueaked){
-            if (rc.isBeingCarried()) {
-                rc.squeak(7 + rc.senseRobotAtLocation(rc.getLocation()).direction.getDirectionOrderNum());
-            } else
-                rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
-
+            rc.squeak(7 + locationLastRound.directionTo(rc.getLocation()).getDirectionOrderNum());
         }
         hasSqueaked = true;
     }
@@ -220,5 +278,25 @@ public class Comms extends Globals {
         return ret;
     }
 
-     */
+    public static void squeakForSacrifices (MapLocation loc) throws GameActionException {
+        int msg = (1 << 24) + (loc.x << 6) + loc.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
+
+    public static MapLocation getSacrifices () throws GameActionException {
+        for (Message m:newestSqueaks) if (m.getBytes() > 0) {
+            int msg = m.getBytes();
+            if ((msg&(1 << 24)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                return new MapLocation(x, y);
+            }
+        }
+        return null;
+    }
 }
