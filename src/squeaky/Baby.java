@@ -94,10 +94,10 @@ public class Baby extends Globals {
                     if (Miner.shouldBeMiner() && enemyRobots.length == 0) {
                         Miner.run();
                         if (Miner.returningToKing) hasSqueaked = true;
-                        //rc.setIndicatorString("MINE");
+                        rc.setIndicatorString("MINE");
                         Vision.turnJustBecause();
                     } else {
-                        //rc.setIndicatorString("EXPLORE");
+                        rc.setIndicatorString("EXPLORE");
                         Movement.explore();
                         Vision.turnJustBecause();
                     }
