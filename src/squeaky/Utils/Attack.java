@@ -1076,7 +1076,7 @@ public static boolean moveIn() throws GameActionException {
             holdingRounds=0;
             return;
         }
-        rc.setIndicatorString("gunner");
+        //rc.setIndicatorString("gunner");
         if(rc.canThrowRat() && closestEnemyKing!=null){
             if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn()) {
@@ -1096,7 +1096,7 @@ public static boolean moveIn() throws GameActionException {
             }
             return;
         }
-        rc.setIndicatorString("can shoot");
+        //rc.setIndicatorString("can shoot");
         //TODO move to frontline/ move in to throw
         if(closestEnemy!=null){
             MapLocation x = closestEnemy.location;
@@ -1402,7 +1402,7 @@ public static boolean moveIn() throws GameActionException {
                     for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
                         if (rc.canAttack(loc, boost)) {
                             if (boost > 0) {
-                                rc.setIndicatorDot(rc.getLocation(), 255, 255, 0);
+                                //rc.setIndicatorDot(rc.getLocation(), 255, 255, 0);
                                 System.out.println("Boosted attack!");
                             }
                             rc.attack(loc, boost);

@@ -99,7 +99,7 @@ public class Attack extends Globals {
             }
             if (safe) {
                 safeDirections.add(attempt);
-                rc.setIndicatorDot(loc, 0, 0, 0);
+                //rc.setIndicatorDot(loc, 0, 0, 0);
             }
         }
         return safeDirections;
@@ -217,7 +217,7 @@ public class Attack extends Globals {
                 // direction of movement
                 Direction dir = lastKnown.getLocation().directionTo(enemyLoc);
                 if (dir != enemy.getDirection() && dir != lastKnown.getDirection()) {
-                    rc.setIndicatorString("THEY STRAFED!!");
+                    //rc.setIndicatorString("THEY STRAFED!!");
                     // they strafed ggs ez W
                     // if we face them front on we just win
                     MapLocation m1 = new MapLocation(enemyLoc.x, enemyLoc.y+1);
@@ -335,7 +335,7 @@ public class Attack extends Globals {
             }
             if (invis) {
                 safeDirections.add(attempt);
-                rc.setIndicatorDot(loc, 0, 0, 0);
+                //rc.setIndicatorDot(loc, 0, 0, 0);
             }
         }
         return safeDirections;
@@ -629,7 +629,7 @@ public class Attack extends Globals {
             if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
             for(Direction dir: invisDirections){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
-                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    ////rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
 
                     } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
@@ -674,7 +674,7 @@ public class Attack extends Globals {
             if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
             for(Direction dir: safeDirections){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
-                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    ////rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
 
                     } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
@@ -836,7 +836,7 @@ public static boolean moveIn() throws GameActionException {
             if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
             for(Direction dir: invisDirections){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
-                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    ////rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
 
                     } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
@@ -881,7 +881,7 @@ public static boolean moveIn() throws GameActionException {
             if(enemy.location.distanceSquaredTo(rc.getLocation())>=9)continue;
             for(Direction dir: Direction.allDirections()){
                 if(canPickUp(rc.getLocation().add(dir),enemy)) {
-                    //rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+                    ////rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
                     if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), enemy.location, enemy.getType().visionConeRadiusSquared)) {
 
                     } else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, enemy.location, enemy.getType().visionConeRadiusSquared)) {
@@ -1073,7 +1073,7 @@ public static boolean moveIn() throws GameActionException {
             holdingRounds=0;
             return;
         }
-        rc.setIndicatorString("gunner");
+        //rc.setIndicatorString("gunner");
         if(rc.canThrowRat() && closestEnemyKing!=null){
             if(rc.getLocation().distanceSquaredTo(closestEnemyKing)<=15){
                 if(rc.canTurn() || rc.getLocation().directionTo(closestEnemyKing) == rc.getDirection()) {
@@ -1093,7 +1093,7 @@ public static boolean moveIn() throws GameActionException {
             }
             return;
         }
-        rc.setIndicatorString("can shoot");
+        //rc.setIndicatorString("can shoot");
         //TODO move to frontline/ move in to throw
         if(closestEnemy!=null){
             for(int i = 0; i<8; i++){
@@ -1214,7 +1214,7 @@ public static boolean moveIn() throws GameActionException {
                     for (MapLocation loc : getRobotLocations(nearbyRobot.getLocation(), type)) {
                         if (rc.canAttack(loc, boost)) {
                             if (boost > 0) {
-                                rc.setIndicatorDot(rc.getLocation(), 255, 255, 0);
+                                //rc.setIndicatorDot(rc.getLocation(), 255, 255, 0);
                                 System.out.println("Boosted attack!");
                             }
                             rc.attack(loc, boost);

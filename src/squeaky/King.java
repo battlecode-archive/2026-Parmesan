@@ -137,7 +137,7 @@ public class King extends Globals {
 
         String scores = "";
         for (int i = 0; i < 9; i++) scores += " "+String.valueOf(score[i]);
-        rc.setIndicatorString(scores);
+        //rc.setIndicatorString(scores);
 
         int best = 1000000000;
         Direction dir = null;
