@@ -92,6 +92,10 @@ public class Vision extends Globals {
         return rc.onTheMap(loc) && ((hasSeen[loc.x]>>loc.y)&1) > 0;
     }
 
+    public static boolean hasSeenLocationKnownToBeOnMap (MapLocation loc) {
+        return ((hasSeen[loc.x]>>loc.y)&1) > 0;
+    }
+
     public static boolean sensePassability (MapLocation loc) {
         return ((isWall[loc.x]>>loc.y)&1) == 0 && ((isDirt[loc.x]>>loc.y)&1) == 0;
     }

@@ -857,8 +857,81 @@ public class Attack extends Globals {
         }
         rc.setIndicatorString("can shoot");
         //TODO move to frontline/ move in to throw
-        if(closestEnemy!=null){
+        if(closestEnemy!=null && rc.canTurn()){
+            for(int i = 0; i<8; i++){
+                MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
+                if(x.isAdjacentTo(rc.getLocation())){
+                    Direction dir = rc.getLocation().directionTo(x);
+                    if (rc.canMove(dir)) {
+                        rc.move(dir);
+                        Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                        if (rc.canThrowRat()) {
+                            rc.throwRat();
+                            holdingRounds = 0;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        if(closestEnemy!=null && rc.canTurn()){
             MapLocation x = closestEnemy.location;
+            x = x.add(Direction.NORTH);
+            x = x.add(Direction.NORTH);
+            if(x.isAdjacentTo(rc.getLocation())){
+                Direction dir = rc.getLocation().directionTo(x);
+                if (rc.canMove(dir)) {
+                    rc.move(dir);
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                    if (rc.canThrowRat()) {
+                        rc.throwRat();
+                        holdingRounds = 0;
+                        return;
+                    }
+                }
+            }
+            x = x.add(Direction.SOUTHEAST);
+            x = x.add(Direction.SOUTHEAST);
+            if(x.isAdjacentTo(rc.getLocation())){
+                Direction dir = rc.getLocation().directionTo(x);
+                if (rc.canMove(dir)) {
+                    rc.move(dir);
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                    if (rc.canThrowRat()) {
+                        rc.throwRat();
+                        holdingRounds = 0;
+                        return;
+                    }
+                }
+            }
+            x = x.add(Direction.SOUTHWEST);
+            x = x.add(Direction.SOUTHWEST);
+            if(x.isAdjacentTo(rc.getLocation())){
+                Direction dir = rc.getLocation().directionTo(x);
+                if (rc.canMove(dir)) {
+                    rc.move(dir);
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                    if (rc.canThrowRat()) {
+                        rc.throwRat();
+                        holdingRounds = 0;
+                        return;
+                    }
+                }
+            }
+            x = x.add(Direction.NORTHWEST);
+            x = x.add(Direction.NORTHWEST);
+            if(x.isAdjacentTo(rc.getLocation())){
+                Direction dir = rc.getLocation().directionTo(x);
+                if (rc.canMove(dir)) {
+                    rc.move(dir);
+                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+                    if (rc.canThrowRat()) {
+                        rc.throwRat();
+                        holdingRounds = 0;
+                        return;
+                    }
+                }
+            }
             x = x.add(Direction.NORTH);
             x = x.add(Direction.NORTH);
             if(x.isAdjacentTo(rc.getLocation())){
@@ -875,7 +948,9 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.EAST);
             x = x.add(Direction.EAST);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
+            x = x.add(Direction.EAST);
+            x = x.add(Direction.EAST);
+            if(x.isAdjacentTo(rc.getLocation())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -889,21 +964,9 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
-                Direction dir = rc.getLocation().directionTo(x);
-                if (rc.canMove(dir)) {
-                    rc.move(dir);
-                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-                    if (rc.canThrowRat()) {
-                        rc.throwRat();
-                        holdingRounds = 0;
-                        return;
-                    }
-                }
-            }
             x = x.add(Direction.SOUTH);
             x = x.add(Direction.SOUTH);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
+            if(x.isAdjacentTo(rc.getLocation())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -917,49 +980,9 @@ public class Attack extends Globals {
             }
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
-                Direction dir = rc.getLocation().directionTo(x);
-                if (rc.canMove(dir)) {
-                    rc.move(dir);
-                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-                    if (rc.canThrowRat()) {
-                        rc.throwRat();
-                        holdingRounds = 0;
-                        return;
-                    }
-                }
-            }
             x = x.add(Direction.WEST);
             x = x.add(Direction.WEST);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
-                Direction dir = rc.getLocation().directionTo(x);
-                if (rc.canMove(dir)) {
-                    rc.move(dir);
-                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-                    if (rc.canThrowRat()) {
-                        rc.throwRat();
-                        holdingRounds = 0;
-                        return;
-                    }
-                }
-            }
-            x = x.add(Direction.NORTH);
-            x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
-                Direction dir = rc.getLocation().directionTo(x);
-                if (rc.canMove(dir)) {
-                    rc.move(dir);
-                    Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-                    if (rc.canThrowRat()) {
-                        rc.throwRat();
-                        holdingRounds = 0;
-                        return;
-                    }
-                }
-            }
-            x = x.add(Direction.NORTH);
-            x = x.add(Direction.NORTH);
-            if(x.isAdjacentTo(rc.getLocation()) && (rc.canTurn()||rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)==rc.getDirection())){
+            if(x.isAdjacentTo(rc.getLocation())){
                 Direction dir = rc.getLocation().directionTo(x);
                 if (rc.canMove(dir)) {
                     rc.move(dir);
@@ -974,15 +997,98 @@ public class Attack extends Globals {
         }
         if(!rc.isActionReady())
             return;
-        for(int j = 0; j<8; j++) {
-            MapLocation x = rc.getLocation().add(adjacentDirections[j]).add(adjacentDirections[j]);
-            if ((Vision.hasSeenLocation(x) && (Vision.isWall(x) || Vision.isDirt(x))) || (!rc.onTheMap(x) && rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
-                Vision.turn(adjacentDirections[j]);
-                if (rc.canThrowRat()) {
-                    rc.throwRat();
-                    holdingRounds = 0;
-                    return;
-                }
+        MapLocation x = rc.getLocation();
+        x = x.add(Direction.NORTH);
+        x = x.add(Direction.NORTH);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.NORTH);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.SOUTHEAST);
+        x = x.add(Direction.SOUTHEAST);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.EAST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.SOUTHWEST);
+        x = x.add(Direction.SOUTHWEST);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.SOUTH);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.NORTHEAST);
+        x = x.add(Direction.NORTHEAST);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.WEST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.NORTH);
+        x = x.add(Direction.NORTH);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.NORTHWEST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.EAST);
+        x = x.add(Direction.EAST);
+        x = x.add(Direction.EAST);
+        x = x.add(Direction.EAST);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.NORTHEAST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.SOUTH);
+        x = x.add(Direction.SOUTH);
+        x = x.add(Direction.SOUTH);
+        x = x.add(Direction.SOUTH);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.SOUTHEAST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
+            }
+        }
+
+        x = x.add(Direction.WEST);
+        x = x.add(Direction.WEST);
+        x = x.add(Direction.WEST);
+        x = x.add(Direction.WEST);
+        if (rc.onTheMap(x) ? (Vision.hasSeenLocationKnownToBeOnMap(x) && !Vision.sensePassability(x)) : (rc.onTheMap(x.add(x.directionTo(rc.getLocation()))))) {
+            Vision.turn(Direction.SOUTHWEST);
+            if (rc.canThrowRat()) {
+                rc.throwRat();
+                holdingRounds = 0;
+                return;
             }
         }
         if(holdingRounds==8 || (!rc.isMovementReady() && !safeDirs.contains(Direction.CENTER))){
