@@ -8,7 +8,6 @@ public class Movement extends Globals {
     static MapLocation targetLoc = null;
     static MapLocation[] explorePoints;
     static int epSize = 0;
-    static int quadrant;
     static int turnsStuck = 0;
     static int bestDist;
 
@@ -19,8 +18,7 @@ public class Movement extends Globals {
     }
 
     public static void setNextExplorePoint() throws GameActionException {
-        quadrant = (quadrant + rng.nextInt(3) + 1) % 4;
-        targetLoc = explorePoints[rng.nextInt(epSize / 4) * 4 + quadrant];
+        targetLoc = explorePoints[rng.nextInt(epSize)];
         turnsStuck = 0;
         bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
     }
@@ -51,7 +49,6 @@ public class Movement extends Globals {
                 explorePoints[epSize++] = new MapLocation(mapWidth - i - 1, mapHeight - j - 1);
             }
         }
-        quadrant = rng.nextInt(4);
     }
 
     public static void exploreSafe() throws GameActionException {
