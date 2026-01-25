@@ -745,7 +745,7 @@ public class Attack extends Globals {
 				}
 				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
 			}else if (safeDirections.contains(rc.getDirection()) && steps(rc.getLocation().add(rc.getDirection()), closestEnemy.location) % 2 == 1) {
-				rc.move(rc.getLocation().directionTo(closestEnemy.location));
+				rc.move(rc.getDirection());
 				Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 			} else if (safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)), closestEnemy.location) % 2 == 1) {
 				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()) {
@@ -1046,7 +1046,7 @@ public class Attack extends Globals {
 		}
 		if (closestEnemy.health - rc.getHealth() > 13 || squeaksReadLastRound + 2 < enemyRobots.length) {
 			holdLine();
-		} else if (squeaksReadLastRound >= enemyRobots.length) {
+		} else if (squeaksReadLastRound >= enemyRobots.length && squeaksReadLastRound>=2) {
 			moveIn();
 		} else {
 			holdLine();
