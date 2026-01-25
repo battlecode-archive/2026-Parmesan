@@ -236,14 +236,6 @@ public class Miner extends Globals {
             }
         }
 
-        MapLocation needSacrifice = Comms.getSacrifices();
-        if (needSacrifice != null) {
-            BugNavigator.moveTo(needSacrifice, true);
-            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
-                rc.becomeRatKing();
-            Comms.squeakForSacrifices(needSacrifice);
-            return;
-        }
 
         // pick up cheese
         if (cheese != null) {
