@@ -37,6 +37,9 @@ public class Attack extends Globals {
 				}
 			}
 			if (!safe) continue;
+
+            RobotInfo gangb = null;
+
 			for (RobotInfo enemy: enemyRobots) {
 				int dist = loc.distanceSquaredTo(enemy.location);
 				if (dist > 8 || enemy.getType().equals(UnitType.RAT_KING)||enemy.getCarryingRobot()!=null) continue;
@@ -79,8 +82,12 @@ public class Attack extends Globals {
 							}
 							multiple = true;
 						} else {
-							safe = false;
-							break;
+                            gangb = enemy;
+                            if (multiple) {
+                                safe = false;
+                                break;
+                            }
+                            multiple = true;
 						}
 					}
 				} else {
@@ -100,9 +107,26 @@ public class Attack extends Globals {
 					}
 				}
 			}
+
 			if (safe) {
-				safeDirections.add(attempt);
-				rc.setIndicatorDot(loc, 0, 0, 0);
+
+                //check gb
+
+                if (gangb != null) {
+                    for (RobotInfo ally: allyRobots) {
+                        if (ally.location.distanceSquaredTo(gangb.location) <= 2) {
+                            if (gangb.health - 12 < ally.health || !ally.location.isWithinDistanceSquared(gangb.location, 20, gangb.direction, gangb.type.visionConeAngle)) {
+                                gangb = null;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (gangb == null) {
+                    safeDirections.add(attempt);
+                    rc.setIndicatorDot(loc, 0, 0, 0);
+                }
 			}
 		}
 		return safeDirections;
