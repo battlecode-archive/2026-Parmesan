@@ -154,6 +154,7 @@ public class Miner extends Globals {
     }
 
     public static boolean shouldBeMiner() throws GameActionException {
+        //if(rc.getRoundNum()<400) return false;
         if (rc.getRawCheese() == 0) returningToKing = false;
         if (rc.getRawCheese() >= minerReturnThreshold || (rc.getRawCheese() >= minerSecondaryReturnThreshold && rc.getLocation().distanceSquaredTo(closestKing) <= secondaryReturnDistance)) returningToKing = true;
         if (mine != null || cheese != null || returningToKing) return true;

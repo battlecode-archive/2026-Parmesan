@@ -1,12 +1,12 @@
 package revert;
 
-import squeaky.Baby;
-import squeaky.King;
+import revert.Baby;
+import revert.King;
 import battlecode.common.Clock;
 import battlecode.common.GameActionException;
 import battlecode.common.RobotController;
 import battlecode.common.UnitType;
-import squeaky.Utils.Globals;
+import revert.Utils.Globals;
 
 public class RobotPlayer {
     public static void run (RobotController rc) throws GameActionException {

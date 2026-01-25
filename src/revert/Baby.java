@@ -1,8 +1,8 @@
 package revert;
 
 import battlecode.common.*;
-import squeaky.Roles.*;
-import squeaky.Utils.*;
+import revert.Roles.*;
+import revert.Utils.*;
 
 public class Baby extends Globals {
 

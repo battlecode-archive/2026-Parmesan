@@ -1,8 +1,8 @@
 package revert;
 
 import battlecode.common.*;
-import squeaky.Utils.*;
-import squeaky.Roles.Rush;
+import revert.Utils.*;
+import revert.Roles.Rush;
 
 import java.util.ArrayList;
 
