@@ -3,6 +3,8 @@ package newbaby.Roles;
 import battlecode.common.*;
 import newbaby.Utils.*;
 
+import java.util.Map;
+
 import static java.lang.Integer.bitCount;
 
 public class Miner extends Globals {
@@ -178,6 +180,23 @@ public class Miner extends Globals {
         if (cheese != null) {
             rc.setIndicatorLine(rc.getLocation(), cheese, 0, 255, 0);
         }
+
+
+        MapLocation needSacrifice = Comms.getSacrifices();
+        if (needSacrifice != null) {
+            boolean squeakToo = true;
+            if (needSacrifice.x >= 1000) {
+                squeakToo = false;
+                needSacrifice = new MapLocation(needSacrifice.x-1000, needSacrifice.y-1000);
+            }
+            Multiking.newKingPos = needSacrifice;
+            Multiking.moveTo();
+            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
+                rc.becomeRatKing();
+            if (squeakToo) Comms.squeakForSacrificesToo(needSacrifice);
+            return;
+        }
+
         // return to king
         if (returningToKing) {
             returnToKing(false);
@@ -185,7 +204,7 @@ public class Miner extends Globals {
         }
 
         // read the help signals
-        if (rc.readSharedArray(60) > 0) {
+        if (rc.readSharedArray(60) > 0 && Comms.getNumKings() == 1) {
             returnToKing(true);
             return;
         }
@@ -211,15 +230,6 @@ public class Miner extends Globals {
                 returnToKing(true);
                 if (returningToKing) return;
             }
-        }
-
-        MapLocation needSacrifice = Comms.getSacrifices();
-        if (needSacrifice != null) {
-            BugNavigator.moveTo(needSacrifice, true);
-            if (rc.getLocation().distanceSquaredTo(needSacrifice) <= 8 && rc.canBecomeRatKing())
-                rc.becomeRatKing();
-            Comms.squeakForSacrifices(needSacrifice);
-            return;
         }
 
         // pick up cheese

@@ -143,9 +143,8 @@ public class Globals {
 
     public static void startTurn () throws GameActionException {
 
-        revert.Utils.Comms.startTurn();
+        Comms.startTurn();
 
-        alliesThrown = revert.Utils.Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         allyRobots = rc.senseNearbyRobots(-1, myTeam);
@@ -172,8 +171,55 @@ public class Globals {
                 newestSqueaks[i + lastRound.length - squeaksReadLastRound] = thisRound[i];
         }
 
+        MapLocation enemyKingHeard = null;
+
+        int sz = 0, sza = 0;
+        for (Message msg: newestSqueaks) {
+            int m = msg.getBytes();
+            if (msg.getBytes() < 0) sz += 2;
+            else if (8 <= msg.getBytes() && msg.getBytes() < 16) sza++;
+            else if (enemyKingHeard == null && (m&(1 << 25)) > 0) {
+                int x, y;
+                y = m&0b111111;
+                m = m >> 6;
+                x = m&0b111111;
+                enemyKingHeard = new MapLocation(x, y);
+            }
+        }
+
+        Threat[] threats = new Threat[sz];
+        alliesThrown = new Thrown[sza];
+
+        int ptr = 0;
+        sz = 0;
+        for (Message m:newestSqueaks) {
+            if (m.getBytes() <= -1) {
+                int msg = -m.getBytes();
+                // strongest first
+                Direction dir = Comms.decodeDir(msg & 0b111);
+                msg = msg >> 3;
+                int x, y;
+                y = (msg & 0b111111);
+                msg = msg >> 6;
+                x = (msg & 0b111111);
+                msg = msg >> 6;
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+                // weakest second
+                dir = Comms.decodeDir(msg & 0b111);
+                msg = msg >> 3;
+                y = (msg & 0b111111);
+                msg = msg >> 6;
+                x = (msg & 0b111111);
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+            } else if (8 <= m.getBytes() && m.getBytes() < 16) {
+                alliesThrown[sz++] = new Thrown(m.getSource(), Direction.DIRECTION_ORDER[m.getBytes()-7]);
+            }
+        }
+
+
+
+
         hasSqueaked = false;
-        threats = revert.Utils.Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -183,19 +229,19 @@ public class Globals {
         closestKing = kingPos[closest];
 
         if (rc.isBeingThrown())
-            revert.Utils.Comms.beingThrown();
+            Comms.beingThrown();
 
 
 
-        revert.Utils.Vision.startTurn();
+        Vision.startTurn();
         if (rc.getRoundNum() != spawnRound && rc.getType().equals(UnitType.BABY_RAT) && enemyRobots.length > 0) {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    revert.Utils.Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
+                    Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (revert.Utils.Vision.hasSeenLocation(ml)) revert.Utils.Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] |= 1L<<ri.location.y;
                     }
                 }
             }
@@ -209,10 +255,10 @@ public class Globals {
 
             for (RobotInfo ri : allyRobots) {
                 if (ri.getType().equals(UnitType.BABY_RAT)) {
-                    revert.Utils.Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
+                    Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                 } else {
                     for (MapLocation ml : rc.getAllLocationsWithinRadiusSquared(ri.location, 2)) {
-                        if (revert.Utils.Vision.hasSeenLocation(ml)) revert.Utils.Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
+                        if (Vision.hasSeenLocation(ml)) Vision.isWall[ri.location.x] &= ~(1L<<ri.location.y);
                     }
                 }
             }
@@ -223,7 +269,7 @@ public class Globals {
         closestEnemyKing = null;
         ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
         for(RobotInfo info: enemyRobots){
-            if (revert.Utils.Vision.hasSeenLocation(info.location) && !revert.Utils.Vision.canReach(info.location)) continue;
+            if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
             if(info.type.equals(UnitType.RAT_KING)) {
                 if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing)){
                     closestEnemyKing = info.location;
@@ -234,13 +280,13 @@ public class Globals {
             }
             reachableEnemies.add(info);
         }
-        if (closestEnemyKing == null) closestEnemyKing = revert.Utils.Comms.getEnemyKing();
+        if (closestEnemyKing == null) closestEnemyKing = enemyKingHeard;
 
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
-        for(Threat t: revert.Utils.Comms.readThreats()){
+        for(Threat t: threats){
             rc.setIndicatorDot(t.loc, 255, 0, 0);
-            if (revert.Utils.Vision.hasSeenLocation(t.loc) && !revert.Utils.Vision.canReach(t.loc)) continue;
+            if (Vision.hasSeenLocation(t.loc) && !Vision.canReach(t.loc)) continue;
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){
                 closestEnemy = new RobotInfo(-1, opponentTeam, UnitType.BABY_RAT, 100, t.loc,t.dir,0, 0, null);
             }
@@ -248,7 +294,7 @@ public class Globals {
 
         catLoc = null;
         for (RobotInfo ri: catRobots) {
-            if (revert.Utils.Vision.hasSeenLocation(ri.location) && !revert.Utils.Vision.canReach(ri.location)) continue;
+            if (Vision.hasSeenLocation(ri.location) && !Vision.canReach(ri.location)) continue;
             catLoc = ri.location;
         }
 

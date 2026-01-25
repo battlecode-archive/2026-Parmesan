@@ -22,7 +22,7 @@ public class Globals {
     public static final int help1Enemies = 3;
     public static final int help2Health = 100;
     public static final int help2Enemies = 2;
-    public static final int endgame = 1960;
+    public static final int endgame = 1950;
     public static final int midgame = 300;
     public static final int cheeseThreshold = 50;
     public static final int minNumberRats = 12;
@@ -141,7 +141,6 @@ public class Globals {
 
         Comms.startTurn();
 
-        alliesThrown = Comms.getAlliesThrown();
 
         surroundings = rc.senseNearbyMapInfos();
         allyRobots = rc.senseNearbyRobots(-1, myTeam);
@@ -168,8 +167,55 @@ public class Globals {
                 newestSqueaks[i + lastRound.length - squeaksReadLastRound] = thisRound[i];
         }
 
+        MapLocation enemyKingHeard = null;
+
+        int sz = 0, sza = 0;
+        for (Message msg: newestSqueaks) {
+            int m = msg.getBytes();
+            if (msg.getBytes() < 0) sz += 2;
+            else if (8 <= msg.getBytes() && msg.getBytes() < 16) sza++;
+            else if (enemyKingHeard == null && (m&(1 << 25)) > 0) {
+                int x, y;
+                y = m&0b111111;
+                m = m >> 6;
+                x = m&0b111111;
+                enemyKingHeard = new MapLocation(x, y);
+            }
+        }
+
+        Threat[] threats = new Threat[sz];
+        alliesThrown = new Thrown[sza];
+
+        int ptr = 0;
+        sz = 0;
+        for (Message m:newestSqueaks) {
+            if (m.getBytes() <= -1) {
+                int msg = -m.getBytes();
+                // strongest first
+                Direction dir = Comms.decodeDir(msg & 0b111);
+                msg = msg >> 3;
+                int x, y;
+                y = (msg & 0b111111);
+                msg = msg >> 6;
+                x = (msg & 0b111111);
+                msg = msg >> 6;
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+                // weakest second
+                dir = Comms.decodeDir(msg & 0b111);
+                msg = msg >> 3;
+                y = (msg & 0b111111);
+                msg = msg >> 6;
+                x = (msg & 0b111111);
+                threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
+            } else if (8 <= m.getBytes() && m.getBytes() < 16) {
+                alliesThrown[sz++] = new Thrown(m.getSource(), Direction.DIRECTION_ORDER[m.getBytes()-7]);
+            }
+        }
+
+
+
+
         hasSqueaked = false;
-        threats = Comms.readThreats();
         int closest = 0;
         for (int i = 1; i < 5; i++) {
             if (kingPos[i] == null) break;
@@ -230,11 +276,11 @@ public class Globals {
             }
             reachableEnemies.add(info);
         }
-        if (closestEnemyKing == null) closestEnemyKing = Comms.getEnemyKing();
+        if (closestEnemyKing == null) closestEnemyKing = enemyKingHeard;
 
         enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
 
-        for(Threat t: Comms.readThreats()){
+        for(Threat t: threats){
             rc.setIndicatorDot(t.loc, 255, 0, 0);
             if (Vision.hasSeenLocation(t.loc) && !Vision.canReach(t.loc)) continue;
             if(closestEnemy==null || rc.getLocation().distanceSquaredTo(t.loc) < rc.getLocation().distanceSquaredTo(closestEnemy.location)){

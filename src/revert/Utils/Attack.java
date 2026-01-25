@@ -628,7 +628,7 @@ public class Attack extends Globals {
 			}
 			if (closestEnemy == null) return false;
 		}
-        if (rc.isActionReady()) {
+        if (rc.isActionReady() && rc.getCarrying() == null) {
             for (RobotInfo enemy : enemyRobots) {
                 if (enemy.location.distanceSquaredTo(rc.getLocation()) >= 9) continue;
                 for (Direction dir : invisDirections) {
@@ -678,7 +678,7 @@ public class Attack extends Globals {
         }
 
 
-        if (rc.isActionReady()) {
+        if (rc.isActionReady() && rc.getCarrying() == null) {
             for (RobotInfo enemy : enemyRobots) {
                 if (enemy.location.distanceSquaredTo(rc.getLocation()) >= 9) continue;
                 for (Direction dir : safeDirections) {
@@ -844,7 +844,7 @@ public class Attack extends Globals {
 		}
 
 
-        if (rc.isActionReady()) {
+        if (rc.isActionReady() && rc.getCarrying() == null) {
             for (RobotInfo enemy : enemyRobots) {
                 if (enemy.location.distanceSquaredTo(rc.getLocation()) >= 9) continue;
                 for (Direction dir : invisDirections) {
@@ -893,7 +893,7 @@ public class Attack extends Globals {
         }
 
 
-        if (rc.isActionReady()) {
+        if (rc.isActionReady() && rc.getCarrying() == null) {
             for (RobotInfo enemy : enemyRobots) {
                 if (enemy.location.distanceSquaredTo(rc.getLocation()) >= 9) continue;
                 for (Direction dir : Direction.allDirections()) {

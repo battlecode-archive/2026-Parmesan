@@ -61,9 +61,17 @@ public class King extends Globals {
     }
 
     public static void spawnIf() throws GameActionException {
-        if ((rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats/4)*10+10))) {
-            if (rc.getCurrentRatCost() < (maxNumberRats/4)*10+10 || rc.getGlobalCheese()-rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
-                spawn();
+        int n = Comms.getNumKings();
+        if (rc.getGlobalCheese() - rc.getCurrentRatCost()*2 > spawnAmountThreshold() || n == 1 || rc.getRoundNum() > endgame) {
+            if ((rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats / 4) * 10 + 10))) {
+                if (rc.getCurrentRatCost() < (maxNumberRats / 4) * 10 + 10 || rc.getGlobalCheese() - rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                    spawn();
+            }
+        } else if (kingPos[rc.getRoundNum()%n].equals(rc.getLocation())) {
+            if ((rc.getGlobalCheese() - rc.getCurrentRatCost() > spawnAmountThreshold() || (rc.getGlobalCheese() >= minCheese && rc.getCurrentRatCost() < (minNumberRats / 4) * 10 + 10))) {
+                if (rc.getCurrentRatCost() < (maxNumberRats / 4) * 10 + 10 || rc.getGlobalCheese() - rc.getCurrentRatCost() > insaneSpawnAmountThreshold() || rc.getRoundNum() > endgame)
+                    spawn();
+            }
         }
     }
 
@@ -127,11 +135,13 @@ public class King extends Globals {
                 int penalty = 50 - (loc.distanceSquaredTo(robot.getLocation()));
                 score[num] += 2000000 * penalty; // cat super scary
             }
+            int bestMine = 0;
             for (MapLocation ml: mines) {
                 int penalty = 50 - (loc.distanceSquaredTo(ml));
                 penalty = penalty > 40 ? 50 : penalty;
-                score[num] -= 2000 * penalty;
+                bestMine = penalty > bestMine ? penalty : bestMine;
             }
+            score[num] -= 20000 * bestMine;
         }
 
         String scores = "";

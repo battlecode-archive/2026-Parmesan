@@ -54,7 +54,7 @@ public class Comms extends Globals {
     public static void updateSymmetry (int x) throws GameActionException {
         rc.writeSharedArray(10, x);
     }
-    private static int encodeDir (Direction dir) {
+    public static int encodeDir (Direction dir) {
         return switch (dir) {
             case EAST -> 0;
             case WEST -> 1;
@@ -67,7 +67,7 @@ public class Comms extends Globals {
             default -> 0;
         };
     }
-    private static Direction decodeDir (int dir) {
+    public static Direction decodeDir (int dir) {
         return switch (dir) {
             case 0 -> EAST;
             case 1 -> Direction.WEST;
@@ -265,18 +265,6 @@ public class Comms extends Globals {
         }
         hasSqueaked = true;
     }
-    public static Thrown[] getAlliesThrown () {
-        int sz = 0;
-        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16)
-            sz++;
-        Thrown[] ret = new Thrown[sz];
-        sz = 0;
-        for (Message msg: newestSqueaks) if (8 <= msg.getBytes() && msg.getBytes() < 16) {
-            // TODO: FINISH THIS ONCE THE STUFF IS ANSWERED IN #BUG REPORTS
-            ret[sz++] = new Thrown(rc.getLocation(), rc.getDirection());
-        }
-        return ret;
-    }
 
     public static void squeakForSacrifices (MapLocation loc) throws GameActionException {
         int msg = (1 << 24) + (loc.x << 6) + loc.y;
@@ -285,8 +273,16 @@ public class Comms extends Globals {
             hasSqueaked = true;
         }
     }
+    public static void squeakForSacrificesToo (MapLocation loc) throws GameActionException {
+        int msg = (1 << 29) + (loc.x << 6) + loc.y;
+        if (!hasSqueaked) {
+            rc.squeak(msg);
+            hasSqueaked = true;
+        }
+    }
 
     public static MapLocation getSacrifices () throws GameActionException {
+        MapLocation secondary = null;
         for (Message m:newestSqueaks) if (m.getBytes() > 0) {
             int msg = m.getBytes();
             if ((msg&(1 << 24)) > 0) {
@@ -296,7 +292,14 @@ public class Comms extends Globals {
                 x = msg&0b111111;
                 return new MapLocation(x, y);
             }
+            if ((msg&(1 << 29)) > 0) {
+                int x, y;
+                y = msg&0b111111;
+                msg = msg >> 6;
+                x = msg&0b111111;
+                secondary = new MapLocation(x+1000, y+1000);
+            }
         }
-        return null;
+        return secondary;
     }
 }

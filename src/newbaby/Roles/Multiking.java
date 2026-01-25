@@ -1,12 +1,9 @@
 package newbaby.Roles;
 
-import battlecode.common.GameActionException;
-import battlecode.common.MapLocation;
+import battlecode.common.*;
 import newbaby.Baby;
 import newbaby.King;
-import newbaby.Utils.Comms;
-import newbaby.Utils.Globals;
-import newbaby.Utils.Navigator;
+import newbaby.Utils.*;
 
 public class Multiking extends Globals {
     public static MapLocation newKingPos = null;
@@ -15,6 +12,88 @@ public class Multiking extends Globals {
         newKingPos = Comms.needNewKing();
         return Comms.getNumberBots() <= botsForNewKing && newKingPos != null;
     }
+    
+    public static MapLocation targetPos = null; 
+    
+    public static void moveTo () throws GameActionException {
+        if (rc.getLocation().equals(newKingPos)) return;
+        if (rc.getLocation().distanceSquaredTo(newKingPos) <= 2) {
+            Direction dir = rc.getLocation().directionTo(newKingPos);
+            if (rc.canMove(dir)) {
+                Vision.turn(dir);
+                rc.move(dir);
+            }
+            return;
+        }
+        if (targetPos != null && rc.canSenseRobotAtLocation(targetPos)) {
+            targetPos = null;
+        }
+        if (targetPos == null && rc.getLocation().distanceSquaredTo(newKingPos) <= 8) {
+            Vision.turn(rc.getLocation().directionTo(newKingPos));
+            MapLocation pos = newKingPos;
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()));
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).rotateLeft());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).rotateRight());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).rotateLeft().rotateLeft());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).rotateRight().rotateRight());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).opposite().rotateRight());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).opposite().rotateLeft());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            pos = newKingPos.add(newKingPos.directionTo(rc.getLocation()).opposite());
+            if (!rc.canSenseRobotAtLocation(pos)) {
+                targetPos = pos;
+                BugNavigator.moveTo(targetPos, true);
+                return;
+            }
+            return;
+        }
+        if (targetPos == null) {
+            Navigator.moveTo(newKingPos, true);
+            return;
+        }
+        BugNavigator.moveTo(targetPos, true);
+    }
+    
+    
     public static void run () throws GameActionException {
         for (MapLocation ml: kingPos) {
             if (ml == null) break;
@@ -24,7 +103,7 @@ public class Multiking extends Globals {
             }
         }
         rc.setIndicatorString(newKingPos.toString());
-        Navigator.moveTo(newKingPos, true);
+        moveTo();
         if (rc.getLocation().distanceSquaredTo(newKingPos) <= 8) {
             roundsCircled++;
             Comms.squeakForSacrifices(newKingPos);
