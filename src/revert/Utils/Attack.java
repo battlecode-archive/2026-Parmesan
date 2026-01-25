@@ -192,17 +192,38 @@ public class Attack extends Globals {
 			case 3:
 				if(dir == rc.getDirection() && rc.canMoveForward())
 					rc.move(dir);
-				else if(rc.canTurn(dir) && dir == rc.getLocation().add(dir).directionTo(target.location)){
-					Vision.turn(dir);
+				else{
+					Vision.turn(rc.getLocation().add(dir).directionTo(target.location));
 					rc.move(dir);
 				}
 				scratch();
 				break;
 			case 4:
+				if(target.health>=50)
+					trapMicro();
+				scratch();
+				if(rc.canMove(dir))
+					rc.move(dir);
 				break;
 			case 5:
+				scratch();
+				if(dir == rc.getDirection() && rc.canMoveForward())
+					rc.move(dir);
+				else{
+					Vision.turn(rc.getLocation().add(dir).directionTo(target.location));
+					rc.move(dir);
+				}
+				scratch();
 				break;
 			case 6:
+				scratch();
+				if(dir == rc.getDirection() && rc.canMoveForward())
+					rc.move(dir);
+				else{
+					Vision.turn(rc.getLocation().add(dir).directionTo(target.location));
+					rc.move(dir);
+				}
+				scratch();
 				break;
 			case 7:
 				break;
