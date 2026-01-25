@@ -155,7 +155,12 @@ public class Attack extends Globals {
 		  4: safe + is adjacent to enemy + can move back
 		  5: invis + reduces distance to enemy
 		  6: safe + reduces distance to enemy
-		  7: suicide attack?
+		  7: just safe chilling
+		  8: safe move back
+		  9: gang bang
+		  10: pick up
+		  11: move in attack
+		  12: bruh just disintegrate at this point
 		 */
 
 
@@ -226,6 +231,7 @@ public class Attack extends Globals {
 				scratch();
 				break;
 			case 7:
+				scratch();
 				break;
 			default:
 				break;
