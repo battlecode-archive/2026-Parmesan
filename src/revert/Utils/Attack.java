@@ -142,8 +142,9 @@ public class Attack extends Globals {
 		return safeDirections;
 	}
 
-	public static void movementSelector() throws GameActionException{
-		Direction best = Direction.CENTER;
+	public static void actionSelector() throws GameActionException{
+		Direction dir = Direction.CENTER;
+		RobotInfo target = null;
 		int type = 100;
 		/*1: safe + pickup
 		  2: safe + can gang bang
@@ -158,19 +159,41 @@ public class Attack extends Globals {
 
 		switch(type){
 			case 1:
-				if(best == Direction.CENTER){
-					if(rc.canCarryRat(closestEnemy.location)){
-						rc.carryRat(closestEnemy.location);
-					}else{
-						Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
-						if(rc.canCarryRat(closestEnemy.location))
-							rc.carryRat(closestEnemy.location);
+					if (target.location.distanceSquaredTo(rc.getLocation()) >= 9) break;
+					if (canPickUp(rc.getLocation().add(dir), target)) {
+						//rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+					if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), target.location, target.getType().visionConeRadiusSquared)) {
+
+					} else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, target.location, target.getType().visionConeRadiusSquared)) {
+						Vision.turn(dir);
+					}
+					if (rc.canMove(dir) || dir == Direction.CENTER) {
+						if (dir != Direction.CENTER)
+							rc.move(dir);
+						if (rc.canCarryRat(target.location)) {
+							rc.carryRat(target.location);
+						} else if (canPickUp(rc.getLocation(), target) && rc.canTurn(rc.getLocation().directionTo(target.location))) {
+							Vision.turn(rc.getLocation().directionTo(target.location));
+							if (rc.canCarryRat(target.location)) {
+								rc.carryRat(target.location);
+							}
+						}
 					}
 				}
 				break;
 			case 2:
+				scratch();
+				rc.move(dir);
+				scratch();
 				break;
 			case 3:
+				if(dir == rc.getDirection() && rc.canMoveForward())
+					rc.move(dir);
+				else if(rc.canTurn(dir) && dir == rc.getLocation().add(dir).directionTo(target.location)){
+					Vision.turn(dir);
+					rc.move(dir);
+				}
+				scratch();
 				break;
 			case 4:
 				break;
