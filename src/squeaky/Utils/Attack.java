@@ -1102,7 +1102,11 @@ public class Attack extends Globals {
 				}
 			}
 		}
-		if (!rc.isActionReady() && closestEnemy != null) {
+		if(closestEnemy!=null && confirmedClosestEnemy==null){
+			Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+			updateEnemy();
+		}
+		if (!rc.isActionReady() && confirmedClosestEnemy != null) {
 			for (int i = 0; i < safeDirs.size(); i++) {
 				if (safeDirs.get(i) == Direction.CENTER)
 					break;
@@ -1115,16 +1119,16 @@ public class Attack extends Globals {
 		}
 		rc.setIndicatorString("can shoot");
 		//TODO move to frontline/ move in to throw
-		if (closestEnemy != null) {
+		if (confirmedClosestEnemy != null) {
 			for (int i = 0; i < 8; i++) {
-				MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
-				if (x.isAdjacentTo(rc.getLocation()) && (rc.canTurn(rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)) || rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location) == rc.getDirection())) {
+				MapLocation x = confirmedClosestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
+				if (x.isAdjacentTo(rc.getLocation()) && (rc.canTurn(rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(confirmedClosestEnemy.location)) || rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(confirmedClosestEnemy.location) == rc.getDirection())) {
 					Direction dir = rc.getLocation().directionTo(x);
 					MapLocation loc = rc.getLocation().add(dir);
 					if (rc.canMove(dir) || dir == Direction.CENTER) {
 						if (dir != Direction.CENTER)
 							rc.move(dir);
-						Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
+						Vision.turn(rc.getLocation().directionTo(confirmedClosestEnemy.location));
 						if (rc.canThrowRat()) {
 							rc.throwRat();
 							holdingRounds = 0;

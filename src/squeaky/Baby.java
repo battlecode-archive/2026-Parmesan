@@ -30,7 +30,7 @@ public class Baby extends Globals {
             roundsBeingHeld++;
         else
             roundsBeingHeld=0;
-        if(roundsBeingHeld == 2 && squeaksReadLastRound >= 2 && rc.getHealth() < 50)
+        if(roundsBeingHeld == 2 && (squeaksReadLastRound >= 2 && rc.getHealth() < 50))
             rc.disintegrate();
 
         // update last known damage

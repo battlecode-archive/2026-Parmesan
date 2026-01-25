@@ -69,6 +69,7 @@ public class Globals {
     public static Thrown[] alliesThrown = null;
     public static MapLocation closestKing;
     public static RobotInfo closestEnemy;
+    public static RobotInfo confirmedClosestEnemy;
     public static MapLocation closestEnemyKing;
     public static int squeaksReadLastRound = 0;
     public static MapLocation locationLastRound = null;
@@ -99,7 +100,30 @@ public class Globals {
             Direction.SOUTHWEST,
             Direction.NORTHWEST
     };
+    public static void updateEnemy() throws GameActionException {
+        closestEnemy=null;
+        closestEnemyKing = null;
+        confirmedClosestEnemy = null;
+        ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
+        for(RobotInfo info: enemyRobots){
+            if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
+            if(info.type.equals(UnitType.RAT_KING)) {
+                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing)){
+                    closestEnemyKing = info.location;
+                }
+            }
+            else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health<closestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))){
+                closestEnemy = info;
+            }
+            else if(confirmedClosestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(confirmedClosestEnemy.location) || (info.health<confirmedClosestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(confirmedClosestEnemy.location))){
+                confirmedClosestEnemy = info;
+            }
+            reachableEnemies.add(info);
+        }
+        if (closestEnemyKing == null) closestEnemyKing = Comms.getEnemyKing();
 
+        enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
+    }
     public static void init(RobotController robotController) throws  GameActionException {
         rc = robotController;
 
@@ -215,24 +239,7 @@ public class Globals {
         }
 
 
-        closestEnemy=null;
-        closestEnemyKing = null;
-        ArrayList<RobotInfo> reachableEnemies = new ArrayList<>();
-        for(RobotInfo info: enemyRobots){
-            if (Vision.hasSeenLocation(info.location) && !Vision.canReach(info.location)) continue;
-            if(info.type.equals(UnitType.RAT_KING)) {
-                if(closestEnemyKing == null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemyKing)){
-                    closestEnemyKing = info.location;
-                }
-            }
-            else if(closestEnemy==null || rc.getLocation().distanceSquaredTo(info.location) < rc.getLocation().distanceSquaredTo(closestEnemy.location) || (info.health<closestEnemy.health &&rc.getLocation().distanceSquaredTo(info.location) <= rc.getLocation().distanceSquaredTo(closestEnemy.location))){
-                closestEnemy = info;
-            }
-            reachableEnemies.add(info);
-        }
-        if (closestEnemyKing == null) closestEnemyKing = Comms.getEnemyKing();
-
-        enemyRobots = reachableEnemies.toArray(new RobotInfo[0]);
+        updateEnemy();
 
         for(Threat t: Comms.readThreats()){
             rc.setIndicatorDot(t.loc, 255, 0, 0);
