@@ -84,6 +84,7 @@ public class Globals {
     public static boolean enemiesLastRound = false;
     public static boolean cantTurn;
     public static boolean cantMove;
+    public static MapLocation enemySpotted;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -342,6 +343,12 @@ public class Globals {
         if (closestEnemyKing != null) Comms.squeakEnemyKing(closestEnemyKing);
         catsLastTurn = catRobots;
         enemiesLastRound = enemyRobots.length > 0;
+
+        enemySpotted = null;
+        for (RobotInfo ri: rc.senseNearbyRobots(-1, opponentTeam)) {
+            enemySpotted = ri.location;
+        }
+
     }
 
     public static void debugBytecode(String tag, int interval) {

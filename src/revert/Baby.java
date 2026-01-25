@@ -110,7 +110,7 @@ public class Baby extends Globals {
                 return;
             }
             // attack micro
-            boolean didAttack = Attack.attack();
+            boolean didAttack = Attack.actionSelector();
 
             if (!didAttack) {
                 evadeCats();
