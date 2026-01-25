@@ -84,9 +84,7 @@ public class Baby extends Globals {
         if (spawn == null) {
             spawn = rc.getLocation();
 
-            if (rc.getID() % 2 < 1 || rc.getRoundNum() >= midgame) {
-                explorer = true;
-            }
+            explorer = true;
         }
 
         // disintegration to disarm opponent
@@ -131,9 +129,12 @@ public class Baby extends Globals {
                         Vision.turnJustBecause();
                     }
                     // explorer
-                    else {
+                    else if (explorer) {
                         rc.setIndicatorDot(new MapLocation(0, 0), 0, 255, 0);
                         Movement.explore();
+                        Vision.turnJustBecause();
+                    } else {
+                        Rush.run(spawn);
                         Vision.turnJustBecause();
                     }
                 }

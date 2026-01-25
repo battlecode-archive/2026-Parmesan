@@ -76,6 +76,7 @@ public class Globals {
     public static MapLocation closestEnemyKing;
     public static int squeaksReadLastRound = 0;
     public static MapLocation locationLastRound = null;
+    public static ArrayList<RobotInfo> moreAllies;
 
     public static int symmetry = 0;
     public static boolean hasSqueaked;
@@ -148,6 +149,10 @@ public class Globals {
 
         surroundings = rc.senseNearbyMapInfos();
         allyRobots = rc.senseNearbyRobots(-1, myTeam);
+
+        FastSet knownAllies = new FastSet();
+        for (RobotInfo r: allyRobots) knownAllies.add(new MapLocation(r.getID()%64, (r.getID()>>6)%64));
+
         enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
         catRobots = rc.senseNearbyRobots(-1,Team.NEUTRAL);
 
@@ -176,7 +181,7 @@ public class Globals {
         int sz = 0, sza = 0;
         for (Message msg: newestSqueaks) {
             int m = msg.getBytes();
-            if (msg.getBytes() < 0) sz += 2;
+            if (msg.getBytes() < 0) sz++;
             else if (8 <= msg.getBytes() && msg.getBytes() < 16) sza++;
             else if (enemyKingHeard == null && (m&(1 << 25)) > 0) {
                 int x, y;
@@ -190,26 +195,30 @@ public class Globals {
         Threat[] threats = new Threat[sz];
         alliesThrown = new Thrown[sza];
 
+        moreAllies = new ArrayList<>();
+
+
         int ptr = 0;
         sz = 0;
         for (Message m:newestSqueaks) {
             if (m.getBytes() <= -1) {
                 int msg = -m.getBytes();
                 // strongest first
-                Direction dir = Comms.decodeDir(msg & 0b111);
-                msg = msg >> 3;
-                int x, y;
-                y = (msg & 0b111111);
-                msg = msg >> 6;
-                x = (msg & 0b111111);
-                msg = msg >> 6;
-                threats[ptr++] = new Threat(new MapLocation(x, y), dir, true);
+
+                int hp = msg%1024;
+                msg >>= 12;
+                Direction dir = Direction.DIRECTION_ORDER[1+msg%8];
+                if (!knownAllies.contains(new MapLocation(m.getSenderID()%64, (m.getSenderID()>>6)%64))) {
+                    moreAllies.add(new RobotInfo(m.getSenderID(), myTeam, UnitType.BABY_RAT, hp, m.getSource(), dir, 0, 0, null));
+                }
+                msg >>= 3;
+
                 // weakest second
                 dir = Comms.decodeDir(msg & 0b111);
                 msg = msg >> 3;
-                y = (msg & 0b111111);
+                int y = (msg & 0b111111);
                 msg = msg >> 6;
-                x = (msg & 0b111111);
+                int x = (msg & 0b111111);
                 threats[ptr++] = new Threat(new MapLocation(x, y), dir, false);
             } else if (8 <= m.getBytes() && m.getBytes() < 16) {
                 alliesThrown[sz++] = new Thrown(m.getSource(), Direction.DIRECTION_ORDER[m.getBytes()-7]);

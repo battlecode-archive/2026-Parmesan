@@ -126,13 +126,11 @@ public class Comms extends Globals {
             msg += ((wloc.x) << 9) + ((wloc.y) << 3) + encodeDir(weakest.getDirection());
         }
         msg <<= 15;
-        if (strongest != null) {
-            // map x, map y, direction
-            MapLocation sloc = strongest.getLocation();
-            rc.setIndicatorDot(sloc, 255, 0, 0);
-            msg += ((sloc.x) << 9) + ((sloc.y) << 3) + encodeDir(strongest.getDirection());
-        }
-        // checker bit of 1 << 31
+
+        msg += rc.getHealth();
+
+        msg += (rc.getDirection().getDirectionOrderNum()-1)<<12;
+
         msg = -msg;
         if (!hasSqueaked) {
             rc.squeak(msg);

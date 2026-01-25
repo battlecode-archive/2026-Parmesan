@@ -434,7 +434,7 @@ public class King extends Globals {
 
         moveSafety();
 
-        if (Clock.getBytecodeNum() > 12000) return;
+        //if (Clock.getBytecodeNum() > 12000) return;
 
         // collect cheese
         for (MapLocation loc : rc.getAllLocationsWithinRadiusSquared(rc.getLocation(), 8)) {
