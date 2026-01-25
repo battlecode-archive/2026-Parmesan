@@ -114,7 +114,7 @@ public class Attack extends Globals {
 
                 if (gangb != null) {
                     for (RobotInfo ally: allyRobots) {
-                        if (ally.location.distanceSquaredTo(gangb.location) <= 2) {
+                        if (ally.location.distanceSquaredTo(gangb.location) <= 2 && ally.type.equals(UnitType.BABY_RAT) && gangb.location.isWithinDistanceSquared(ally.location, 20, ally.direction, ally.type.visionConeAngle)) {
                             if (gangb.health - 12 < ally.health || !ally.location.isWithinDistanceSquared(gangb.location, 20, gangb.direction, gangb.type.visionConeAngle)) {
                                 gangb = null;
                                 break;
