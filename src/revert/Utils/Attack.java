@@ -97,7 +97,7 @@ public class Attack extends Globals {
 						safe = false;
 						break;
 					}
-					if (enemy.health - (rc.isActionReady() ? 12 : 0) > rc.getHealth()) {
+                    if (enemy.health - (rc.getLocation().isAdjacentTo(enemy.location) && rc.isActionReady() ? 12 : 0) > rc.getHealth()) {
 						safe = false;
 						break;
 					}
