@@ -162,9 +162,9 @@ public class Attack extends Globals {
 
 		switch(type){
 			case 1:
-					if (target.location.distanceSquaredTo(rc.getLocation()) >= 9) break;
-					if (canPickUp(rc.getLocation().add(dir), target)) {
-						//rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
+				if (target.location.distanceSquaredTo(rc.getLocation()) >= 9) break;
+				if (canPickUp(rc.getLocation().add(dir), target)) {
+					//rc.setIndicatorDot(rc.getLocation().add(dir),255,255,255);
 					if (isWithinVision(rc.getLocation().add(dir), rc.getDirection(), target.location, target.getType().visionConeRadiusSquared)) {
 
 					} else if (rc.canTurn() && isWithinVision(rc.getLocation().add(dir), dir, target.location, target.getType().visionConeRadiusSquared)) {
@@ -183,7 +183,7 @@ public class Attack extends Globals {
 						}
 					}
 				}
-				break;
+			break;
 			case 2:
 				scratch();
 				rc.move(dir);
