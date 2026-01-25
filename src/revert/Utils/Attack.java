@@ -671,8 +671,7 @@ public class Attack extends Globals {
                                 if (closestEnemy == null) return false;
                             }
                         }
-                        if (rc.getCarrying() == null)
-                            System.out.println("CARRYING NULL");
+
                     }
                 }
             }
@@ -722,8 +721,6 @@ public class Attack extends Globals {
                                 }
                             }
                         }
-                        if (rc.getCarrying() == null)
-                            System.out.println("CARRYING NULL");
                     }
                 }
             }
@@ -890,8 +887,6 @@ public class Attack extends Globals {
                                 if (closestEnemy == null) return false;
                             }
                         }
-                        if (rc.getCarrying() == null)
-                            System.out.println("CARRYING NULL");
                     }
                 }
             }
@@ -941,8 +936,6 @@ public class Attack extends Globals {
                                 }
                             }
                         }
-                        if (rc.getCarrying() == null)
-                            System.out.println("CARRYING NULL");
                     }
                 }
             }

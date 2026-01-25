@@ -60,6 +60,8 @@ public class Baby extends Globals {
                 return;
             }
 
+            if(squeaksReadLastRound>=6)
+                System.out.println("can make king");
             boolean didAttack = Attack.attack();
 
             if (!didAttack) {
