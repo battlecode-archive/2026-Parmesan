@@ -1173,26 +1173,25 @@ public class Attack extends Globals {
         if (rc.isActionReady() && safeDirs.contains(Direction.CENTER)) {
             Direction shoot = rc.getDirection();
             MapLocation loc = rc.getLocation().add(shoot);
-            if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                if (rc.canThrowRat()) rc.throwRat();
+            if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                rc.throwRat();
             }
-            if (rc.canTurn() && rc.isActionReady()) {
-                shoot = shoot.rotateLeft();
-                loc = rc.getLocation().add(shoot);
-                if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                    Vision.turn(shoot);
-                    if (rc.canThrowRat()) rc.throwRat();
-                }
-                if (rc.isActionReady() && rc.canTurn()) {
-                    shoot = rc.getDirection().rotateRight();
+            else if (rc.canTurn()) {
+                    shoot = shoot.rotateLeft();
                     loc = rc.getLocation().add(shoot);
-                    if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                    if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                         Vision.turn(shoot);
-                        if (rc.canThrowRat()) rc.throwRat();
+                        rc.throwRat();
+                    } else {
+                        shoot = rc.getDirection().rotateRight();
+                        loc = rc.getLocation().add(shoot);
+                        if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                            Vision.turn(shoot);
+                            rc.throwRat();
+                        }
                     }
                 }
             }
-        }
 
 
 
