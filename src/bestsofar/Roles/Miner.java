@@ -123,22 +123,62 @@ public class Miner extends Globals {
             if (rc.canTurn()) Vision.turn(dir.opposite());
             return;
         }
-        if (rc.canTurn()) Vision.turn(dir);
-        if (rc.canTransferCheese(location, rc.getRawCheese())) {
-            rc.transferCheese(location, rc.getRawCheese());
-            if (newKing != null) {
-                Comms.squeakNewKing(newKing);
-                newKing = null;
+
+        if (rc.getLocation().distanceSquaredTo(location) <= 25) {
+
+            if (rc.canTurn()) Vision.turn(dir);
+            if (rc.canTransferCheese(location, rc.getRawCheese())) {
+                rc.transferCheese(location, rc.getRawCheese());
+                if (newKing != null) {
+                    Comms.squeakNewKing(newKing);
+                    newKing = null;
+                }
+                return;
             }
-            return;
+
+        } else {
+
+            if (!urgent && rc.getRawCheese() < 80) {
+                for (MapInfo mi : surroundings) {
+                    if (mi.getCheeseAmount() > 5 && rc.getLocation().distanceSquaredTo(mi.getMapLocation()) <= 8) {
+                        if (rc.getLocation().distanceSquaredTo(mi.getMapLocation()) < 4) {
+                            pickUpCheese(mi.getMapLocation());
+                            break;
+                        }
+                        Direction d = rc.getLocation().directionTo(mi.getMapLocation());
+                        if (rc.getLocation().add(d).isAdjacentTo(mi.getMapLocation()) && rc.canMove(d)) {
+                            rc.move(d);
+                            pickUpCheese(mi.getMapLocation());
+                            break;
+                        }
+                        d = d.rotateLeft();
+                        if (rc.getLocation().add(d).isAdjacentTo(mi.getMapLocation()) && rc.canMove(d)) {
+                            rc.move(d);
+                            pickUpCheese(mi.getMapLocation());
+                            break;
+                        }
+                        d = d.rotateRight().rotateRight();
+                        if (rc.getLocation().add(d).isAdjacentTo(mi.getMapLocation()) && rc.canMove(d)) {
+                            rc.move(d);
+                            pickUpCheese(mi.getMapLocation());
+                            break;
+                        }
+                    }
+                }
+            }
+
         }
+
+
         Navigator.moveTo(closestKing, true);
 
         location = closestKing.add(closestKing.directionTo(rc.getLocation()));
 
-        if (!urgent) for (Direction d: adjacentDirections) {
-            if (rc.canPickUpCheese(rc.getLocation().add(d)) && rc.getRawCheese() < maxCheese) {
-                pickUpCheese(rc.getLocation().add(d));
+        if (!urgent) {
+            for (Direction d: adjacentDirections) {
+                if (rc.canPickUpCheese(rc.getLocation().add(d))) {
+                    pickUpCheese(rc.getLocation().add(d));
+                }
             }
         }
 

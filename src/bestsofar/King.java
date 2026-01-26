@@ -339,9 +339,8 @@ public class King extends Globals {
             for (int i = 0; i < nearbyLocations.length; i++) if (rc.canBuildRat(nearbyLocations[i])) {
                 int score = nearbyLocations[i].distanceSquaredTo(centroid);
                 for (int j = 0; j < enemyRobots.length; j++) {
-                    if (distance1d(nearbyLocations[i], enemyRobots[j].location) <= 3) {
+                    if (nearbyLocations[i].distanceSquaredTo(enemyRobots[j].location) <= 8) {
                         score += 100000;
-                        break;
                     }
                 }
                 if (score < bestScore) {

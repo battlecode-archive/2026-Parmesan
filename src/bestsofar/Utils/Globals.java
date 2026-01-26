@@ -38,7 +38,7 @@ public class Globals {
     public static final int globalCheeseTrapSubstitute = 40;
     public static final double secondBestMoveChance = 0.2;
     public static final int disintegrationHP = 10;
-    public final static int minerReturnThreshold = 80;
+    public final static int minerReturnThreshold = 40;
     public final static int maxCheese = 200;
     public final static int minerSecondaryReturnThreshold = 20;
     public final static int secondaryReturnDistance = 200;
@@ -408,6 +408,7 @@ public class Globals {
     public static void dontMove() { cantMove = false;}
 
     public static void pickUpCheese (MapLocation ml) throws GameActionException {
+        if (!rc.canPickUpCheese(ml)) return;
         int x = rc.senseMapInfo(ml).getCheeseAmount();
         if (x+rc.getRawCheese() > maxCheese)
             rc.pickUpCheese(ml, maxCheese-rc.getRawCheese());
