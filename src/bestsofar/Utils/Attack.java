@@ -1169,20 +1169,19 @@ public class Attack extends Globals {
             Direction shoot = rc.getDirection();
             MapLocation loc = rc.getLocation().add(shoot);
             if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                rc.throwRat();
-            }
-            else if (rc.canTurn()) {
+                if (rc.canThrowRat()) rc.throwRat();
+            } else if (rc.canTurn()) {
                 shoot = shoot.rotateLeft();
                 loc = rc.getLocation().add(shoot);
                 if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                     Vision.turn(shoot);
-                    rc.throwRat();
+                    if (rc.canThrowRat()) rc.throwRat();
                 } else {
                     shoot = rc.getDirection().rotateRight();
                     loc = rc.getLocation().add(shoot);
                     if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                         Vision.turn(shoot);
-                        rc.throwRat();
+                        if (rc.canThrowRat()) rc.throwRat();
                     }
                 }
             }
