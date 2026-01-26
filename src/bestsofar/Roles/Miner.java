@@ -107,7 +107,7 @@ public class Miner extends Globals {
     }
 
     public static void returnToKing(boolean urgent) throws GameActionException {
-        if (rc.getRawCheese() == 0) {
+        if (rc.getRawCheese() == 0 && (rc.readSharedArray(60) == 0 || Comms.getNumKings() > 1)) {
             returningToKing = false;
             return;
         }
@@ -182,7 +182,11 @@ public class Miner extends Globals {
             rc.setIndicatorLine(rc.getLocation(), cheese, 0, 255, 0);
         }
 
-
+        // read the help signals
+        if (rc.readSharedArray(60) > 0 && Comms.getNumKings() == 1) {
+            returnToKing(true);
+            return;
+        }
 
 
         MapLocation needSacrifice = Comms.getSacrifices();
@@ -204,12 +208,6 @@ public class Miner extends Globals {
         // return to king
         if (returningToKing) {
             returnToKing(false);
-            return;
-        }
-
-        // read the help signals
-        if (rc.readSharedArray(60) > 0 && Comms.getNumKings() == 1) {
-            returnToKing(true);
             return;
         }
 
