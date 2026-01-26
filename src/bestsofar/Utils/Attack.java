@@ -548,10 +548,11 @@ public class Attack extends Globals {
 	}
 	public static void catMicro() throws GameActionException {
 		for(RobotInfo cat:catRobots){
-			if(rc.isCooperation()) {
-				bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(cat.location));
-				if (rc.canMoveForward())
-					rc.moveForward();
+			Vision.turn(rc.getLocation().directionTo(cat.location));
+			if(rc.canPlaceCatTrap(cat.location.add(cat.location.directionTo(rc.getLocation())))){
+				rc.placeCatTrap(cat.location.add(cat.location.directionTo(rc.getLocation())));
+				if(rc.canMove(cat.location.directionTo(rc.getLocation())) && cat.location.distanceSquaredTo(rc.getLocation())<=8)
+					rc.move(cat.location.directionTo(rc.getLocation()));
 			}
 			if(rc.canAttack(cat.location)){
 				rc.attack(cat.location);
