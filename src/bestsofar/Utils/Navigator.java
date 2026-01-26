@@ -62,9 +62,7 @@ public class Navigator extends Globals {
             if (!rc.isMovementReady() || cantMove) return;
             rc.setIndicatorString("bellman");
             if (closestEnemy != null) rc.setIndicatorString(closestEnemy.toString());
-            Direction bellmanFordDirection = catLoc != null ?
-                    BellmanFordNavigatorCat.getBestDirection(target) :
-                    BellmanFordNavigator.getBestDirection(target);
+            Direction bellmanFordDirection = BellmanFordNavigator.getBestDirection(target);
             if (bellmanFordDirection != null) {
                 MapLocation bellmanFordLocation = rc.adjacentLocation(bellmanFordDirection);
                 if (rc.canRemoveDirt(bellmanFordLocation)) {
