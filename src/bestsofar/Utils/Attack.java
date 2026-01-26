@@ -1170,8 +1170,7 @@ public class Attack extends Globals {
             MapLocation loc = rc.getLocation().add(shoot);
             if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                 rc.throwRat();
-            }
-            if (rc.canTurn()) {
+            } else if (rc.canTurn()) {
                 shoot = shoot.rotateLeft();
                 loc = rc.getLocation().add(shoot);
                 if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
