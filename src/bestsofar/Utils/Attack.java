@@ -367,12 +367,7 @@ public class Attack extends Globals {
 
 		return true;
 	}
-	public static Direction getBestDir(MapLocation pos){
-		if(pos.distanceSquaredTo(closestEnemy.location)==5){
-			return pos.add(pos.directionTo(closestEnemy.location)).directionTo(closestEnemy.location);
-		}
-		return pos.directionTo(closestEnemy.location);
-	}
+
 	public static ArrayList<Direction> getInvisDirections () throws GameActionException {
 		ArrayList<Direction> safeDirections = new ArrayList<>();
 		for (Direction attempt: Direction.DIRECTION_ORDER) {
@@ -1174,25 +1169,24 @@ public class Attack extends Globals {
         if (rc.isActionReady() && safeDirs.contains(Direction.CENTER)) {
             Direction shoot = rc.getDirection();
             MapLocation loc = rc.getLocation().add(shoot);
-            if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+            if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                 rc.throwRat();
-            }
-            else if (rc.canTurn()) {
-                    shoot = shoot.rotateLeft();
+            } else if (rc.canTurn()) {
+                shoot = shoot.rotateLeft();
+                loc = rc.getLocation().add(shoot);
+                if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                    Vision.turn(shoot);
+                    rc.throwRat();
+                } else {
+                    shoot = rc.getDirection().rotateRight();
                     loc = rc.getLocation().add(shoot);
-                    if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                    if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                         Vision.turn(shoot);
                         rc.throwRat();
-                    } else {
-                        shoot = rc.getDirection().rotateRight();
-                        loc = rc.getLocation().add(shoot);
-                        if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                            Vision.turn(shoot);
-                            rc.throwRat();
-                        }
                     }
                 }
             }
+        }
 
 
 
@@ -1202,7 +1196,6 @@ public class Attack extends Globals {
 				MapLocation x = closestEnemy.location.add(adjacentDirections[i]).add(adjacentDirections[i]);
 				if (x.isAdjacentTo(rc.getLocation()) && safeDirs.contains(rc.getLocation().directionTo(x)) && (rc.canTurn(rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location)) || rc.getLocation().add(rc.getLocation().directionTo(x)).directionTo(closestEnemy.location) == rc.getDirection())) {
 					Direction dir = rc.getLocation().directionTo(x);
-					MapLocation loc = rc.getLocation().add(dir);
 					if (rc.canMove(dir) || dir == Direction.CENTER) {
 						if (dir != Direction.CENTER)
 							rc.move(dir);

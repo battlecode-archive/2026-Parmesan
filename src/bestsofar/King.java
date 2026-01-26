@@ -6,6 +6,8 @@ import bestsofar.Roles.Rush;
 
 import java.util.ArrayList;
 
+import static bestsofar.Utils.BugNavigator.distance1d;
+
 public class King extends Globals {
 
     static int lastCatTrap = -5;
@@ -86,7 +88,7 @@ public class King extends Globals {
         for (MapInfo mi: surroundings) {
 
 
-            if (mi.isWall() && BugNavigator.distance1d(rc.getLocation(), mi.getMapLocation()) == 3) {
+            if (mi.isWall() && distance1d(rc.getLocation(), mi.getMapLocation()) == 3) {
                 /*
                 for (int i = 0; i < 9; i++) if (!disabled[i] && BugNavigator.distance1d(rc.getLocation().add(Direction.DIRECTION_ORDER[i]), mi.getMapLocation()) == 2)
                     disabled[i] = true;
@@ -339,7 +341,6 @@ public class King extends Globals {
                 for (int j = 0; j < enemyRobots.length; j++) {
                     if (nearbyLocations[i].distanceSquaredTo(enemyRobots[j].location) <= 8) {
                         score += 100000;
-                        break;
                     }
                 }
                 if (score < bestScore) {
