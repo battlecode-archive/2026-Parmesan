@@ -2,8 +2,6 @@ package bestsofar.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
-import cheesus.Utils.Comms;
-import cheesus.Utils.Symmetry;
 
 public class Movement extends Globals {
 
@@ -21,16 +19,20 @@ public class Movement extends Globals {
 
     public static void setDefensiveTargetLoc() throws GameActionException {
         int sIdx = -1;
-        int[] possibleSymmetries = cheesus.Utils.Symmetry.getPossibleSymmetries();
+        int[] possibleSymmetries = Symmetry.getPossibleSymmetries();
 
-        if (cheesus.Utils.Symmetry.isSymmetryPossible(Symmetry.rotational)) {
+        if (Symmetry.isSymmetryPossible(Symmetry.rotational)) {
             sIdx = Math.min(possibleSymmetries.length - 1, rng.nextInt(possibleSymmetries.length + 3));
         }
         else {
             sIdx = rng.nextInt(possibleSymmetries.length);
         }
 
-        MapLocation enemyKingGuess = Symmetry.symmetricallyOpposite(Comms.getOriginalKingPosition(), possibleSymmetries[sIdx]);
+        MapLocation originalKingPos = Comms.getOriginalKingPosition();
+        MapLocation enemyKingGuess = Symmetry.symmetricallyOpposite(originalKingPos, possibleSymmetries[sIdx]);
+
+        if (2 * closestKing.distanceSquaredTo(enemyKingGuess) >= 2 * closestKing.distanceSquaredTo(originalKingPos)) return;
+
         MapLocation loc = new MapLocation((closestKing.x + enemyKingGuess.x) / 2, (closestKing.y + enemyKingGuess.y) / 2);
 
         targetLoc = loc;

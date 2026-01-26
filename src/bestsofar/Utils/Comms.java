@@ -1,8 +1,8 @@
 package bestsofar.Utils;
 
 import battlecode.common.*;
-import bestsofar.Utils.Globals;
-import bestsofar.Utils.AdditionalClasses.*;
+import bestsofar.Utils.AdditionalClasses.Threat;
+import bestsofar.Utils.AdditionalClasses.Thrown;
 
 import static battlecode.common.Direction.EAST;
 
@@ -12,6 +12,8 @@ public class Comms extends Globals {
     public static void init () throws GameActionException {
         if (rc.getType().equals(UnitType.RAT_KING)) {
             rc.writeSharedArray(63, 1);
+
+            if (rc.getRoundNum() == 1) writeOriginalKingPosition();
         }
     }
     public static void startTurn () throws GameActionException {
@@ -47,6 +49,13 @@ public class Comms extends Globals {
     }
     public static int getNumKings () throws GameActionException {
         return (rc.readSharedArray(63)>>3*((rc.getRoundNum()+2)%3))%8;
+    }
+    public static void writeOriginalKingPosition() throws GameActionException {
+        rc.writeSharedArray(50, rc.getLocation().x);
+        rc.writeSharedArray(51, rc.getLocation().y);
+    } // global 50, 51
+    public static MapLocation getOriginalKingPosition() throws GameActionException {
+        return new MapLocation(rc.readSharedArray(50), rc.readSharedArray(51));
     }
     public static int getSymmetry () throws  GameActionException {
         return rc.readSharedArray(10);
