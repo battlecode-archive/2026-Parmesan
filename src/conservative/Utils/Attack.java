@@ -1168,19 +1168,19 @@ public class Attack extends Globals {
         if (rc.isActionReady() && safeDirs.contains(Direction.CENTER)) {
             Direction shoot = rc.getDirection();
             MapLocation loc = rc.getLocation().add(shoot);
-            if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+            if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                 rc.throwRat();
             }
             if (rc.canTurn()) {
                 shoot = shoot.rotateLeft();
                 loc = rc.getLocation().add(shoot);
-                if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                     Vision.turn(shoot);
                     rc.throwRat();
                 } else {
                     shoot = rc.getDirection().rotateRight();
                     loc = rc.getLocation().add(shoot);
-                    if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                    if (Vision.hasSeenLocation(loc) && Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                         Vision.turn(shoot);
                         rc.throwRat();
                     }
