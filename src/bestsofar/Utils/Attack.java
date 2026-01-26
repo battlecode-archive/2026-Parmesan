@@ -1092,7 +1092,7 @@ public class Attack extends Globals {
 		}
 		if (rc.isActionReady()) {
 			for (int i = 0; i < 8; i++) {
-				if (rc.canAttack(rc.getLocation().add(adjacentDirections[i]))) {
+				if (rc.canAttack(rc.getLocation().add(adjacentDirections[i])) && rc.senseRobotAtLocation(rc.getLocation().add(adjacentDirections[i])).type != UnitType.CAT) {
 					rc.attack(rc.getLocation().add(adjacentDirections[i]));
 				}
 			}
