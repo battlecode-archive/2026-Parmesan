@@ -4,9 +4,6 @@ import battlecode.common.GameActionException;
 import battlecode.common.MapInfo;
 import battlecode.common.MapLocation;
 import battlecode.common.Message;
-import bestsofar.Utils.Comms;
-import bestsofar.Utils.Globals;
-import bestsofar.Utils.Vision;
 
 public class Symmetry extends Globals {
 

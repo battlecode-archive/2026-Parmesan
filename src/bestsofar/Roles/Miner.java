@@ -3,10 +3,7 @@ package bestsofar.Roles;
 import battlecode.common.*;
 import bestsofar.Utils.*;
 
-import java.util.Map;
-
 import static java.lang.Integer.bitCount;
-import static java.lang.Integer.max;
 
 public class Miner extends Globals {
 
@@ -28,6 +25,8 @@ public class Miner extends Globals {
     static MapLocation cheese = null;
     public static boolean returningToKing = false;
     public static MapLocation newKing = null;
+
+    static int roundsWithoutMoreCheese = 0;
 
     public static MapLocation needNewKing () {
         MapLocation hasMine = null;
@@ -161,8 +160,6 @@ public class Miner extends Globals {
         return false;
     }
 
-    static int knownSym = 0;
-
     public static void run() throws GameActionException {
 
         if (newKing == null) {
@@ -237,6 +234,7 @@ public class Miner extends Globals {
 
         // pick up cheese
         if (cheese != null) {
+            roundsWithoutMoreCheese = 0;
             if (mine != null && !checkMineVacancy()) return;
 
             rc.setIndicatorString("miner: picking up cheese");
@@ -290,6 +288,11 @@ public class Miner extends Globals {
 
             // if im at the mine, scan
             if (rc.getLocation().equals(mine)) {
+                roundsWithoutMoreCheese += 1;
+                if (roundsWithoutMoreCheese > 5) {
+                    returningToKing = true;
+                    returnToKing(false);
+                }
                 if (rc.canTurn()) {
                     if (bitCount(rc.getID())%2 == 0)
                         Vision.turn(rc.getDirection().rotateRight().rotateRight());
