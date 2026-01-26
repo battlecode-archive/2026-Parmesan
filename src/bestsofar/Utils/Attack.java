@@ -1091,6 +1091,14 @@ public class Attack extends Globals {
 			holdLine();
 		}
 		if (rc.isActionReady()) {
+            /*
+            for (int i = 0; i < 8; i++) {
+                if (rc.canCarryRat(rc.getLocation().add(adjacentDirections[i])) && rc.senseRobotAtLocation(rc.getLocation().add(adjacentDirections[i])).getTeam().equals(opponentTeam)) {
+                    rc.carryRat(rc.getLocation().add(adjacentDirections[i]));
+                }
+            }
+
+             */
 			for (int i = 0; i < 8; i++) {
 				if (rc.canAttack(rc.getLocation().add(adjacentDirections[i])) && rc.senseRobotAtLocation(rc.getLocation().add(adjacentDirections[i])).type != UnitType.CAT) {
 					rc.attack(rc.getLocation().add(adjacentDirections[i]));
@@ -1169,12 +1177,13 @@ public class Attack extends Globals {
                 if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                     Vision.turn(shoot);
                     rc.throwRat();
-                }
-                shoot = rc.getDirection().rotateRight();
-                loc = rc.getLocation().add(shoot);
-                if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                    Vision.turn(shoot);
-                    rc.throwRat();
+                } else {
+                    shoot = rc.getDirection().rotateRight();
+                    loc = rc.getLocation().add(shoot);
+                    if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                        Vision.turn(shoot);
+                        rc.throwRat();
+                    }
                 }
             }
         }
