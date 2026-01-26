@@ -367,12 +367,7 @@ public class Attack extends Globals {
 
 		return true;
 	}
-	public static Direction getBestDir(MapLocation pos){
-		if(pos.distanceSquaredTo(closestEnemy.location)==5){
-			return pos.add(pos.directionTo(closestEnemy.location)).directionTo(closestEnemy.location);
-		}
-		return pos.directionTo(closestEnemy.location);
-	}
+
 	public static ArrayList<Direction> getInvisDirections () throws GameActionException {
 		ArrayList<Direction> safeDirections = new ArrayList<>();
 		for (Direction attempt: Direction.DIRECTION_ORDER) {
@@ -779,37 +774,37 @@ public class Attack extends Globals {
 
 
 		if (closestEnemy == null) return false;
-		if (rc.canMove(getBestDir(rc.getLocation()))) {
-			if (invisDirections.contains(getBestDir(rc.getLocation()))) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation())).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()) && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+		if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location))) {
+			if (invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location))) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 				}
-				rc.move(getBestDir(rc.getLocation()));
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateLeft()) && invisDirections.contains(getBestDir(rc.getLocation()).rotateLeft())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateLeft()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateLeft() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location));
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateLeft());
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateRight()) && invisDirections.contains(getBestDir(rc.getLocation()).rotateRight())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateRight()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateRight() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateRight());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateRight());
-			} else if (safeDirections.contains(getBestDir(rc.getLocation())) && steps(rc.getLocation().add(getBestDir(rc.getLocation())), closestEnemy.location) % 2 == 0) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation())).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()) && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+			} else if (safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location)) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)), closestEnemy.location) % 2 == 0) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 				}
-				rc.move(getBestDir(rc.getLocation()));
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateRight()) && safeDirections.contains(getBestDir(rc.getLocation()).rotateRight()) && steps(rc.getLocation().add(getBestDir(rc.getLocation()).rotateRight()), closestEnemy.location) % 2 == 0) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateRight()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateRight() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateRight());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location));
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()), closestEnemy.location) % 2 == 0) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateRight());
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateLeft()) && safeDirections.contains(getBestDir(rc.getLocation()).rotateLeft()) && steps(rc.getLocation().add(getBestDir(rc.getLocation()).rotateLeft()), closestEnemy.location) % 2 == 0) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateLeft()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateLeft() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && safeDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && steps(rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()), closestEnemy.location) % 2 == 0) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 			}
 		} else if (rc.getLocation().distanceSquaredTo(closestEnemy.location) > 15)
 			bestsofar.Utils.BugNavigator.moveTo(closestEnemy.location, true);
@@ -866,8 +861,8 @@ public class Attack extends Globals {
 			}
 		}
 		if (closestEnemy == null) return false;
-		if (rc.canTurn(getBestDir(rc.getLocation())))
-			bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+		if (rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
+			bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 		scratch();
 
 		return true;
@@ -993,37 +988,37 @@ public class Attack extends Globals {
         }
 		if (closestEnemy == null) return false;
 		scratch();
-		if (rc.canMove(getBestDir(rc.getLocation()))) {
-			if (invisDirections.contains(getBestDir(rc.getLocation()))) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation())).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()) && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+		if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location))) {
+			if (invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location))) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 				}
-				rc.move(getBestDir(rc.getLocation()));
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateLeft()) && invisDirections.contains(getBestDir(rc.getLocation()).rotateLeft())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateLeft()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateLeft() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location));
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateLeft());
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateRight()) && invisDirections.contains(getBestDir(rc.getLocation()).rotateRight())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateRight()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateRight() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateRight());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight()) && invisDirections.contains(rc.getLocation().directionTo(closestEnemy.location).rotateRight())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateRight());
-			} else if (rc.canMove(getBestDir(rc.getLocation()))) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation())).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()) && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location))) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location)).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location) && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 				}
-				rc.move(getBestDir(rc.getLocation()));
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateRight())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateRight()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateRight() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateRight());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location));
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateRight())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateRight()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateRight() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateRight());
-			} else if (rc.canMove(getBestDir(rc.getLocation()).rotateLeft())) {
-				if (rc.getLocation().add(getBestDir(rc.getLocation()).rotateLeft()).directionTo(closestEnemy.location) == getBestDir(rc.getLocation()).rotateLeft() && rc.canTurn()) {
-					bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateRight());
+			} else if (rc.canMove(rc.getLocation().directionTo(closestEnemy.location).rotateLeft())) {
+				if (rc.getLocation().add(rc.getLocation().directionTo(closestEnemy.location).rotateLeft()).directionTo(closestEnemy.location) == rc.getLocation().directionTo(closestEnemy.location).rotateLeft() && rc.canTurn()) {
+					bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 				}
-				rc.move(getBestDir(rc.getLocation()).rotateLeft());
+				rc.move(rc.getLocation().directionTo(closestEnemy.location).rotateLeft());
 			}
 		} else if (rc.getLocation().distanceSquaredTo(closestEnemy.location) > 15)
 			BugNavigator.moveTo(closestEnemy.location, true);
@@ -1067,8 +1062,8 @@ public class Attack extends Globals {
 			}
 		}
 		if (closestEnemy == null) return false;
-		if (rc.canTurn(getBestDir(rc.getLocation())))
-			bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+		if (rc.canTurn(rc.getLocation().directionTo(closestEnemy.location)))
+			bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 		scratch();
 
 		return true;
@@ -1176,22 +1171,22 @@ public class Attack extends Globals {
             if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                 rc.throwRat();
             }
-            else if (rc.canTurn()) {
-                    shoot = shoot.rotateLeft();
+            if (rc.canTurn()) {
+                shoot = shoot.rotateLeft();
+                loc = rc.getLocation().add(shoot);
+                if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
+                    Vision.turn(shoot);
+                    rc.throwRat();
+                } else {
+                    shoot = rc.getDirection().rotateRight();
                     loc = rc.getLocation().add(shoot);
                     if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
                         Vision.turn(shoot);
                         rc.throwRat();
-                    } else {
-                        shoot = rc.getDirection().rotateRight();
-                        loc = rc.getLocation().add(shoot);
-                        if (Vision.sensePassability(loc) && !rc.canSenseRobotAtLocation(loc) && rc.canSenseRobotAtLocation(loc.add(shoot)) && rc.senseRobotAtLocation(loc.add(shoot)).getTeam().equals(opponentTeam)) {
-                            Vision.turn(shoot);
-                            rc.throwRat();
-                        }
                     }
                 }
             }
+        }
 
 
 
@@ -1205,7 +1200,7 @@ public class Attack extends Globals {
 					if (rc.canMove(dir) || dir == Direction.CENTER) {
 						if (dir != Direction.CENTER)
 							rc.move(dir);
-						bestsofar.Utils.Vision.turn(getBestDir(rc.getLocation()));
+						bestsofar.Utils.Vision.turn(rc.getLocation().directionTo(closestEnemy.location));
 						if (rc.canThrowRat()) {
 							rc.throwRat();
 							holdingRounds = 0;
