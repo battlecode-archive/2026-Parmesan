@@ -74,10 +74,6 @@ public class Navigator extends Globals {
                 if (rc.canMove(bellmanFordDirection)) {
                     if (canTurn && rc.canTurn()) {
                         bestsofar.Utils.Vision.turn(bellmanFordDirection);
-                        if (enemyRobots.length == 0 && closestEnemy == null) {
-                            enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
-                            if (Attack.attack()) didAttack = true;
-                        }
                     }
                     if (rc.canMove(bellmanFordDirection)) {
                         rc.move(bellmanFordDirection);

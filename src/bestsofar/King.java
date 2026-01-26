@@ -85,13 +85,9 @@ public class King extends Globals {
 
         for (MapInfo mi: surroundings) {
 
-
             if (mi.isWall() && BugNavigator.distance1d(rc.getLocation(), mi.getMapLocation()) == 3) {
-                /*
                 for (int i = 0; i < 9; i++) if (!disabled[i] && BugNavigator.distance1d(rc.getLocation().add(Direction.DIRECTION_ORDER[i]), mi.getMapLocation()) == 2)
                     disabled[i] = true;
-
-                 */
                 continue;
             }
 
@@ -192,10 +188,6 @@ public class King extends Globals {
             for (int i = 0; i < mi.length; i++) if (mi[i].hasCheeseMine()) doMove = false;
             if (doMove && lastDir != null && rc.canMove(lastDir) && !disabled[lastDir.getDirectionOrderNum()])
                 rc.move(lastDir);
-        }
-        if (rc.isMovementReady() && enemyRobots.length == 0 && catRobots.length == 0) {
-            Direction random = adjacentDirections[rng.nextInt(8)];
-            if (rc.canMove(random)) rc.move(random);
         }
     }
 

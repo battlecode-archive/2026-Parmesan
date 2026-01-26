@@ -181,13 +181,8 @@ public class BugNavigator extends Globals {
         if (rc.canMove(direction)) {
             if (canTurn && rc.canTurn()) {
                 Vision.turn(direction);
-                if (enemyRobots.length == 0 && closestEnemy == null) {
-                    enemyRobots = rc.senseNearbyRobots(-1, opponentTeam);
-                    if (Attack.attack()) didAttack = true;
-                }
             }
-            if (rc.canMove(direction))
-                rc.move(direction);
+            rc.move(direction);
         }
 
         //Logger.log("bug " + direction);

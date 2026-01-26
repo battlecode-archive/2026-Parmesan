@@ -83,7 +83,6 @@ public class Globals {
     public static boolean enemiesLastRound = false;
     public static boolean cantTurn;
     public static boolean cantMove;
-    public static boolean didAttack;
 
     public static int mapWidth;
     public static int mapHeight;
@@ -197,8 +196,6 @@ public class Globals {
         alliesThrown = new Thrown[sza];
 
         moreAllies = new ArrayList<>();
-
-        didAttack = false;
 
 
         int ptr = 0;

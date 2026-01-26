@@ -83,7 +83,6 @@ public class Baby extends Globals {
         // newborn
         if (spawn == null) {
             spawn = rc.getLocation();
-            //if (myId % 3 > 0) Movement.setDefensiveTargetLoc();
 
             explorer = true;
         }
@@ -111,7 +110,7 @@ public class Baby extends Globals {
                 return;
             }
             // attack micro
-            didAttack = Attack.attack();
+            boolean didAttack = Attack.attack();
 
             if (!didAttack) {
                 evadeCats();

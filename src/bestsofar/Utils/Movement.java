@@ -2,6 +2,9 @@ package bestsofar.Utils;
 
 import battlecode.common.GameActionException;
 import battlecode.common.MapLocation;
+import bestsofar.Utils.Globals;
+import bestsofar.Utils.Navigator;
+import bestsofar.Utils.Vision;
 
 public class Movement extends Globals {
 
@@ -17,29 +20,6 @@ public class Movement extends Globals {
         }
     }
 
-    public static void setDefensiveTargetLoc() throws GameActionException {
-        int sIdx = -1;
-        int[] possibleSymmetries = Symmetry.getPossibleSymmetries();
-
-        if (Symmetry.isSymmetryPossible(Symmetry.rotational)) {
-            sIdx = Math.min(possibleSymmetries.length - 1, rng.nextInt(possibleSymmetries.length + 3));
-        }
-        else {
-            sIdx = rng.nextInt(possibleSymmetries.length);
-        }
-
-        MapLocation originalKingPos = Comms.getOriginalKingPosition();
-        MapLocation enemyKingGuess = Symmetry.symmetricallyOpposite(originalKingPos, possibleSymmetries[sIdx]);
-
-        if (2 * closestKing.distanceSquaredTo(enemyKingGuess) >= 2 * closestKing.distanceSquaredTo(originalKingPos)) return;
-
-        MapLocation loc = new MapLocation((closestKing.x + enemyKingGuess.x) / 2, (closestKing.y + enemyKingGuess.y) / 2);
-
-        targetLoc = loc;
-        turnsStuck = 0;
-        bestDist = rc.getLocation().distanceSquaredTo(targetLoc);
-    }
-
     public static void setNextExplorePoint() throws GameActionException {
         targetLoc = explorePoints[rng.nextInt(epSize)];
         turnsStuck = 0;
@@ -48,11 +28,11 @@ public class Movement extends Globals {
 
     public static void explore() throws GameActionException {
         // if theres no target, or reached target, or see target but unreachable
-        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
+        if (targetLoc == null || rc.getLocation().equals(targetLoc) || turnsStuck > 14 || (bestsofar.Utils.Vision.hasSeenLocation(targetLoc) && !Vision.sensePassability(targetLoc))) {
             setNextExplorePoint();
         }
 
-        Navigator.moveTo(targetLoc, true);
+        bestsofar.Utils.Navigator.moveTo(targetLoc, true);
 
         int newDist = rc.getLocation().distanceSquaredTo(targetLoc);
         if (newDist < bestDist) {
@@ -72,6 +52,10 @@ public class Movement extends Globals {
                 explorePoints[epSize++] = new MapLocation(mapWidth - i - 1, mapHeight - j - 1);
             }
         }
+    }
+
+    public static void exploreSafe() throws GameActionException {
+
     }
 
     public static void circle (MapLocation loc) throws GameActionException {
